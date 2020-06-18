@@ -3556,11 +3556,6 @@ $ docker exec -ti fd09c7ca75be /bin/bash --login
 # /service/qmail-imapd-ssl.993: up (pid 200) 32 seconds
 # /service/qmail-pop3d.110: up (pid 212) 32 seconds
 # /service/qmail-pop3d-ssl.995: up (pid 184) 32 seconds
-# /service/pwdlookup: up (pid 195) 32 seconds
-# /service/qmail-imapd.143: up (pid 222) 32 seconds
-# /service/qmail-imapd-ssl.993: up (pid 200) 32 seconds
-# /service/qmail-pop3d.110: up (pid 212) 32 seconds
-# /service/qmail-pop3d-ssl.995: up (pid 184) 32 seconds
 # /service/qmail-poppass.106: up (pid 216) 32 seconds
 # /service/qmail-qmqpd.628: down 32 seconds
 # /service/qmail-qmtpd.209: up (pid 153) 32 seconds
