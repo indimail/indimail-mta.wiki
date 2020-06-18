@@ -3,8 +3,8 @@
 [IndiMail](https://github.com/mbhangui/indimail-virtualdomains "IndiMail") is a messaging Platform comprising of multiple software packages including
 
 [**indimail-mta**](https://github.com/mbhangui/indimail-mta)
-   
-* [qmail](http://cr.yp.to/qmail.html "qmail") 
+
+* [qmail](http://cr.yp.to/qmail.html "qmail")
 * [ucspi-tcp](https://cr.yp.to/ucspi-tcp.html "ucspi-tcp")
 * [serialmail](https://cr.yp.to/serialmail.html "serialmail")
 * [qmailanalog](http://cr.yp.to/qmailanalog.html "qmailanalog")
@@ -18,13 +18,13 @@
 * [ezmlm-idx mailing list manager](https://untroubled.org/ezmlm/ "ezmlm-idx")
 
 [indimail-access](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-access "indimail-access")
-   
+
 * [courier IMAP/POP3](https://www.courier-mta.org/imap/ "courier-imap")
 * [fetchmail](https://www.fetchmail.info "fetchmail")
 * [logalert](https://github.com/mbhangui/indimail-virtualdomains/tree/master/logalert-0.3 "logalert")
 
 [**indimail-auth**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-auth)
-   
+
 * [nssd - providing Name Service Switch](https://github.com/mbhangui/indimail-virtualdomains/tree/master/nssd-x)
 * [pam-multi - PAM modules for flexible, configurable authentication methods](https://github.com/mbhangui/indimail-virtualdomains/tree/master/pam-multi-x)
 
@@ -37,6 +37,7 @@
 * [bogofilter - A Bayesian Spam Filter](https://bogofilter.sourceforge.io/ "bogofilter")
 
 Core **IndiMail** consists of three main packages - [indimail-mta](https://github.com/mbhangui/indimail-mta "indimail-mta"), [indimail-virtualdomains](https://github.com/mbhangui/indimail-virtualdomains "indimail-virtualdomains") and [indimail-access](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-access "indimail-access")
+
 * **indimail-mta** is a re-engineered version of [qmail](http://cr.yp.to/qmail.html "qmail").  **indimail-mta** provides you a MTA with all the features and functionality of **[qmail](http://cr.yp.to/qmail.html "qmail")** plus many additional features.
 * **indimail-virtualdomains** provides you tools to create and manage multiple virtual domains with its own set of users, who can send and receive mails.
 * **indimail-access** provides you IMAP/POP3 protocols & fetchmail utility. It allows the users to access their emails
@@ -52,6 +53,7 @@ This does not force a filesystem architecture like NFS to be used for provisioni
 IndiMail allows servers to be distributed anywhere geographically. This is useful especially if you have users at different parts of the globe. e.g. Your Brazil users can have their server located in Brazil, Bombay users in Bombay, Delhi users in Delhi. And yet when your Brazil users comes to Delhi for a visit, he or she can access all emails sitting in Delhi by accessing the Delhi server. IndiMail provides this distributed feature using proxies for SMTP, IMAP and POP3 protocols. The proxy servers run using [ucspi-tcp](https://cr.yp.to/ucspi-tcp.html "ucspi-tcp") and are by default configured under supervise. You can use any IMAP/POP3 server behind the proxy. You can extend the domain across multiple servers without using any kind of NAS storage.
 
 The ability of IndiMail to know user's location also allows IndiMail to setup a heterogeneous messaging environment. If you have IndiMail, you can have a server running MS exchange, few servers running IBM Lotus Notes, and few servers running IndiMail and all using a single domain. A utility called 'hostcntrl' allows you to add foreign users to IndiMail's database.  This feature also allows you to migrate your users from a proprietary platform to IndiMail without causing downtime or disruption to existing users. In fact, this method has been used very successfully in migrating corporate users out of MS Exchange & IBM Lotus Notes to IndiMail without the end users realizing it.
+
 To migrate from an existing proprietary mail server like MS Exchange requires 5 steps.
 
 1. You simply set up a new installation with IndiMail and create the existing domain using **vadddomain**.
@@ -67,6 +69,7 @@ IndiMail is a pure messaging solution. It does not provide calendars, todo lists
 IndiMail administrators can use a web administration tool called **iwebadmin**. It can be installed from source from [here](https://github.com/mbhangui/indimail-virtualdomains/tree/master/iwebadmin-x) or from the [DNF/YUM/Debian Repository](https://build.opensuse.org/package/show/home:indimail/iwebadmin "iwebadmin") on the openSUSE build Service.
 
 IndiMail comes with a power tcl/tk administration client called [**indium**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indium-1.1 "indium"). It can be installed from source from [here](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indium-1.1) or from the [DNF/YUM/Debian Repository](https://build.opensuse.org/package/show/home:indimail/indium) on the openSUSE Build Service.
+
 To install IndiMail you can take the help of the following documents in the [indimail-x/doc subdirectory](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-x/doc) of [indimail-virtualdomains](https://github.com/mbhangui/indimail-virtualdomains) github repository. You can also jump to the section `# Installing Indimail using DNF/YUM/APT Repository` towards the bottom of this document.
 
 File | Description
@@ -148,7 +151,7 @@ IndiMail provides ''qmail-multi'', a drop-in replacement to ''qmail-queue''. ''q
  * relaying and message rewriting for authorized clients
  * authenticated SMTP PLAIN, LOGIN, CRAM-MD5, CRAM-SHA1, CRAM-RIPEMD, DIGEST-MD5 (HMAC (RFC 1321, RFC 2104, RFC 2554, RFC 2617))
  * STARTLS extension, TLS
-* Support for SMTPS
+ * Support for SMTPS
  * POP/IMAP before SMTP
  * ETRN (RFC 1985)
  * ODMR (RFC 2645)
@@ -1382,6 +1385,8 @@ $ sudo /bin/bash
 # svc -u /service/qmail-send.25
 ```
 
+There are few email marketing companies who are using BOUNCEPROCESSOR to insert the status of all bounces in MySQL table for their email marketing campaigns.
+
 ## 2 Using environment variable BOUNCERULES or control files bounce.envrules.
 
 Using envrules, you can set specific environment variables only for bounced recipients. The format of this file is of the form
@@ -1862,6 +1867,8 @@ Addresses in relayclients may be wildcarded (2nd line in the example below):
 
 Run the command /usr/bin/clearopensmtp in the cron every 30 Minutes
 
+By default every time, if anyone uses IndiMail's POP3 or IMAP service and authenticates, the following happens:
+
 1. On successful authentication, IMAP/POP3 daemon inserts entry into relay table, inserting email, IP address and timestamp
 2. If **CHECKRELAY** environment variable is enabled, SMTP checks the relay table for a entry within minutes specified by the RELAY\_CLEAR\_MINUTES environment variable. If the entry is there, **RELAYCLIENT** environment variable is set, which allows relaying. At this point, the SMTP server will allow that IP to relay for 60 Mins (default)
 
@@ -1931,6 +1938,8 @@ A little known feature of IndiMail allows some of your control files to be in pl
 The mechanism is quite simple. For example, if you have the control file badmailfrom, qmail-smtpd will use badmailfrom. If you have the file badmailfrom.cdb, qmail-smtpd will first do cdb lookup in badmailfrom.cdb. To create badmailfrom.cdb, you need to run the command.
 
 `$ sudo /usr/bin/qmail-cdb badmailfrom`
+
+You can also have your entries in a MySQL table. Let say you have a MySQL server on the server localhost, a database named 'indimail' with user 'indimail' having password 'ssh-1.5-'. To enable the control file in MySQL you need to create the control file with a .sql extension. The following enables the badmailfrom in MySQL
 
 ```
 # echo "localhost:indimail:ssh-1.5-:indimail:badmailfrom" > badmailfrom.sql
@@ -2089,8 +2098,6 @@ $ sudo /bin/bash
 Now qmail-multi(8) will pass every mail will pass through bogofilter before it passes to qmail-queue(8). You can refer to Chapter **IndiMail Queue Mechanism**, look at the picture to understand how it works. bogofilter(1) will add X-Bogosity in each and every mail. A spam mail will have the value `Yes` along with a probabality number (e.g. 0.999616 below). You can configure bogofilter in /etc/indimail/bogofilter.cf. The SMTP logs will also have lines having this X-Bogosity field. A detailed mechanism is depicted pictorially in the chapter **Virus Scanning using QHPSI**
 
 ```
-
-```
 X-Bogosity: Yes, spamicity=0.999616, cutoff=9.90e-01, ham_cutoff=0.00e+00, queueID=6cs66604wfk,
 ```
 
@@ -2124,6 +2131,7 @@ The mail will get bounced. In some cases you would want to issue temporary error
 `# echo 88.191.35.203 >> /etc/indimail/control/badip`
 
 For turning on the BADIP functionality, you need to set the BADIPCHECK or the BADIP environment variable. i.e.
+
 ```
 # echo badip > /service/qmail-smtpd.25/variables/BADIP
 # svc -d /service/qmail-smtpd.25
@@ -2949,7 +2957,7 @@ Non SSL Version Install/Configuration
        ```
        $ php -r "print_r(openssl_get_cert_locations());"
        Array
-       ( 
+       (
          [default_cert_file] => /etc/pki/tls/cert.pem
          [default_cert_file_env] => SSL_CERT_FILE
          [default_cert_dir] => /etc/pki/tls/certs
