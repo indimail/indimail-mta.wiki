@@ -626,20 +626,21 @@ Once you have setup your indimail-mta system, you need to take regular backups. 
 2. Backup of IndiMail, indimail-mta configuration, services configuration. If you are using the IndiMail Virtual Domains, then your data in the MySQL indimail database too needs to be backed up. This can be done by running the command
 
    ```
-   svctool --backup=/backup_path_to_dir --mysqlPrefix=/usr --servicedir=/service
+   svctool --backup=/backup\_path\_to\_dir --mysqlPrefix=/usr --servicedir=/service
    ```
 3. You also need to take a snapshot of your current configuration and keep it safe somewhere. This can be useful if you change something and things do not work. The entire configuration for indimail, indimail-mta and all services can be obtained by running the command
 
    ```
    Use The below command for an exhaustive configuration dump
-   of indimail/indimail-mta
+   of indimail/indimail-mta. This option requires root privileges
 
-   # svctool --dumpconfig
+   $ svctool --dumpconfig
 
-   Use the below command for the most routine
-   configuration
+   Use the below command for displaying the most routine
+   configuration. This option doesn't require root privileges
+   unless you use the -<b>s</b> option.
 
-   # qmail-showctl -a
+   $ sudo qmail-showctl -a
    ```
 
 ## Notes
