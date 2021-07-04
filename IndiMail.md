@@ -626,7 +626,7 @@ Once you have setup your indimail-mta system, you need to take regular backups. 
 2. Backup of IndiMail, indimail-mta configuration, services configuration. If you are using the IndiMail Virtual Domains, then your data in the MySQL indimail database too needs to be backed up. This can be done by running the command
 
    ```
-   svctool --backup=/backup\_path\_to\_dir --mysqlPrefix=/usr --servicedir=/service
+   $ sudo /usr/sbin/svctool --backup=/backup_path_to_dir --mysqlPrefix=/usr --servicedir=/service
    ```
 3. You also need to take a snapshot of your current configuration and keep it safe somewhere. This can be useful if you change something and things do not work. The entire configuration for indimail, indimail-mta and all services can be obtained by running the command
 
@@ -634,13 +634,13 @@ Once you have setup your indimail-mta system, you need to take regular backups. 
    Use The below command for an exhaustive configuration dump
    of indimail/indimail-mta. This option requires root privileges
 
-   $ svctool --dumpconfig
+   $ sudo /usr/sbin/svctool --dumpconfig
 
    Use the below command for displaying the most routine
    configuration. This option doesn't require root privileges
-   unless you use the -<b>s</b> option.
+   unless you use the -s option.
 
-   $ sudo qmail-showctl -a
+   $ qmail-showctl -a
    ```
 
 ## Notes
@@ -2938,7 +2938,7 @@ IndiMail 1.6 onwards implements greylisting using <b>qmail-greyd</b> daemon. You
 ## Enabling qmail-greyd greylisting server
 
 ```
-$ sudo svctool --greylist=1999 --servicedir=/service --min-resend-min=2 \
+$ sudo /ur/sbin/svctool --greylist=1999 --servicedir=/service --min-resend-min=2 \
    --resend-win-hr=24 --timeout-days=30 --context-file=greylist.context \
    --save-interval=5 --whitelist=greylist.whitelist
 ```
