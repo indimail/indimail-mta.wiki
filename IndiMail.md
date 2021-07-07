@@ -623,7 +623,7 @@ NOTE: It is trivial to display the environment variable that would be set for yo
 
 ```
 # Display environment variables set for defaultqueue
-$ envdir -c /etc/indimail/control/defaultqueue
+$ envdir -c /etc/indimail/control/defaultqueue env
 USE_FSYNC=
 QUEUE_START=1
 QMAILQUEUE=/usr/sbin/qmail-dkim
