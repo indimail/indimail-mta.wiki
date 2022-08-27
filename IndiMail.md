@@ -2695,9 +2695,9 @@ Please think twice about enabling clear text passwords using the -e option to <b
 
 ### Salted Challenge Response Authentication Mechanism
 
-From [RFC-5802](https://www.rfc-editor.org/rfc/rfc5802) -
+From [RFC-5802](https://www.rfc-editor.org/rfc/rfc5802)
 
-`<i>The secure authentication mechanism most widely deployed and used by Internet application protocols is the transmission of clear-text passwords over a channel protected by Transport Layer Security (TLS). There are some significant security concerns with that mechanism, which could be addressed by the use of a challenge response authentication mechanism protected by TLS.  Unfortunately, the challenge response mechanisms presently on the standards track all fail to meet requirements necessary for widespread deployment, and have had success only in limited use.</i>`
+<i>The secure authentication mechanism most widely deployed and used by Internet application protocols is the transmission of clear-text passwords over a channel protected by Transport Layer Security (TLS). There are some significant security concerns with that mechanism, which could be addressed by the use of a challenge response authentication mechanism protected by TLS.  Unfortunately, the challenge response mechanisms presently on the standards track all fail to meet requirements necessary for widespread deployment, and have had success only in limited use.</i>
 
 SCRAM provides the following protocol features
 
