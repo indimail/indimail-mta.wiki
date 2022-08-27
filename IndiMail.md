@@ -2660,6 +2660,192 @@ IndiMail also provides you authenticated SMTP providing **AUTH PLAIN**, **AUTH L
 Most of the email clients like thunderbird, evolution, outlook, outlook express have options to use authenticated SMTP.
 For a tutorial on authenticated SMTP, you can refer to this [tutorial](http://indimail.blogspot.com/2010/03/authenticated-smtp-tutorial.html "Authenticated SMTP tutorial")
 
+## Enabling authentication methods for qmail-smtpd
+
+If qmail-smptd is called with the arguments <u>hostname</u> <u>checkprogram</u> <u>subprogram</u> <u>subprogram</u>, it will enable various authentication methods and pass authentication credentials to <u>checkprogram</u>, <u>subprogram</u> to validate authentication credentials. For example, the default installation invokes qmail-smtpd as <b>qmail-smtpd</b> <u>/usr/sbin/sys-checkpwd</u> <u>/usr/sbin/vchkpass</u>. The <b>sys-checkpwd</b> validates the user credentials in the system database (/etc/shadow, pam, ldap, etc) and the <b>vchkpass</b> program validates user credentials against indimail's MySQL database. If the user is present in either of the two database and supplies the correct password, the authentication succeeds. Apart from using external programs called as command line arguments to qmail-smptd, there is an internal authentication mechanism to validate users using the SCRAM authentication methods.
+
+### LOGIN and PLAIN authentication mechanism
+
+The most common practice to offer authentication is where the passwords are one-way hash and stored in a database. The UNIX <b>passwd</b> program is one such program that encrypts the user supplied password and stores it in the system's database (e.g. /etc/shadow). IndiMail has the programs <b>vpasswd</b> and <b>vmoduser</b> that store the encrypted password in IndiMail's MySQL database. The original clear text passwords are not stored. If this database is stolen, the thief has possession of encrypted passwords which cannot be used for authentication. Authentication of a password is verified by encrypting the password and matching it with the value stored in the database. But this requires the client to exchange the clear text password with the server. The LOGIN and PLAIN authentication methods require clients to exchange clear text passwords. This can be a concern on an un-encrypted connections. If you encrypt the session using TLS, this concern can be addressed. You can enable SECURE_AUTH in qmail-smtpd to disallow LOGIN and PLAIN authentication. For example, you can do this for the SMTP submission port as below
+
+```
+$ sudo sh -c "echo 1 > /service/qmail-smtpd.587/variables/SECURE_AUTH"
+```
+
+To set this one-way hash encrypted passwords is simple. For example, the vpasswd program to set the password for the user <u>manny</u> as <u>supersecret</u>
+
+```
+$ sudo vpasswd manny@example.com supersecret
+name          : manny@example.com
+passwd        : $5$edYmuYDig/cqixyh$0HWa5eEOn2MH2TuLfy51YsRPkcuEFWbRPqGs6m3/uS0 (SHA256)
+uid           : 1
+gid           : 0
+-all services available
+gecos         : manny
+dir           : /home/mail/L2P/example.com/manny
+quota         : 524288000 [500.00 MiB]
+curr quota    : 0S,0C
+Mail Store IP : 192.168.2.107 (Clustered - local
+Mail Store ID : 100
+Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+TCP/IP Port   : 3306
+Use SSL       : Yes
+SSL Cipher    : TLS_AES_256_GCM_SHA384
+Table Name    : indimail
+Relay Allowed : NO
+Days inact    : 0 days 10 Hrs 18 Mins 43 Secs
+Added On      : (127.0.0.1) Tue Jul  2 09:33:55 2019
+last  auth    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+last  POP3    : Not yet logged in
+last  IMAP    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+PassChange    : (127.0.0.1) Sat Aug 27 21:26:05 2022
+Inact Date    : Not yet Inactivated
+Activ Date    : (127.0.0.1) Tue Jul  2 09:33:55 2019
+Delivery Time : No Mails Delivered yet / Per Day Limit not configured
+```
+
+If you notice the passwd field above, you will see the string `$5$edYmuYDig/cqixyh$0HWa5eEOn2MH2TuLfy51YsRPkcuEFWbRPqGs6m3/uS0`. This is actually an encrypted password with the salt as `edYmuYDig/cqixyh` and the encrypted value as `0HWa5eEOn2MH2TuLfy51YsRPkcuEFWbRPqGs6m3/uS0`. You can use the system crypt(3) function to encrypt the passphrase `supersecret` using `edYmuYDig/cqixyh` as the salt, you will always get the result `$5$edYmuYDig/cqixyh$0HWa5eEOn2MH2TuLfy51YsRPkcuEFWbRPqGs6m3/uS0`. As an example, you can use the `incrypt` program to verify this
+
+```
+$ incrypt supersecret 'edYmuYDig/cqixyh'
+"$5$edYmuYDig/cqixyh$0HWa5eEOn2MH2TuLfy51YsRPkcuEFWbRPqGs6m3/uS0"
+```
+
+In my opinion, using this scheme with TLS enabled connection is the most secure way to setup authentication. Your database is safe and by using TLS, you are safeguarded from [MITM](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) and credentials getting leaked by [sniffing attacks](https://en.wikipedia.org/wiki/Sniffing_attack).
+
+### Challenge Response Authentication Mechanisms
+
+qmail-smtpd also supports various CRAM mechanisms. These methods have one side (the server) issue a challenge and the other side (client) respond with an answer. What is exchanged between the client and the server are the challenge and response. Passwords are not exchanged on the network, thus safeguarding you against sniffing and eavesdropping attacks. Though this method makes authentication safe even in a un-encrypted channel, the downside is that the both server and client need to know the clear text passwords. So for the CRAM authentication to work, the server requires the clear text passwords to be stored in the database. The huge security risk of using CRAM is safeguarding your database containing user's passwords. If the database is stolen, the thief walks away with all the passwords. If you are still ok after reading this, the <b>vpasswd</b> program can be used to store passwords in clear text by passing the -e arguments.
+
+```
+$ sudo vpasswd -e manny@example.com supersecret
+name          : manny@example.com
+passwd        : supersecret (DES)
+uid           : 1
+gid           : 0
+                -all services available
+gecos         : manny
+dir           : /home/mail/L2P/example.com/manny
+quota         : 524288000 [500.00 MiB]
+curr quota    : 0S,0C
+Mail Store IP : 192.168.2.107 (Clustered - local
+Mail Store ID : 100
+Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+TCP/IP Port   : 3306
+Use SSL       : Yes
+SSL Cipher    : TLS_AES_256_GCM_SHA384
+Table Name    : indimail
+Relay Allowed : NO
+Days inact    : 0 days 10 Hrs 35 Mins 46 Secs
+Added On      : (127.0.0.1) Tue Jul  2 09:33:55 2019
+last  auth    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+last  POP3    : Not yet logged in
+last  IMAP    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+PassChange    : (127.0.0.1) Sat Aug 27 21:43:10 2022
+Inact Date    : Not yet Inactivated
+Activ Date    : (127.0.0.1) Tue Jul  2 09:33:55 2019
+Delivery Time : No Mails Delivered yet / Per Day Limit not configured
+```
+
+There are many authentication methods in the CRAM family. IndiMail supports [CRAM-MD5](https://en.wikipedia.org/wiki/CRAM-MD5), CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, [CRAM-RIPEMD](https://en.wikipedia.org/wiki/RIPEMD), [DIGEST-MD5](https://www.rfc-editor.org/rfc/rfc2831). CRAM-Md5 uses HMAC-MD5 hash based message authentication code. CRAM-SHA1 uses HMAC-SHA1. CRAM-SHA224 uses HMAC-SHA224. See [this](https://en.wikipedia.org/wiki/HMAC#:~:text=In%20cryptography%2C%20an%20HMAC%20(sometimes,and%20a%20secret%20cryptographic%20key.) for more details.
+
+Please think twice about enabling clear text passwords using the -e option to <b>vpasswd</b> program.
+
+### Salted Challenge Response Authentication Mechanism
+
+From [RFC-5802](https://www.rfc-editor.org/rfc/rfc5802) -
+
+`<i>The secure authentication mechanism most widely deployed and used by Internet application protocols is the transmission of clear-text passwords over a channel protected by Transport Layer Security (TLS). There are some significant security concerns with that mechanism, which could be addressed by the use of a challenge response authentication mechanism protected by TLS.  Unfortunately, the challenge response mechanisms presently on the standards track all fail to meet requirements necessary for widespread deployment, and have had success only in limited use.</i>`
+
+SCRAM provides the following protocol features
+
+The authentication information stored in the authentication database is not sufficient by itself to impersonate the client. The information is salted to prevent a pre-stored dictionary attack if the database is stolen.
+
+* The server does not gain the ability to impersonate the client to other servers (with an exception for server-authorized proxies).
+* The mechanism permits the use of a server-authorized proxy without requiring that proxy to have super-user rights with the back-end server.
+* Mutual authentication is supported, but only the client is named (i.e., the server has no name).
+* When used as a SASL mechanism, SCRAM is capable of transporting authorization identities (see [RFC4422], Section 2) from the client to the server.
+
+The SCRAM method also allows the server to advertise channel binding. Channel Binding allows the server to enforce TLS and safeguard the connection from main-in-the-middle-attack. IndiMail supports the [tls-unique](https://www.rfc-editor.org/rfc/rfc5929.html) channel binding for TLS1.2 and [tls-exporter](https://www.rfc-editor.org/rfc/rfc9266.html) channel binding for TLS1.3 and above. When the server supports channel binding, it advertises 
+
+IndiMail supports SCRAM-SHA-1 and SCRAM-SHA-256 SCRAM authentication methods and advertises these methods in an EHLO response. It also supports channel binding and hence advertises SCRAM-SHA-1-PLUS and SCRAM-SHA-256-PLUS authentication methods. You can use the <b>vpasswd</b> program to set password for SCRAM authentication. For example, the below password will allow AUTH LOGIN, PLAIN and SCRAM methods to work.
+
+```
+sudo vpasswd -C -m SCRAM-SHA-256 manny@example.com supersecret
+name          : manny@example.com
+passwd        : {SCRAM-SHA-256}4096,HWvKDMG1R9hSSt/e,thk3p9gV604V9A2chgmW/ovPgucUtFRhHJgfeWi2pJ4=,IvIc99nIBYdKFqW+ZTz1Ioz5nIxWXJDegzPlkq41tic=,$5$7.Jwtq6QiQaLsguq$RXUJkrI5PUhtqGa4jKGbLPZaLmJiGdpqXhe68qtqyE/ (SCRAM-SHA-256)
+uid           : 1
+gid           : 0
+                -all services available
+gecos         : manny
+dir           : /home/mail/L2P/example.com/manny
+quota         : 524288000 [500.00 MiB]
+curr quota    : 0S,0C
+Mail Store IP : 192.168.2.107 (Clustered - local
+Mail Store ID : 100
+Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+TCP/IP Port   : 3306
+Use SSL       : Yes
+SSL Cipher    : TLS_AES_256_GCM_SHA384
+Table Name    : indimail
+Relay Allowed : NO
+Days inact    : 0 days 10 Hrs 28 Mins 37 Secs
+Added On      : (127.0.0.1) Tue Jul  2 09:33:55 2019
+last  auth    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+last  POP3    : Not yet logged in
+last  IMAP    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+PassChange    : (127.0.0.1) Sat Aug 27 21:36:01 2022
+Inact Date    : Not yet Inactivated
+Activ Date    : (127.0.0.1) Tue Jul  2 09:33:55 2019
+Delivery Time : No Mails Delivered yet / Per Day Limit not configured
+```
+
+If you carefully notice the passwd field, you will see the password starting with {SCRAM-SHA-256}. The iteration count is 4096. This is the iteration used by the algorithm. The salt is `HWvKDMG1R9hSSt/e`, the stored key is `thk3p9gV604V9A2chgmW/ovPgucUtFRhHJgfeWi2pJ4=`, the server key is `IvIc99nIBYdKFqW+ZTz1Ioz5nIxWXJDegzPlkq41tic=` and finally the salted password that will be used for AUTH LOGIN and AUTH PLAIN. The stored key and the server key is all that the server requires to verify if the client's response to the challenge was correct or not.
+
+To additionally allow CRAM methods, use the -C argument to <b>vpasswd</b>
+
+```
+sudo vpasswd -C -m SCRAM-SHA-256 manny@example.com supersecret
+name          : manny@example.com
+passwd        : {SCRAM-SHA-256}4096,fIne4ExD9h3vufYZ,k9LD3a/7yk3u7o5tVPTRR4IYHqgd7khpwbKLzvNGnos=,LCuD6/yMc5cjmCMrBAj+es27icwu5eoI5Drqmh4P+mQ=:a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375:supersecret,$5$j59A2PxyHYy5q5OE$wzif22gTmb3SPhbtQN6Z9jzvNB5JA54He8pN.midpu7 (SCRAM-SHA-256)
+uid           : 1
+gid           : 0
+                -all services available
+gecos         : manny
+dir           : /home/mail/L2P/example.com/manny
+quota         : 524288000 [500.00 MiB]
+curr quota    : 0S,0C
+Mail Store IP : 192.168.2.107 (Clustered - local
+Mail Store ID : 100
+Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+TCP/IP Port   : 3306
+Use SSL       : Yes
+SSL Cipher    : TLS_AES_256_GCM_SHA384
+Table Name    : indimail
+Relay Allowed : NO
+Days inact    : 0 days 11 Hrs 30 Mins 59 Secs
+Added On      : (127.0.0.1) Tue Jul  2 09:33:55 2019
+last  auth    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+last  POP3    : Not yet logged in
+last  IMAP    : (127.0.0.1) Sat Aug 27 11:07:24 2022
+PassChange    : (127.0.0.1) Sat Aug 27 22:38:23 2022
+Inact Date    : Not yet Inactivated
+Activ Date    : (127.0.0.1) Tue Jul  2 09:33:55 2019
+Delivery Time : No Mails Delivered yet / Per Day Limit not configured
+```
+You will notice two additional fields - the hex salted password `a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375` and the clear text password following it (separated by a colon). This kind of password will allow you to use AUTH PLAIN, LOGIN, all CRAM methods and all SCRAM / SCRAM-PLUS methods. But it will be at the cost of the security of your user's passwords. If you use SCRAM authentication, you can disable all CRAM authentication methods. This will give you the safety of encrypted passwords as well the safety in the eventuality that your database gets stolen. IndiMail allows you to DISABLE individual authentication mechanism. e.g. the following will disable CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5 authentication mechanisms.
+
+```
+$ sudo sh
+cd /service/qmail-smtpd.587/variables
+for i in MD5 SHA1 SHA224 SHA256 SHA384 SHA512
+do
+  echo 1 > DISABLE_AUTH_CRAM_$i
+done
+echo 1 > DISABLE_DIGEST_MD5
+```
+
+
 ## Using control file relaydomains
 
 Host and domain names allowed to relay mail through this host. Each address should be followed by a colon and an (optional) string that should be appended to each incoming recipient address, just as with the **RELAYCLIENT** environment variable. Nearly always, the optional string should be null. Addresses in relaydomains may be wildcarded:
