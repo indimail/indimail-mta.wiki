@@ -3,7 +3,6 @@
 Table of Contents
 =================
 
-   * [Table of Contents](#table-of-contents)
    * [INTRODUCTION](#introduction)
    * [LICENSING](#licensing)
    * [TERMINOLOGY used for commands](#terminology-used-for-commands)
@@ -69,11 +68,16 @@ Table of Contents
          * [How do I set up a standalone MTA using qmta-send](#how-do-i-set-up-a-standalone-mta-using-qmta-send)
    * [Using /usr/sbin/alternatives](#using-usrsbinalternatives)
    * [Post Handle Scripts](#post-handle-scripts)
+   * [Set up Authenticated SMTP](#set-up-authenticated-smtp)
+      * [Enabling authentication methods for qmail-smtpd](#enabling-authentication-methods-for-qmail-smtpd)
+         * [LOGIN and PLAIN authentication mechanism](#login-and-plain-authentication-mechanism)
+         * [Challenge Response Authentication Mechanisms](#challenge-response-authentication-mechanisms)
+         * [Salted Challenge Response Authentication Mechanism](#salted-challenge-response-authentication-mechanism)
+      * [Enabling authentication methods for qmail-remote](#enabling-authentication-methods-for-qmail-remote)
    * [Relay Mechanism in IndiMail](#relay-mechanism-in-indimail)
       * [Using tcp.smtp](#using-tcpsmtp)
       * [Using control file relayclients](#using-control-file-relayclients)
       * [Using MySQL relay table](#using-mysql-relay-table)
-   * [Set up Authenticated SMTP](#set-up-authenticated-smtp)
       * [Using control file relaydomains](#using-control-file-relaydomains)
       * [Using control file relaymailfrom](#using-control-file-relaymailfrom)
    * [CHECKRECIPIENT - Check Recipients during SMTP](#checkrecipient---check-recipients-during-smtp)
@@ -2591,68 +2595,6 @@ $ cat /usr/libexec/indimail/vadddomain
 exit 0
 ```
 
-# Relay Mechanism in IndiMail
-
-A SMTP server is responsible for accepting mails from a sender and processing it for delivery to one or more recipients. In most situations, for domains which are under your administrative control (native addresses), the SMTP server should accept mails without authentication. However, when a mail is submitted for delivery to domains which are not under your administrative control, you should accept mails only after it satisfies security considerations like having the sender authenticate itself. This is to prevent abuse of external domains using your SMTP server. A SMTP server which accepts mails for external domains without any authentication is called an open relay. The act of accepting mails for external domains for delivery is called relaying.
-
-The default configuration of IndiMail configures the SMTP as a closed system. Hence to be able to send mails to external domains, you need to setup mechanisms for relaying.
-
-There are many methods. Choose any of the below after studying them. I prefer 3 or 4 for security reasons.
-
-1. Have Sender's IP addresses in tcp.smtp file
-2. Use control file relayclients for IP addresses of clients allowed to relay mail through this host.
-3. Configure IndiMail to use MySQL relay table (good security). This is implemented as POP3/IMAP before SMTP
-4. Use authenticated SMTP (good security)
-5. For allowing relay to specific domains use control file relaydomains
-6. For allowing specific users (native addresses) use control file relaymailfrom
-
-NOTE: you should use 1 & 2 only if if the host having the sender's IP is under your control and you have good security policies for the host (however ‘what is a good security’ can be very subjective)
-
-## Using tcp.smtp
-
-Your startup script for the qmail smtp server must use the tcpserver -x file option, similar to this startup line.
-
-```
-env - PATH="/usr/bin" tcpserver -H -R -x /etc/indimail/tcp.smtp.cdb \
-  -c 20 -u 555 -g 555 0 smtp /var/indimail/bin/qmail-smtpd 2>&1
-```
-
-IndiMail uses -x option to tcpserver and hence you need not bother about the above line. You however need to edit /etc/indimail/tcp.smtp and put in lines for all static IP's that you will always want to relay access to.
-
-```
-127.0.0.:allow,RELAYCLIENT=””
-10.1.1.:allow,RELAYCLIENT=””
-```
-
-The above lines will cause **RELAYCLIENT** environment variable to be set for localhost and all machines on the 10.1.1 class and hence allow to relay through. Remember that any user on hosts on 10.1.1 class will be able to relay mails. You many not want this. The line having 127.0.0. will allow any client on the IndiMail host to use SMTP and relay mails.
-
-If you add any IP to tcp.smtp, you have to rebuild a cdb database tcp.smtp.cdb. You can run the following command
-
-`$ sudo /usr/bin/qmailctl cdb`
-
-NOTE: Remember that you are exposed to unrestricted relaying from any of the IP addresses listed in tcp.smtp
-
-## Using control file relayclients
-
-IP addresses of clients allowed to relay mail through this host. Each address should be followed by a colon and an (optional) string that should be appended to each incoming recipient address, just as with the RELAYCLIENT environment variable. Nearly always, the optional string should be null. The filename can be overriden by the environment variable RELAYCLIENTS.
-Addresses in relayclients may be wildcarded (2nd line in the example below):
-
-```
-192.168.0.1:
-192.168.1.:
-```
-
-## Using MySQL relay table
-
-Run the command /usr/bin/clearopensmtp in the cron every 30 Minutes
-
-By default every time, if anyone uses IndiMail's POP3 or IMAP service and authenticates, the following happens:
-
-1. On successful authentication, IMAP/POP3 daemon inserts entry into relay table, inserting email, IP address and timestamp
-2. If **CHECKRELAY** environment variable is enabled, SMTP checks the relay table for a entry within minutes specified by the RELAY\_CLEAR\_MINUTES environment variable. If the entry is there, **RELAYCLIENT** environment variable is set, which allows relaying. At this point, the SMTP server will allow that IP to relay for 60 Mins (default)
-
-clearopensmtp will clear all IP which have not authenticated in the past RELAY\_CLEAR\_MINUTES. clearopensmtp should be enabled in cron to run every 30 minutes.
-
 # Set up Authenticated SMTP
 
 IndiMail also provides you authenticated SMTP providing **AUTH PLAIN**, **AUTH LOGIN**, **AUTH CRAM-MD5**, **CRAM-SHA1**, **CRAM-SHA224**, **CRAM-SHA256**, **CRAM-SHA384**, **CRAM-SHA512**, **CRAM-RIPEMD**, **DIGEST_MD5**, **SCRAM-SHA-1**, **SCRAM-SHA-256**, **SCRAM-SHA-1-PLUS**, **SCRAM-SHA-256-PLUS** methods. Whenever a user successfully authenticates through SMTP, the **RELAYCLIENT** environment variable gets set. <b>qmail-smtpd</b> uses the **RELAYCLIENT** environment variable to allow relaying.
@@ -2845,6 +2787,83 @@ done
 echo 1 > DISABLE_DIGEST_MD5
 ```
 
+## Enabling authentication methods for qmail-remote
+
+qmail-remote supports the same authentication mechanism that qmail-smtpd supports but as a client. It requires the user credentials to be present in the file <u>/etc/indimail/control/smtproutes</u> or the environment variable <b>SMTPROUTE</b>. As an example, let us use the same password for the user `manny` that we set above
+
+```
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="CRAM-MD5" qmail-remote example.com testuser@example.com "" 10 manny@example.com </tmp/a
+rFrom: <testuser@example.com> RCPT: <manny@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1661621762 qp 126027
+
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com testuser@example.com "" 10 manny@example.com </tmp/a
+rFrom: <testuser@example.com> RCPT: <manny@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1661621906 qp 126055
+```
+
+If you are going to user <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>
+
+# Relay Mechanism in IndiMail
+
+A SMTP server is responsible for accepting mails from a sender and processing it for delivery to one or more recipients. In most situations, for domains which are under your administrative control (native addresses), the SMTP server should accept mails without authentication. However, when a mail is submitted for delivery to domains which are not under your administrative control, you should accept mails only after it satisfies security considerations like having the sender authenticate itself. This is to prevent abuse of external domains using your SMTP server. A SMTP server which accepts mails for external domains without any authentication is called an open relay. The act of accepting mails for external domains for delivery is called relaying.
+
+The default configuration of IndiMail configures the SMTP as a closed system. Hence to be able to send mails to external domains, you need to setup mechanisms for relaying.
+
+There are many methods. Choose any of the below after studying them. I prefer 3 or 4 for security reasons.
+
+1. Have Sender's IP addresses in tcp.smtp file
+2. Use control file relayclients for IP addresses of clients allowed to relay mail through this host.
+3. Configure IndiMail to use MySQL relay table (good security). This is implemented as POP3/IMAP before SMTP
+4. Use authenticated SMTP (good security)
+5. For allowing relay to specific domains use control file relaydomains
+6. For allowing specific users (native addresses) use control file relaymailfrom
+
+NOTE: you should use 1 & 2 only if if the host having the sender's IP is under your control and you have good security policies for the host (however ‘what is a good security’ can be very subjective)
+
+## Using tcp.smtp
+
+Your startup script for the qmail smtp server must use the tcpserver -x file option, similar to this startup line.
+
+```
+env - PATH="/usr/bin" tcpserver -H -R -x /etc/indimail/tcp.smtp.cdb \
+  -c 20 -u 555 -g 555 0 smtp /var/indimail/bin/qmail-smtpd 2>&1
+```
+
+IndiMail uses -x option to tcpserver and hence you need not bother about the above line. You however need to edit /etc/indimail/tcp.smtp and put in lines for all static IP's that you will always want to relay access to.
+
+```
+127.0.0.:allow,RELAYCLIENT=””
+10.1.1.:allow,RELAYCLIENT=””
+```
+
+The above lines will cause **RELAYCLIENT** environment variable to be set for localhost and all machines on the 10.1.1 class and hence allow to relay through. Remember that any user on hosts on 10.1.1 class will be able to relay mails. You many not want this. The line having 127.0.0. will allow any client on the IndiMail host to use SMTP and relay mails.
+
+If you add any IP to tcp.smtp, you have to rebuild a cdb database tcp.smtp.cdb. You can run the following command
+
+`$ sudo /usr/bin/qmailctl cdb`
+
+NOTE: Remember that you are exposed to unrestricted relaying from any of the IP addresses listed in tcp.smtp
+
+## Using control file relayclients
+
+IP addresses of clients allowed to relay mail through this host. Each address should be followed by a colon and an (optional) string that should be appended to each incoming recipient address, just as with the RELAYCLIENT environment variable. Nearly always, the optional string should be null. The filename can be overriden by the environment variable RELAYCLIENTS.
+Addresses in relayclients may be wildcarded (2nd line in the example below):
+
+```
+192.168.0.1:
+192.168.1.:
+```
+
+## Using MySQL relay table
+
+Run the command /usr/bin/clearopensmtp in the cron every 30 Minutes
+
+By default every time, if anyone uses IndiMail's POP3 or IMAP service and authenticates, the following happens:
+
+1. On successful authentication, IMAP/POP3 daemon inserts entry into relay table, inserting email, IP address and timestamp
+2. If **CHECKRELAY** environment variable is enabled, SMTP checks the relay table for a entry within minutes specified by the RELAY\_CLEAR\_MINUTES environment variable. If the entry is there, **RELAYCLIENT** environment variable is set, which allows relaying. At this point, the SMTP server will allow that IP to relay for 60 Mins (default)
+
+clearopensmtp will clear all IP which have not authenticated in the past RELAY\_CLEAR\_MINUTES. clearopensmtp should be enabled in cron to run every 30 minutes.
 
 ## Using control file relaydomains
 
