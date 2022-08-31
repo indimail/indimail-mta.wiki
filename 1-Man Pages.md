@@ -359,7 +359,6 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [tcp-environ (5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ) - TCP-related environment variables  
 ## Section 7 - Miscellaneous
 
-[IndiMail (7)](https://github.com/mbhangui/indimail-mta/wiki/7.IndiMail) - A Multi-host distributed Mail Server  
 [authlib (7)](https://github.com/mbhangui/indimail-mta/wiki/7.authlib) - Courier Authentication Library  
 [courier-unicode (7)](https://github.com/mbhangui/indimail-mta/wiki/7.courier-unicode) - Courier Unicode Library  
 [forgeries (7)](https://github.com/mbhangui/indimail-mta/wiki/7.forgeries) - how easy it is to forge mail  
