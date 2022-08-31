@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents ~500 topics for indimail under the below standard man page sections. They have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/).
+This page documents indimail's ~350 topics for commands and ~150 topics for API under the below standard man page sections. They have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/).
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
