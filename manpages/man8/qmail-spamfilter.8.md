@@ -1,0 +1,108 @@
+# NAME
+
+qmail-spamfilter - spam filter for indimail
+
+# SYNOPSIS
+
+**qmail-spamfilter**
+
+# DESCRIPTION
+
+**qmail-spamfilter(8)** allows indimail to execute antispam filter. It
+gets invoked by indimail programs using qmail-queue frontend by defining
+the **QMAILQUEUE** environment variable
+
+    QMAILQUEUE=/usr/sbin/qmail-spamfilter
+
+**qmail-spamfilter** also calls **qscanq**(8) to perform virus scanning
+or bad attachment scan by setting VIRUSCHECK environment variable
+between 2 and 7.
+
+**qmail-spamfilter** uses SPAMFILTER environment variable to execute the
+actual spam filter. The SPAMFILTER env variable can contain command line
+arguments. The spam filter defined by SPAMFILTER environment variable
+should read descriptor 0 and write to descriptor 1
+
+The sequence in which the filter program is run is given below
+
+1\. create a pipe and fork  
+
+2\. dup write end of the pipe to descriptor 1 in the child and exec the  
+filter program
+
+3\. dup read end of the pipe to descriptor 0 in parent and exec  
+**qmail-queue**.
+
+This gives the ability for the SPAMFILTER program to read the mail message  
+from descriptor 0 before passing it to **qmail-queue** through the pipe.
+
+**qmail-spamfilter** will attempt to make the descriptor 0 seekable if
+the environment variable MAKE_SEEKABLE is defined. This may be necessary
+for certain filter programs like bogofilter which allocate memory for
+the mail message when lseek(2) fails.
+
+In this case following interpretations on the exit status will be made
+
+Exit Status Interpretation ----------- -------------- 0,1,2 Program ran
+successfully. Interpretation depends on filter implementation. Mail will
+be accepted unless REJECTSPAM is set. See description below. anything
+else Mail will be rejected with a temporary error
+
+A typical application of this would be to run spam filtering software
+like spamassasin, bogofilter, etc
+
+When the exit code of the filter program matches SPAMEXITCODE, the mail
+is considered to be spam.
+
+If REJECTSPAM is set to 1, the mail will be bounced back to the sender.
+If NOTIFYSPAM is set, mails will be redirected to the recipient
+specified by the NOTIFYSPAM environment variable. If NOTIFYSPAM is not
+set, the recipient can be specified by the **globalspamredirect**
+control file. The email id in **globalspamdirect** can be overriden by
+the environment variable **GLOBALSPAMREDIRECT**. If both REJECTSPAM and
+NOTIFYSPAM are set, spam mails will be bounced back to the sender with a
+copy redirected to the recipient specified in by the NOTIFYSPAM
+environment variable as well (or the **globalspamredirect** control
+file). you may decide not to generate a bounce to the sender by setting
+the environment variable **REJECTSPAM** to a value greater than 1 (i.e.
+black hole SPAM mails).
+
+**qmail-spamfilter** invokes **qmail-multi** to deposit the mail. This
+can be changed by setting environment variable **SPAMQUEUE** to the path
+of any qmail-queue frontend.
+
+# EXIT CODES
+
+**qmail-spamfilter** does not print diagnostics.
+
+    It exits 51 if it cannot allocate memory
+    It exits 55 if it is not able get the free space for the queue filesystem.
+    It exits 53 if the free space is below MIN_FREE value.
+    It exits 60 if it cannot create pipes or dup file descriptors.
+    It exits 61 if cannot change directory to /var/indimail
+    It exits 68 if it cannot create temporary files to make the input seekable.
+    It exits 75 if cannot exec qscanq.
+    It exits 120 if it is not able to exec qmail-multi.
+    It exits 123 if qmail-multi crashes.
+
+# SEE ALSO
+[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses),
+rfc-822(5)
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
+[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-inject),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
+sendmail(8)
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
+[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-header),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
+[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qmqpc),
+[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscanq),
+[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.cleanq),
+[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogofilter),
+[queue-fix(8)](https://github.com/mbhangui/indimail-mta/wiki/8.queue-fix),
+[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter),
+#
+AUTHORS
+"Manvendra
+Bhangui"
+\<manvendra@indimail.org>.
