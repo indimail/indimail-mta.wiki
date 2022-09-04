@@ -110,13 +110,13 @@ using **tcprules**(1)
 
 # SEE ALSO
 qmail-stmpd(8)
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
 qmail-qstat(8)
-[qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-tcpok),
-[tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcprules),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svc),
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svctool),
-[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/1.initsvc),
+[qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpok.8),
+[tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1),
+[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
+[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
+[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1),
 init(8)
 upstart(8)
 initctl(8)

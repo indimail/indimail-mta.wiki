@@ -52,12 +52,12 @@ When using dynamic queues (See multi-queue(7)), -i option can be used to
 display queue counts, queue load and queue concurrencies.
 
 # SEE ALSO
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-todo),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
 shm_open(3)
-[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/8.setqload),
-[qmonitor(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmonitor),
-[qtop(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qtop),
+[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),
+[qmonitor(8)](https://github.com/mbhangui/indimail-mta/wiki/qmonitor.8),
+[qtop(1)](https://github.com/mbhangui/indimail-mta/wiki/qtop.1),
 ipcs(1)
 mq_overview(7)

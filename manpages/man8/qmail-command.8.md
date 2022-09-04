@@ -67,6 +67,6 @@ if the file name does not end with **default**.
 for this email.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/5.envelopes),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),

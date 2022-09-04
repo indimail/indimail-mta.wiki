@@ -98,5 +98,5 @@ domain limits is work in progress and not fully implemented. For
 **vmoddomain(1)**.
 
 # SEE ALSO
-[vmoddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoddomain),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
+[vmoddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoddomain.1),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),

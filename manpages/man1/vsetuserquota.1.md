@@ -39,7 +39,7 @@ modifying quota is disabled in domain limits.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
-[resetquota(8)](https://github.com/mbhangui/indimail-mta/wiki/8.resetquota),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[resetquota(8)](https://github.com/mbhangui/indimail-mta/wiki/resetquota.8),
 vmoddomlimits(1)

@@ -109,5 +109,5 @@ Mail readers supporting *maildir* use the **MAILDIR** environment
 variable as the name of the user's primary mail directory.
 
 # SEE ALSO
-[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/5.mbox),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
+[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/mbox.5),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),

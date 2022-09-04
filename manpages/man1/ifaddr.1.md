@@ -36,5 +36,5 @@ writes a message with a To or Cc address in the domain example.com to
 dir.
 
 # SEE ALSO
-[iftocc(1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftocc),
-[iftoccfrom(1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftoccfrom),
+[iftocc(1)](https://github.com/mbhangui/indimail-mta/wiki/iftocc.1),
+[iftoccfrom(1)](https://github.com/mbhangui/indimail-mta/wiki/iftoccfrom.1),

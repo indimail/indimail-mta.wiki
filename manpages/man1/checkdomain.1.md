@@ -24,5 +24,5 @@ If **checkdomain** finds an address matching dom, it exits 0. Otherwise,
 it exits 100.
 
 # SEE ALSO
-[822addr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822addr),
-[checkaddr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.checkaddr),
+[822addr(1)](https://github.com/mbhangui/indimail-mta/wiki/822addr.1),
+[checkaddr(1)](https://github.com/mbhangui/indimail-mta/wiki/checkaddr.1),

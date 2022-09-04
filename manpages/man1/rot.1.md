@@ -22,7 +22,7 @@ standard output. Note that it only handles ASCII properly.
 All options are ignored
 
 # SEE ALSO
-[fortune(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fortune),
-[strfile(1)](https://github.com/mbhangui/indimail-mta/wiki/1.strfile),
-[unstr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.unstr),
-[randstr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.randstr),
+[fortune(1)](https://github.com/mbhangui/indimail-mta/wiki/fortune.1),
+[strfile(1)](https://github.com/mbhangui/indimail-mta/wiki/strfile.1),
+[unstr(1)](https://github.com/mbhangui/indimail-mta/wiki/unstr.1),
+[randstr(1)](https://github.com/mbhangui/indimail-mta/wiki/randstr.1),

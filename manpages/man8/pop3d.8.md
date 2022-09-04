@@ -63,7 +63,7 @@ Author
 #
 NOTES
 1.
-[authlib(7)](https://github.com/mbhangui/indimail-mta/wiki/7.authlib)
+[authlib(7)](https://github.com/mbhangui/indimail-mta/wiki/authlib.7)
 \[set
 $man.base.url.for.relative.links\]/authlib.html
 2.

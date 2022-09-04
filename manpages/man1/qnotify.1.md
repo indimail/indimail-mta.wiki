@@ -39,6 +39,6 @@ allocation error 4 for file open errors 5 for failure to dup file
 descriptors 6 for lseek system call error 7 for usage error
 
 # SEE ALSO
-[qreceipt(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qreceipt),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/5.envelopes),
+[qreceipt(1)](https://github.com/mbhangui/indimail-mta/wiki/qreceipt.1),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),

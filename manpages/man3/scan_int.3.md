@@ -15,7 +15,7 @@ and writes the result into *dest*. It returns the number of bytes read
 from *src*.
 
 # SEE ALSO
-[scan_long(3)](https://github.com/mbhangui/indimail-mta/wiki/3.scan_long),
+[scan_long(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_long.3),
 scan_xint(3)
 scan_8int(3)
-[fmt_int(3)](https://github.com/mbhangui/indimail-mta/wiki/3.fmt_int),
+[fmt_int(3)](https://github.com/mbhangui/indimail-mta/wiki/fmt_int.3),

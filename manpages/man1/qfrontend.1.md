@@ -11,4 +11,4 @@ file which is prefixed with **qf**-. If there are multiple scripts, they
 will be executed in alphabetical order.
 
 # SEE ALSO
-[qmail-qfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmail-qfilter)
+[qmail-qfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1)

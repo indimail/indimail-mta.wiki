@@ -15,8 +15,8 @@ array *x*; array_trunc(&*x*);
 array_trunc is the same as array_truncate with *len* equal to 0.
 
 # SEE ALSO
-[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_allocate),
-[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_get),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_fail),
-[array_truncate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_truncate),
-[array_reset(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_reset)
+[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_allocate.3),
+[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/array_get.3),
+[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),
+[array_truncate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_truncate.3),
+[array_reset(3)](https://github.com/mbhangui/indimail-mta/wiki/array_reset.3)

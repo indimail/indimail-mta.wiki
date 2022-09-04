@@ -132,6 +132,6 @@ are considered different from commands for \`\`outside'' targets.
 
 # SEE ALSO
 newaliases(1)
-[preline(1)](https://github.com/mbhangui/indimail-mta/wiki/1.preline),
-[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printforward),
-[setmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setmaillist),
+[preline(1)](https://github.com/mbhangui/indimail-mta/wiki/preline.1),
+[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/printforward.1),
+[setmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/setmaillist.1),

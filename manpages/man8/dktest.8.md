@@ -59,9 +59,9 @@ Here are the options:
     Verifying.
 
 # SEE ALSO
-[dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dkim),
-[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-dk),
-[qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-dkim),
-[dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dknewkey),
+[dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
+[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
+[qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
+[dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
 rfc-4870(5)
 rfc-4871(5)

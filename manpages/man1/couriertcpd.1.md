@@ -574,7 +574,7 @@ http://www.courier-mta.org/#list
 makesmtpaccess(8)
 http://www.courier-mta.org/makesmtpaccess.html
 3.
-[makeimapaccess(8)](https://github.com/mbhangui/indimail-mta/wiki/8.makeimapaccess)
+[makeimapaccess(8)](https://github.com/mbhangui/indimail-mta/wiki/makeimapaccess.8)
 http://www.courier-mta.org/makeimapaccess.html
 4.
 courier(8)

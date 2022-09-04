@@ -17,4 +17,4 @@ designed to run inside a (VT100-compatible) window; it clears the window
 before each summary.
 
 # SEE ALSO
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/5.maildir)
+[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5)

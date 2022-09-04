@@ -279,9 +279,9 @@ state by running the command
 
 # SEE ALSO
 IndiMail(7)
-[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/1.initsvc),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svscan),
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svstat),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svc),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/8.multilog)
+[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1),
+[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
+[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
+[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8)

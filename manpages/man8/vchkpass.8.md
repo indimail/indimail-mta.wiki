@@ -102,10 +102,10 @@ If the environment variable **NATIVE_CHECKPASSWORD** is set,
 password is unacceptable.
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-poppass),
-[sys-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.sys-checkpwd),
-[ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.ldap-checkpwd),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-poppass.8),
+[sys-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/sys-checkpwd.8),
+[ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8),
 pam-checkpwd(8)
-[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.nssd),
-[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.pam-multi),
+[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/nssd.8),
+[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),

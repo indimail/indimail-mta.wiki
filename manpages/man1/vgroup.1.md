@@ -101,10 +101,10 @@ more details
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[valias(1)](https://github.com/mbhangui/indimail-mta/wiki/1.valias),
-[vcalias(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vcalias),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail),
-[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vrenamedomain),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vreorg),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[valias(1)](https://github.com/mbhangui/indimail-mta/wiki/valias.1),
+[vcalias(8)](https://github.com/mbhangui/indimail-mta/wiki/vcalias.8),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
+[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenamedomain.1),
+[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8),

@@ -44,5 +44,5 @@ vger.rutgers.edu:
 
 # SEE ALSO
 logselect(1)
-[qmail(7)](https://github.com/mbhangui/indimail-mta/wiki/7.qmail),
-[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/8.splogger),
+[qmail(7)](https://github.com/mbhangui/indimail-mta/wiki/qmail.7),
+[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/splogger.8),

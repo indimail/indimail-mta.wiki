@@ -67,7 +67,7 @@ exist. The user will be prompted for setting password for 'admin' user.
 printed on stdout.
 
 # SEE ALSO
-[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/8.adminclient),
-[indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/8.indisrvr),
-[vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vpriv),
+[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
+[indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/indisrvr.8),
+[vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/vpriv.8),
 IndiMail(7)

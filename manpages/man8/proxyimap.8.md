@@ -124,5 +124,5 @@ printed on stdout.
 
 # SEE ALSO
 authindi(8)
-[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/8.adminclient),
-[indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/8.indisrvr),
+[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
+[indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/indisrvr.8),

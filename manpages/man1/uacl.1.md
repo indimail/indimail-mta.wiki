@@ -13,4 +13,4 @@ and *recipient* is the recipient's email address.
 be allowed to be sent to recipient *recipient*.
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd)
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)

@@ -22,8 +22,8 @@ array_truncate does not change the allocation in *x*. If you want to
 free the memory used by *x*, use array_reset.
 
 # SEE ALSO
-[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_allocate),
-[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_get),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_fail),
-[array_trunc(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_trunc),
-[array_reset(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_reset)
+[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_allocate.3),
+[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/array_get.3),
+[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),
+[array_trunc(3)](https://github.com/mbhangui/indimail-mta/wiki/array_trunc.3),
+[array_reset(3)](https://github.com/mbhangui/indimail-mta/wiki/array_reset.3)

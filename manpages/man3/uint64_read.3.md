@@ -16,5 +16,5 @@ uint64_read portably reads a uint64 as stored on a little-endian
 architecture from *s* and returns it.
 
 # SEE ALSO
-[uint64_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/3.uint64_unpack),
-[uint64_unpack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/3.uint64_unpack_big),
+[uint64_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint64_unpack.3),
+[uint64_unpack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint64_unpack_big.3),

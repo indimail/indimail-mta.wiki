@@ -48,8 +48,8 @@ NOTES
 SMAP1
 http://www.courier-mta.org/cone/smap1.html
 2.
-[maildiracl(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildiracl)
+[maildiracl(1)](https://github.com/mbhangui/indimail-mta/wiki/maildiracl.1)
 http://www.courier-mta.org/maildiracl.html
 3.
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildirmake)
+[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1)
 http://www.courier-mta.org/maildirmake.html

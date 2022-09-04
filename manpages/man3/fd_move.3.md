@@ -22,4 +22,4 @@ number, **fd_move** does nothing.
 
 # SEE ALSO
 dup(2)
-[fd_copy(3)](https://github.com/mbhangui/indimail-mta/wiki/3.fd_copy),
+[fd_copy(3)](https://github.com/mbhangui/indimail-mta/wiki/fd_copy.3),

@@ -61,10 +61,10 @@ Force creation of DKIM key even if it exists. Without this, **dknewkey**
 will not overwrite an existing DKIM key
 
 # SEE ALSO
-[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-dk),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter),
-[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dktest),
+[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
+[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
 domain-keys(5)
 openssl(1)

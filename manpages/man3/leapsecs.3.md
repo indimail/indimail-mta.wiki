@@ -54,4 +54,4 @@ leaves the old table alone on error. For reliability, all long-running
 programs should call **leapsecs_read** at least once every month.
 
 # SEE ALSO
-[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tai)
+[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3)

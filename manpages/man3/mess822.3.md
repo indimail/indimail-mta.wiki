@@ -21,9 +21,9 @@ mess822_header *h* = MESS822_HEADER;
 To be filled in.
 
 # SEE ALSO
-[mess822_addr(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_addr),
-[mess822_date(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_date),
-[mess822_fold(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_fold),
-[mess822_quote(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_quote),
-[mess822_token(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_token),
-[mess822_when(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_when),
+[mess822_addr(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_addr.3),
+[mess822_date(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_date.3),
+[mess822_fold(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_fold.3),
+[mess822_quote(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_quote.3),
+[mess822_token(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_token.3),
+[mess822_when(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_when.3),

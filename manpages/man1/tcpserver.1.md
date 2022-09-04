@@ -325,24 +325,24 @@ Sub-directory relative to /etc/indimail, having servercert.pem. Default
 is /etc/indimail/certs.
 
 # SEE ALSO
-[tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcprules),
-[tcprulescheck(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcprulescheck),
-[argv0(1)](https://github.com/mbhangui/indimail-mta/wiki/1.argv0),
-[fixcrio(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fixcrio),
-[recordio(1)](https://github.com/mbhangui/indimail-mta/wiki/1.recordio),
-[rblsmtpd(1)](https://github.com/mbhangui/indimail-mta/wiki/1.rblsmtpd),
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpclient),
-[who@(1)](https://github.com/mbhangui/indimail-mta/wiki/1.who@),
-[date@(1)](https://github.com/mbhangui/indimail-mta/wiki/1.date@),
-[finger@(1)](https://github.com/mbhangui/indimail-mta/wiki/1.finger@),
-[http@(1)](https://github.com/mbhangui/indimail-mta/wiki/1.http@),
-[tcpcat(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpcat),
-[mconnect(1)](https://github.com/mbhangui/indimail-mta/wiki/1.mconnect),
+[tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1),
+[tcprulescheck(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprulescheck.1),
+[argv0(1)](https://github.com/mbhangui/indimail-mta/wiki/argv0.1),
+[fixcrio(1)](https://github.com/mbhangui/indimail-mta/wiki/fixcrio.1),
+[recordio(1)](https://github.com/mbhangui/indimail-mta/wiki/recordio.1),
+[rblsmtpd(1)](https://github.com/mbhangui/indimail-mta/wiki/rblsmtpd.1),
+[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
+[who@(1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1),
+[date@(1)](https://github.com/mbhangui/indimail-mta/wiki/date@.1),
+[finger@(1)](https://github.com/mbhangui/indimail-mta/wiki/finger@.1),
+[http@(1)](https://github.com/mbhangui/indimail-mta/wiki/http@.1),
+[tcpcat(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpcat.1),
+[mconnect(1)](https://github.com/mbhangui/indimail-mta/wiki/mconnect.1),
 openssl(1)
 dlopen(3)
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svscan),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
+[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
 socket(2)
 select(2)
 accept(2)

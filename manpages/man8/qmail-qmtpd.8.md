@@ -18,8 +18,8 @@ variables; see **tcp-environ(5)**.
 **qmail-smtpd(8)**.
 
 # SEE ALSO
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcp-env),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd)
+[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
+[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)

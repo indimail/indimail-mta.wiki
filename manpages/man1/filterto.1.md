@@ -33,9 +33,9 @@ variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 
 # SEE ALSO
-[bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bouncesaying),
-[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/1.condredirect),
-[except(1)](https://github.com/mbhangui/indimail-mta/wiki/1.except),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
+[bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/bouncesaying.1),
+[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/condredirect.1),
+[except(1)](https://github.com/mbhangui/indimail-mta/wiki/except.1),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),

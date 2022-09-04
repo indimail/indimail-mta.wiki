@@ -27,7 +27,7 @@ Start svscan in /service directory and create a link /etc/mnttab to
 # SEE ALSO
 docker(1)
 podman(1)
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svscan),
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svstat),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svc),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
+[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
+[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
+[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),

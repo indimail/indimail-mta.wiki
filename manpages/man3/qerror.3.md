@@ -29,5 +29,5 @@ The **error** library provides portable names for a variety of possible
 **errno** values.
 
 # SEE ALSO
-[error_str(3)](https://github.com/mbhangui/indimail-mta/wiki/3.error_str),
-[error_temp(3)](https://github.com/mbhangui/indimail-mta/wiki/3.error_temp),
+[error_str(3)](https://github.com/mbhangui/indimail-mta/wiki/error_str.3),
+[error_temp(3)](https://github.com/mbhangui/indimail-mta/wiki/error_temp.3),

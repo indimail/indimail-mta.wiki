@@ -147,12 +147,12 @@ qmail-todo sends "\\0" terminated messages whereas qmail-send sends just
 one character to qmail-todo.
 
 # SEE ALSO
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-start),
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler),
-[multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/7.multi-queue),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
+[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
+[multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7),
 mq_open(3)
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-lspawn),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-rspawn),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
 fsync(2)

@@ -120,4 +120,4 @@ The example below shows a configuration file /usr/etc/nssd.conf
      priority    info
 
 # SEE ALSO
-[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.nssd)
+[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/nssd.8)

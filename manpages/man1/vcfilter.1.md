@@ -143,5 +143,5 @@ List of mailing lists to be added or deleted.
 Returns 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vfilter),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail),
+[vfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/vfilter.8),
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),

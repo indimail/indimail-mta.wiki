@@ -96,12 +96,12 @@ Envelope format error.
 
 # SEE ALSO
 getpwnam(3)
-[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetpwnam),
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/5.envelopes),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-header),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-inject),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qmqpc),
-[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-nullqueue),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi)
+[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwnam.3),
+[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
+[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
+[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8)

@@ -23,6 +23,6 @@ Placed into the public domain by Daniel J. Bernstein.
 
 # SEE ALSO
 getopt(3)
-[subgetopt(3)](https://github.com/mbhangui/indimail-mta/wiki/3.subgetopt),
+[subgetopt(3)](https://github.com/mbhangui/indimail-mta/wiki/subgetopt.3),
 subfd(3)
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/3.substdio),
+[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3),

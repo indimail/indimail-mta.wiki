@@ -23,4 +23,4 @@ For convenience, fmt.h defines the integer FMT_8LONG to be big enough to
 contain every possible fmt_8long output plus \\0.
 
 # SEE ALSO
-[scan_8long(3)](https://github.com/mbhangui/indimail-mta/wiki/3.scan_8long)
+[scan_8long(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_8long.3)

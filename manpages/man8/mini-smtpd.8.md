@@ -89,12 +89,12 @@ Number of seconds **mini-smtpd** will wait for each new buffer of data
 from the remote SMTP client. Default: 1200.
 
 # SEE ALSO
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcp-env),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-inject),
-[qmail-newmrh(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-newmrh),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmta-send),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote)
+[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
+[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[qmail-newmrh(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newmrh.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8)

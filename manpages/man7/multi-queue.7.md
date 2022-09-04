@@ -130,15 +130,15 @@ avoiding **SQS**. These instances of qmail-send can be a fixed number
 (qscheduler -s) or increased dynamically (qscheduler -d).
 
 # SEE ALSO
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler),
-[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/8.setqload),
+[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
+[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),
 qtop(8)
-[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qread),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-start),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-todo),
+[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qread.8),
+[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
 shm_open(3)
 mq_open(3)
 ipcs(1)

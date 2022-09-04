@@ -25,7 +25,7 @@ The binary *filename.cdb* format is portable across machines.
 **qmail-cdb** renames *filename* to *filename.bak* if it succeeds.
 
 # SEE ALSO
-[qmail-newmrh(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-newmrh),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
+[qmail-newmrh(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newmrh.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),

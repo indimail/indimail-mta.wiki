@@ -80,4 +80,4 @@ The address **joe** is handled by the third line; the address
 handled by the first line.
 
 # SEE ALSO
-[ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/8.ctrlenv)
+[ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8)

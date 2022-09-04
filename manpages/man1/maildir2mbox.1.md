@@ -27,4 +27,4 @@ simultaneous access by another **maildir2mbox**; you should run only one
 **maildir2mbox** at a time.
 
 # SEE ALSO
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/5.maildir)
+[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5)

@@ -107,8 +107,8 @@ another user, it is necessary to use *qgetpwnam("username")->pw_dir* or
 similar.
 
 # SEE ALSO
-[qendpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qendpwent),
-[qgetgrnam(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrnam),
-[qgetpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetpwent),
-[qsetpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qsetpwent),
+[qendpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/qendpwent.3),
+[qgetgrnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrnam.3),
+[qgetpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwent.3),
+[qsetpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/qsetpwent.3),
 passwd(5)

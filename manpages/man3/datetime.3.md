@@ -42,4 +42,4 @@ of real-time seconds.
 *dt**.sec***) and returns a datetime_sec.
 
 # SEE ALSO
-[now(3)](https://github.com/mbhangui/indimail-mta/wiki/3.now)
+[now(3)](https://github.com/mbhangui/indimail-mta/wiki/now.3)

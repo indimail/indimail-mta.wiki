@@ -40,7 +40,7 @@ delivery mechanisms described in **dot-qmail(5)** instead.
 comments in **:include:** files.
 
 # SEE ALSO
-[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fastforward),
+[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1),
 newaliases(1)
-[setmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setmaillist),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
+[setmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/setmaillist.1),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),

@@ -64,8 +64,8 @@ server which has the user.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadddomain),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeldomain),
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdominfo),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail),
+[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeldomain.1),
+[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),

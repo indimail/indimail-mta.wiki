@@ -1646,14 +1646,14 @@ RFC
 2822
 http://www.rfc-editor.org/rfc/rfc822.txt
 19.
-[maildropex(7)](https://github.com/mbhangui/indimail-mta/wiki/7.maildropex),
+[maildropex(7)](https://github.com/mbhangui/indimail-mta/wiki/maildropex.7),
 http://www.courier-mta.org/maildrop/maildropex.html
 20.
 lockmail(1)
 http://www.courier-mta.org/maildrop/lockmail.html
 21.
-[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildrop),
+[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/maildrop.1),
 http://www.courier-mta.org/maildrop/maildrop.html
 22.
-[reformail(1)](https://github.com/mbhangui/indimail-mta/wiki/1.reformail),
+[reformail(1)](https://github.com/mbhangui/indimail-mta/wiki/reformail.1),
 http://www.courier-mta.org/maildrop/reformail.html

@@ -44,7 +44,7 @@ The inputs and outputs may overlap.
 *t*. The inputs and outputs may overlap.
 
 # SEE ALSO
-[tai_now(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tai_now),
-[tai_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tai_pack),
-[taia(3)](https://github.com/mbhangui/indimail-mta/wiki/3.taia),
+[tai_now(3)](https://github.com/mbhangui/indimail-mta/wiki/tai_now.3),
+[tai_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/tai_pack.3),
+[taia(3)](https://github.com/mbhangui/indimail-mta/wiki/taia.3),
 utc(3)

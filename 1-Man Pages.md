@@ -717,7 +717,7 @@ put_hyperlink()
 	topic=$(echo $sanitized | cut -d '(' -f1)
 	section=$(echo $sanitized | cut -d '(' -f2 | sed -e 's/)//')
 	if [ -f man/man"$section"/$topic.$section ] ; then
-		echo "[$topic($section)]($url/$section.$topic)$comma"
+		echo "[$topic($section)]($url/$topic.$section)$comma"
 	else
 		echo $sanitized
 	fi

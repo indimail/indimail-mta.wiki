@@ -31,10 +31,10 @@ to forward all blind carbon copies to me-blind.
 sure to add a line specifying delivery to your normal mailbox.
 
 # SEE ALSO
-[bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bouncesaying),
-[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/1.condredirect),
-[except(1)](https://github.com/mbhangui/indimail-mta/wiki/1.except),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
+[bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/bouncesaying.1),
+[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/condredirect.1),
+[except(1)](https://github.com/mbhangui/indimail-mta/wiki/except.1),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
 # SEE ALSO
-[ifaddr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.ifaddr),
-[iftoccfrom(1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftoccfrom),
+[ifaddr(1)](https://github.com/mbhangui/indimail-mta/wiki/ifaddr.1),
+[iftoccfrom(1)](https://github.com/mbhangui/indimail-mta/wiki/iftoccfrom.1),

@@ -76,7 +76,7 @@ importance:
 
 # SEE ALSO
 IndiMail(7)
-[nssd.conf(5)](https://github.com/mbhangui/indimail-mta/wiki/5.nssd.conf),
+[nssd.conf(5)](https://github.com/mbhangui/indimail-mta/wiki/nssd.conf.5),
 nscd(8)
 nscd(5)
 nsswitch.conf(5)

@@ -26,6 +26,6 @@ The binary *recipients.cdb* is compatible with **setforward** generated
 'fastforward' cdbs and it's format is portable across machines.
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setforward),
-[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fastforward),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),
+[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1),

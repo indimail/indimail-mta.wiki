@@ -39,5 +39,5 @@ database, and use this database to run a monthly lottery.
 None known.
 
 # SEE ALSO
-[fortune(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fortune),
-[strfile(1)](https://github.com/mbhangui/indimail-mta/wiki/1.strfile),
+[fortune(1)](https://github.com/mbhangui/indimail-mta/wiki/fortune.1),
+[strfile(1)](https://github.com/mbhangui/indimail-mta/wiki/strfile.1),

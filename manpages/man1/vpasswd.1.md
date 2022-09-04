@@ -103,8 +103,8 @@ must be entered correctly twice in order to be accepted.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
 gsasl(1)
 gsasl_scram_secrets_from_password(3)

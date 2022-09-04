@@ -17,4 +17,4 @@ If there is no such field, **822field** exits 100.
 If *name* is not supplied, **822field** looks for **Subject** fields.
 
 # SEE ALSO
-[822header(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822header)
+[822header(1)](https://github.com/mbhangui/indimail-mta/wiki/822header.1)

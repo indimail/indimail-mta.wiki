@@ -116,10 +116,10 @@ The domain name to remove.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadddomain),
-[vaddaliasdomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vaddaliasdomain),
-[vmoddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoddomain),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeluser),
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdominfo),
-[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dbinfo),
+[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
+[vaddaliasdomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vaddaliasdomain.1),
+[vmoddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoddomain.1),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
+[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),
+[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),

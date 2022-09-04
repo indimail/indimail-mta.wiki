@@ -53,7 +53,7 @@ The name of the virtual domain.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
-[hostcntrl(8)](https://github.com/mbhangui/indimail-mta/wiki/8.hostcntrl),
-[vhostid(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vhostid),
-[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dbinfo),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[hostcntrl(8)](https://github.com/mbhangui/indimail-mta/wiki/hostcntrl.8),
+[vhostid(8)](https://github.com/mbhangui/indimail-mta/wiki/vhostid.8),
+[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),

@@ -20,7 +20,7 @@ error.
 
 # SEE ALSO
 cyclog(1)
-[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/8.splogger),
+[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/splogger.8),
 #
 NOTES
 If

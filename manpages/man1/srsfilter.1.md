@@ -22,7 +22,7 @@ SRS decoded address. It only accepts messages from null-sender,
 Return-Path:\<\>. It also rejects messages without body.
 
 # SEE ALSO
-[srs(1)](https://github.com/mbhangui/indimail-mta/wiki/1.srs),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-inject),
+[srs(1)](https://github.com/mbhangui/indimail-mta/wiki/srs.1),
+[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
 sendmail(1)
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-srs),
+[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),

@@ -65,8 +65,8 @@ If you've found a bug in **vsetpass**, please report it to
 mbhangui@gmail.com
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-poppass),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-poppass.8),
 #
 AUTHOR
 vsetpass

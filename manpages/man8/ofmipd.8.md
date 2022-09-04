@@ -53,11 +53,11 @@ for further details.
 **ofmipd** does not do hop counting or local-IP-address recognition.
 
 # SEE ALSO
-[new-inject(1)](https://github.com/mbhangui/indimail-mta/wiki/1.new-inject),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpserver),
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ),
-[rewriting(5)](https://github.com/mbhangui/indimail-mta/wiki/5.rewriting),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[ofmipname(8)](https://github.com/mbhangui/indimail-mta/wiki/8.ofmipname),
+[new-inject(1)](https://github.com/mbhangui/indimail-mta/wiki/new-inject.1),
+[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
+[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
+[rewriting(5)](https://github.com/mbhangui/indimail-mta/wiki/rewriting.5),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[ofmipname(8)](https://github.com/mbhangui/indimail-mta/wiki/ofmipname.8),

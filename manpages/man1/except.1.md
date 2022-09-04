@@ -15,5 +15,5 @@ If *program* exits 0, **except** exits 100. If *program* exits 111,
 0.
 
 # SEE ALSO
-[bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bouncesaying),
-[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/1.condredirect),
+[bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/bouncesaying.1),
+[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/condredirect.1),

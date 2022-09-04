@@ -19,7 +19,7 @@ through array_length-1; it will fail for position array_length.
 If *x* is unallocated, array_length and array_bytes return 0.
 
 # SEE ALSO
-[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_allocate),
-[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_get),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_fail),
-[array_bytes(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_bytes),
+[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_allocate.3),
+[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/array_get.3),
+[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),
+[array_bytes(3)](https://github.com/mbhangui/indimail-mta/wiki/array_bytes.3),

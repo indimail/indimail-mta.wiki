@@ -60,4 +60,4 @@ option is valid for the Host Query type.
 failures on stderr.
 
 # SEE ALSO
-[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/8.inlookup)
+[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8)

@@ -76,8 +76,8 @@ If you've found a bug in **qmail-poppass**, please report it to
 mbhangui@gmail.com
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[vsetpass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vsetpass),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[vsetpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vsetpass.8),
 #
 AUTHOR
 qmail-poppass

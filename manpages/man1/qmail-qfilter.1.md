@@ -53,9 +53,9 @@ If **QQF_QMAILQUEUE** is set, its value is used in place of
 **qmail-multi**.
 
 # SEE ALSO
-[qfrontend(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qfrontend),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
+[qfrontend(1)](https://github.com/mbhangui/indimail-mta/wiki/qfrontend.1),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 #
 NOTES
 $QMAILQUEUE

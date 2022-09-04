@@ -111,10 +111,10 @@ qmail-smtpd.
 # SEE ALSO
 shadow(3)
 shadow(5)
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-poppass),
-[vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vchkpass),
-[ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.ldap-checkpwd),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-poppass.8),
+[vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8),
+[ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8),
 pam-checkpwd(8)
-[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.nssd),
-[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.pam-multi),
+[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/nssd.8),
+[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),

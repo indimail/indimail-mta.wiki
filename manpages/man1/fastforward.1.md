@@ -61,9 +61,9 @@ Use **$DEFAULT@$HOST** as the recipient address, or **$EXT@$HOST** if
 
 # SEE ALSO
 newaliases(1)
-[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printforward),
-[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setforward),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
-[qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-getpw),
+[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/printforward.1),
+[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-getpw.8),

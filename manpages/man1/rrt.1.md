@@ -46,7 +46,7 @@ descriptors 6 for lseek system call error 7 for usage error 8 parsing
 error 111 Temporary Error 100 Permanent Error
 
 # SEE ALSO
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qnotify(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qnotify),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qnotify(1)](https://github.com/mbhangui/indimail-mta/wiki/qnotify.1),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),

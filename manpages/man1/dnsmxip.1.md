@@ -17,8 +17,8 @@ On output, for each MX *host* its provided *weight* and the respective
 lines.
 
 # SEE ALSO
-[dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnscname),
+[dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1),
 dnsip(1)
-[dnsfq(1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsfq),
-[dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsptr),
+[dnsfq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfq.1),
+[dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1),
 dnstxt(1).

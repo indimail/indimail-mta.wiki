@@ -34,5 +34,5 @@ for *command*s that create *mbox* files.
 Do not include the **Return-Path** line.
 
 # SEE ALSO
-[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/5.mbox),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
+[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/mbox.5),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),

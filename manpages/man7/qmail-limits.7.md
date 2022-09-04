@@ -24,6 +24,6 @@ simultaneous remote deliveries to 500.
 program. It appends a note saying that it did so.
 
 # SEE ALSO
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-lspawn),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-rspawn),
+[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),

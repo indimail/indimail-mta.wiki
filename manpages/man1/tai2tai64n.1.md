@@ -15,7 +15,7 @@ writes out the converted timestamp followed by the rest of the original
 line.
 
 # SEE ALSO
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/8.multilog),
-[tai64n(8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64n),
-[tai64nlocal(8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64nlocal),
-[tai64n2tai(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tai64n2tai),
+[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
+[tai64n(8)](https://github.com/mbhangui/indimail-mta/wiki/tai64n.8),
+[tai64nlocal(8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nlocal.8),
+[tai64n2tai(1)](https://github.com/mbhangui/indimail-mta/wiki/tai64n2tai.1),

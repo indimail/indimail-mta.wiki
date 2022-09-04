@@ -65,9 +65,9 @@ the following codes if the BATV encoding doesn't validate
 **batv**(1) returns 111 for all system errors.
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.slowq-send),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmta-send)
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
+[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8)
 https://mipassoc.org/batv/draft-levine-smtp-batv-01.txt

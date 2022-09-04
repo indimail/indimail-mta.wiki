@@ -21,4 +21,4 @@ If *dest* equals FMT_LEN (i.e. is zero), fmt_double returns the number
 of bytes it would have written.
 
 # SEE ALSO
-[scan_double(3)](https://github.com/mbhangui/indimail-mta/wiki/3.scan_double)
+[scan_double(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_double.3)

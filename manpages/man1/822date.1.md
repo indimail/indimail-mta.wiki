@@ -18,6 +18,6 @@ time zone shown in the field; second, ISO format, using UTC; third,
 libraries do not correctly handle leap seconds or years past 2037.
 
 # SEE ALSO
-[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822field),
-[822received(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822received),
+[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/822field.1),
+[822received(1)](https://github.com/mbhangui/indimail-mta/wiki/822received.1),
 ctime(3)

@@ -598,22 +598,22 @@ in addition to the normal in-memory search in a table of tlsa
 verification enforced domains.
 
 # SEE ALSO
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/5.envelopes),
-[qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmtp),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-rspawn),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qmtpd),
-[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-daned),
-[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tlsacheck),
-[qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-tcpok),
-[qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-tcpto),
+[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
+[qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/qmtp.5),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
+[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmtpd.8),
+[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
+[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/tlsacheck.3),
+[qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpok.8),
+[qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8),
 idn2_lookup_u8(3)
-[ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/8.ctrlenv),
+[ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8),
 gsasl_scram_secrets_from_password(3)
 gsasl(1)
-[vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vpasswd),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
+[vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/vpasswd.1),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),

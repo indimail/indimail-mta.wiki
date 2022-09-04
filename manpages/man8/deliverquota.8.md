@@ -62,8 +62,8 @@ Author
 #
 NOTES
 1.
-[maildirquota(7)](https://github.com/mbhangui/indimail-mta/wiki/7.maildirquota)
+[maildirquota(7)](https://github.com/mbhangui/indimail-mta/wiki/maildirquota.7)
 http://www.courier-mta.org/maildirquota.html
 2.
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildirmake)
+[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1)
 http://www.courier-mta.org/maildirmake.html

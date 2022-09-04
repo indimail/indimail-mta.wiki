@@ -18,4 +18,4 @@ the number of bytes read from *src*.
 
 # SEE ALSO
 scan_longlong(3)
-[fmt_ulonglong(3)](https://github.com/mbhangui/indimail-mta/wiki/3.fmt_ulonglong),
+[fmt_ulonglong(3)](https://github.com/mbhangui/indimail-mta/wiki/fmt_ulonglong.3),

@@ -79,10 +79,10 @@ The name of the virtual domain.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printdir),
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadddomain),
-[vaddaliasdomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vaddaliasdomain),
-[vmoddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoddomain),
-[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeldomain),
-[vlimit(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vlimit),
-[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dbinfo),
+[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1),
+[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
+[vaddaliasdomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vaddaliasdomain.1),
+[vmoddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoddomain.1),
+[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeldomain.1),
+[vlimit(1)](https://github.com/mbhangui/indimail-mta/wiki/vlimit.1),
+[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),

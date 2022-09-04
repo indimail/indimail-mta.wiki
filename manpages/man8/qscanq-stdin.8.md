@@ -141,11 +141,11 @@ and 54 (read error) if it can't reopen that file in read-only mode or if
 code 71 (temporary rejection).
 
 # SEE ALSO
-[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscanq),
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.cleanq),
-[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.run-cleanq),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
+[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
+[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
+[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/run-cleanq.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 clamd(8)
 clamav.conf(5)
 clamdscan(1)

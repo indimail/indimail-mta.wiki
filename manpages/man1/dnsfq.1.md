@@ -15,7 +15,7 @@ DNS information is displayed together with the retrieved IP(v4\|v6)
 addresses.
 
 # SEE ALSO
-[dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnscname),
-[dnsmxip(1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsmxip),
-[dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsptr),
+[dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1),
+[dnsmxip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmxip.1),
+[dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1),
 dnstxt(1).

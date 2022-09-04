@@ -35,6 +35,6 @@ can be found by its key. It prints tallies in several categories:
     cdbtest doesn't bother testing these records.
 
 # SEE ALSO
-[cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbmake),
-[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbdump),
-[cdbget(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbget),
+[cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1),
+[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbdump.1),
+[cdbget(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbget.1),

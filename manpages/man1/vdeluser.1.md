@@ -42,5 +42,5 @@ domain.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-users),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),

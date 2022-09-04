@@ -23,4 +23,4 @@ guarantee that *to* will remain open, if it was open, in case of error.
 
 # SEE ALSO
 dup(2)
-[fd_move(3)](https://github.com/mbhangui/indimail-mta/wiki/3.fd_move),
+[fd_move(3)](https://github.com/mbhangui/indimail-mta/wiki/fd_move.3),

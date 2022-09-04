@@ -56,7 +56,7 @@ In addition to variables explicitly set by *serialcmd*, any variables
 inherited by *serialcmd* will be passed to *command*.
 
 # SEE ALSO
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
-[maildircmd(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildircmd),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[maildircmd(1)](https://github.com/mbhangui/indimail-mta/wiki/maildircmd.1),
 env(1)
 serialsmtp(1).

@@ -324,17 +324,17 @@ mail stays in the queue. For all other cases where no errors occur, it
 exits 0.
 
 # SEE ALSO
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-lspawn),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-rspawn),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-cdb),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogofilter),
+[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
 #
 AUTHORS
 "Manvendra

@@ -35,6 +35,6 @@ fail, a diagnostic message is printed.
 Technologies Pvt. Ltd.**. - https://www.tagrem.com
 
 # SEE ALSO
-[udpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.udpclient),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/8.multilog),
+[udpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/udpclient.1),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),

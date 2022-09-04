@@ -3002,7 +3002,7 @@ elm(1)
 mail(1)
 sendmail(8)
 popd(8)
-[imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.imapd),
+[imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/imapd.8),
 netrc(5).
 #
 APPLICABLE

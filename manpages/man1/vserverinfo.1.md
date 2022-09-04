@@ -73,6 +73,6 @@ specify the MySQL server
 information.
 
 # SEE ALSO
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdominfo),
-[vuserinfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vuserinfo),
-[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printdir),
+[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),
+[vuserinfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vuserinfo.1),
+[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1),

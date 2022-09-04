@@ -128,12 +128,12 @@ result.
 **matchup** converts *recip* to lowercase.
 
 # SEE ALSO
-[xqp(1)](https://github.com/mbhangui/indimail-mta/wiki/1.xqp),
-[xrecipient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.xrecipient),
-[xsender(1)](https://github.com/mbhangui/indimail-mta/wiki/1.xsender),
+[xqp(1)](https://github.com/mbhangui/indimail-mta/wiki/xqp.1),
+[xrecipient(1)](https://github.com/mbhangui/indimail-mta/wiki/xrecipient.1),
+[xsender(1)](https://github.com/mbhangui/indimail-mta/wiki/xsender.1),
 accustamp(1)
-[qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-log),
-[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/8.splogger),
-[tai64n(8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64n),
-[tai64nunix(8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64nunix),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/8.multilog),
+[qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5),
+[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/splogger.8),
+[tai64n(8)](https://github.com/mbhangui/indimail-mta/wiki/tai64n.8),
+[tai64nunix(8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nunix.8),
+[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),

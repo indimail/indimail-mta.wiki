@@ -45,8 +45,8 @@ is set **qmail-remote** uses QMTPROUTE variables instead of control file
 qmtproutes and uses QMTP. **qmail-remote** prefers QMTP over SMTP.
 
 # SEE ALSO
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-start),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-todo),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote)
+[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
+[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8)

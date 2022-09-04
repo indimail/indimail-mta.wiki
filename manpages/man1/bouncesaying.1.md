@@ -31,7 +31,7 @@ message:
 make sure to also add a line specifying delivery to your normal mailbox.
 
 # SEE ALSO
-[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/1.condredirect),
-[except(1)](https://github.com/mbhangui/indimail-mta/wiki/1.except),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
+[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/condredirect.1),
+[except(1)](https://github.com/mbhangui/indimail-mta/wiki/except.1),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),

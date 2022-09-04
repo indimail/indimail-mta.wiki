@@ -34,9 +34,9 @@ to valias.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[valias(1)](https://github.com/mbhangui/indimail-mta/wiki/1.valias),
-[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vgroup),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail),
-[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vrenamedomain),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vreorg)
+[valias(1)](https://github.com/mbhangui/indimail-mta/wiki/valias.1),
+[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/vgroup.1),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
+[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenamedomain.1),
+[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8)

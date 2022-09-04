@@ -27,6 +27,6 @@ to the SMTP server.
 **maildirsmtp** needs **tcpclient** in **$PATH**.
 
 # SEE ALSO
-[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildirserial),
-[serialsmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/1.serialsmtp),
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpclient),
+[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirserial.1),
+[serialsmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/serialsmtp.1),
+[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),

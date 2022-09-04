@@ -104,6 +104,6 @@ verification failure (-s option)
 
 # SEE ALSO
 qdane(8)
-[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-daned),
-[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tlsacheck),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
+[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
+[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/tlsacheck.3),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),

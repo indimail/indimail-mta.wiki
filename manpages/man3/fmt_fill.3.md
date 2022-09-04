@@ -24,4 +24,4 @@ bytes it would have written.
 
 # SEE ALSO
 fmt_strn(3)
-[fmt_pad(3)](https://github.com/mbhangui/indimail-mta/wiki/3.fmt_pad),
+[fmt_pad(3)](https://github.com/mbhangui/indimail-mta/wiki/fmt_pad.3),

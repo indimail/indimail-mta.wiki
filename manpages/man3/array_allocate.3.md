@@ -56,6 +56,6 @@ array is enlarged to a very large array, this can lead to swapping and
 blocking.
 
 # SEE ALSO
-[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_get),
-[array_start(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_start),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/3.array_fail),
+[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/array_get.3),
+[array_start(3)](https://github.com/mbhangui/indimail-mta/wiki/array_start.3),
+[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),

@@ -141,25 +141,25 @@ able to exec **qmail-queue**
     For all other cases where no errors occur, it exits 0.
 
 # SEE ALSO
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses),
+[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 rfc-822(5)
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-inject),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 sendmail(8)
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-header),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qmqpc),
-[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-nullqueue),
-[qmail-spamfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-spamfilter),
-[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscanq),
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.cleanq),
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogofilter),
-[queue-fix(8)](https://github.com/mbhangui/indimail-mta/wiki/8.queue-fix),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter),
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler),
-[multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/7.multi-queue),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8),
+[qmail-spamfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-spamfilter.8),
+[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
+[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
+[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
+[queue-fix(8)](https://github.com/mbhangui/indimail-mta/wiki/queue-fix.8),
+[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
+[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
+[multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7),
 #
 AUTHORS
 "Manvendra

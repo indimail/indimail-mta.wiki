@@ -95,5 +95,5 @@ returns 0, setting **errno** appropriately. On success it returns 1;
 this guarantees that *sa* is allocated.
 
 # SEE ALSO
-[alloc(3)](https://github.com/mbhangui/indimail-mta/wiki/3.alloc),
+[alloc(3)](https://github.com/mbhangui/indimail-mta/wiki/alloc.3),
 error(3)

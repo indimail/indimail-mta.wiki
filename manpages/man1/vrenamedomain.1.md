@@ -77,12 +77,12 @@ Name of a non-existing domain which needs to be given to old_domain_name
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadddomain),
-[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeldomain),
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdominfo),
-[vaddaliasdomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vaddaliasdomain),
-[valias(1)](https://github.com/mbhangui/indimail-mta/wiki/1.valias),
-[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vgroup),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vreorg),
+[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
+[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeldomain.1),
+[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),
+[vaddaliasdomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vaddaliasdomain.1),
+[valias(1)](https://github.com/mbhangui/indimail-mta/wiki/valias.1),
+[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/vgroup.1),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
+[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8),

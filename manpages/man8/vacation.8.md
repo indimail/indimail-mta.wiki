@@ -37,7 +37,7 @@ STDIN.
 STDOUT.
 
 # SEE ALSO
-[autoresponder(1)](https://github.com/mbhangui/indimail-mta/wiki/1.autoresponder),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
+[autoresponder(1)](https://github.com/mbhangui/indimail-mta/wiki/autoresponder.1),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),

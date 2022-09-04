@@ -104,10 +104,10 @@ Send HUP signal to svscan
 Do not use print output through a pager
 
 # SEE ALSO
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svstat),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
-[qmailctl(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmailctl),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svc),
-[svok(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svok),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svscan),
-[svscanboot(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svscanboot)
+[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[qmailctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmailctl.8),
+[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
+[svok(8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8),
+[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
+[svscanboot(8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8)

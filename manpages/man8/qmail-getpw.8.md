@@ -57,6 +57,6 @@ much faster than **qmail-getpw**.
 
 # SEE ALSO
 getpwnam(3)
-[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetpwnam),
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-users),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-lspawn),
+[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwnam.3),
+[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),
+[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),

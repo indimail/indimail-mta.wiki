@@ -25,6 +25,6 @@ simultaneous updates of **directory/cdb**.
 The binary **directory/cdb** format is portable across machines.
 
 # SEE ALSO
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-users),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-lspawn),
-[qmail-pw2u(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-pw2u),
+[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),
+[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-pw2u(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-pw2u.8),

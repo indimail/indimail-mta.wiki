@@ -15,6 +15,6 @@ imult64 does c=a\*b and returns 1.
 In case of an integer overflow, imult64 leaves *c* alone and returns 0.
 
 # SEE ALSO
-[imult16(3)](https://github.com/mbhangui/indimail-mta/wiki/3.imult16),
-[imult32(3)](https://github.com/mbhangui/indimail-mta/wiki/3.imult32),
-[umult64(3)](https://github.com/mbhangui/indimail-mta/wiki/3.umult64),
+[imult16(3)](https://github.com/mbhangui/indimail-mta/wiki/imult16.3),
+[imult32(3)](https://github.com/mbhangui/indimail-mta/wiki/imult32.3),
+[umult64(3)](https://github.com/mbhangui/indimail-mta/wiki/umult64.3),

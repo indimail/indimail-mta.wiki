@@ -119,7 +119,7 @@ specified file, and randomly selects a single text string.
 
 # SEE ALSO
 byteorder(3)
-[fortune(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fortune),
+[fortune(1)](https://github.com/mbhangui/indimail-mta/wiki/fortune.1),
 #
 HISTORY
 The

@@ -72,11 +72,11 @@ correct destination host which has the user account, using
 if** AUTHSELF was not set.
 
 # SEE ALSO
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/5.envelopes),
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-users),
-[qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-getpw),
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-start),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-todo),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
+[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
+[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),
+[qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-getpw.8),
+[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
+[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),

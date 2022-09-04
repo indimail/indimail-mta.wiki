@@ -24,8 +24,8 @@ Note that failure to connect to *host* is not temporary rejection. If
 **maildirqmtp** needs **tcpclient** in **$PATH**.
 
 # SEE ALSO
-[qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmtp),
+[qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/qmtp.5),
 qmail-remote(5)
-[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildirserial),
-[serialqmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/1.serialqmtp),
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpclient),
+[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirserial.1),
+[serialqmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/serialqmtp.1),
+[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),

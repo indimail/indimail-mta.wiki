@@ -13,7 +13,7 @@ and converts the header to an easier-to-read format. It uses the
 standard **nroff** codes for boldface and underline.
 
 # SEE ALSO
-[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822field),
-[822date(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822date),
-[822received(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822received),
+[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/822field.1),
+[822date(1)](https://github.com/mbhangui/indimail-mta/wiki/822date.1),
+[822received(1)](https://github.com/mbhangui/indimail-mta/wiki/822received.1),
 less(1)

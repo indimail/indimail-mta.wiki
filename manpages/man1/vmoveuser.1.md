@@ -34,4 +34,4 @@ Path to which the homedir of the user needs to be assigned to
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vrenameuser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vrenameuser)
+[vrenameuser(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenameuser.1)

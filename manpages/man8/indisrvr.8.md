@@ -63,6 +63,6 @@ reasons. Most likely of a bug. Will also return on SIGTERM with exit
 status=0.
 
 # SEE ALSO
-[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/8.adminclient),
-[mgmtpass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.mgmtpass),
-[vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vpriv),
+[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
+[mgmtpass(8)](https://github.com/mbhangui/indimail-mta/wiki/mgmtpass.8),
+[vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/vpriv.8),

@@ -24,4 +24,4 @@ are checked can be set by the **DUPLICATE_INTERVAL** environment
 variable.
 
 # SEE ALSO
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vdelivermail)
+[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8)

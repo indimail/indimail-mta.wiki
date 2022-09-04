@@ -23,6 +23,6 @@ Given a numeric *s* argument, **cdbget** skips past the first *s*
 records with key *k*, and prints the data in the next record.
 
 # SEE ALSO
-[cdbgetm(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbgetm),
-[cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbmake),
-[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbdump),
+[cdbgetm(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbgetm.1),
+[cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1),
+[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbdump.1),

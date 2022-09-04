@@ -24,6 +24,6 @@ Return a pointer to the requested element. If there is no such element
 in the array, returns NULL.
 
 # SEE ALSO
-[iarray_init(3)](https://github.com/mbhangui/indimail-mta/wiki/3.iarray_init),
-[iarray_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.iarray_allocate),
-[iarray_free(3)](https://github.com/mbhangui/indimail-mta/wiki/3.iarray_free),
+[iarray_init(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_init.3),
+[iarray_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_allocate.3),
+[iarray_free(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_free.3),

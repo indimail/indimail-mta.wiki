@@ -255,11 +255,11 @@ instruction into a separate **.qmail-*ext*** file, and set up a central
 **qmail-local** can handle any number of forward lines simultaneously.
 
 # SEE ALSO
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/5.envelopes),
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/5.maildir),
-[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/5.mbox),
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-users),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-lspawn),
+[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
+[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
+[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/mbox.5),
+[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),

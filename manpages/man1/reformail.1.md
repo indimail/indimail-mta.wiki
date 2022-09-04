@@ -165,11 +165,11 @@ Author
 #
 NOTES
 1.
-[mailbot(1)](https://github.com/mbhangui/indimail-mta/wiki/1.mailbot)
+[mailbot(1)](https://github.com/mbhangui/indimail-mta/wiki/mailbot.1)
 http://www.courier-mta.org/maildrop/mailbot.html
 2.
 courier(8)
 http://www.courier-mta.org/maildrop/courier.html
 3.
-[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildrop)
+[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/maildrop.1)
 http://www.courier-mta.org/maildrop/maildrop.html

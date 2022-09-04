@@ -57,11 +57,11 @@ the subdirectories bounce, info, intd, local, lock, mess, pid, remote,
 todo, trash, ratelimit.
 
 # SEE ALSO
-[qmail-rm(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmail-rm),
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svctool),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.slowq-send),
+[qmail-rm(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rm.1),
+[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
 #
 Original
 AUTHOR

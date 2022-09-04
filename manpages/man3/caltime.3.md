@@ -38,6 +38,6 @@ It returns the number of characters read. If *s* does not start with an
 ISO-style date and time (including offset), **caltime_scan** returns 0.
 
 # SEE ALSO
-[caltime_tai(3)](https://github.com/mbhangui/indimail-mta/wiki/3.caltime_tai),
-[caldate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.caldate),
-[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tai),
+[caltime_tai(3)](https://github.com/mbhangui/indimail-mta/wiki/caltime_tai.3),
+[caldate(3)](https://github.com/mbhangui/indimail-mta/wiki/caldate.3),
+[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3),

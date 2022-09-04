@@ -60,6 +60,6 @@ should be separated by a colon.
 Banner to issue before starting SSL/TLS negotiation.
 
 # SEE ALSO
-[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/8.proxyimap),
-[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/8.proxypop3),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
+[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/proxyimap.8),
+[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/proxypop3.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),

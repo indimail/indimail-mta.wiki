@@ -19,5 +19,5 @@ them. It treats temporary rejection as permanent rejection for messages
 more than two weeks old.
 
 # SEE ALSO
-[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildirserial),
-[serialcmd(1)](https://github.com/mbhangui/indimail-mta/wiki/1.serialcmd),
+[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirserial.1),
+[serialcmd(1)](https://github.com/mbhangui/indimail-mta/wiki/serialcmd.1),

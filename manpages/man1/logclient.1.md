@@ -39,5 +39,5 @@ needed
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[logsrv(8)](https://github.com/mbhangui/indimail-mta/wiki/8.logsrv),
+[logsrv(8)](https://github.com/mbhangui/indimail-mta/wiki/logsrv.8),
 incrmesg(8)

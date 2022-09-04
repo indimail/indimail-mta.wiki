@@ -87,11 +87,11 @@ That should be it. This daemon will be running as qscand, and will be
 logging to /var/log/svc/clamd.
 
 # SEE ALSO
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.cleanq),
-[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/8.run-cleanq),
-[qscanq-stdin(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscanq-stdin),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
+[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
+[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/run-cleanq.8),
+[qscanq-stdin(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq-stdin.8),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 clamd(8)
 clamav.conf(5)
 clamdscan(1)

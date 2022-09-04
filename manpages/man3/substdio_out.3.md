@@ -55,4 +55,4 @@ from **s.x** to **s.x** + **s.p**; there is free buffer space from to
 **s.n**.
 
 # SEE ALSO
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/3.substdio)
+[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3)

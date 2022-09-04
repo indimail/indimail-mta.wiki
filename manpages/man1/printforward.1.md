@@ -13,7 +13,7 @@ prints all the forwarding instructions in a format accepted by
 **setforward**.
 
 # SEE ALSO
-[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.fastforward),
+[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1),
 newaliases(1)
-[printmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printmaillist),
-[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setforward),
+[printmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/printmaillist.1),
+[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),

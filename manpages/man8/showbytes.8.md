@@ -51,7 +51,7 @@ clients.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[rpclog(8)](https://github.com/mbhangui/indimail-mta/wiki/8.rpclog),
-[incrmesg(1)](https://github.com/mbhangui/indimail-mta/wiki/1.incrmesg),
-[logclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.logclient),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
+[rpclog(8)](https://github.com/mbhangui/indimail-mta/wiki/rpclog.8),
+[incrmesg(1)](https://github.com/mbhangui/indimail-mta/wiki/incrmesg.1),
+[logclient(1)](https://github.com/mbhangui/indimail-mta/wiki/logclient.1),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),

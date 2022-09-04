@@ -19,5 +19,5 @@ grpscan returns NULL on failure or gid_t array on success.
 # SEE ALSO
 setgroups(2)
 getgrent(3)
-[setuserid(3)](https://github.com/mbhangui/indimail-mta/wiki/3.setuserid),
-[setuser_privileges(3)](https://github.com/mbhangui/indimail-mta/wiki/3.setuser_privileges),
+[setuserid(3)](https://github.com/mbhangui/indimail-mta/wiki/setuserid.3),
+[setuser_privileges(3)](https://github.com/mbhangui/indimail-mta/wiki/setuser_privileges.3),

@@ -60,4 +60,4 @@ spaces or tabs, converts every \\0 inside the line to \\n, and puts a
 final line). It skips blank lines and lines beginning with #.
 
 # SEE ALSO
-[stralloc(3)](https://github.com/mbhangui/indimail-mta/wiki/3.stralloc)
+[stralloc(3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3)

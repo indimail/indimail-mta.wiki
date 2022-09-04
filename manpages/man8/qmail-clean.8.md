@@ -18,5 +18,5 @@ than 151 for **CONFSPLIT** is silently ignored.
 subdirectory split by setting the **BIGTODO** environment variable.
 
 # SEE ALSO
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-send),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-todo),
+[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
+[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),

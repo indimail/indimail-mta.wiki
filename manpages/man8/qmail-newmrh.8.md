@@ -27,5 +27,5 @@ The binary **/etc/indimail/control/morercpthosts.cdb** format is
 portable across machines.
 
 # SEE ALSO
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-cdb),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
+[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),

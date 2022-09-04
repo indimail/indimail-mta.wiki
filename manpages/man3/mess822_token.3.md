@@ -16,6 +16,6 @@ char \**in*;
 To be filled in.
 
 # SEE ALSO
-[mess822(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822),
-[mess822_addr(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_addr),
-[mess822_when(3)](https://github.com/mbhangui/indimail-mta/wiki/3.mess822_when),
+[mess822(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822.3),
+[mess822_addr(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_addr.3),
+[mess822_when(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_when.3),

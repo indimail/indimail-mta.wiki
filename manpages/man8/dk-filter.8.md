@@ -94,7 +94,7 @@ DKIM.
 0 for success, non-zero failure
 
 # SEE ALSO
-[dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dknewkey),
-[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dktest),
-[dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dkim),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter),
+[dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
+[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
+[dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
+[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),

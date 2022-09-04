@@ -51,8 +51,8 @@ even when not required. This must be 0 (disabled) or 1 (enabled).
 Default value is 0
 
 # SEE ALSO
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-inject),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-local),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
 sendmail(1)
-[srsfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.srsfilter)
+[srsfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/srsfilter.1)

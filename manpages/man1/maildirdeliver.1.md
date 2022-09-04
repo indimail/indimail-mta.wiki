@@ -30,6 +30,6 @@ program line in a **.qmail** file, you may want to invoke it under
 Bernstein's **qmail** package.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/5.maildir),
-[preline(1)](https://github.com/mbhangui/indimail-mta/wiki/1.preline),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
+[preline(1)](https://github.com/mbhangui/indimail-mta/wiki/preline.1),

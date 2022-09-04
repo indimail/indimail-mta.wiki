@@ -33,4 +33,4 @@ source code patch, and would be ill-advised for the reasons stated
 above.
 
 # SEE ALSO
-[predate(1)](https://github.com/mbhangui/indimail-mta/wiki/1.predate)
+[predate(1)](https://github.com/mbhangui/indimail-mta/wiki/predate.1)

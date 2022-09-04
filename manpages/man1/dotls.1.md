@@ -103,7 +103,7 @@ should be separated by a colon.
        tcpclient 0 555 /usr/bin/dotls -CT /usr/bin/myscript
 
 # SEE ALSO
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpclient),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpserver),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
+[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
+[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 qmail-pop3d(8)

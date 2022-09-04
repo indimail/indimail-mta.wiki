@@ -2559,23 +2559,23 @@ following
     # yum install indimail.i386
 
 # SEE ALSO
-[indimail-env(5)](https://github.com/mbhangui/indimail-mta/wiki/5.indimail-env),
-[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dbinfo),
-[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/8.inlookup),
-[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.pam-multi),
-[vhostid(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vhostid),
-[vsmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vsmtp),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vreorg),
+[indimail-env(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-env.5),
+[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),
+[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
+[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),
+[vhostid(8)](https://github.com/mbhangui/indimail-mta/wiki/vhostid.8),
+[vsmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/vsmtp.8),
+[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8),
 hostcntrl(1)
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeluser),
-[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/1.initsvc),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
+[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1),
 sslerator(1)
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svscan),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/8.supervise),
-[qmailctl(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmailctl),
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svctool),
-[autoresponder(1)](https://github.com/mbhangui/indimail-mta/wiki/1.autoresponder),
+[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
+[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[qmailctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmailctl.8),
+[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
+[autoresponder(1)](https://github.com/mbhangui/indimail-mta/wiki/autoresponder.1),
 rpm(8)
 yum(8)
 rfc-2645(5)

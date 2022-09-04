@@ -79,5 +79,5 @@ Show environment variables inherited from $HOME/.defaultqueue
 all. Do all of the above
 
 # SEE ALSO
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/8.svctool),
+[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
 qmail-control(8)

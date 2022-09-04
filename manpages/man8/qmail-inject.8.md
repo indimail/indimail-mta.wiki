@@ -217,13 +217,13 @@ variable FROMRULES. The following environment variables used by
 *SIGNATUREDOMAINS*, and *NOSIGNATUREDOMAINS*
 
 # SEE ALSO
-[envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/8.envdir),
+[envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8),
 sendmail(1)
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-srs),
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses),
+[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 rfc-822(5)
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-header),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-multi),
-[envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/8.envdir)
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8)

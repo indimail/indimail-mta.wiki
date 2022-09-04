@@ -541,10 +541,10 @@ generate messages like:
 For updates, see the **bogofilter project page**\[6\].
 
 # SEE ALSO
-[bogolexer(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogolexer),
-[bogotune(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogotune),
-[bogoupgrade(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogoupgrade),
-[bogoutil(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogoutil),
+[bogolexer(1)](https://github.com/mbhangui/indimail-mta/wiki/bogolexer.1),
+[bogotune(1)](https://github.com/mbhangui/indimail-mta/wiki/bogotune.1),
+[bogoupgrade(1)](https://github.com/mbhangui/indimail-mta/wiki/bogoupgrade.1),
+[bogoutil(1)](https://github.com/mbhangui/indimail-mta/wiki/bogoutil.1),
 #
 NOTES
 1.

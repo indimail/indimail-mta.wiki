@@ -13,5 +13,5 @@ input, and prints the **Received** fields from the message in an
 easier-to-read format.
 
 # SEE ALSO
-[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822field),
-[822date(1)](https://github.com/mbhangui/indimail-mta/wiki/1.822date),
+[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/822field.1),
+[822date(1)](https://github.com/mbhangui/indimail-mta/wiki/822date.1),

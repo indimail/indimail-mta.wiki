@@ -59,10 +59,10 @@ The function **qgetgrent_r**() is not really reentrant since it shares
 the reading position in the stream with all other threads.
 
 # SEE ALSO
-[qgetgrent(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrent),
-[qgetgrnam(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrnam),
-[qgetgrgid(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrgid),
-[qgetgrnam_r(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrnam_r),
-[qgetgrgid_r(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrgid_r),
-[grpscan(3)](https://github.com/mbhangui/indimail-mta/wiki/3.grpscan),
+[qgetgrent(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrent.3),
+[qgetgrnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrnam.3),
+[qgetgrgid(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrgid.3),
+[qgetgrnam_r(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrnam_r.3),
+[qgetgrgid_r(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrgid_r.3),
+[grpscan(3)](https://github.com/mbhangui/indimail-mta/wiki/grpscan.3),
 group(5)

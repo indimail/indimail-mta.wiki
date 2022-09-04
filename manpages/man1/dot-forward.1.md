@@ -138,5 +138,5 @@ Any line in *file* that begins with # is ignored:
 comments in **.forward** files.
 
 # SEE ALSO
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-header),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/5.dot-qmail),
+[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
+[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),

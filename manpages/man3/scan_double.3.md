@@ -16,6 +16,6 @@ representation from *src* and writes the result into *dest*. It returns
 the number of bytes read from *src*.
 
 # SEE ALSO
-[scan_xlong(3)](https://github.com/mbhangui/indimail-mta/wiki/3.scan_xlong),
-[scan_8long(3)](https://github.com/mbhangui/indimail-mta/wiki/3.scan_8long),
+[scan_xlong(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_xlong.3),
+[scan_8long(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_8long.3),
 fmt_ulong(3)

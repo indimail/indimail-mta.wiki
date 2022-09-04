@@ -125,9 +125,9 @@ character.
      Iip_address\0Freturn_path\0Trecipient1\0Trecipient2\0\0
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd),
-[greylist(3)](https://github.com/mbhangui/indimail-mta/wiki/3.greylist),
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogofilter),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[greylist(3)](https://github.com/mbhangui/indimail-mta/wiki/greylist.3),
+[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
 hcreate(3)
 hsearch(3)
 hdestroy(3)

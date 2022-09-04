@@ -74,8 +74,8 @@ Temporary error happened.
 local group database file
 
 # SEE ALSO
-[qgetgrent_r(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrent_r),
-[qgetgrgid(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrgid),
-[qgetgrnam(3)](https://github.com/mbhangui/indimail-mta/wiki/3.qgetgrnam),
-[grpscan(3)](https://github.com/mbhangui/indimail-mta/wiki/3.grpscan),
+[qgetgrent_r(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrent_r.3),
+[qgetgrgid(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrgid.3),
+[qgetgrnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetgrnam.3),
+[grpscan(3)](https://github.com/mbhangui/indimail-mta/wiki/grpscan.3),
 group(5)

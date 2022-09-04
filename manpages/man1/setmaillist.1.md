@@ -46,6 +46,6 @@ For example,
 is a mailing list with two addresses.
 
 # SEE ALSO
-[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setforward),
-[newinclude(1)](https://github.com/mbhangui/indimail-mta/wiki/1.newinclude),
-[printmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printmaillist),
+[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),
+[newinclude(1)](https://github.com/mbhangui/indimail-mta/wiki/newinclude.1),
+[printmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/printmaillist.1),

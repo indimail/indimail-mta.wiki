@@ -13,6 +13,6 @@ and prints all the forwarding instructions in a format accepted by
 **setmaillist**.
 
 # SEE ALSO
-[newinclude(1)](https://github.com/mbhangui/indimail-mta/wiki/1.newinclude),
-[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printforward),
-[setmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/1.setmaillist),
+[newinclude(1)](https://github.com/mbhangui/indimail-mta/wiki/newinclude.1),
+[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/printforward.1),
+[setmaillist(1)](https://github.com/mbhangui/indimail-mta/wiki/setmaillist.1),

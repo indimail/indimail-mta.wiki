@@ -139,9 +139,9 @@ Current host name, for use solely in saying hello to the remote SMTP
 server. Default: *me*, if that is supplied;
 
 # SEE ALSO
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
-[qdane(1)](https://github.com/mbhangui/indimail-mta/wiki/1.qdane),
-[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/3.tlsacheck),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[qdane(1)](https://github.com/mbhangui/indimail-mta/wiki/qdane.1),
+[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/tlsacheck.3),
 hcreate(3)
 hsearch(3)
 hdestroy(3)

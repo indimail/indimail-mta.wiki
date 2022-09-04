@@ -68,4 +68,4 @@ Day numbers will overflow a 32-bit **long** sometime after the year
 **caldate_mjd** does not check for overflow.
 
 # SEE ALSO
-[caldate(3)](https://github.com/mbhangui/indimail-mta/wiki/3.caldate)
+[caldate(3)](https://github.com/mbhangui/indimail-mta/wiki/caldate.3)

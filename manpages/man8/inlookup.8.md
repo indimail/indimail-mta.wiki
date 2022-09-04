@@ -129,11 +129,11 @@ This causes **inlookup**(8) to terminate.
 Returns on SIGTERM with exit status = 1.
 
 # SEE ALSO
-[inquerytest(8)](https://github.com/mbhangui/indimail-mta/wiki/8.inquerytest),
-[tcplookup(8)](https://github.com/mbhangui/indimail-mta/wiki/8.tcplookup),
-[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/8.proxyimap),
-[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/8.proxypop3),
-[vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vchkpass),
+[inquerytest(8)](https://github.com/mbhangui/indimail-mta/wiki/inquerytest.8),
+[tcplookup(8)](https://github.com/mbhangui/indimail-mta/wiki/tcplookup.8),
+[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/proxyimap.8),
+[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/proxypop3.8),
+[vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8),
 authindi(8)
 tsearch(3)
 inquery(3)

@@ -42,8 +42,8 @@ Treat temporary rejection as permanent rejection for messages more than
 *lifetime* seconds old.
 
 # SEE ALSO
-[serialqmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/1.serialqmtp),
-[serialsmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/1.serialsmtp),
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpclient),
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/5.maildir),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
+[serialqmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/serialqmtp.1),
+[serialsmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/serialsmtp.1),
+[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
+[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),

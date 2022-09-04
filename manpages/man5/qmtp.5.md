@@ -211,6 +211,6 @@ following response, indicating acceptance:
 The client closes the connection.
 
 # SEE ALSO
-[qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qmtpd),
-[maildirqmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildirqmtp),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-remote),
+[qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmtpd.8),
+[maildirqmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirqmtp.1),
+[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),

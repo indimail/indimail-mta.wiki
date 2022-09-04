@@ -20,6 +20,6 @@ If **cdbgetm** encounters a read error, write error, or database format
 error, it complains and exits 111.
 
 # SEE ALSO
-[cdbget(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbget),
-[cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbmake),
-[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbdump),
+[cdbget(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbget.1),
+[cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1),
+[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbdump.1),

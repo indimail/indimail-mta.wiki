@@ -59,8 +59,8 @@ to be aliased.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadddomain),
-[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vrenamedomain),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeldomain),
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdominfo),
+[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
+[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenamedomain.1),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vdeldomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeldomain.1),
+[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),

@@ -53,6 +53,6 @@ IP. **qmail-remote** will use the modulus operator with the current time
 to pick a single IP address.
 
 # SEE ALSO
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-control),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-queue),
-[qmail-qmqpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-qmqpd),
+[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[qmail-qmqpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpd.8),

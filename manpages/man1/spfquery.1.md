@@ -13,4 +13,4 @@ spfquery *sender-ip* *sender-helo/ehlo* *envelope-from* \[ *local_rules*
 authorized to send emails for the domain in *envelope-from*
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd)
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)

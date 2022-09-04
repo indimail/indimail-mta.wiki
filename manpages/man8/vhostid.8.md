@@ -45,9 +45,9 @@ IP address *New_Ipaddr*
 0 if successful, 1 for any failure.
 
 # SEE ALSO
-[vsmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vsmtp),
-[hostcntrl(8)](https://github.com/mbhangui/indimail-mta/wiki/8.hostcntrl),
-[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/8.dbinfo),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser),
-[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vgroup),
+[vsmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/vsmtp.8),
+[hostcntrl(8)](https://github.com/mbhangui/indimail-mta/wiki/hostcntrl.8),
+[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),
+[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
+[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/vgroup.1),
 IndiMail(7)

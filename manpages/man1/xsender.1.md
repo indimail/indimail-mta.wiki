@@ -13,4 +13,4 @@ xsender - locate all messages from one sender
 *sender*.
 
 # SEE ALSO
-[matchup(1)](https://github.com/mbhangui/indimail-mta/wiki/1.matchup)
+[matchup(1)](https://github.com/mbhangui/indimail-mta/wiki/matchup.1)

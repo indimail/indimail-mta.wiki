@@ -1028,5 +1028,5 @@ be overlap with indimail-mta
 | --------------------------\|--------------\|-------------------------------------- |     |
 
 # SEE ALSO
-[indimail(7)](https://github.com/mbhangui/indimail-mta/wiki/7.indimail),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ),
+[indimail(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail.7),
+[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),

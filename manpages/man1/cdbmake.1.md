@@ -26,4 +26,4 @@ same filesystem.
 the database contents, in **cdbmake(1)** format, on standard output.
 
 # SEE ALSO
-[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/1.cdbdump)
+[cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbdump.1)

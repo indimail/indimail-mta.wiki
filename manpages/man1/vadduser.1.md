@@ -192,9 +192,9 @@ indimail.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printdir),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/8.vreorg),
-[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdeluser),
-[vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vpasswd),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vmoduser),
+[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1),
+[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8),
+[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
+[vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/vpasswd.1),
+[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
 vmoddomlimits(1)

@@ -55,10 +55,10 @@ The bogofilter developer team.
 For updates, see **the bogofilter project page**\[1\].
 
 # SEE ALSO
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogofilter),
-[bogotune(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogotune),
-[bogoupgrade(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogoupgrade),
-[bogoutil(1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogoutil),
+[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
+[bogotune(1)](https://github.com/mbhangui/indimail-mta/wiki/bogotune.1),
+[bogoupgrade(1)](https://github.com/mbhangui/indimail-mta/wiki/bogoupgrade.1),
+[bogoutil(1)](https://github.com/mbhangui/indimail-mta/wiki/bogoutil.1),
 #
 NOTES
 1.

@@ -80,6 +80,6 @@ Display Mail Summary
 information.
 
 # SEE ALSO
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vdominfo),
-[vserverinfo(1)](https://github.com/mbhangui/indimail-mta/wiki/1.vserverinfo),
-[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/1.printdir),
+[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),
+[vserverinfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vserverinfo.1),
+[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1),

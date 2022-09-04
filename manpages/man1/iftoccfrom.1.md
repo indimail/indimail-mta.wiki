@@ -24,5 +24,5 @@ For example, the .qmail line
 writes correspondence with afriend to dir.
 
 # SEE ALSO
-[iftocc(1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftocc),
-[ifaddr(1)](https://github.com/mbhangui/indimail-mta/wiki/1.ifaddr),
+[iftocc(1)](https://github.com/mbhangui/indimail-mta/wiki/iftocc.1),
+[ifaddr(1)](https://github.com/mbhangui/indimail-mta/wiki/ifaddr.1),

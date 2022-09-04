@@ -18,5 +18,5 @@ uint64_pack_big portably writes a uint64 *u* to *s* in big-endian (i.e.
 network) byte order.
 
 # SEE ALSO
-[uint64_unpack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/3.uint64_unpack_big),
-[uint64_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/3.uint64_pack),
+[uint64_unpack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint64_unpack_big.3),
+[uint64_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint64_pack.3),
