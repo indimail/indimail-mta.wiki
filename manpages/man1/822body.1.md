@@ -17,4 +17,4 @@ encounters an error processing a message, 822body exits 111. Otherwise,
 822body exits 0.
 
 # SEE ALSO
-822header(5)
+[822header(1)](https://github.com/mbhangui/indimail-mta/wiki/822header.1)
