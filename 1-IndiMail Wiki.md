@@ -159,6 +159,7 @@ Table of Contents
    * [Performance / Benchmarks](#performance--benchmarks)
       * [Observations](#observations)
       * [Results](#results)
+   * [CREDITS] (#credits)
    * [History](#history)
    * [See also](#see-also)
 
@@ -5510,6 +5511,10 @@ As stated earlier, indimal-mta was built for supporting few million users with a
 ## Results
 
 Results on [Google Sheet](https://docs.google.com/spreadsheets/d/1Dfr1c1RXh18Lc47fmGymTRV5nL9DRviS9Gy8kqH5iZM/edit?usp=sharing)
+
+# Credits
+
+This project has been built on the work of many. If I have missed out anyone, do let me know and I will be glad to add it the [list](https://github.com/mbhangui/indimail-mta/blob/master/indimail-mta-x/doc/CREDITS). This is a comprehensive list and I have tried by best to list all contributions made by other whose work I have picked up to build bits and pieces of IndiMail.
 
 # History
 
