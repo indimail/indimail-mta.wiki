@@ -159,7 +159,7 @@ Table of Contents
    * [Performance / Benchmarks](#performance--benchmarks)
       * [Observations](#observations)
       * [Results](#results)
-   * [CREDITS] (#credits)
+   * [CREDITS](#credits)
    * [History](#history)
    * [See also](#see-also)
 
