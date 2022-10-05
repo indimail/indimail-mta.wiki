@@ -6,7 +6,7 @@ This page documents 363 manuals for indimail, indimail-mta and associated softwa
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
  [Section 5 - File Formats and Conventions](#section-5---file-formats-and-conventions)  
  [Section 7 - Miscellaneous](#section-7---miscellaneous)  
- [Section 3 - Library Functions](#section-3---library-functions)
+ [Section 3 - Library Functions](#section-3---library-functions) 
  [man2md source code](#man2md-source-code)
 
 ## Section 1 - General Commands
