@@ -9,13 +9,13 @@ messages
 
 # DESCRIPTION
 
-qmail-queue-clients use the program **qmail-queue**(8) to queue messages
-to the indimail queue. Messages queued to the indimail queue are picked
+qmail-queue-clients use the **qmail-queue**(8) to place messages into
+the outgoing queue. Messages placed into the outgoing queue are picked
 up for delivery to their destination by programs like **qmail-send**(8),
 **slowq-send**(8) and **qmta-send**(8). **qmail-queue**(8) reads a mail
 message from descriptor 0. It then reads envelope information from
 descriptor 1. It places the message into the outgoing queue for future
-delivery by qmail-send. Error message if any is read from descriptor 2.
+delivery by qmail-send. Error message if any is written to descriptor 2.
 By setting the environment variable **QMAILQUEUE** to full path to a
 program, these clients can call an alternate program, known as
 qmail-queue frontend instead of **qmail-queue**(8). A qmail-queue
@@ -29,12 +29,12 @@ as qmail queue frontends.
 
 If the environment variable **NULLQUEUE** is set, the program
 /usr/sbin/qmail-nullqueue is used instead of **qmail-queue**(8), which
-causes messages to be discarded instead of getting queued to the
-indimail queue. **NULLQUEUE** variable takes precedence over
+causes messages to be discarded instead of getting queued into the
+outgoing queue. **NULLQUEUE** variable takes precedence over
 **QMAILQUEUE**.
 
 The following programs are used in .qmail and use **qmail-queue**(8) to
-queue messages to the indimail queue.
+place messages into the outgoing queue.
 
     condredirect(1) - in .qmail: |condredirect newaddress program [arg ...]
     filterto(1)     - in .qmail: |filterto address prog [arg ...]
@@ -48,23 +48,23 @@ queue messages to the indimail queue.
     srsfilter(1)    - in .qmail-srs-default: |srsfilter
 
 The following programs are command line programs that use
-**qmail-queue**(8) to queue messages to the indimail queue
+**qmail-queue**(8) to place messages into the outgoing queue.
 
     qmail-inject(8) - preprocess and send a mail message
     new-inject(8)   - preprocess a mail message
 
 The **rrt**(1) program uses **qmail-queue**(8) to queue return receipts
-to the indimail queue. The **rrt**(1) program is used by
+into the outgoing queue. The **rrt**(1) program is used by
 **qmail-remote**(8).
 
 The **maildirserial**(1) program uses **qmail-queue**(8) to queue
-bounces to the indimail queue.
+bounces into the outgoing queue.
 
 The **qmail-local**(8) uses **qmail-queue**(8) to when forwarding
 messages.
 
 The following programs usually run as daemons and use **qmail-queue**(8)
-to queue messages to the indimail queue for messages submitted by it's
+to place messages into the outgoing queue for messages submitted by it's
 clients.
 
     qmail-qmqpd(8) - receive mail via QMQP
@@ -73,7 +73,7 @@ clients.
     mini-smtpd(8)  - recieive mail via SMTP
     ofmipd(8)      - accept outgoing mail through OFMIP
 
-The following program use **qmail-queue**(8) to queue bounces to the
+The following program use **qmail-queue**(8) to queue bounces in the
 indimail queue.
 
     qmail-send(8) - deliver mail messages from the queue with rate control
@@ -151,20 +151,28 @@ message will be returned to the client.
 
 qmail-queue frontends can use custom error message if they exit 88. In
 this case any string written to descriptor 2 by the qmail-queue frontend
-will be returned as the error message to the client. e.g. qmail-dkim
-prints the following message on descriptor 2 to indicate that the
-private key file couldn't be read.
+will be read by **qmail-queue**(8) and returned as the error message to
+the client. e.g. qmail-dkim prints the following message on descriptor 2
+to indicate that the private key file couldn't be read.
 
     Zunable to read private key. #(4.3.0)
 
-If a qmail-queue frontend exits 88 but prints nothing on descriptor 2,
+If a qmail-queue frontend exits 88 but writes nothing to descriptor 2,
 then the following error message will returned to the client.
 
     Zqq temporary problem (#4.3.0)
 
-    The environment variable ERROR_FD can be set to any other open file
-    descriptor instead of 2. If ERROR_FD is set as -1, custom error
-    messages gets disabled.
+The environment variable **ERROR_FD** can be set to any other open file
+descriptor instead of 2. If **ERROR_FD** is set as -1, custom error
+messages gets disabled. In this case **qmail-queue**(8) will not read
+anything written on descriptor 2 by the qmail-queue frontends. Also an
+exit value of 88 will result in the following error message returned to
+the client.
+
+    Zqq temporary problem (#4.3.0)
+
+Exit value of 88 is typically used by a qmail-queue frontend for
+reporting an error message not handled by **qmail-queue**(8) currently.
 
 # SEE ALSO
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8)
