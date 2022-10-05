@@ -9,9 +9,9 @@ messages
 
 # DESCRIPTION
 
-qmail-queue-clients use the **qmail-queue**(8) to place messages into
-the outgoing queue. Messages placed into the outgoing queue are picked
-up for delivery to their destination by programs like **qmail-send**(8),
+qmail-queue-clients use **qmail-queue**(8) to place messages into the
+outgoing queue. Messages placed into the outgoing queue are picked up
+for delivery to their destination by programs like **qmail-send**(8),
 **slowq-send**(8) and **qmta-send**(8). **qmail-queue**(8) reads a mail
 message from descriptor 0. It then reads envelope information from
 descriptor 1. It places the message into the outgoing queue for future
@@ -22,7 +22,7 @@ instead of **qmail-queue**(8). A qmail-queue frontend too read mail
 message from descriptor 0. It then reads envelope information from
 descriptor 1. This allow a qmail-queue frontend to intercept mail
 message before it goes into the outgoing queue. This opens the
-possibility to act on the mail message before it reaches the indimail
+possibility to act on the mail message before it reaches the outgoing
 queue. indimail-mta provides **qmail-dk**(8), **qmail-dkim**(8),
 **qmail-spamfilter**(8), **qmail-multi**(8), and **qmail-nullqueue**(8)
 as qmail queue frontends.
@@ -158,7 +158,7 @@ to indicate that the private key file couldn't be read.
     Zunable to read private key. #(4.3.0)
 
 If a qmail-queue frontend exits 88 but writes nothing to descriptor 2,
-then the following error message will returned to the client.
+then the following error message will be returned to the client.
 
     Zqq temporary problem (#4.3.0)
 
@@ -172,7 +172,8 @@ the client.
     Zqq temporary problem (#4.3.0)
 
 Exit value of 88 is typically used by a qmail-queue frontend for
-reporting an error message not handled by **qmail-queue**(8) currently.
+reporting a non-standard error message not handled by **qmail-queue**(8)
+currently.
 
 # SEE ALSO
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8)
