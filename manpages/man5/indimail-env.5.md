@@ -111,7 +111,7 @@ Override the default /etc/indimail/certs/clientcrl.pem used by
 *CONFSPLIT*  
 Used by **qmail-clean**(8), **qmail-qread**(8), **qmail-queue**(8),
 **qmail-rm**(1), **qmail-send**(8), **qmail-showctl**(8),
-**qmail-todo**(8), **qmta-send**(8), **queue-fix**(8), **slowq-send**(8)
+**todo-proc**(8), **qmta-send**(8), **queue-fix**(8), **slowq-send**(8)
 to set the directory split. Default is 151
 
 *CONTROLDIR*  
@@ -298,8 +298,9 @@ headers that **qmail-queue**(8) should pass to **qmail-local**(8),
 Override the default stderr fd of 2. **qmail-queue**(8) clients can pass
 on custom error (=bounce) messages back on this file descriptor when
 they exit 88. Any **qmail-queue**(8) client have to write the error
-message to STDERR and exit 88, in order to use the custom message. Used
-by all programs that use **qmail-queue**(8) to queue messages.
+message to STDERR and exit 88 in order to use the custom message. Used
+by all programs that use **qmail-queue**(8) to queue messages. Setting
+ERROR_FD to -1 disables custom error message.
 
 *EXT* *EXT2*  
 Set by **qmail-local**(8), **serialcmd**(1)
@@ -405,7 +406,7 @@ LOGHEADERFD.
 
 *LOGLOCK*  
 indimail-mta uses multiple queues with each queue being served by
-specific **qmail-todo**(8), **qmail-send**(8), **qmail-lspawn**(8),
+specific **todo-proc**(8), **qmail-send**(8), **qmail-lspawn**(8),
 **qmail-rspawn**(8) and **qmail-clean**(8) processes. The standard
 output and errors all go to a single fd (usually setup by supervise).
 The output can get jumbled up. Setting this prevents log output to be
@@ -778,7 +779,7 @@ Used as path for creating temporary files by **autoresponder**(1), qarf,
 **spawn-filter**(8)
 
 *TODO_INTERVAL*  
-Used by **qmail-todo**(8), **slowq-send**(8) and **qmta-send**(8)
+Used by **todo-proc**(8), **slowq-send**(8) and **qmta-send**(8)
 
 *TRY_NEXT_MX_HELO_FAIL*  
 Used by **qmail-remote**(8). If set, **qmail-remote**(8) tries the next
@@ -821,7 +822,7 @@ Used by **dot-forward**(1), **new-inject**(8), **qmail-direct**(8),
 
 *USE_SETGROUPS*  
 Used by **qmail-start**(8), **slowq-start**(8) to add supplementary
-groups for daemons **qmail-todo**(8), **qmail-send**(8),
+groups for daemons **todo-proc**(8), **qmail-send**(8),
 **qmail-lspawn**(8), **qmail-rspawn**(8) and **qmail-clean**(8)
 
 *VIRTUAL_PKG_LIB*  

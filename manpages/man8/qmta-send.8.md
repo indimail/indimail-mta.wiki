@@ -13,7 +13,7 @@ qmta-send - standalone mail delivery
 **qmta-send** is on systems that requires a simple delivery mechanism
 for mails generated locally (like in cron scripts). It can be run as a
 daemon running continuously or as and when mail is generated. qmta-send
-doesn't require qmail-todo, qmail-lspawn, qmail-rspawn, qmail-clean to
+doesn't require todo-proc, qmail-lspawn, qmail-rspawn, qmail-clean to
 process a queue.
 
     1. run qmta-send as a daemon
@@ -532,7 +532,7 @@ nice(1)
 [slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
 [qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [qmail-clean(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8),
 [qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),

@@ -8,14 +8,14 @@ slowq-start - turn on mail delivery
 
 # DESCRIPTION
 
-**slowq-start** invokes **qmail-send**, **qmail-todo**,
-**qmail-lspawn**, **qmail-rspawn**, and **qmail-clean**, under the
-proper uids and gids for a queue defined by the environment variable
-**QUEUEDIR**. These five daemons cooperate to deliver messages from the
-queue. The uids and gids are obtained from the passwd(5) database using
-standard glibc getpwent(3), getgrent(3) calls which are inherently
-unreliable. You can switch to internal qgetpwent(3), qgetgrent(3)
-funtions by setting the environment variable **USE_QPWGR**.
+**slowq-start** invokes **qmail-send**, **todo-proc**, **qmail-lspawn**,
+**qmail-rspawn**, and **qmail-clean**, under the proper uids and gids
+for a queue defined by the environment variable **QUEUEDIR**. These five
+daemons cooperate to deliver messages from the queue. The uids and gids
+are obtained from the passwd(5) database using standard glibc
+getpwent(3), getgrent(3) calls which are inherently unreliable. You can
+switch to internal qgetpwent(3), qgetgrent(3) funtions by setting the
+environment variable **USE_QPWGR**.
 
 **slowq-start** borrows most of it's code from **qmail-start**.
 
@@ -91,7 +91,7 @@ nice(1)
 [qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
 [slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1),
 [svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),

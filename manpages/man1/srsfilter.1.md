@@ -4,9 +4,7 @@ srsfilter - in dot-qmail filter messages using SRS
 
 # SYNOPSIS
 
-in **.qmail-srs-default**:
-
-**\|/bin/srsfilter**
+in **.qmail-srs-default**:**\|/bin/srsfilter**
 
 # DESCRIPTION
 

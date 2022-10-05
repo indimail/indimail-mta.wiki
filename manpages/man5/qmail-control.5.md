@@ -140,7 +140,7 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     helohost me qmail-remote
     holdlocal 0 qmail-send
     holdremote 0 qmail-send
-    todointerval (none) qmail-todo
+    todointerval (none) todo-proc
     idhost me qmail-inject
     localiphost me qmail-smtpd
     outgoingip me qmail-remote

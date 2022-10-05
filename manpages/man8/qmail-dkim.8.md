@@ -279,4 +279,3 @@ Unable to create a pipe to qmail-queue.
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
-domain-keys(5)

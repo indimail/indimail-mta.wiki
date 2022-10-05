@@ -24,7 +24,23 @@ additions to the queue. **TODO_INTERVAL** can also be set in the control
 file *todointerval*. The control file takes precedence over the
 environment variable. If TODO_INTERVAL=0, TODO_INTERVAL="" or a value
 less than zero, **slowq-send** silently uses 10 secs as the value for
-**TODO_INTERVAL**.
+**TODO_INTERVAL**. **slow-send** can also run a parallel todo-processor
+if the environment variable **TODO_PROCESSOR** is set. This addresses a
+problem known as the silly qmail (queue) problem sometimes found only on
+system with high injection rates. With todo-processor running,
+**slowq-send** can run delivery processing and todo processing in
+detached mode if it gets**SIGUSR1** signal. In detached mode, slowq-send
+processes just the existing local and remote queue at the time of the
+receipt of **SIGUSR1** and schedules delivery jobs for the existing
+local/remote queue. Once there are no existing jobs, **qmail-send**
+instructs **todo-proc** to start sending new jobs. Meanwhile the todo
+processing continues to happen and emails continue to get classied as
+local, remote, but they don't get scheduled for delivery. One can also
+issue the signal **SIGUSR2** to enter the normal attached mode, where
+emails get scheduled immediately after todo processing. SIGUSR1 should
+be used if **qmail-send** is unable to cope with high injection rates.
+One may issue SIGUSR1 if you want to pre-process the incoming emails but
+schedule delivery later on receipt of SIGUSR2.
 
 **slowq-send** uses **qmail-lspawn** to deliver messages to local
 recipients and **qmail-rspawn** to deliver messages to remote
@@ -43,10 +59,10 @@ aliases/forwards. This can be changed by using **QMAILQUEUE**
 environment variable. If a different queue program is desired for
 bounces, it can be set by using **BOUNCEQUEUE** environment variable.
 
-When injecting a bounce for a previously forwarded email, whose sender
-was rewritten using *SRS***, slowq-send** rewrites the recipient to the
-original sender using Sender Rewriting Scheme, if *SRS*** has been**
-configured. see **qmail-srs**(5) for information on how to do this.
+If *SRS* has been configured, when injecting a bounce for a previously
+forwarded email whose sender was rewritten using *SRS*, **slowq-send**
+rewrites the recipient to the original sender using Sender Rewriting
+Scheme. See **qmail-srs**(5) for information on how to do this.
 
 **slowq-send** adds the **X-Bounced-Address** header when creating a
 bounce. It assigns the address that caused the bounce to this header.
@@ -502,6 +518,13 @@ try number
 | #73 2131600 \[24 16:06:40\] 58800 \[00 16:20:00\]         |     |
 | #74 2190400 \[25 08:26:40\] 59600 \[00 16:33:20\]         |     |
 
+# CREDITS
+
+The dedicated todo processor borrows its basic design from the ext-todo
+patch by Claudio Jeker \<jeker@n-r-g.com> and Andre Oppermann
+\<opi@nrg4u.com> (c) 1998,1999,2000,2001,2002 Internet Business
+Solutions Ltd.
+
 # SEE ALSO
 nice(1)
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
@@ -516,7 +539,7 @@ nice(1)
 [slowq-start(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-start.8),
 [qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [qmail-clean(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8),
 [qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
@@ -524,3 +547,4 @@ nice(1)
 [qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
 fsync(2)
 fdatasync(2)
+[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),

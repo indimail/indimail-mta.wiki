@@ -6,9 +6,9 @@ qmail-internals - Overview of qmail internals
 
 1\. Components
 
-Here's the data flow in the qmail suite: - \_ qmail-smtpd \\ qmail-todo
-/ qmail-rspawn --- qmail-remote \\ \| / qmail-queue --- qmail-send / /
-\| \\ qmail-inject \_/ qmail-clean \\\_ qmail-lspawn --- qmail-local
+Here's the data flow in the qmail suite: - \_ qmail-smtpd \\ todo-proc /
+qmail-rspawn --- qmail-remote \\ \| / qmail-queue --- qmail-send / / \|
+\\ qmail-inject \_/ qmail-clean \\\_ qmail-lspawn --- qmail-local
 
 Every message is added to a central queue directory defined by the
 environment variable **QUEUEDIR** by qmail-queue. qmail-queue is invoked
@@ -160,6 +160,6 @@ reopens lock/trigger.
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
 [qmail-clean(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8),

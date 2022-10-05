@@ -14,7 +14,7 @@ outgoing queue for future delivery by **qmail-send**. The default
 outgoing queue is /var/indimail/queue. This can be changed by setting
 environment variable QUEUEDIR to point to a path having a valid queue
 created by the program **queue-fix**(8). **qmail-queue** is setuid to
-uid *qmailq*.
+uid of user *qmailq*.
 
 The deposition and balancing of mail across multiple queues is
 controlled by the following environment variables.
@@ -78,15 +78,15 @@ methods.
     buffers to the disk. fdatasync(2) is faster than fsync(2), but does
     not flush few of the file's metadata.
 
-**qmail-queue**(8) communicates with **qmail-todo**(8) when it places a
+**qmail-queue**(8) communicates with **todo-proc**(8) when it places a
 message in the outgoing queue using either of the two below methods.
 
 **trigger** method - This is used when the environment variable
 **DYNAMIC_QUEUE** is not set. Every queue in indimail has the path
 *lock/trigger* pointing to a named pipe. When a message is queued,
 **qmail-queue** writes a null byte to the pipe which causes
-**qmail-todo** to wake up and scan the *todo* subdirectory of the queue.
-This is a disk intensive operation and can overwhelm **qmail-todo** /
+**todo-proc** to wake up and scan the *todo* subdirectory of the queue.
+This is a disk intensive operation and can overwhelm **todo-proc** /
 **qmail-send** under high injection rate conditions.
 
 **message queue** method - This is used when the environment variable
@@ -94,7 +94,7 @@ This is a disk intensive operation and can overwhelm **qmail-todo** /
 number and the todo subdirectory name using POSIX message queue
 /queue*N*. Here *N* refers to the queue number (See **multi-queue**(7).
 qmail-queue uses mq_open(3) to open the message queue. This method
-avoids the need for **qmail-todo** / **qmail-send** to scan the queue
+avoids the need for **todo-proc** / **qmail-send** to scan the queue
 subdirectories for new messages, thereby saving on disk IO for better
 filesystem performance.
 
@@ -892,3 +892,4 @@ to £1000.
 fsync(2)
 fdatasync(2)
 mq_open(3)
+[qmail-queue-clients(7)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue-clients.7)

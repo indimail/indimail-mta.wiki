@@ -1,6 +1,6 @@
 # NAME
 
-qmail-nullqueue - dissapear a mail
+qmail-nullqueue - dissapear a message
 
 # SYNOPSIS
 

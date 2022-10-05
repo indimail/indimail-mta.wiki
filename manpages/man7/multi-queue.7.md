@@ -53,7 +53,7 @@ deliveries when dynamic queues is configured (-*d* argument to
 
 QUEUE_LOAD - defines the max queue load after which **qscheduler**(8)
 should increment the queue count by starting an additional
-**qmail-send**(8), **qmail-todo**(8) instance.
+**qmail-send**(8), **todo-proc**(8) instance.
 
 # Inter-Process Communication
 
@@ -117,7 +117,7 @@ For each queue, **qscheduler**(8) creates a message queue using
 qmailq:qmail with perm 0640.
 
 This message queue is used by **qmail-queue**(8) to communicate to
-**qmail-todo**(8) the split dir and the inode number of the message in
+**todo-proc**(8) the split dir and the inode number of the message in
 the outgoing queue. This is more efficient than the trigger method that
 qmail-queue uses, where the trigger wakes up **qmail-send**(8) to scan
 the *todo* directory. Scanning *todo* using **opendir**(3),
@@ -138,7 +138,7 @@ qtop(8)
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 shm_open(3)
 mq_open(3)
 ipcs(1)

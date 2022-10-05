@@ -13,19 +13,19 @@ dependent dynamic queues
 
 # DESCRIPTION
 
-**qmail-start** invokes **qmail-send**, **qmail-todo**,
-**qmail-lspawn**, **qmail-rspawn**, and **qmail-clean**, under the
-proper uids and gids for a queue defined by the environment variable
-**QUEUEDIR**. These five daemons cooperate to deliver messages from the
-queue. The uids and gids are obtained from the passwd(5) database using
-standard glibc getpwent(3), getgrent(3) calls which are inherently
-unreliable. You can switch to internal qgetpwent(3), qgetgrent(3)
-funtions by setting the environment variable **USE_QPWGR**.
-**qmail-start** should be used if you desire to run only one queue. For
-running multiple parallel queues use **qscheduler**.
+**qmail-start** invokes **qmail-send**, **todo-proc**, **qmail-lspawn**,
+**qmail-rspawn**, and **qmail-clean**, under the proper uids and gids
+for a queue defined by the environment variable **QUEUEDIR**. These five
+daemons cooperate to deliver messages from the queue. The uids and gids
+are obtained from the passwd(5) database using standard glibc
+getpwent(3), getgrent(3) calls which are inherently unreliable. You can
+switch to internal qgetpwent(3), qgetgrent(3) funtions by setting the
+environment variable **USE_QPWGR**. **qmail-start** should be used if
+you desire to run only one queue. For running multiple parallel queues
+use **qscheduler**.
 
 **qscheduler** invokes multiple invocations of **qmail-start** to invoke
-**qmail-send**, **qmail-todo**, **qmail-lspawn**, **qmail-rspawn**, and
+**qmail-send**, **todo-proc**, **qmail-lspawn**, **qmail-rspawn**, and
 **qmail-clean**, under the proper uids and gids for multiple queues.
 Each instance refers to a specific queue. The number of instances can be
 fixed (-**s**) or dynamic (-**d**). When using static queues, the number
@@ -39,7 +39,7 @@ average concurrency of all queues. When it reaches **MAX_LOAD**
 environment variable for both the local queue or the remote queue for
 all the queues (default compile time value=@qload@ for each queue),
 **qscheduler** configures an additional queue using **queue-fix**(8) and
-invokes **qmail-send**, **qmail-todo**, **qmail-lspawn**,
+invokes **qmail-send**, **todo-proc**, **qmail-lspawn**,
 **qmail-rspawn** and **qmail-clean** on the new queue. **qscheduler**
 uses 151 as the default split value. This can be changed by setting the
 **CONFSPLIT** environment variable. Additionally **qscheduler** can
@@ -48,7 +48,7 @@ instead of without any split. This can be done by setting the
 **BIGTODO** environment variable. If the -n option is provided, queue
 counts will not be increased or decreased.
 
-**qscheduler** also monitors each **qmail-todo**, **qmail-send**
+**qscheduler** also monitors each **todo-proc**, **qmail-send**
 instances and restarts them if they go down.
 
 **qmail-start** or **qscheduler** arranges for **qmail-send 's**
@@ -72,7 +72,7 @@ run **qmail-start** or **qscheduler** with a low priority.
 
 **-s**  
 This implies **qscheduler** will have a fixed number of **qmail-start**
-invocations. The number of **qmail-todo**, **qmail-send** instance it
+invocations. The number of **todo-proc**, **qmail-send** instance it
 runs is defined by the environment variable **QUEUE_COUNT**. For each
 instance of **qmail-start**, the queue is defined by **qscheduler** by
 setting the environment variable **QUEUEDIR**. A queue is defined by the
@@ -82,12 +82,12 @@ integers defined by environment variables **QUEUE_START** and
 Setting QUEUE_COUNT=2, QUEUE_START=1 will make **qscheduler** run
 **qmail-start** twice. The first invocation of **qmail-start** will use
 the queue /var/indimail/queue/queue1 and the second instance will use
-/var/indimail/queue/queue2. This will cause two copies of qmail-todo,
+/var/indimail/queue/queue2. This will cause two copies of todo-proc,
 qmail-send, qmail-lspawn, qmail-rspawn, qmail-clean to run
 
 **-d**  
 This implements dynamic queues and uses POSIX IPC for communcation
-between **qscheduler**(8), **qmail-send**(8), **qmail-todo**(8),
+between **qscheduler**(8), **qmail-send**(8), **todo-proc**(8),
 **qmail-queue(8), qmail-multi**(8). See multi-queue(7) for a complete
 overview.
 
@@ -97,7 +97,7 @@ overview.
 When using dynamic queues, this enables compatability mode with the
 traditional method of using the *lock/trigger* fifo in the queue
 directory. This allows **qmail-queue** running in non-dynamic mode to
-trigger scan of the todo directory by **qmail-todo**. Use this when your
+trigger scan of the todo directory by **todo-proc**. Use this when your
 system has qmail, netqmail or old qmail-queue clients injecting emails.
 Using compatability mode doesn't give you the full performance benefits
 when system is configured to use POSIX IPC for dynamic queues.
@@ -183,7 +183,7 @@ nice(1)
 [qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
 [qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [queue-fix(8)](https://github.com/mbhangui/indimail-mta/wiki/queue-fix.8),
 [setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),

@@ -35,14 +35,29 @@ execute the symbol *startup*. The symbol to be loaded can be changed by
 defining the **START_PLUGIN_SYMB** environment variable. **qmail-send**
 will terminate if any of the loaded functions return non-zero status.
 
-**qmail-send** sends a single byte 'S' on desciptor 7 to qmail-todo to
+**qmail-send** sends a single byte 'C' on desciptor 7 to todo-proc to
 indicate that it has started. **qmail-send** reads instructions from
-**qmail-todo** on descriptor 8. It gets the filename in todo directory,
+**todo-proc** on descriptor 8. It gets the filename in todo directory,
 the message id and whether the message is local or remote. It then uses
 **qmail-lspawn** to deliver messages to local recipients and
 **qmail-rspawn** to deliver messages to remote recipients. If a message
 is temporarily undeliverable to one or more addresses, **qmail-send**
 leaves it in the queue and tries the addresses again later.
+
+**qmail-send** can run delivery and todo processing in detached mode if
+it gets **SIGUSR1** signal. In detached mode, qmail-send processes just
+the existing local and remote queue at the time of the receipt of
+**SIGUSR1** and schedules delivery jobs for the existing local/remote
+queue. Once there are no existing jobs, **qmail-send** instructs
+**todo-proc** to start sending new jobs. Meanwhile the todo processing
+continues to happen and emails continue to get classied as local,
+remote, but they don't get scheduled for delivery. One can issue the
+signal **SIGUSR2** to enter the normal attached mode, where emails get
+scheduled immediately after todo processing. **todo-proc** start
+communicationg with **qmail-send**. SIGUSR1 should be used if
+**qmail-send** is unable to cope with high injection rates. One may
+issue SIGUSR1 if you want to pre-process the incoming emails but
+schedule delivery later on receipt of SIGUSR2.
 
 **qmail-send** prints a readable record of its activities to descriptor
 0. It writes commands to **qmail-lspawn**, **qmail-rspawn**, and
@@ -545,7 +560,7 @@ nice(1)
 [qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
 [qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
 [multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [qmail-clean(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8),
 [qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
@@ -553,3 +568,4 @@ nice(1)
 [qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
 fsync(2)
 fdatasync(2)
+[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),

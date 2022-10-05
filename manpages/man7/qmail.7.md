@@ -155,8 +155,7 @@ qmail-qstat(8)
 [qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
 [qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpok.8),
 [qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8),
-qmail-todo(0)
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 [readproctitle(8)](https://github.com/mbhangui/indimail-mta/wiki/readproctitle.8),
 [setlock(8)](https://github.com/mbhangui/indimail-mta/wiki/setlock.8),
 [setuidgid(8)](https://github.com/mbhangui/indimail-mta/wiki/setuidgid.8),

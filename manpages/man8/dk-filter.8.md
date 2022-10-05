@@ -5,17 +5,17 @@ a mail message for delivery
 
 # SYNOPSIS
 
-**FILTERARGS=/usr/bin/dk-filter**
+**FILTERARGS=QMAILHOME/bin/dk-filter**
 
 # DESCRIPTION
 
 **dk-filter** is a qfilter which can be set as a filter for
-**spawn-filter(8)**. The filter can be set either as **FILTERARGS** or
+**spawn-filter**(8). The filter can be set either as **FILTERARGS** or
 in the control file **filterargs**.
 
 **dk-filter** supports DK/DKIM signing and verification and can
-optionally use **Sender Signing Practice (SSP)** or **Author Domain
-Signing Practice.** It uses the libdkim and OpenSSL libraries. To sign a
+optionally use **Sender Signing Practice (SSP)** or **Author Domain**
+Signing Practice. It uses the libdkim and OpenSSL libraries. To sign a
 message, set the **DKIMSIGN** environment variable (for DKIM signing) or
 **DKSIGIN** environment variable (for DK signing) to the pathname of the
 private key that will be used to sign the message. If there is a %
@@ -86,8 +86,8 @@ override this by setting the SIGN_PRACTICE to ssp or adsp (lowercase).
 If neither of these environment variables (DKIMSIGN, DKSIGN, DKIMVERIFY,
 DKVERIFY) are defined, dk-filter will do signing by default.
 
-You can use environment NODK to disable domainkeys and NODKIM to disable
-DKIM.
+You can set environment variable NODK to disable domainkeys and set
+NODKIM environment variable to disable DKIM.
 
 # EXIT CODES
 

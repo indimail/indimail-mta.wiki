@@ -1,6 +1,6 @@
 # NAME
 
-qmail-rm - remove mails from Queue
+qmail-rm - Remove mails from Queue
 
 # SYNOPSIS
 

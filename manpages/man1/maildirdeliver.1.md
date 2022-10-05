@@ -26,7 +26,7 @@ program line in a **.qmail** file, you may want to invoke it under
 
          |preline -f maildirdeliver Maildir
 
-**maildirdeliver** is heavily based on **qmail-local.c** in D. J.
+**maildirdeliver** is heavily based on **qmail-local.c** from D. J.
 Bernstein's **qmail** package.
 
 # SEE ALSO

@@ -4,9 +4,7 @@ replier - In dot-qmail, run a program to reply to an address
 
 # SYNOPSIS
 
-in **.qmail**:
-
-**\|replier** *dir* *address* *program* \[ *arg ...* \]
+in **.qmail**: **\|replier** *dir* *address* *program* \[ *arg ...* \]
 
 where *dir* is a directory, *address* is an email address, and *program*
 is one or more arguments specifying a program to run.

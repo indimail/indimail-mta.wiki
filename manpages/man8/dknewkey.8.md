@@ -4,18 +4,18 @@ dknewkey - create a new domain key
 
 # SYNOPSIS
 
-**dknewkey** \[-**d** \| --**domain** *domain*\] \[-**b** \| --**bits**
-*bits*\] \[-**f** \| --**force**\] *selector*
+**dknewkey** \[-**d** *domain* \| --**domain** *domain*\] \[-**b** \|
+--**bits** *bits*\] \[-**f** \| --**force**\] *selector*
 
 or
 
-**dknewkey** \[-**p** \| --**print**\] \[-**d** \| --**domain**
+**dknewkey** \[-**p** \| --**print**\] \[-**d** *domain* \| --**domain**
 *domain*\] \[*selector*\]
 
 or
 
-**dknewkey** \[-**r** \| --**remove**\] \[-**d** \| --**domain**
-*domain*\] *selector*
+**dknewkey** \[-**r** \| --**remove**\] \[-**d** *domain* \|
+--**domain** *domain*\] *selector*
 
 # DESCRIPTION
 
@@ -44,7 +44,7 @@ is not provided, all selectors for all domains will be printed.
 \-**r** \| --**remove**  
 remove DKIM keys for selector *selector*, domain *domain*
 
-\-**d** \| --**domain** *domain*  
+\-**d** *domain* \| --**domain** *domain*  
 domain name for the DKIM key. The private key *selector*, public key
 *selector.pub* will be created in the directory
 /etc/indimail/control/domainkeys/*domain*.
@@ -62,9 +62,10 @@ will not overwrite an existing DKIM key
 
 # SEE ALSO
 [qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
+[qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
 [dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
-domain-keys(5)
+[dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
 openssl(1)

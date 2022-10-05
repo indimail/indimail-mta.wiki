@@ -68,7 +68,7 @@ If the environment variable USE_SYNCDIR is enabled, **qmail-local**
 forces BSD style directory syncing.
 
 The environment variable USE_FSYNC, USE_FDATASYNC, USE_SYNCDIR is
-controlled by qmail-send/qmail-todo
+controlled by qmail-send/todo-proc
 
 # CONTROL FILES
 

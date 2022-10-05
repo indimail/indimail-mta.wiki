@@ -54,7 +54,7 @@ display queue counts, queue load and queue concurrencies.
 # SEE ALSO
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-todo(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8),
+[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
 shm_open(3)
 [setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),
 [qmonitor(8)](https://github.com/mbhangui/indimail-mta/wiki/qmonitor.8),
