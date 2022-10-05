@@ -15,13 +15,13 @@ up for delivery to their destination by programs like **qmail-send**(8),
 **slowq-send**(8) and **qmta-send**(8). **qmail-queue**(8) reads a mail
 message from descriptor 0. It then reads envelope information from
 descriptor 1. It places the message into the outgoing queue for future
-delivery by qmail-send. Error message if any is written to descriptor 2.
-By setting the environment variable **QMAILQUEUE** to full path to a
-program, these clients can call an alternate program, known as
-qmail-queue frontend instead of **qmail-queue**(8). A qmail-queue
-frontend too read mail message from descriptor 0. It then reads envelope
-information from descriptor 1. This allow a qmail-queue frontend to
-intercept mail message before it goes to qmail-queue. This opens the
+delivery. Error message if any is written to descriptor 2. By setting
+the environment variable **QMAILQUEUE** to full path to a program, these
+clients can call an alternate program, known as qmail-queue frontend
+instead of **qmail-queue**(8). A qmail-queue frontend too read mail
+message from descriptor 0. It then reads envelope information from
+descriptor 1. This allow a qmail-queue frontend to intercept mail
+message before it goes into the outgoing queue. This opens the
 possibility to act on the mail message before it reaches the indimail
 queue. indimail-mta provides **qmail-dk**(8), **qmail-dkim**(8),
 **qmail-spamfilter**(8), **qmail-multi**(8), and **qmail-nullqueue**(8)
@@ -73,8 +73,8 @@ clients.
     mini-smtpd(8)  - recieive mail via SMTP
     ofmipd(8)      - accept outgoing mail through OFMIP
 
-The following program use **qmail-queue**(8) to queue bounces in the
-indimail queue.
+The following program use **qmail-queue**(8) to queue bounces into the
+outgoing queue.
 
     qmail-send(8) - deliver mail messages from the queue with rate control
     slowq-send(8) - deliver mail messages from the queue with rate control
