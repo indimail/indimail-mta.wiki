@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 362 manuals for indimail, indimail-mta and associated software, and 167 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 363 manuals for indimail, indimail-mta and associated software, and 167 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -116,7 +116,7 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 [qfrontend (1)](https://github.com/mbhangui/indimail-mta/wiki/qfrontend.1) - frontend for executing qmail-qfilter filters  
 [qmail-cat (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cat.1) - concatenate files and print on the standard output  
 [qmail-qfilter (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1) - front end for qmail-multi that does filtering  
-[qmail-rm (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rm.1) - remove mails from Queue  
+[qmail-rm (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rm.1) - Remove mails from Queue  
 [qmaildirmake (1)](https://github.com/mbhangui/indimail-mta/wiki/qmaildirmake.1) - create a maildir for incoming mail  
 [qmaildirwatch (1)](https://github.com/mbhangui/indimail-mta/wiki/qmaildirwatch.1) - look for new mail in a maildir  
 [qnotify (1)](https://github.com/mbhangui/indimail-mta/wiki/qnotify.1) - respond to Message Disposition Notifications  
@@ -237,7 +237,7 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 ### daemontools
 22 manuals  
 
-[docker-entrypoint (8)](https://github.com/mbhangui/indimail-mta/wiki/docker-entrypoint.8) - entry point for docker/podman images  
+[docker-entrypoint (8)](https://github.com/mbhangui/indimail-mta/wiki/docker-entrypoint.8) - entry point for indimail docker/podman images  
 [envdir (8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8) - runs another program with environment modified according to files in a specified directory.  
 [envuidgid (8)](https://github.com/mbhangui/indimail-mta/wiki/envuidgid.8) - runs another program with environment variables indicating a specified account's uid and gid.  
 [fghack (8)](https://github.com/mbhangui/indimail-mta/wiki/fghack.8) - is an anti-backgrounding tool.  
@@ -294,7 +294,7 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 [qmail-multi (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8) - queue multiplexor and filter  
 [qmail-newmrh (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newmrh.8) - prepare morercpthosts for qmail-smtpd  
 [qmail-newu (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newu.8) - prepare address assignments for qmail-lspawn  
-[qmail-nullqueue (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8) - dissapear a mail  
+[qmail-nullqueue (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8) - dissapear a message  
 [qmail-popbull (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-popbull.8) - insert bulletins  
 [qmail-poppass (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-poppass.8) - change passwords from across the network using the setpassword interface  
 [qmail-pw2u (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-pw2u.8) - build address assignments from a passwd file  
@@ -313,7 +313,6 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 [qmail-start (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8) - turn on mail delivery with fixed number of queues or load dependent dynamic queues  
 [qmail-tcpok (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpok.8) - clear TCP timeout table  
 [qmail-tcpto (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8) - print TCP timeout table  
-[qmail-todo (8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-todo.8) - process todo messages from the queue  
 [qmonitor (8)](https://github.com/mbhangui/indimail-mta/wiki/qmonitor.8) - monitor queue loads and increase it dynamically  
 [qmta-send (8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8) - standalone mail delivery  
 [qscanq (8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8) - qmail virus scanner  
@@ -333,6 +332,7 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 [surblqueue (8)](https://github.com/mbhangui/indimail-mta/wiki/surblqueue.8) - qmail SURBL blocklist interface  
 [svctool (8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8) - IndiMail/indimail-mta Service Configuration Tool  
 [sys-checkpwd (8)](https://github.com/mbhangui/indimail-mta/wiki/sys-checkpwd.8) - indimail-mta checkpassword program for authentication  
+[todo-proc (8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8) - process todo messages from the queue  
 [udplogger (8)](https://github.com/mbhangui/indimail-mta/wiki/udplogger.8) - receive log message from UDP clients and print on stdout  
   
 ### indimail-virtualdomains
@@ -427,12 +427,13 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 ## Section 7 - Miscellaneous
 
 ### indimail-mta
-4 manuals  
+5 manuals  
 
 [forgeries (7)](https://github.com/mbhangui/indimail-mta/wiki/forgeries.7) - how easy it is to forge mail  
 [multi-queue (7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7) - indimail's multi queue architecture  
 [qmail (7)](https://github.com/mbhangui/indimail-mta/wiki/qmail.7) - overview of qmail documentation  
 [qmail-limits (7)](https://github.com/mbhangui/indimail-mta/wiki/qmail-limits.7) - artificial limits in the qmail system  
+[qmail-queue-clients (7)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue-clients.7) - use qmail-queue / qmail-queue frontend to process messages  
   
 ### indimail-virtualdomains
 1 manual  
@@ -644,9 +645,15 @@ This page documents 362 manuals for indimail, indimail-mta and associated softwa
 # it then uses sorcery to convert them into github markdown
 # License: GPLv2
 
-# $Id: man2md,v 1.1 2022-09-02 18:04:17+05:30 Cprogrammer Exp mbhangui $
+# $Id: man2md,v 1.3 2022-09-12 23:32:52+05:30 Cprogrammer Exp mbhangui $
 
 # $Log: man2md,v $
+# Revision 1.3  2022-09-12 23:32:52+05:30  Cprogrammer
+# fixed typo
+#
+# Revision 1.2  2022-09-04 17:59:17+05:30  Cprogrammer
+# fixed SEE ALSO links
+#
 # Revision 1.1  2022-09-02 18:04:17+05:30  Cprogrammer
 # Initial revision
 #
@@ -667,6 +674,7 @@ install_man_pages()
 	for i in daemontools ucspi-tcp indimail-mta
 	do
 		cd $base/indimail-mta/$i-x
+		echo cd $base/indimail-mta/$i-x
 		./installer $base/wikis/man < MAN > /dev/null
 	done
 	for i in libdkim libsrs2
@@ -785,7 +793,7 @@ printf "\r%-30s\n" "Done"
 echo "Creating man db index"
 env MANPATH=/usr/local/src/wikis/man mandb -qps ./man
 
-echo "Creating manpages.md"
+echo "Creating Home.md"
 for i in 1 3 5 7 8
 do
 	/bin/rm -f daemontools.$i.md ucspi-tcp.$i.md indimail-mta.$i.md indimail-virtualdomains.$i.md \
@@ -889,7 +897,7 @@ do
 		echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> unknown.$i.md
 	done
 done
-/bin/rm -f manpages.md
+/bin/rm -f Home.md
 total_count=$(wc -l *.[1,5,7,8].md | grep total| awk '{print $1}')
 api_count=$(wc -l *.3.md | grep total| awk '{print $1}')
 (
@@ -950,12 +958,12 @@ echo ""
 echo "\`\`\`"
 cat $0
 echo "\`\`\`"
-) > manpages.md
+) > Home.md
 found=0
 for i in 1 3 5 7 8
 do
 	if [ -f unknown.$i.md ] ; then
-		echo "WARNING!!! Could not classify below manual/manualss in section $i"
+		echo "WARNING!!! Could not classify below manual/manuals in section $i"
 		cat unknown.$i.md
 		found=1
 	fi
