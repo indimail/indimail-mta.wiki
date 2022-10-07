@@ -12,13 +12,15 @@ Where *addr* is the Mail From address.
 # DESCRIPTION
 
 BATV defines a method for tagging information to be included in the
-local part of the RFC2821 MailFrom address. This permits encoding
-information that authenticates the MailFrom. The encoded information
-also contains DDD as the number of days elapsed since 1970, (applying
-MOD 1000). This can be used by BATV to limit the validity period of the
-BATV address. **batv**(1) is a Bounce Address Tag Validation tester. It
-can be used to encode a tag that can be included in *addr* or validate a
-BATV encoded address *addr*.
+local part of the RFC2821 Return Path address. This permits encoding
+information that authenticates bounces to the envelope sender. The
+encoded information also contains DDD is the number of days elapsed
+since 1970 and modulus 1000. This can be used by BATV to limit the
+validity period of the BATV address. **batv**(1) is a Bounce Address Tag
+Validation tester. It can be used to encode a tag that can be included
+in *addr* or validate a BATV encoded address *addr*.
+
+Usage Examples
 
     $ date +%s
     1632203830
@@ -49,9 +51,9 @@ used to encode the Mail From address.
 
 **-t** *stale*  
 Used for defining the validity in days of the BATV encoded address. A
-BATV encoded address contains the number of days elapsed since 1970,
-(applying MOD 1000). The value of *stale* is used to limit the validity
-of the tagged address to a maximum of *stale* days. Default: 7 days.
+BATV encoded address contains the number of days elapsed since 1970 and
+modulus of 1000. The value of *stale* is used to limit the validity of
+the tagged address to a maximum of *stale* days. Default: 7 days.
 
 # RETURN VALUES
 
@@ -67,7 +69,4 @@ the following codes if the BATV encoding doesn't validate
 # SEE ALSO
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8)
 https://mipassoc.org/batv/draft-levine-smtp-batv-01.txt

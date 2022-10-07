@@ -135,9 +135,9 @@ chain. Similarly *subprogram* exits 0 on successful authentication,
 terminating the chain.
 
 *checkprogram*, *subprogram* should exit 3 if the user doesn't have
-relay privileges. You can haave as long chain of checkprogram
-subprogram1 subpgoram2 ... as long as the number of authentication
-mehods/databases you want to support.
+relay privileges. You can have as long chain of checkprogram subprogram1
+subpgoram2 ... as long as the number of authentication mehods/databases
+you want to support.
 
 Once a user has authenticated or authentication is enforced MASQUERADE
 env variable can be used to enforce a certain behaviour.
@@ -187,7 +187,7 @@ following additional checks -
 logged in the relay table within past 30 Minutes, corresponding to the
 remote ip address of the client. This effectively prevents the user to
 give any "RCPT TO:" recipient address other than those belonging to
-local domains in *rcpthosts, locals* control files. This option is
+local domains in *rcpthosts,* *locals* control files. This option is
 turned on by defining the environment variable **CHECKRELAY**. Email
 address and IP address is logged into the relay table when the user does
 a IMAP or POP3 access. This mechanism 'pop before smtp' allows
@@ -254,6 +254,15 @@ environment variable **SHUTDOWN**.
 
     $ env SHUTDOWN="554 service discontinued (#5.1.6)" ./qmail-smtpd
     554 indimail.org service discontinued (#5.1.6)
+
+**qmail-smtpd**(8) supports **Bounce Address Tag Validation (BATV)**. It
+will verify signature in BATV tagged recipient bounce addresses. Having
+the control file *signkey* or setting the environment variable
+**SIGNKEY** enables BATV. When a bounce is received by
+**qmail-smtpd**(8) it checks recipient address for validity of the
+signature in the tagged bounce address and reject the message in case
+the signature is invalid. **qmail-smtpd**(8) will also unwrap the
+signature for replies to a an address tagged by **qmail-remote**(8).
 
 # Database Connections
 
@@ -377,7 +386,6 @@ have an entry in the following format
 
 **dbase_server_ip:dbase_user:dbase_password:dbase_name:table_name**. See
 qmail-control(5) to see the full list of control files which support
-.cdb and .sql extensions
 
 *authdomains*  
 Any sender domain listed in this file will require authentication to be
@@ -629,7 +637,7 @@ addresses.
 
 *goodrcptpatterns*  
 REGEX patterns of envelope recipient addresses which should bypass
-CHECKRECIPIENT checks The filename can be overriden by the environment
+CHECKRECIPIENT checks. The filename can be overriden by the environment
 variable **GOODRCPTPATTERNS**. *goodrcptpatterns* gets disabled of you
 set **QREGEX** environment variable. *goodrcptpatterns* uses simple
 shell-style pattern matching unlike regular expressions used by setting
@@ -1137,7 +1145,7 @@ send certain mails.
 *spfipv6*  
 You can turn on spf for ipv6 connections by setting to value 1; 0 to
 disable. You can override this control file with environment variable
-USE_SPFIPV6
+USE_SPFIPV6.
 
 *bouncesubject*  
 
@@ -1180,7 +1188,7 @@ queues for a domain.
 domain:QUEUE_COUNT=5,QUEUE_START=6,QUEUE_BASE=/var/indimail/queue
 
 specifies that any emails to \*@domain be queued in
-/var/indimail/queue/queue\[6,7,8,9,10\] You can use *domainqueue* to
+/var/indimail/queue/queue\[6,7,8,9,10\]. You can use *domainqueue* to
 queue mails for certain domains into specific domains and specify
 individual concurrencies for these queues (see qmail-send(8)). e.g.
 having
@@ -1218,9 +1226,14 @@ null senders
 Specific environment variables can be set for clients who have
 RELAYCLIENT set or authenticate using SMTP AUTH. These environment
 variables are available for **qmail-queue(8)**. The format of this file
-is of the form \<\>:envar1=val,envar2=val,...\] envar1, envar2 are list
-of environment variables to be set. If *val* is omitted, the environment
-variable is unset.
+is of the form
+
+<!-- -->
+
+    <>:envar1=val,envar2=val,...]
+
+envar1, envar2 are list of environment variables to be set. If *val* is
+omitted, the environment variable is unset.
 
 The name of the control file can be overriden by the environment
 variable **AUTHRULES**.
@@ -1264,7 +1277,7 @@ function to be executed can be changed by setting environment variable
 structure (see plugin_init(3) for details). The PLUGIN structure returns
 pointer to three functions to be executed in the MAIL FROM, RCPT and
 DATA phase of SMTP. You can disable the loading of plugins by setting
-**DISABLE_PLUGIN** environment variable
+**DISABLE_PLUGIN** environment variable.
 
 By default **qmail-smtpd** looks for plugins in
 /usr/lib/indimail/plugins directory. You can change this by defining
@@ -1431,6 +1444,7 @@ MCDFILE(5)
 [pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),
 pam-checkpwd(8)
 [inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
+[batv(1)](https://github.com/mbhangui/indimail-mta/wiki/batv.1),
 [vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8),
 systpass(8)
 [plugin_init(3)](https://github.com/mbhangui/indimail-mta/wiki/plugin_init.3),

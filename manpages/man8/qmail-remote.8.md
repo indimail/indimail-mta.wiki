@@ -88,6 +88,19 @@ SCRAM-SHA-256-PLUS authentication provided by libgsasl. Note that
 DIGEST-MD5 has been moved to historic
 (https://www.rfc-editor.org/rfc/rfc6331.html).
 
+**qmail-remote** supports **Bounce Address Tag Validation (BATV)**. It
+uses BATV to replace an envelope sender like mailbox@example.com with
+prvs=tag-value=mailbox@example.com, where prvs, called "Simple Private
+Signature", is just one of the possible tagging schemes; actually, the
+only one fully specified in the draft. The BATV draft gives a framework
+that other possible techniques can fit into. Other types of
+implementations, such as using public key signatures that can be
+verified by third parties, are mentioned but left undefined. Having the
+control file *signkey* or setting the environment variable **SIGNKEY**
+enables BATV. When a bounce is received by **qmail-smtpd**(8) it can
+check the validity of the signature in the tagged envelope sender
+address and reject in case the signature is invalid.
+
 # CUSTOMIZING qmail-remote
 
 **qmail-remote** normally gets called by **qmail-rspawn** but can be
@@ -600,6 +613,7 @@ verification enforced domains.
 # SEE ALSO
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
+[batv(1)](https://github.com/mbhangui/indimail-mta/wiki/batv.1),
 [qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/qmtp.5),
 [qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
