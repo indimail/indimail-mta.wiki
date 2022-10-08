@@ -1,4 +1,4 @@
-[IndiMail](indimail_logo.png "IndiMail")
+![IndiMail](indimail_logo.png "IndiMail")
 
 Table of Contents
 =================
@@ -95,6 +95,7 @@ Table of Contents
       * [Using envdir for SMTP service under supervise(8)](#using-envdir-for-smtp-service-under-supervise8)
    * [SMTP Access List](#smtp-access-list)
    * [Using spamassasin with IndiMail](#using-spamassasin-with-indimail)
+   * [SPF implemention in IndiMail](#spf-implemention-in-indimail)
    * [Greylisting in IndiMail](#greylisting-in-indimail)
       * [Enabling qmail-greyd greylisting server](#enabling-qmail-greyd-greylisting-server)
       * [Enabling greylisting in SMTP](#enabling-greylisting-in-smtp)
@@ -3424,6 +3425,52 @@ $ sudo /bin/bash
 # echo 0 > /service/qmail-smtpd.25/variables/SPAMEXITCODE
 ```
 
+# SPF implemention in IndiMail
+
+Sender Policy Framework (SPF) is an email authentication method designed to detect forging sender addresses during the delivery of the email. It is text record in DNS which allows to designate permitted senders for mails depending on the domain name. The goal is to disallow sender address forgery. qmail-smtpd checks incoming mails, adds Received-SPF lines and optionally blocks undesired SMTP transactions. The check is performed at the envelope level. SPF allows the receiving mail server to check during mail delivery that a mail claiming to come from a specific domain is submitted by an IP address authorized by that domain's administrators. The list of authorized sending hosts and IP addresses for a domain is published in the DNS records for that domain. You can use <b>dnstxt</b> program to get the published TXT records in DNS. You can use the <b>spfquery</b> program to check if an IP address is permitted to send mails on behalf of a domain. e.g.
+
+```
+$ dnstxt rr.com
+v=spf1 ip4:24.30.203.0/24 ip4:24.28.200.0/24 ip4:24.28.204.0/24 ip4:24.30.218.0/24 ip4:75.180.132.0/24 ip4:71.74.56.0/24 ip4:107.14.166.0/24 ip4:107.14.73.0/24 +mx ~all
+$ spfquery 24.30.203.1 rr.com postmaster@rr.com
+result=pass
+Received-SPF: pass (localhost: SPF record at rr.com designates 24.30.203.1 as permitted sender)
+```
+
+There are 5 configuration file in /etc/indimail/control directory that are used for configuring SPF.
+
+* <b>spfbehavior</b> Use this to turn on SPF checking. The default value is 0 (off). You can specify a value between 0 and 6:
+	- 0 Never do SPF lookups, don't create Received-SPF headers
+	* 1 Only create Received-SPF headers, never block
+	* 2 Use temporary errors when you have DNS lookup problems
+	* 3 Reject mails when SPF resolves to fail (deny)
+	* 4 Reject mails when SPF resolves to softfail
+	* 5 Reject mails when SPF resolves to neutral
+	* 6 Reject mails when SPF does not resolve to pass
+	
+	Values bigger than 3 are strongly discouraged, you probably want to go with 2 or 3.
+	
+	Important: This setting can be overridden using the environment variable SPFBEHAVIOR, e.g. from tcpserver rules or from the supervise variables directory.
+
+	Note: If RELAYCLIENT is set, SPF checks won't run at all.
+
+* <b>spfrules</b> You can specify a line with local rules. Local rules means: Rules that are executed before the real SPF rules for a domain would fail (fail, softfail, neutral). They are also executed for domains that don't publish SPF entries. It is suggested to add
+
+		include:spf.trusted-forwarder.org.
+	
+	You can also add mechanisms to trust known mail servers like backup MX servers, though I suggest that you should at least also use tcprules (to modify SPFBEHAVIOR).
+
+* <b>spfguess</b> You can specify a line with guess rules. Guess rules means: Rules that are used if the domain doesn't publish SPF rules. The local spfrules are always executed afterwards. It is suggested to use <i>a/24 mx/24 ptr</i>. This isn't needed but generally gives good results (for spam filters scoring Received-SPF lines).
+
+* <b>spfexp</b> You can override the default SPF explanation if you want. The explanation is the line returned to the SMTP sender when a mail is rejected at the SMTP level. You can use macro expansion. If a domain specifies its own explanation it is going to be used instead.
+
+	The SMTP answer when rejecting mails will look like:
+	
+		550 <i>the expanded SPF explanation</i> (#5.7.1)
+
+	If you want the macro expansion explained look at the SPF draft.
+
+
 # Greylisting in IndiMail
 
 Greylisting is a method of defending email users against spam, by temporarily rejecting any email from a IP/Sender which it does not recognize. As per SMTP, the originating server should retry after a delay. A server implementing greylisting should accept the mail if sufficient time has elapsed. If the mail is from a spammer it will probably not be retried since a spammer goes through thousands of email addresses and typically cannot afford the time delay to retry.
@@ -5212,7 +5259,7 @@ Note: qmail-todo is a dedicated todo processor whose basic working comes from th
  * Message Submission Agent – MSA (RFC 2476)
  * Domain IP address pair access control via control file hostaccess
  * Per User accesslist via control file accesslist
- * [SPF](http://www.openspf.org/ "openspf") – Sender Permitted From
+ * [SPF](http://www.openspf.org/ "openspf") – Sender Permitted From. Adapted from [SPF implementation for qmail](https://www.saout.de/misc/spf/)
  * [SRS](http://www.libsrs2.org/ "libsrs2") - Sender Rewriting Scheme
  * [Bounce Address Tag Validation (BATV)](http://www.linux-magazine.com/Online/News/IndiMail-1.6-Includes-Greylisting-and-BATV?category=13404 "batv")
  * Per User control of environment variable by envrules(rules file set by environment variable FROMRULES)
