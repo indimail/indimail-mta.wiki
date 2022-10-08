@@ -3450,15 +3450,15 @@ There are 5 configuration file in /etc/indimail/control directory that are used 
 	
 	Values bigger than 3 are strongly discouraged, you probably want to go with 2 or 3.
 	
-	Important: This setting can be overridden using the environment variable SPFBEHAVIOR, e.g. from tcpserver rules or from the supervise variables directory.
+	Important: This setting can be overridden using the environment variable <b>SPFBEHAVIOR</b>, e.g. from tcpserver rules or from the supervise variables directory.
 
-	Note: If RELAYCLIENT is set, SPF checks won't run at all.
+	Note: If <b>RELAYCLIENT</b> is set, SPF checks won't run at all.
 
 * <b>spfrules</b> You can specify a line with local rules. Local rules means: Rules that are executed before the real SPF rules for a domain would fail (fail, softfail, neutral). They are also executed for domains that don't publish SPF entries. It is suggested to add
 
-		include:spf.trusted-forwarder.org.
+		<i>include:spf.trusted-forwarder.org</i>
 	
-	You can also add mechanisms to trust known mail servers like backup MX servers, though I suggest that you should at least also use tcprules (to modify SPFBEHAVIOR).
+	You can also add mechanisms to trust known mail servers like backup MX servers, though I suggest that you should at least also use tcprules (to modify <b>SPFBEHAVIOR</b>).
 
 * <b>spfguess</b> You can specify a line with guess rules. Guess rules means: Rules that are used if the domain doesn't publish SPF rules. The local spfrules are always executed afterwards. It is suggested to use <i>a/24 mx/24 ptr</i>. This isn't needed but generally gives good results (for spam filters scoring Received-SPF lines).
 
@@ -3469,6 +3469,8 @@ There are 5 configuration file in /etc/indimail/control directory that are used 
 		550 <i>the expanded SPF explanation</i> (#5.7.1)
 
 	If you want the macro expansion explained look at the SPF draft.
+
+* spfipv6 You can turn on spf for ipv6 connections by setting to value 1 or 0 to disable. You can override this control file with environment variable <b>USE\_SPFIPV6</b>.
 
 
 # Greylisting in IndiMail
