@@ -3456,7 +3456,7 @@ There are 5 configuration file in /etc/indimail/control directory that are used 
 
 * <b>spfrules</b> You can specify a line with local rules. Local rules means: Rules that are executed before the real SPF rules for a domain would fail (fail, softfail, neutral). They are also executed for domains that don't publish SPF entries. It is suggested to add
 
-		<i>include:spf.trusted-forwarder.org</i>
+		include:spf.trusted-forwarder.org
 	
 	You can also add mechanisms to trust known mail servers like backup MX servers, though I suggest that you should at least also use tcprules (to modify <b>SPFBEHAVIOR</b>).
 
@@ -3466,7 +3466,7 @@ There are 5 configuration file in /etc/indimail/control directory that are used 
 
 	The SMTP answer when rejecting mails will look like:
 	
-		550 <i>the expanded SPF explanation</i> (#5.7.1)
+		550 the expanded SPF explanation (#5.7.1)
 
 	If you want the macro expansion explained look at the SPF draft.
 
