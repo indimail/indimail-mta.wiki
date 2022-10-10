@@ -139,8 +139,9 @@ A **.qmail** file using this feature might look like:
 for a \|command line, and if the command exits with status 99,
 qmail-local will skip down to the :label line; delivery instructions in
 the intervening lines are ignored. If the command exits with status
-other than 99, the result is the same as with a \|command line. :label
-lines are otherwise ignored, just like #comment lines.
+other than 99, the result is the same as with a \|command line (See
+**qmail-command**(8)). :label lines are otherwise ignored, just like
+#comment lines.
 
 A label is a (possibly empty) sequence of non-space, non-tab, nonzero
 bytes. Text following a label on a ":" line is ignored. If there is no
@@ -212,7 +213,9 @@ If **.qmail-*ext*** is completely empty, **qmail-local** follows the
 If **.qmail-*ext*** doesn't exist, **qmail-local** will try some default
 **.qmail** files. For example, if *ext* is **foo-bar**, **qmail-local**
 will try first **.qmail-foo-bar**, then **.qmail-foo-default**, and
-finally **.qmail-default**. If none of these exist, **qmail-local** will
+finally **.qmail-default**. If any of these default **.qmail** files
+exist, **qmail-local** will set the environment variable **DEFAULT** as
+the string "*default*". If none of these exist, **qmail-local** will
 bounce the message. (Exception: for the basic *user* address,
 **qmail-local** treats a nonexistent **.qmail** the same as an empty
 **.qmail**.)

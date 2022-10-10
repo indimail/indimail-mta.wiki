@@ -58,29 +58,6 @@ qmail-smtpd is 8 bit clean, setting of SMTPUTF8 has no real consequences
 except for displaying this setting in the received headers as
 **UTF8(E)SMTP**.
 
-If the environment variable **LOGFILTER** is defined, **qmail-smtpd**
-will open a fifo defined by **LOGFILTER** environment variable in
-O_WRONLY mode. It will write the SMTP transaction log to the fifo. This
-makes it possible for **qmail-smtpd** to push the SMTP transaction log
-to exernal programs. Additionally, if **QMAILQUEUE** or **FILTERARGS**
-env variabels are defined, **qmail-smtpd** will make available file
-descriptor 255 to be available for writing by external programs.
-Additionally, **qmail-smtpd** will read 255 bytes on file descriptor
-255. To use a file descriptor other than 255, use the LOGFD environment
-variable. The bytes read will be logged to stderr along with the
-transaction log. This makes it possible for programs called during the
-data phase of SMTP to send back 255 bytes of messages back to
-**qmail-smtpd**. In fact, this is used to obtain the **X-Bogosity**
-header from **bogofilter(1)** when during spam filtering. An example of
-a SMTP transaction log is as below
-
-    qmail-smtpd: pid 14544 from ::ffff:127.0.0.1 HELO <indimail.org> \
-     MAIL from <newsletter_xxx@example.com> \
-     RCPT <mailstore@indimail.org> AUTH <local-rcpt> Size: 245988 \
-     X-Bogosity: No, spamicity=0.578967, cutoff=9.90e-01, ham_cutoff=0.00e+00, \
-     queueID=x18cs40485wff, msgID=<Newsletter_xxx@example.com>, \
-     ipaddr=217.73.48.143
-
 **qmail-smtpd** is responsible for counting hops. It rejects any message
 with 100 or more **Received** or **Delivered-To** header fields. The
 default value of 100 hops can be changed by having a control file
@@ -94,7 +71,7 @@ VRFY by setting environment variable **DISABLE_VRFY**.
 You can disable HELP by setteing environment variable **DISABLE_HELP**
 
 **qmail-smtpd** includes a 'MAIL FROM:' parameter parser and obeys
-'Auth' and 'Size' advertisements.
+'AUTH' and 'SIZE' advertisements.
 
 **qmail-smtpd** can accept LOGIN, PLAIN, CRAM-MD5, CRAM-SHA1,
 CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-RIPEMD, DIGEST-MD5,
@@ -118,7 +95,8 @@ DISABLE_SCRAM_SHA1, DISABLE_SCRAM_SHA1_PLUS, DISABLE_SCRAM_SHA256,
 DISABLE_SCRAM_SHA256_PLUS, environment variable. If you set the
 environment variable **SECURE_AUTH**, AUTH LOGIN and AUTH PLAIN gets
 disabled unless STARTTLS is issued or you run qmail-smtpd under SSL
-(port 465).
+(port 465). You may set **FORCE_TLS** environment variable to deny
+authentication, if the client does not provide the STARTTLS command.
 
 qmail-smtpd supports SASL - Simple Authentication and Security Layer
 framework with the GNU SASL library. For SCRAM authentication types,
@@ -173,10 +151,6 @@ multiple *subprograms* for a particular type of authentication. The last
 on your Operating System. **qmail-smtpd** advertizes AUTH capability
 only if *hostname* and *checkprogram* are passed as the minimum
 arguments.
-
-For additional security, you may set **FORCE_TLS** environment variable,
-for authentication to be denied, if the client does not provide the
-STARTTLS command.
 
 **qmail-smtpd** prevents unauthorized relaying and also reject mails
 addressed to invalid mailboxes. To do this, **qmail-smtpd** employs the
@@ -263,6 +237,38 @@ the control file *signkey* or setting the environment variable
 signature in the tagged bounce address and reject the message in case
 the signature is invalid. **qmail-smtpd**(8) will also unwrap the
 signature for replies to a an address tagged by **qmail-remote**(8).
+
+**qmail-smtpd**(8) can be configured to do SPF lookup by using the
+control file *spfbehavior*. SPF lookup enables **qmail-smtpd**(8) to
+accept mails for a domain from IP addresses designated as permitted
+sender by the domain administrator. When SPF lookup is enabled,
+qmail-smtpd sets the environment variable **SPFRESULT** which contains
+the result of the SPF evaluation. You can use this variable in your
+filter scripts or any configured qmail-queue-frontend like
+**qmail-multi**(8), **qmail-qfilter**(1), **qfrontend**(1).
+
+If the environment variable **LOGFILTER** is defined, **qmail-smtpd**
+will open a fifo defined by **LOGFILTER** environment variable in
+O_WRONLY mode. It will write the SMTP transaction log to the fifo. This
+makes it possible for **qmail-smtpd** to push the SMTP transaction log
+to exernal programs. Additionally, if **QMAILQUEUE** or **FILTERARGS**
+env variabels are defined, **qmail-smtpd** will make available file
+descriptor 255 to be available for writing by external programs.
+Additionally, **qmail-smtpd** will read 255 bytes on file descriptor
+255. To use a file descriptor other than 255, use the LOGFD environment
+variable. The bytes read will be logged to stderr along with the
+transaction log. This makes it possible for programs called during the
+data phase of SMTP to send back 255 bytes of messages back to
+**qmail-smtpd**. In fact, this is used to obtain the **X-Bogosity**
+header from **bogofilter(1)** when during spam filtering. An example of
+a SMTP transaction log is as below
+
+    qmail-smtpd: pid 14544 from ::ffff:127.0.0.1 HELO <indimail.org> \
+     MAIL from <newsletter_xxx@example.com> \
+     RCPT <mailstore@indimail.org> AUTH <local-rcpt> Size: 245988 \
+     X-Bogosity: No, spamicity=0.578967, cutoff=9.90e-01, ham_cutoff=0.00e+00, \
+     queueID=x18cs40485wff, msgID=<Newsletter_xxx@example.com>, \
+     ipaddr=217.73.48.143
 
 # Database Connections
 
@@ -1097,7 +1103,14 @@ for fifo query. Default: 4.
 
 Set to a value between 1 and 6 to enable SPF checks; 0 to disable. The
 contents of this file are overridden by the value of the **SPFBEHAVIOR**
-environment variable, if set.
+environment variable, if set. e.g. from tcpserver rules or setting it in
+the supervise variables directory.
+
+Values bigger than 3 are strongly discouraged, you probably want to go
+with 2 or 3.
+
+Note: If RELAYCLIENT is set, SPF checks won't run at all. (This also
+includes SMTP-AUTH and similar patches)
 
 >   
 > disable spf check
@@ -1130,17 +1143,30 @@ environment variable, if set.
 *spfexp*  
 You can add a line with a an SPF explanation that will be shown to the
 sender in case of a reject. It will override the default one. You can
-use SPF macro expansion.
+use SPF macro expansion. If a domain specifies its own explanation it is
+going to be used instead.
+
+The SMTP answer when rejecting mails will look like:
+
+    550 the expanded SPF explanation (#5.7.1)
 
 *spfguess*  
 You can add a line with SPF rules that will be checked if a sender
-domain doesn't have a SPF record. The local rules will also be used in
-this case.
+domain doesn't have a SPF record. The local spfrules are always executed
+afterwards.
+
+It is suggested to add a/24 mx/24 ptr. This isn't needed but generally
+gives good results (for spam filters scoring Received-SPF lines).
 
 *spfrules*  
-You can add a line with SPF rules that will be checked before other SPF
-rules would fail. This can be used to always allow certain machines to
-send certain mails.
+Local rules means: Rules that are executed before the real SPF rules for
+a domain would fail (fail, softfail, neutral). This can be used to
+always allow certain machines to send certain mails.
+
+They are also executed for domains that don't publish SPF entries. It is
+suggested to add include:spf.trusted-forwarder.org. You can also add
+mechanisms to trust known mail servers like backup MX servers, though
+you should at least also use tcprules (to modify SPFBEHAVIOR).
 
 *spfipv6*  
 You can turn on spf for ipv6 connections by setting to value 1; 0 to
@@ -1442,6 +1468,7 @@ MCDFILE(5)
 [qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
 [recipient-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/recipient-cdb.8),
 [pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),
+[spfquery(1)](https://github.com/mbhangui/indimail-mta/wiki/spfquery.1),
 pam-checkpwd(8)
 [inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
 [batv(1)](https://github.com/mbhangui/indimail-mta/wiki/batv.1),

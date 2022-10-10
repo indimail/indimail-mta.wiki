@@ -38,6 +38,9 @@ cluster rather than just the local users.
 **-s**  
 Show Filters
 
+**-r**  
+unformatted display (for -s option)
+
 **-i**  
 add filter
 
