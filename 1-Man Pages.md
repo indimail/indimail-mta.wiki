@@ -675,6 +675,7 @@ install_man_pages()
 	do
 		cd $base/indimail-mta/$i-x
 		echo cd $base/indimail-mta/$i-x
+		make -s
 		./installer $base/wikis/man < MAN > /dev/null
 	done
 	for i in libdkim libsrs2
