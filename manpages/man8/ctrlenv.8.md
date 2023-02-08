@@ -1,14 +1,22 @@
 # NAME
 
 ctrlenv - runs another program with environment modified, according to a
-match in control file having key value pairs, where key can be any
-address
+match in control file having key value pairs, key being any address
 
 # SYNOPSIS
 
-**ctrlenv** -f *filename* \[-e *env*\] -a *address* *child*
+**ctrlenv** \[-c\] -f *filename* \[-e *env*\] -a *address* *child*
 
 # DESCRIPTION
+
+**ctrlenv**(8) supports three formats for *filename*.
+
+-   A plain text file without any extension.
+
+-   A file with .cdb extension. This imples a cdb file created from the
+    plain text file using **cdb-database**(8).
+
+-   A file with .sql extension. This implies data to be in MySQL.
 
 *child* consists of one or more arguments.
 
@@ -31,8 +39,8 @@ it exists.
 Here **envar1**, **envar2**, **envar4** set to *val* and **envar3** is
 unset.
 
-In the second form, it could a value that is assigned to *env*. This is
-when *env* is specified in the command line.
+In the second form, it could a value that is assigned to *env* passed on
+the command line with the -**e** option.
 
     addr:val:
 
@@ -45,14 +53,18 @@ if *env* does not exists, **ctrlenv** adds an environment variable named
 *env* with value *t*.
 
 If no matched lines are found, **ctrlenv** runs *child* without
-modifying any environment variable
+modifying any environment variable.
 
-if *filename* has a **.cdb** extension, **ctrlenv** will use cdb(3) to
-do a match. You can use cdb-database to convert a file to cdb form.
+if *filename* has a **.cdb** extension, **ctrlenv** will use **cdb**(3)
+to do a match. You can use **cdb-database**(8) to convert a file to cdd
+format.
 
 if *filename* has a **.sql** extension, **ctrlenv** will use MySQL table
 to do a match. You can use sql-database(8) to convert a file to a table
-in MySQL
+in MySQL.
+
+if -c option is passed on the command line all existing environment
+variables will be cleared before running *child*.
 
 # EXIT CODES
 

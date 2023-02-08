@@ -279,6 +279,13 @@ prog on successful authentication and exit 1 if password is
 unacceptable. Totally opposite of what indimail's checkpassword programs
 do.
 
+*ENABLE_CRAM*  
+If set, vchkpass checkpassword will support the encrypted password field
+to be used as the password for CRAM authentication
+
+*ALLOW_INACTIVE*  
+If set, vchkpass will allow authentication for inactive users
+
 *DTLINE*  
 Used by **autoresponder**(1) **condredirect**(1) condtomaildir
 **dot-forward**(1) **fastforward**(1) **filterto**(1) forward
@@ -596,7 +603,9 @@ Override /etc/indimail/control/quarantine control file Used by
 **qmail-queue**(8).
 
 *QUERY_CACHE*  
-Used by **qmail-lspawn**(8)
+Used by **qmail-smtpd**, **qmail-lspawn**(8), **vchkpas**(8) to use
+**inlookup**(8), **authindi**(7) password request connection pooling
+daemon for authentication and user and password lookups.
 
 *QUEUE_BASE* *QUEUE_START* *QUEUE_COUNT* *QUEUEDIR*  
 Used by drate, **qscheduler**(8), **qmail-qread**(8), **qmail-rm**(1),
@@ -716,8 +725,20 @@ svc(1)
 Override /etc/indimail/control/signaturedomains control file used by
 **qmail-dkim**(8)
 
-*SIGNKEY*  
-Override /etc/indimail/control/signkey control file used by
+*BATVKEY*  
+Override /etc/indimail/control/batvkey control file used by
+**qmail-smtpd**(8), **qmail-remote**(8).
+
+*BATVKEYSTALE*  
+Override /etc/indimail/control/batvkeystale control file used by
+**qmail-smtpd**(8), **qmail-remote**(8).
+
+*BATVNOSIGNLOCALS*  
+Override /etc/indimail/control/batvnosinlocals control file used by
+**qmail-smtpd**(8), **qmail-remote**(8).
+
+*BATVNOSIGNREMOTE*  
+Override /etc/indimail/control/batvnosinremote control file used by
 **qmail-smtpd**(8), **qmail-remote**(8).
 
 *SKIPDNSBL*  
@@ -730,6 +751,15 @@ deprecated SMTPS protocol.
 *SMTPUTF8*  
 Enables RFC 5336 SMTP Email Address Internationalization support in
 **qmail-smtpd**(8) and **qmail-remote**(8)
+
+<!-- -->
+
+    SRS_DOMAIN, SRS_SECRETS, SRS_MAXAGE, SRS_HASHLENGTH, SRS_HASHMIN, SRS_ALWAYSREWRITE, SRS_SEPARATOR
+
+These are used for configuring Sender Rewriting Scheme (SRS). Used by
+**condredirect**(1), **forward**(1), **qmail-inject**(8),
+**qmail-local**(8), **qmail-send**(8), **qmta-send**(8),
+**slowq-send**(8), **qmail-smtpd**(8), **srsfilter**(1)
 
 *START_PLUGIN* *START_PLUGIN_SYMB*  
 Enables to load and execute startup plugin in **qmail-send**(8)
@@ -837,8 +867,12 @@ Used by **qmail-smtpd**(8), **qmail-spamfilter**(8) to execute
 *ADDUSERCMD*  
 Used by proxyimap, proxypop3 if configured to add users automatically
 
-*ADMIN_TIMEOUT*  
-Timout that **adminclient**(8) uses for connecting to **indisrvr**(8)
+*TIMEOUTCONN*  
+Timeout that **adminclient**(8) uses for connecting to **indisrvr**(8)
+
+*TIMEOUTDATA*  
+Timeout that **adminclient**(8) uses for data exchange between
+**indisrvr**(8) and itself.
 
 *ALLOWCHARS*  
 List of allowed characters in the usernames. Used by vadduser
@@ -901,8 +935,8 @@ If set, total size of mail delivery/day for user by **vdelivermail**(8)
 
 # indimail-virtualdomains environment variables
 
-This variables are mostly used by indimail-virtualdomains. But there can
-be overlap with indimail-mta
+These variables are mostly used by indimail-virtualdomains. But there
+can overlap with indimail-mta
 
 |                                                                                    |     |
 |:-----------------------------------------------------------------------------------|:----|

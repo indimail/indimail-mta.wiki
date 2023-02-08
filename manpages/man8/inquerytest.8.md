@@ -27,9 +27,10 @@ relay table and has not expired (used for POP before SMTP). 3 – Password
 Query Displays the passwd structure for the email address. 4 – Host
 Query Displays the SMTPROUTE for the address. i.e. To which host should
 the mails for this address be delivered. 5 – Alias Query Displays all
-the aliases, forwarding, vacation entries for the address. 7 – Local
-Password Query Similar to (3) except that the email address is checked
-only on the local MDA..
+the aliases, forwarding, vacation entries for the address. 6 - Domain
+Limit Query Displays Domain limits for the domain portion of *email*. 7
+– Local Password Query Similar to (3) except that the email address is
+checked only on the local MDA..
 
 **-i** *infifo*  
 Path of the fifo to be used for communication with InLookup. A null
@@ -52,7 +53,7 @@ option is valid for the Host Query type.
 # EXAMPLE USAGE
 
     $ sudo setuidgid -g qmail qmaild mkdir -p /tmp/inquerytest
-    $ sudo setuidgid -g qmail qmaild env TMPDIR=/tmp/inquerytest FIFO_MODE=0666 /usr/sbin/inquerytest -v -q 8 -i "" testuser02@example.com
+    $ sudo setuidgid -g qmail qmaild env TMPDIR=/tmp/inquerytest FIFO_MODE=0666 /usr/sbin/inquerytest -v -q 3 -i "" testuser02@example.com
 
 # RETURN VALUE
 

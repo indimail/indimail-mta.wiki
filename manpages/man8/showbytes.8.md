@@ -6,8 +6,6 @@ logsrv - monitor log messages
 
 **logsrv** \[-s\] \[-f\] \[-r *loghost*\]
 
-**showbytes** *statusfile*
-
 # DESCRIPTION
 
 **logsrv**(8) binds on *logsrv* port (6340) in /etc/services. This can
@@ -20,11 +18,11 @@ hostname prefixed to each log message. If **logsrv** is run as a server,
 it writes its pid to /tmp/logsrv.pid.
 
 For each client from which log messages are received, **logsrv** creates
-a status file named /usr/local/tmp/*hostname*.status. The directory can
-be changed by setting **STATUSDIR** environment variable. The status
-file contains the pid and the bytes accumulated from the client
-represented by *hostname*. The byte position in this status file can be
-displayed by **showbytes**(1).
+a status file named /usr/tmp/*hostname*.status. The directory can be
+changes by setting **STATUSDIR** environment variable. The status file
+contains the pid and the bytes accumulated from the client represented
+by *hostname*. The byte position in this status file can be displayed by
+**showbytes**(1).
 
 # OPTIONS
 

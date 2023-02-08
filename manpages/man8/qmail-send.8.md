@@ -12,37 +12,55 @@ qmail-send - deliver mail messages from the queue with rate control
 **qmail-queue**. **qmail-send** by default looks at /var/indimail/queue
 for messages. This path can be changed by defining the QUEUEDIR
 environment variable. If you are using **qscheduler**(8) to invoke
-qmail-send, then **qscheduler** will use QUEUE_COUNT, QUEUE_START to
-invoke multiple qmail-send processes, with each having its own queue
-defined by the **QUEUEDIR** environment variable. **QUEUEDIR** will
-typically be /var/indimail/queue/queue1, /var/indimail/queue/queue2 and
-so on. This manual will refer *queue* as the value of **QUEUEDIR**. For
-each delivery, qmail-send puts a delivery number in the logs. In a
+qmail-send, then **qscheduler** will use environment variables
+**QUEUE_COUNT**, **QUEUE_START** to invoke multiple qmail-send
+processes, with each having its own queue defined by the **QUEUEDIR**
+environment variable. **QUEUEDIR** will typically be
+/var/indimail/queue/queue1, /var/indimail/queue/queue2 and so on. This
+manual will refer *queue* as the value of **QUEUEDIR**. For each
+delivery, qmail-send puts a delivery number in the logs. In a
 multi-queue environment, qmail-send will append the queue identifier to
 the delivery number. It uses the value of **QIDENT** environment
 variable set by **qscheduler**. This allows the **matchup**(1) program
 to process the logs in a multi-queue environment. The **matchup**(1)
-program is used by qmailanalog scripts.
+program is used by report generation qmailanalog scripts.
 
 **qmail-send** can load startup plugins from /usr/lib/indimail/plugins
 directory. This directory can be changed by defining the **PLUGINDIR**
 environment variable. By default, qmail-send will attempt to load the
 plugin qmail-send.so. This can be changed by defining **START_PLUGIN**
 environment variable. You can define multiple plugins separated by the
-space charater in the **START_PLUGIN** variable. **qmail-send** will use
-**dlopen(3)** function to load all the plugins and by default try to
-execute the symbol *startup*. The symbol to be loaded can be changed by
-defining the **START_PLUGIN_SYMB** environment variable. **qmail-send**
-will terminate if any of the loaded functions return non-zero status.
+space character in the **START_PLUGIN** environkent variable.
+**qmail-send** will use **dlopen(3)** function to load all the plugins
+and by default try to execute the function with the symbol *startup*.
+The symbol to be loaded can be changed by defining the
+**START_PLUGIN_SYMB** environment variable. **qmail-send** will
+terminate if any of the loaded functions return non-zero status.
 
-**qmail-send** sends a single byte 'C' on desciptor 7 to todo-proc to
-indicate that it has started. **qmail-send** reads instructions from
-**todo-proc** on descriptor 8. It gets the filename in todo directory,
-the message id and whether the message is local or remote. It then uses
-**qmail-lspawn** to deliver messages to local recipients and
-**qmail-rspawn** to deliver messages to remote recipients. If a message
-is temporarily undeliverable to one or more addresses, **qmail-send**
-leaves it in the queue and tries the addresses again later.
+**qmail-send**(8) uses an external todo processor **todo-proc**(8) to
+process the *todo* subdir of the incoming queue. **qmail-send**(8) sends
+a single byte 'C' on desciptor 7 to **todo-proc**(8) to indicate that it
+has started. **qmail-send** reads instructions from **todo-proc** on
+descriptor 8. Other instructions that **qmail-send** understands are
+instruction to log a message, instruction to quit. All instructions
+start with a single byte character followed by zero or more bytes and
+terminated by the NULL \\0 byte. All communcation between **qmail-send**
+and **todo-processor** happens on descriptors 7 and 8 which are actually
+two pipes setup by **qmail-start**(8).
+
+| Byte \| Description                     |     |
+|:----------------------------------------|:----|
+| D \| Take up local/remote delivery jobs |     |
+| L \| Log message                        |     |
+| X \| Exit                               |     |
+
+The delivery instruction starts with 'D' as the first byte. This
+instruction gets the filename in todo directory, the message id and
+whether the message is local or remote. It then uses **qmail-lspawn**(8)
+to deliver messages to local recipients and **qmail-rspawn**(8) to
+deliver messages to remote recipients. If a message is temporarily
+undeliverable to one or more addresses, **qmail-send** leaves it in the
+queue and tries the addresses again later.
 
 **qmail-send** can run delivery and todo processing in detached mode if
 it gets **SIGUSR1** signal. In detached mode, qmail-send processes just
@@ -54,26 +72,34 @@ continues to happen and emails continue to get classied as local,
 remote, but they don't get scheduled for delivery. One can issue the
 signal **SIGUSR2** to enter the normal attached mode, where emails get
 scheduled immediately after todo processing. **todo-proc** start
-communicationg with **qmail-send**. SIGUSR1 should be used if
+communicationg with **qmail-send**. **SIGUSR1** should be used if
 **qmail-send** is unable to cope with high injection rates. One may
-issue SIGUSR1 if you want to pre-process the incoming emails but
-schedule delivery later on receipt of SIGUSR2.
+issue **SIGUSR1** if you want to pre-process the incoming emails but
+schedule delivery later on receipt of **SIGUSR2**.
+
+**qmail-send** uses **qmail-lspawn** to deliver messages to local
+recipients and **qmail-rspawn** to deliver messages to remote
+recipients. If a message is temporarily undeliverable to one or more
+addresses, **qmail-send** leaves it in the queue and retries the
+addresses later.
 
 **qmail-send** prints a readable record of its activities to descriptor
 0. It writes commands to **qmail-lspawn**, **qmail-rspawn**, and
 **qmail-clean** on descriptors 1, 3, and 5, and reads responses from
 descriptors 2, 4, and 6. **qmail-send** is responsible for avoiding
-deadlock.
+deadlock. These descriptors are actually pipes setup by
+**qmail-start**(8).
 
-**qmail-send** uses **qmail-queue** to queue bounces and
-aliases/forwards. This can be changed by using **QMAILQUEUE**
-environment variable. If a different queue program is desired for
-bounces, it can be set by using **BOUNCEQUEUE** environment variable.
+**qmail-send** uses **qmail-queue** to queue aliases, forwards and
+bounces. This can be changed by using **QMAILQUEUE** environment
+variable. If a different queue program is desired for bounces, it can be
+done by setting **BOUNCEQUEUE** environment variable to a qmail-queue
+client program.
 
-When injecting a bounce for a previously forwarded email, whose sender
-was rewritten using *SRS***, qmail-send** rewrites the recipient to the
-original sender using Sender Rewriting Scheme, if *SRS*** has been**
-configured. see **qmail-srs**(5) for information on how to do this.
+If Sender Rewriting Schme (*SRS*) has been configured, when injecting a
+bounce for a previously forwarded email whose sender was rewritten using
+*SRS*, **qmail-send** rewrites the recipient to the original sender
+using **SRS**. See **indimail-srs**(5) to know how to do this.
 
 **qmail-send** adds the **X-Bounced-Address** header when creating a
 bounce. It assigns the address that caused the bounce to this header.
@@ -87,8 +113,8 @@ finish.
 If **qmail-send** receives an ALRM signal, it will reschedule every
 message in the queue for immediate delivery.
 
-If the environment variable USE_FSYNC is set, then **qmail-send** writes
-all data to disk ("flushes") all modified in-core data of (i.e.,
+If the environment variable **USE_FSYNC** is set, then **qmail-send**
+writes all data to disk ("flushes") all modified in-core data of (i.e.,
 modified buffer cache pages for) the new message to the disk device (or
 other permanent storage device) so that all changed information can be
 retrieved even if the system crashes or is rebooted. This includes
@@ -547,12 +573,19 @@ try number
 | #73 2131600 \[24 16:06:40\] 58800 \[00 16:20:00\]         |     |
 | #74 2190400 \[25 08:26:40\] 59600 \[00 16:33:20\]         |     |
 
+# CREDITS
+
+The external todo processor, **todo-proc**(8) borrows its basic design
+from the ext-todo patch by Claudio Jeker \<jeker@n-r-g.com> and Andre
+Oppermann \<opi@nrg4u.com> (c) 1998,1999,2000,2001,2002 Internet
+Business Solutions Ltd.
+
 # SEE ALSO
 nice(1)
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 [qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),

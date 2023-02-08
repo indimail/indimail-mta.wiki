@@ -402,4 +402,4 @@ authentication-related code may find convenient.
 applications that directly link with *authlib*
 
 # SEE ALSO
-[indimail(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail.7)
+IndiMail(7)

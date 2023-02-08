@@ -4,7 +4,7 @@ vgroup - create distribution groups for set of users in a virtual domain
 
 # SYNOPSYS
 
-**vgroup** **-a** \[**-h**\] \[**-c**\]\[**q**\] \[**-v**\]
+**vgroup** **-a** \[**-n**\] \[**-c**\]\[**q**\] \[**-v**\]
 *groupAddress* \[*password*\]
 
 **vgroup** \[**-i** *aliasLine*\] \[**-d** *aliasLine*\] \[**-u**
@@ -46,17 +46,64 @@ Email address for the group.
 
 Options for adding a New Group.
 
+**-e**  
+Set the encrypted Password field This options disables the internal
+encryption routine which encrypts the password provided on the command
+line. This option sets the encrypted password field exactly as given on
+the command line without any encryption. It expects you to give a
+standard encrypted password or you can use this to set plaintext/salted
+password for CRAM authentication.
+
+**-r** *len*  
+Generates Random Password of length *len*. Need not give password on
+command line.
+
+**-h** *hash*  
+Specifiy hash which is one of DES, MD5, SHA-256, SHA-512,
+
+    HASH        	Value	Description
+    DES	0	DES encryption (shouldn't be used)
+    MD5	1	MD5 encryption (shouldn't be used)
+    SHA-256	2	SHA256 encryption
+    SHA-512	3	SHA512 encryption
+
+**-m** *scram*  
+Specifiy scram method which is one of SCRAM-SHA-1, SCRAM-SHA-256
+
+    SCRAM method	Description
+    -------------	-----------
+    SCRAM-SHA-1	SHA1 encryption suitable for SCRAM-SHA-1.
+    SCRAM-SHA-256	SHA256 encryption suitable for SCRAM-SHA-256.
+
+**-C**  
+Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
+CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD and DIGEST-MD5
+methods. This works by storing the clear text credentials in the
+database. if the -*m* option is select, this will additionally store a
+hex-encoded salted password for SCRAM methods, which can be used instead
+of clear text passwords by clients (for SCRAM authentication).
+
+**-S** *salt*  
+Specify a base64 encoded salt to be used when generating SCRAM password.
+If not specified, this will be generated using libsodium/gsasl. Here
+base64 implies characters \[0-9\], \[a-z\], \[A-Z\] and the two
+characters \[./\].
+
+**-I** *iteration*  
+Specify the iteration count to be used when generating SCRAM password.
+The default is 4096.
+
 *passwd*  
 Passwd for the user. If not given, user will be prompted.
 
 **-a**  
 Add a new group.
 
-**-h** *hostid*  
+**-H** *hostid*  
 For a clustered domain, this option can be used to create the user on a
 specific host having *hostid* as the hostid.
 
-**-m** *mdahost*  
+**-M** *mdahost*  
 For a clustered domain, this option can be used to create the user on a
 specific cluster having Mail Delivery Host as *mdahost*.
 
@@ -72,7 +119,7 @@ checking if gecos field starts with the word 'IndiGroup'.
 Sets the Quota for the group. This should be set in case the group will
 also function as a normal user and receive mails.
 
-**-I**  
+**-n**  
 Ignore requirement of groupAddress to be a local address on the node
 where vgroup is being run (option valid for clustered domain only)
 

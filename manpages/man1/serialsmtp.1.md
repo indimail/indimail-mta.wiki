@@ -22,8 +22,8 @@ already been canonicalized.
 
 # REFERENCES
 
-See **http://pobox.com/\~djb/proto/smtp.html** for further information
-on SMTP.
+See **https://cr.yp.to/proto/smtp.html** for further information on
+SMTP.
 
 # SEE ASO
 

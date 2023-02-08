@@ -62,6 +62,11 @@ to SSL_CTX_load_verify_locations and thus may contain several CA
 certificates, which will be used during SSL connection negotiation to
 close any gap in the certificate chain.
 
+**-r** *crlfile*  
+A list of Certificate Revocation Lists (CRLs). If present it should
+contain the CRLs of the CAs in *cafile* and client certs that will be
+checked for revocation.
+
 **-m**  
 Match *host* with common name in certificate (CN)
 

@@ -93,7 +93,7 @@ It looks through the **new** directory for new messages. Say there is a
 new message, **new/*unique***. The reader may freely display the
 contents of **new/*unique***, delete **new/*unique***, or rename
 **new/*unique*** as **cur/*unique:info***. See
-**http://pobox.com/\~djb/proto/maildir.html** for the meaning of *info*.
+**https://cr.yp.to/proto/maildir.html** for the meaning of *info*.
 
 The reader is also expected to look through the **tmp** directory and to
 clean up any old files found there. A file in **tmp** may be safely

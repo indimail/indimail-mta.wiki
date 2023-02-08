@@ -331,7 +331,7 @@ exits 0.
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
 [bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),

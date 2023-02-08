@@ -9,60 +9,87 @@ slowq-send - deliver mail messages from the queue with rate control
 # DESCRIPTION
 
 **slowq-send** handles messages placed into the outgoing queue by
-**qmail-queue**. **slowq-send** by default looks at
+**qmail-queue**(8). **slowq-send**(8) by default looks at
 /var/indimail/queue/slowq in the todo subdir for messages. This path can
 be changed by defining the QUEUEDIR environment variable. This manual
 will refer *queue* as the value of **QUEUEDIR**. **slowq-send** borrows
 most of it's code from **qmail-send**. The todo run can be adjusted by
 setting the environment variable **TODO_INTERVAL** to have only one
 queue run every **TODO_INTERVAL** seconds. It remembers the last
-complete queue run and will just return if we get triggered before last
-queue run plus **TODO_INTERVAL** seconds. If we get triggered before
+complete queue run and will just return if it get triggered before last
+queue run plus **TODO_INTERVAL** seconds. If it get triggered before
 **TODO_INTERVAL** seconds it will schedule a forced queue run at last
 complete queue run plus TODO_INTERVAL seconds to not miss the new
 additions to the queue. **TODO_INTERVAL** can also be set in the control
 file *todointerval*. The control file takes precedence over the
 environment variable. If TODO_INTERVAL=0, TODO_INTERVAL="" or a value
 less than zero, **slowq-send** silently uses 10 secs as the value for
-**TODO_INTERVAL**. **slow-send** can also run a parallel todo-processor
-if the environment variable **TODO_PROCESSOR** is set. This addresses a
-problem known as the silly qmail (queue) problem sometimes found only on
-system with high injection rates. With todo-processor running,
+**TODO_INTERVAL**. if the environment variable **TODO_PROCESSOR** is
+set, **slow-send** forks and runs a parallel todo-processor named
+**slowq-todo**. This addresses a problem known as the silly qmail
+(queue) problem sometimes found only on system with high injection rates
+and an inefficient filesystem. With todo-processor running,
 **slowq-send** can run delivery processing and todo processing in
-detached mode if it gets**SIGUSR1** signal. In detached mode, slowq-send
-processes just the existing local and remote queue at the time of the
-receipt of **SIGUSR1** and schedules delivery jobs for the existing
-local/remote queue. Once there are no existing jobs, **qmail-send**
-instructs **todo-proc** to start sending new jobs. Meanwhile the todo
-processing continues to happen and emails continue to get classied as
-local, remote, but they don't get scheduled for delivery. One can also
-issue the signal **SIGUSR2** to enter the normal attached mode, where
-emails get scheduled immediately after todo processing. SIGUSR1 should
-be used if **qmail-send** is unable to cope with high injection rates.
-One may issue SIGUSR1 if you want to pre-process the incoming emails but
-schedule delivery later on receipt of SIGUSR2.
+detached mode if it gets**SIGUSR1** signal. In detached mode,
+**slowq-send** will process just the existing local and remote queue at
+the time of the receipt of **SIGUSR1** and then schedule delivery jobs
+for the existing local/remote queue. Once there are no existing jobs,
+**slowq-send** instructs **slowq-todo** to start sending new jobs.
+Meanwhile the todo processing continues to happen and emails continue to
+get classied as local, remote, but they don't get scheduled for
+delivery. One can also issue the signal **SIGUSR2** to enter the normal
+attached mode, where emails get scheduled immediately after todo
+processing. **SIGUSR1** should be used if **slowq-send** is unable to
+cope with high injection rates. One may issue **SIGUSR1** if you want to
+pre-process the incoming emails but schedule delivery later by issuing
+signal **SIGUSR2**.
+
+**slowq-send**(8) sends a single byte 'C' through a pipe to its internal
+todo-processor indicating that it has started. After this slowq-send
+reads instructions from the todo-processor. All communication between
+**slowq-send** and todo-processor process happens through two pipes.
+Other instructions that**slowq-send** understands are instructions to
+log messages or the instruction to quit. All instructions start with a
+single byte character followed by zero or more bytes and finally
+terminated by the NULL \\0 byte.
+
+| Byte \| Description                     |     |
+|:----------------------------------------|:----|
+| D \| Take up local/remote delivery jobs |     |
+| L \| Log message                        |     |
+| X \| Exit                               |     |
+
+The delivery instruction starts with 'D' as the first byte. This
+instruction gets the filename in todo directory, the message id and
+whether the message is local or remote. It then uses **qmail-lspawn**(8)
+to deliver messages to local recipients and **qmail-rspawn**(8) to
+deliver messages to remote recipients. If a message is temporarily
+undeliverable to one or more addresses, **slowq-send** leaves it in the
+queue and tries the addresses again later.
 
 **slowq-send** uses **qmail-lspawn** to deliver messages to local
 recipients and **qmail-rspawn** to deliver messages to remote
 recipients. If a message is temporarily undeliverable to one or more
-addresses, **slowq-send** leaves it in the queue and tries the addresses
-again later.
+addresses, **slowq-send** leaves it in the queue and retries the
+addresses later.
 
 **slowq-send** prints a readable record of its activities to descriptor
 0. It writes commands to **qmail-lspawn**, **qmail-rspawn**, and
-**qmail-clean** on descriptors 1, 3, and 5, and reads responses from
+**qmail-clean**(8) on descriptors 1, 3, and 5, and reads responses from
 descriptors 2, 4, and 6. **slowq-send** is responsible for avoiding
-deadlock.
+deadlock. These descriptors are actually pipes setup by
+**qmail-start**(8).
 
-**slowq-send** uses **qmail-queue** to queue bounces and
-aliases/forwards. This can be changed by using **QMAILQUEUE**
-environment variable. If a different queue program is desired for
-bounces, it can be set by using **BOUNCEQUEUE** environment variable.
+**slowq-send** uses **qmail-queue** to queue aliases, forwards and
+bounces. This can be changed by setting **QMAILQUEUE** environment
+variable. If a different queue program is desired for bounces alone, it
+can be done by setting **BOUNCEQUEUE** environment variable to a
+qmail-queue client program.
 
-If *SRS* has been configured, when injecting a bounce for a previously
-forwarded email whose sender was rewritten using *SRS*, **slowq-send**
-rewrites the recipient to the original sender using Sender Rewriting
-Scheme. See **qmail-srs**(5) for information on how to do this.
+If Sender Rewriting Schme (*SRS*) has been configured, when injecting a
+bounce for a previously forwarded email whose sender was rewritten using
+*SRS*, **slowq-send** rewrites the recipient to the original sender
+using **SRS**. See **indimail-srs**(5) to know how to do this.
 
 **slowq-send** adds the **X-Bounced-Address** header when creating a
 bounce. It assigns the address that caused the bounce to this header.
@@ -76,8 +103,8 @@ finish.
 If **slowq-send** receives an ALRM signal, it will reschedule every
 message in the queue for immediate delivery.
 
-If the environment variable USE_FSYNC is set, then **slowq-send** writes
-all data to disk ("flushes") all modified in-core data of (i.e.,
+If the environment variable **USE_FSYNC** is set, then **slowq-send**
+writes all data to disk ("flushes") all modified in-core data of (i.e.,
 modified buffer cache pages for) the new message to the disk device (or
 other permanent storage device) so that all changed information can be
 retrieved even if the system crashes or is rebooted. This includes
@@ -107,7 +134,7 @@ instead of without any split. This can be done by setting the
 
 # CONTROL FILES
 
-**WARNING:** **slowq-send** reads its control files only when it starts.
+**WARNING**: **slowq-send** reads its control files only when it starts.
 If you change the control files, you must stop and restart
 **slowq-send**. Exception: If **slowq-send** receives a HUP signal, it
 will reread *concurrencylocal*, *concurrencyl.slowq*,
@@ -126,8 +153,8 @@ Bounce username. Default: **MAILER-DAEMON**.
 Bounce host. Default: *me*, if that is supplied; otherwise the literal
 name **bouncehost**, which is probably not what you want. If a message
 is permanently undeliverable, **slowq-send** sends a **single-bounce**
-notice back to the message's envelope sender. The notice is **From:
-*bouncefrom***@***bouncehost*,** although its envelope sender is empty.
+notice back to the message's envelope sender. The notice is **From:**
+*bouncefrom***@***bouncehost*, although its envelope sender is empty.
 
 *bouncemaxbyte*  
 Limit the size of bounces. Default: 50000 bytes.
@@ -145,7 +172,7 @@ literal name **doublebouncehost**, which is probably not what you want.
 *doublebounceto*  
 User to receive double-bounces. Default: **postmaster**. If a
 single-bounce notice is permanently undeliverable, **slowq-send** sends
-a **double-bounce** notice to *doublebounceto**@***doublebouncehost**.
+a **double-bounce** notice to *doublebounceto***@***doublebouncehost*.
 (If that bounces, **slowq-send** gives up.) As a special case, if the
 first line of *doublebounceto* contains a '@' or is blank (contains a
 single linefeed), slowq-send will not queue the double-bounce at all.
@@ -166,7 +193,8 @@ Maximum number of simultaneous local delivery attempts for the queue
 *slowq*. A queue can be defined by setting **QUEUEDIR** environment
 variable, referring to the path of the queue. Here *slowq* refers to the
 basename of the queue path. Default: 10. If 0, local deliveries will be
-put on hold. *concurrencyl.slowq* is limited at compile time to 500.
+put on hold. *concurrencyl***.***slowq* is limited at compile time
+to 500.
 
 *concurrencyremote*  
 Maximum number of simultaneous remote delivery attempts. Default: 20. If
@@ -178,22 +206,23 @@ Maximum number of simultaneous remote delivery attempts for the queue
 *slowq*. A queue can be defined by setting **QUEUEDIR** environment
 variable, referring to the path of the queue. Here *slowq* refers to the
 basename of the queue path. Default: 20. If 0, remote deliveries will be
-put on hold. *concurrencyr.slowq* is limited at compile time to 500.
+put on hold. *concurrencyr***.***slowq* is limited at compile time
+to 500.
 
 *envnoathost*  
 Presumed domain name for addresses without @ signs. Default: *me*, if
 that is supplied; otherwise the literal name **envnoathost**, which is
 probably not what you want. If **slowq-send** sees an envelope recipient
-address without an @ sign, it appends **@*envnoathost*.**
+address without an @ sign, it appends **@***envnoathost*.
 
 *locals*  
 List of domain names that the current host receives mail for, one per
 line. Default: *me*, if that is supplied; otherwise **slowq-send**
-refuses to run. An address *user@domain* is considered local if *domain*
-is listed in *locals*.
+refuses to run. An address **user@domain** is considered local if
+*domain* is listed in *locals*.
 
 *percenthack*  
-List of domain names where the percent hack is applied. If *domain* is
+List of domain names where the percent hack is applied. If **domain** is
 listed in *percenthack*, any address of the form
 
 *user%fqdn@domain*
@@ -216,38 +245,40 @@ permanent failures.
 
 *bounce.envrules*  
 Specific environment variables can be set for bounce recipients. The
-format of this file is of the form pat:envar1=val,envar2=val,...\] where
-pat is a regular expression which matches a bounce recipient. envar1,
-envar2 are list of environment variables to be set. If var is omitted,
-the environment variable is unset.
+format of this file is of the form **pat:envar1=val,envar2=val,...\]**
+where pat is a regular expression which matches a bounce recipient.
+envar1, envar2 are list of environment variables to be set. If var is
+omitted, the environment variable is unset.
 
 The name of the control file can be overriden by the environment
-variable BOUNCERULES
+variable **BOUNCERULES**.
 
-Example: answerme@save\*:CONTROLDIR=control2,QMAILQUEUE=
+Example:
 
-sets CONTROLDIR to control2 for the sender answerme@saveme.com and
-unsets QMAILQUEUE environment variable. If there are multiple lines for
-a pattern, all lines are applied. However if an environment variable is
-being set in multiple lines, the last rule takes precedence. The
-environment variable QREGEX can be set to use regular expressions for
-matching pat instead of the internal wildmat function.
+    answerme@save*:CONTROLDIR=control2,QMAILQUEUE=
 
-Example: answerme@save\*:DATABYTES=2000000,MAXRECIPIENT=2,QMAILQUEUE=
-answerme@save\*:DATABYTES=4000000
+sets **CONTROLDIR** to control2 for the sender answerme@saveme.com and
+unsets **QMAILQUEUE** environment variable. If there are multiple lines
+for a pattern, all lines are applied. However if an environment variable
+is being set in multiple lines, the last rule takes precedence. The
+environment variable **QREGEX** can be set to use regular expressions
+for matching pat instead of the internal wildmat function. For example,
 
-DATABYTES gets set to 4 MB in for any email matching answerme@save\*
+    answerme@save*:DATABYTES=2000000,MAXRECIPIENT=2,QMAILQUEUE=
+    answerme@save*:DATABYTES=4000000
+
+**DATABYTES** gets set to 4 MB in for any email matching answerme@save\*
 
 *virtualdomains*  
 List of virtual users or domains, one per line. A virtual user has the
-form *user**@***domain***:***prepend**, without any extra spaces. When
-**slowq-send** sees the recipient address *user**@***domain**, it
-converts it to *prepend**-***user***@***domain** and treats it as local.
+form *user***@***domain***:***prepend*, without any extra spaces. When
+**slowq-send** sees the recipient address *user***@***domain*, it
+converts it to *prepend***-***user***@***domain* and treats it as local.
 
-A virtual domain has the form *domain**:***prepend**. It applies to any
+A virtual domain has the form *domain***:***prepend*. It applies to any
 recipient address at *domain*. For example, if
 
-         nowhere.mil:joe-foo
+        nowhere.mil:joe-foo
 
 is in *virtualdomains*, and a message arrives for **info@nowhere.mil**,
 **slowq-send** will rewrite the recipient address as
@@ -308,11 +339,16 @@ definition in .*global* file.
 
 *RATELIMIT_DIR/ratecontrol*  
 You can set rate control expression for recipient domains. The format of
-this file is of the form pat:mathematical_expression where pat is a
-regular expression which matches the domain part the recipient. When a
-match occurs, slowq-send will automatically create a local rate
-definition file and the rate control will apply to the individual domain
-that got matched.
+this file is of the form
+
+<!-- -->
+
+    pat:mathematical_expression
+
+where pat is a regular expression which matches the domain part the
+recipient. When a match occurs, slowq-send will automatically create a
+local rate definition file and the rate control will apply to the
+individual domain that got matched.
 
 *RATELIMIT_DIR/.global*  
 For recpient domains that do not have a local rate control definition
@@ -324,7 +360,7 @@ all such remaining domains that do not have a local definition.
 # External BOUNCE Processor
 
 **slowq-send** will execute an external program defined by the
-environment variable *BOUNCEPROCESSOR* when delivery to a recipient
+environment variable **BOUNCEPROCESSOR** when delivery to a recipient
 fails. The external program will be called with the following arguments
 
 *original_message_file* *bounce_file* *bounce_report* *bounce_sender*
@@ -529,8 +565,8 @@ Solutions Ltd.
 nice(1)
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 [qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),

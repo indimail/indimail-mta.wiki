@@ -20,6 +20,6 @@ variables; see **tcp-environ(5)**.
 # SEE ALSO
 [tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
 [tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)

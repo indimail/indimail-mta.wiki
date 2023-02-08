@@ -38,6 +38,10 @@ the host with IP w.x.y.z, use tcprules to compile the following.
     tcp.pop3
     w.x.y.z:allow,POP3CLIENT=""
 
+**proxyimap** and **proxypop3** supports TLS/SSL and STARTTLS sessions.
+For TLS/SSL session you can use **tcpserver**(1) with -n option or use
+the **couriertls**(1) program.
+
 If you set the **AUTOADDUSER** environment variable, users can be
 automatically added by using the **adminclient(8)** protocol to connect
 to **indisrvr(8)**. The auto provisioning happens only if the user does
@@ -57,6 +61,22 @@ Local TCP/IP Port on which proxyimap, proxypop3 is running.
 **DESTPORT**  
 Of the form protocol:port where protocol is either imap or pop3. Port is
 the TCP/IP port on the remote host offering the imap or pop3 protocol.
+
+**COURIERTLS**  
+The program to run to enable TLS/SSL session if the client issues the
+**STARTTLS** command. If not set, the program **sslerator**(8) will be
+used. One can also use dotls(1) or the couriertls(1) programs. In fact,
+you can use any program that can encrypt data on descriptors 0 and 1 and
+can print a BANNER on descriptor 1 before initiating a TLS/SSL session.
+This banner should be one of the following
+
+<!-- -->
+
+    for imap
+    IMAPTAG Begin SSL/TLS negotiation now.
+
+    for pop3
+    +OK Begin SSL/TLS negotiation now.
 
 If you use the AUTOADDUSER environemnt variable to provision new users,
 adminclient will be used to execute various indimail commands. In this
@@ -126,3 +146,7 @@ printed on stdout.
 authindi(8)
 [adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
 [indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/indisrvr.8),
+[sslerator(8)](https://github.com/mbhangui/indimail-mta/wiki/sslerator.8),
+[dotls(1)](https://github.com/mbhangui/indimail-mta/wiki/dotls.1),
+[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+couriertls(1).

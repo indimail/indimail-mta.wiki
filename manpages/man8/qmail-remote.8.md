@@ -71,22 +71,28 @@ SMTP if the QMTP connection attempt succeeds but mail delivery through
 that connection fails. You can disable MXPS by setting **DISABLE_MXPS**
 environment variable.
 
-**qmail-remote** will issue the STARTTLS command if it finds the remote
-server supports STARTTLS and it finds a valid certificate in
+**qmail-remote** will initiate a TLS connection immediately on
+connection if the environment variable **SMTPS** is set. If **SMTPS** is
+not set, **qmail-remote** will issue the STARTTLS command if it finds
+the remote server supports STARTTLS and it finds a valid certificate in
 */etc/indimail/certs/clientcert.pem*. **qmail-remote** will revert to
-non-encrypted session if the TLS connection fails.
+non-encrypted session if the TLS connection fails. If the environment
+variable SMPTS is set or an artificial SMTP route has a *port* value of
+465 (deprecated smtps port), **qmail-remote** will start a TLS session
+and exit if the TLS session cannot be initiated.
 
 **qmail-remote** can use authenticated SMTP for remote deliveries if
-username and secret is provided in the /etc/indimail/smtproutes control
-file described in the section **CONTROL FILES**. **qmail-remote** uses
-libgsasl to use GNU Simple Authentication and Security Layer detailed
-here https://www.gnu.org/software/gsasl. **qmail-remote** supports
-LOGIN, PLAIN, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256,
-CRAM-SHA384, CRAM-RIPEMD, DIGEST-MD5 authentication using built-in
-functions and SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS,
-SCRAM-SHA-256-PLUS authentication provided by libgsasl. Note that
-DIGEST-MD5 has been moved to historic
-(https://www.rfc-editor.org/rfc/rfc6331.html).
+username and secret is provided in the
+*/etc/indimail/control/remote_auth.cdb* or
+*/etc/indimail/control/smtproutes* control file. This is described in
+detail in the section **CONTROL FILES**. **qmail-remote** uses libgsasl
+to use GNU Simple Authentication and Security Layer detailed here
+https://www.gnu.org/software/gsasl. **qmail-remote** supports LOGIN,
+PLAIN, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384,
+CRAM-RIPEMD, DIGEST-MD5 authentication using built-in functions and
+SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS
+authentication provided by libgsasl. Note that DIGEST-MD5 has been moved
+to historic (https://www.rfc-editor.org/rfc/rfc6331.html).
 
 **qmail-remote** supports **Bounce Address Tag Validation (BATV)**. It
 uses BATV to replace an envelope sender like mailbox@example.com with
@@ -96,7 +102,7 @@ only one fully specified in the draft. The BATV draft gives a framework
 that other possible techniques can fit into. Other types of
 implementations, such as using public key signatures that can be
 verified by third parties, are mentioned but left undefined. Having the
-control file *signkey* or setting the environment variable **SIGNKEY**
+control file *batvkey* or setting the environment variable **SIGNKEY**
 enables BATV. When a bounce is received by **qmail-smtpd**(8) it can
 check the validity of the signature in the tagged envelope sender
 address and reject in case the signature is invalid.
@@ -113,9 +119,9 @@ run a custom script/program instead of **qmail-remote** by setting the
 **QMAILREMOTE** environment variable as full path to your custom
 script/program. The custom script can then call **qmail-remote** after
 doing certain things. A useful utility to call in such custom
-scripts/programs is the **ctrlenv**(8) utility. ctrlenv(8) can call
-**qmail-remote** after seting various environment variables based on the
-*recip* address. Note that **qmail-remote** does does not follow the
+scripts/programs is the **ctrlenv**(8) utility. **ctrlenv**(8) can call
+**qmail-remote** after setting various environment variables based on
+the *recip* address. Note that **qmail-remote** does does not follow the
 **getopt** standard and it is not possible to set options. In cases
 where you want a customized behaviour, it is possible to do that with a
 combination of **QMAILREMOTE** and the **ctrlenv**(8) utility.
@@ -411,26 +417,117 @@ variable. SMTPROUTE env variable takes precendence over X-SMTPROUTES
 variable. Unlike SMTPROUTE, X-SMTPROUTES variable is not unset by
 qmail-rspawn for each delivery.
 
-route may also have the form
+route may also have the forms
 
-    domain:relay:port:penalty:max_tolerance<sp>username<sp>password
-    or
+    domain:relay:port:penalty:max_tolerance<sp>username<sp>password<sp>envstr
+    domain:relay:port:penalty:max_tolerance<sp>username<sp>secret<sp>envstr
     domain:relay:port<sp>username<sp>password
+    domain:relay:port<sp>username<sp>secret
 
 without any extra spaces. If the environment variable **AUTH_SMTP** is
 set, **qmail-remote** will use *username* and *password* (or *secret*
 for SCRAM authentication methods) to relay out mails through server
 *relay* using authenticated SMTP. \<sp> is a single space character.
-AUTH_SMTP can also have the values SCRAM-SHA-1, SCRAM-SHA-256,
-SCRAM-SHA256, SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS, DIGEST-MD5,
-CRAM-RIPEMD, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384,
-CRAM-SHA512, CRAM-MD5, LOGIN or PLAIN to use the desired authentication
-method. You can disable specific AUTH methods by defining any one more
-more of the following environment variables. When using SCRAM
-authentication, the secret can be a clear text password or a salted
-password. The salted password should be a hex-encoded string (40
-characters for SCRAM-SHA-1 and 64 characters for SCRAM-SHA-256) with the
-user’s PBKDF2-prepared password. The salted password value can be
+
+route may also have the forms
+
+    domain:relay:port:penalty:max_tolerance<sp>/s
+    domain:relay:port:penalty:max_tolerance<sp>/r
+    domain:relay:port:penalty:max_tolerance<sp>/token
+
+Here,
+
+/*s* means the user and password will be fetched if there is match for
+the address *sender* in remote_auth.cdb
+
+/*r* means the user and password will be fetched if there is match for
+the address *recip* in remote_auth.cdb
+
+/*token* means the user and password will be fetched if there is match
+for the entry *token* in remote_auth.cdb
+
+Lines in */etc/indimail/control/remote_auth.cdb* consists of *address*
+separated by user password pairs
+
+Here *envstr* is a string of environment variable additions or removals.
+e.g.
+
+    AUTH_SMTP=login,SECURE_AUTH=1,DISABLE_CNAME_LOOKUPS=
+
+    Sets the environment variables AUTH_SMTP, SECURE_AUTH and unsets the
+    environment variable DISABLE_CNAME_LOOKUPS.
+
+    Description of penalty and max_tolerance is described further
+    below in this man page.
+
+    in /etc/indimail/control/smtproutes
+    domain:relay:port:<sp>/s
+    gmail.com:smtp.gmail.com:587:<sp>/gmail<sp>AUTH_SMTP=login
+
+    in /etc/indimail/control/remoteauth.cdb
+    =joe.shmoe@indimail.org:testuser@example.com<sp>supersecret:
+    =gmail:some_user@gmail.com<sp>gmail_app_password<sp>AUTH_SMTP=LOGIN:
+
+When sender address matches joe.shmoe@indimail.org, the username,
+password for authenticated SMTP will be set as testuser@example.com,
+supersecret. When mail is sent to *gmail.com*, the username, password
+will be set as some_user@gmail.com with password gmail_app_password.
+Also the environment variable AUTH_SMTP will be to "LOGIN" since gmail
+supports AUTH=LOGIN authenticated SMTP. The cdb file remote_auth.cdb
+allows you to store username and passwords more securely compared to
+storing them in *smtproutes* control file. You can set read access for
+remote_auth.cdb only for the qmailr user. You can have simple or
+wildcard assignments
+
+A simple assignment in remote_auth.cdb is a line of the form
+
+    =addr:user pass[ envstr]:
+
+Here *addr* is an address; *user*, *pass* is the value of username,
+password variables that **qmail-remote** will use for authenticated
+SMTP.
+
+If there are several assignments for the same *addr* address,
+**qmail-remote will use the first one.**
+
+*addr* is interpreted without regard to case.
+
+A wildcard assignment in remote_auth.cdb is a line of the form
+
+    +addr:user pass[ envstr]:
+
+This assignment applies to any address beginning with *addr*, including
+*addr* itself. It means the same as
+
+    =addrext:user pass[ envstr]:
+
+for every string *ext* .
+
+A more specific wildcard assignment overrides a less specific
+assignment, and a simple assignment overrides any wildcard assignment.
+For example:
+
+    +:testuser@example.com supersecret:
+    +joe-:joe@example.com everyoneknows:
+    =joe:joe@example.com everyoneknows:
+
+The address **joe** is handled by the third line; the address
+**joe-direct** is handled by the second line; the address **bill** is
+handled by the first line.
+
+You can create */etc/indimail/control/remote_auth.cdb* from
+*/etc/indimail/control/remote_auth* using the program
+**cdb-database**(8).
+
+AUTH_SMTP can have the values SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA256,
+SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS, DIGEST-MD5, CRAM-RIPEMD,
+CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-MD5,
+LOGIN or PLAIN to use the desired authentication method.
+
+When using SCRAM authentication, the secret can be a clear text password
+or a salted password. The salted password should be a hex-encoded string
+(40 characters for SCRAM-SHA-1 and 64 characters for SCRAM-SHA-256) with
+the user’s PBKDF2-prepared password. The salted password value can be
 derived by using the --mkpasswd parameter for the gsasl(1) utility.
 indimail has vpasswd(1) / vmoduser(1), which use
 gsasl_scram_secrets_from_password(3) API to set passwords for AUTH
@@ -443,6 +540,9 @@ server. If the property is not available, qmail-remote will ask for the
 clear text password instead. You need to set the environment variable
 **SALTED_PASSWORD** for qmail-remote to use the secret as a salted
 password.
+
+You can disable specific AUTH methods by defining any one more more of
+the following environment variables.
 
     	DISABLE_AUTH_LOGIN
     	DISABLE_AUTH_PLAIN
@@ -522,19 +622,22 @@ to accept a connection. Default: 60. The kernel normally imposes a
 Number of seconds **qmail-remote** will wait for each response from the
 remote SMTP server. Default: 1200.
 
-*signkey*  
+*batvkey*  
 Key for Bounce Address Tag Validation (BATV) signing. The filename can
-be overriden by the environment variable *SIGNKEY*.
+be overriden by the environment variable **BATVKEY**.
 
-*nosignhosts*  
+*batvnosignremote*  
 Exclusions of remote hosts for Bounce Address Tag Validation (BATV) that
-do not work with signed addresses.
+do not work with signed addresses. The filename can be overriden by the
+environment variable **BATVNOSIGNREMOTE**.
 
 Attention: If a host has more that one hostname, please list them all in
-*nosignhosts*.
+*batvnosignremote*.
 
-*nosignmydoms*  
+*batvnosignlocals*  
 Exclusions of domains you host for Bounce Address Tag Validation (BATV).
+The filename can be overriden by the environment variable
+**BATVNOSIGNLOCALS**.
 
 *tlsclientmethod*  
 The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1,
@@ -555,10 +658,11 @@ string should be separated by a colon. The default location of
 *notlhosts*  
 domains for which **qmail-remote** will not initiate TLS sesson. This
 file in /etc/indimail/control or directory defined by the **CONTROLDIR**
-envirnoment variable, shouldn't be confused with *notlshosts* directory
-in the directory defined by the **CERTDIR** environment variable.
+envirnoment variable, shouldn't be confused with
+/etc/indimail/certs/*notlshosts* directory in the directory or the
+directory defined by the **CERTDIR** environment variable.
 
-For TLS sessions, the default location of /etc/indimail/control can be
+For TLS sessions, the default location of /etc/indimail/certs can be
 overriden by environment variable CERTDIR. This affects the location of
 below files/directories *clientcert.pem*, *servercert.pem*,
 *tlshosts/\<FQDN>.pem*, *tlshosts/exhaustivelist*, *notlshosts/\<FQDN>*,
@@ -567,22 +671,22 @@ below files/directories *clientcert.pem*, *servercert.pem*,
 *clientcert.pem*  
 SSL certificate that is used to authenticate with the remote server
 during a TLS session. If clientcert.pem does not exist, **qmail-remote**
-will not negotiate TLS. The default location of /etc/indimail/control
-can be overriden by environment variable CERTDIR. *clientcert.pem* can
-be overriden by environment variable **CLIENTCERT**.
+will not negotiate TLS. The default location of /etc/indimail/certs can
+be overriden by environment variable CERTDIR. *clientcert.pem* can be
+overriden by environment variable **CLIENTCERT**.
 
 *tlshosts/\<FQDN>.pem*  
 **qmail-remote** requires TLS authentication from servers for which this
 file exists (**\<FQDN>** is the fully-qualified domain name of the
 remote SMTP server). One of the *dNSName* or the *CommonName* attributes
 have to match. The file contains the trusted CA certificates. The
-default location of /etc/indimail/control can be overriden by
-environment variable **CERTDIR**.
+default location of /etc/indimail/certs can be overriden by environment
+variable **CERTDIR**.
 
 *tlshosts/exhaustivelist*  
 if this file exists no TLS will be tried on hosts other than those for
 which a file **tlshosts/\<FQDN>.pem** exists. The default location of
-/etc/indimail/control can be overriden by environment variable
+/etc/indimail/certs can be overriden by environment variable
 **CERTDIR**.
 
 **WARNING:** this option may cause mail to be delayed, bounced,
@@ -592,14 +696,14 @@ doublebounced, or lost.
 **qmail-remote** will not try TLS on servers for which this file exists
 (**\<FQDN>** is the fully-qualified domain name of the remote SMTP
 server). *(tlshosts/\<FQDN>.pem* takes precedence over this file
-however). The default location of /etc/indimail/control can be overriden
+however). The default location of /etc/indimail/certs can be overriden
 by environment variable **CERTDIR**.
 
 *notlshosts/host*  
 **qmail-remote** will not try TLS on servers for which this file exists
 (**host** is the domain name of the recipient). *(tlshosts/\<FQDN>.pem*
 takes precedence over this file however). The default location of
-/etc/indimail/control can be overriden by environment variable
+/etc/indimail/certs can be overriden by environment variable
 **CERTDIR**.
 
 *tlsadomains*  
@@ -615,7 +719,7 @@ verification enforced domains.
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
 [batv(1)](https://github.com/mbhangui/indimail-mta/wiki/batv.1),
 [qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/qmtp.5),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
 [spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
 [qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
@@ -627,6 +731,7 @@ verification enforced domains.
 [qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8),
 idn2_lookup_u8(3)
 [ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8),
+[cdb-database(8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8),
 gsasl_scram_secrets_from_password(3)
 gsasl(1)
 [vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/vpasswd.1),

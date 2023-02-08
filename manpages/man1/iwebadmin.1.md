@@ -38,7 +38,7 @@ Sets password for SCRAM-SHA-256
 
 *iter-count=xxxx*  
 Sets iteration count for SCRAM passwords where xxxx is the iteration
-count
+count. Defaults to 4096.
 
 *salt=xxxxxxxxxxxxxxxx*  
 Sets a fixed 16bytes base64 encoded salt for SCRAM password generation

@@ -34,23 +34,23 @@ contain NUL.
 Lines in */etc/indimail/control/filename* consists of *address*
 separated by *value*
 
-       =joe.shmoe@indimail.org:/etc/indimail/control/domainkeys/joe:
+    =joe.shmoe@indimail.org:DKIMSIGN=/etc/indimail/control/domainkeys/joe:
 
 When **ctrlenv** is run against this file using address
-jome.shmoe@indimail.org, DKIMSIGN will be set to
+joe.shmoe@indimail.org, DKIMSIGN will be set to
 */etc/indimail/control/domainkeys/joe*
 
 # SIMPLE ASSIGNMENTS
 
 A simple assignment is a line of the form
 
-       =local:value:
+    =local:value:
 
 Here *local* is an address; *value* is the value of environment variable
 that **ctrlenv** will set when it finds a match for address *local*.
 
-If there are several assignments for the same *local* address,
-**ctrlenv** will use the first one.
+If there are several assignments for the same *local* address, **ctrlenv
+will use the first one.**
 
 *local* is interpreted without regard to case.
 
@@ -58,22 +58,22 @@ If there are several assignments for the same *local* address,
 
 A wildcard assignment is a line of the form
 
-       +loc:value:
+    +loc:value:
 
 This assignment applies to any address beginning with *loc*, including
 *loc* itself. It means the same as
 
-       =locext:value:
+    =locext:value:
 
-for every string *ext*.
+for every string *ext* .
 
 A more specific wildcard assignment overrides a less specific
 assignment, and a simple assignment overrides any wildcard assignment.
 For example:
 
-       +:/etc/indimail/control/domainkeys/%/default:
-       +joe-:/etc/indimail/control/domainkeys/indimail.org/joe:
-       =joe:/etc/indimail/control/domainkeys/example.com/joe:
+    +:/etc/indimail/control/domainkeys/%/default:
+    +joe-:/etc/indimail/control/domainkeys/indimail.org/joe:
+    =joe:/etc/indimail/control/domainkeys/example.com/joe:
 
 The address **joe** is handled by the third line; the address
 **joe-direct** is handled by the second line; the address **bill** is

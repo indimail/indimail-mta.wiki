@@ -10,7 +10,7 @@ fetchmail - fetch mail from a POP, IMAP, ETRN, or ODMR-capable server
 # DESCRIPTION
 
 **fetchmail** is a mail-retrieval and forwarding utility; it fetches
-mail from remote mailservers and forwards it to your local (client)
+mail from remote mail servers and forwards it to your local (client)
 machine's delivery system. You can then handle the retrieved mail using
 normal mail user agents such as **mutt**(1), **elm**(1) or **Mail**(1).
 The **fetchmail** utility can be run in a daemon mode to repeatedly poll
@@ -27,7 +27,7 @@ TCP/IP links (such as SLIP or PPP connections), it may also be useful as
 a message transfer agent for sites which refuse for security reasons to
 permit (sender-initiated) SMTP transactions with sendmail.
 
-## SUPPORT, TROUBLESHOOTING
+# SUPPORT, TROUBLESHOOTING
 
 For troubleshooting, tracing and debugging, you need to increase
 fetchmail's verbosity to actually see what happens. To do that, please
@@ -44,7 +44,8 @@ you'd normally use.
 > (This command line actually runs fetchmail with verbose English
 > output.)
 
-Also see
+Also see [item #G3 in fetchmail's
+FAQ](https://fetchmail.sourceforge.io/fetchmail-FAQ.html#G3).
 
 You can omit the LC_ALL=C part above if you want output in the local
 language (if supported). However if you are posting to mailing lists,
@@ -85,7 +86,7 @@ from the mail headers of each message. In this mode of operation,
 
 Note that neither the POP nor IMAP protocols were intended for use in
 this fashion, and hence envelope information is often not directly
-available. The ISP must stores the envelope information in some message
+available. The ISP must store the envelope information in some message
 header **and**. The ISP must also store one copy of the message per
 recipient. If either of the conditions is not fulfilled, this process is
 unreliable, because **fetchmail** must then resort to guessing the true
@@ -122,9 +123,8 @@ window system and requires that the language Python and the Tk toolkit
 setting up fetchmail for single-user mode, it is recommended that you
 use Novice mode. Expert mode provides complete control of fetchmail
 configuration, including the multidrop features. In either case, the
-'Autoprobe' button will tell you the most capable protocol a given
-mailserver supports, and warn you of potential problems with that
-server.
+'Autoprobe' button will tell you the most capable protocol a given mail
+server supports, and warn you of potential problems with that server.
 
 # PREFACE ON THIS MANUAL
 
@@ -175,20 +175,20 @@ Displays option help.
 Displays the version information for your copy of **fetchmail**. No mail
 fetch is performed. Instead, for each server specified, all the option
 information that would be computed if **fetchmail** were connecting to
-that server is displayed. Any non-printables in passwords or other
-string names are shown as backslashed C-like escape sequences. This
-option is useful for verifying that your options are set the way you
-want them.
+that server is displayed. Any non-printable characters in passwords or
+other string names are shown as back-slashed C-like escape sequences.
+This option is useful for verifying that your options are set the way
+you want them.
 
 **-c \| --check**  
 Return a status code to indicate whether there is mail waiting, without
 actually fetching or deleting mail (see EXIT CODES below). This option
-turns off daemon mode (in which it would be useless). It doesn't play
-well with queries to multiple sites, and doesn't work with ETRN or ODMR.
-It will return a false positive if you leave read but undeleted mail in
-your server mailbox and your fetch protocol can't tell kept messages
-from new ones. This means it will work with IMAP, not work with POP2,
-and may occasionally flake out under POP3.
+turns off daemon mode (in which it would be useless). It does not play
+well with queries to multiple sites, and does not work with ETRN or
+ODMR. It will return a false positive if you leave read but undeleted
+mail in your server mailbox and your fetch protocol cannot tell kept
+messages from new ones. This means it will work with IMAP, not work with
+POP2, and may occasionally flake out under POP3.
 
 **-s \| --silent**  
 Silent mode. Suppresses all progress/status messages that are normally
@@ -197,7 +197,7 @@ error messages). The --verbose option overrides this.
 
 **-v \| --verbose**  
 Verbose mode. All control messages passed between **fetchmail** and the
-mailserver are echoed to stdout. Overrides --silent. Doubling this
+mail server are echoed to stdout. Overrides --silent. Doubling this
 option (-v -v) causes extra diagnostic information to be printed.
 
 **--nosoftbounce**  
@@ -216,7 +216,7 @@ be changed to hard bounce mode in the next fetchmail release.
 
 **-a \| --all \| (since v6.3.3) --fetchall**  
 (Keyword: fetchall, since v3.0)  
-Retrieve both old (seen) and new messages from the mailserver. The
+Retrieve both old (seen) and new messages from the mail server. The
 default is to fetch only messages the server has not marked seen. Under
 POP3, this option also forces the use of RETR rather than TOP. Note that
 POP2 retrieval behaves as though --all is always on (see RETRIEVAL
@@ -227,37 +227,37 @@ added in v6.3.3.
 
 **-k \| --keep**  
 (Keyword: keep)  
-Keep retrieved messages on the remote mailserver. Normally, messages are
-deleted from the folder on the mailserver after they have been
+Keep retrieved messages on the remote mail server. Normally, messages
+are deleted from the folder on the mail server after they have been
 retrieved. Specifying the **keep** option causes retrieved messages to
-remain in your folder on the mailserver. This option does not work with
+remain in your folder on the mail server. This option does not work with
 ETRN or ODMR. If used with POP3, it is recommended to also specify the
 --uidl option or uidl keyword.
 
 **-K \| --nokeep**  
 (Keyword: nokeep)  
-Delete retrieved messages from the remote mailserver. This option forces
-retrieved mail to be deleted. It may be useful if you have specified a
-default of **keep** in your *.fetchmailrc*. This option is forced on
-with ETRN and ODMR.
+Delete retrieved messages from the remote mail server. This option
+forces retrieved mail to be deleted. It may be useful if you have
+specified a default of **keep** in your *.fetchmailrc*. This option is
+forced on with ETRN and ODMR.
 
 **-F \| --flush**  
 (Keyword: flush)  
 POP3/IMAP only. This is a dangerous option and can cause mail loss when
-used improperly. It deletes old (seen) messages from the mailserver
+used improperly. It deletes old (seen) messages from the mail server
 before retrieving new messages. **Warning:** This can cause mail loss if
 you check your mail with other clients than fetchmail, and cause
 fetchmail to delete a message it had never fetched before. It can also
 cause mail loss if the mail server marks the message seen after
 retrieval (IMAP2 servers). You should probably not use this option in
 your configuration file. If you use it with POP3, you must use the
-'uidl' option. What you probably want is the default setting: if you
-don't specify '-k', then fetchmail will automatically delete messages
+'uidl' option. What you probably want is the default setting: if you do
+not specify '-k', then fetchmail will automatically delete messages
 after successful delivery.
 
 **--limitflush**  
 POP3/IMAP only, since version 6.3.0. Delete oversized messages from the
-mailserver before retrieving new messages. The size limit should be
+mail server before retrieving new messages. The size limit should be
 separately specified with the --limit option. This option does not work
 with ETRN or ODMR.
 
@@ -265,9 +265,9 @@ with ETRN or ODMR.
 
 **-p \<proto> \| --proto \<proto> \| --protocol \<proto>**  
 (Keyword: proto\[col\])  
-Specify the protocol to use when communicating with the remote
-mailserver. If no protocol is specified, the default is AUTO. **proto**
-may be one of the following:
+Specify the protocol to use when communicating with the remote mail
+server. If no protocol is specified, the default is AUTO. **proto** may
+be one of the following:
 
 AUTO  
 Tries IMAP, POP3, and POP2 (skipping any of these for which support has
@@ -300,7 +300,7 @@ ETRN
 Use the ESMTP ETRN option.
 
 ODMR  
-Use the the On-Demand Mail Relay ESMTP profile.
+Use the On-Demand Mail Relay ESMTP profile.
 
 All these alternatives work in basically the same way (communicating
 with standard server daemons to fetch mail already delivered to a
@@ -343,7 +343,7 @@ the --ssl documentation for details. This replaces the older --port
 option.
 
 Note that this does not magically switch between TLS-wrapped and
-starttls modes, if you specify a port number or service name here that
+STARTTLS modes, if you specify a port number or service name here that
 is TLS-wrapped, meaning it starts to negotiate TLS before sending
 application data in the clear, you may need to specify --ssl on the
 command line or ssl in your rcfile.
@@ -362,8 +362,8 @@ option may be removed in a future fetchmail version.
 
 **-t \<seconds> \| --timeout \<seconds>**  
 (Keyword: timeout)  
-The timeout option allows you to set a server-nonresponse timeout in
-seconds. If a mailserver does not send a greeting message or respond to
+The timeout option allows you to set a server-non-response timeout in
+seconds. If a mail server does not send a greeting message or respond to
 commands for the given number of seconds, **fetchmail** will drop the
 connection to it. Without such a timeout **fetchmail** might hang until
 the TCP connection times out, trying to fetch mail from a down host,
@@ -381,15 +381,15 @@ been configured with a short timeout (a minute or less), ships a long
 message (many MBytes) to the local MTA, which then takes longer than
 timeout to respond "OK", which it eventually will; that would mean the
 mail gets delivered properly, but fetchmail cannot notice it and will
-thus refetch this big message over and over again.
+thus re-fetch this big message over and over again.
 
 **--plugin \<command>**  
 (Keyword: plugin)  
 The plugin option allows you to use an external program to establish the
 TCP connection. This is useful if you want to use ssh, or need some
-special firewalling setup. The program will be looked up in $PATH and
-can optionally be passed the hostname and port as arguments using "%h"
-and "%p" respectively (note that the interpolation logic is rather
+special firewall setup. The program will be looked up in $PATH and can
+optionally be passed the host name and port as arguments using "%h" and
+"%p" respectively (note that the interpolation logic is rather
 primitive, and these tokens must be bounded by whitespace or beginning
 of string or end of string). Fetchmail will write to the plugin's stdin
 and read from the plugin's stdout.
@@ -401,7 +401,7 @@ connections.
 
 **-r \<name> \| --folder \<name>**  
 (Keyword: folder\[s\])  
-Causes a specified non-default mail folder on the mailserver (or
+Causes a specified non-default mail folder on the mail server (or
 comma-separated list of folders) to be retrieved. The syntax of the
 folder name is server-dependent. This option is not available under
 POP3, ETRN, or ODMR.
@@ -485,10 +485,12 @@ opportunistic TLS for POP3 and IMAP, where fetchmail will attempt to
 upgrade to TLSv1 or newer.
 
 Recognized values for --sslproto are given below. You should normally
-chose one of the auto-negotiating options, i. e. '**tls1.2+**' or Note
-that depending on OpenSSL library version and configuration, some
-options cause run-time errors because the requested SSL or TLS versions
-are not supported by the particular installed OpenSSL library.
+choose one of the auto-negotiating options, i. e. '**tls1.2+**' or
+'**auto**' or one of the other options ending in a plus (**+**)
+character. Note that depending on OpenSSL library version and
+configuration, some options cause run-time errors because the requested
+SSL or TLS versions are not supported by the particular installed
+OpenSSL library.
 
 'TLS1.2+'  
 (recommended). Since v6.4.0. Require TLS. Auto-negotiate TLSv1.2 or
@@ -548,7 +550,7 @@ force an unencrypted connection) or 'auto' (to enforce TLS).
 **--sslcertck**  
 (Keyword: sslcertck, default enabled since v6.4.0)  
 **--sslcertck causes fetchmail to require that SSL/TLS be used and**
-disconnect if it can not successfully negotiate SSL or TLS, or if it
+disconnect unless it can successfully negotiate SSL or TLS, or if it
 cannot successfully verify and validate the certificate and follow it to
 a trust anchor (or trusted root certificate). The trust anchors are
 given as a set of local trusted certificates (see the **sslcertfile**
@@ -556,10 +558,6 @@ and **sslcertpath** options). If the server certificate cannot be
 obtained or is not signed by one of the trusted ones (directly or
 indirectly), fetchmail will disconnect, regardless of the
 **sslfingerprint** option.
-
-Note that CRL (certificate revocation lists) are only supported in
-OpenSSL 0.9.7 and newer! Your system clock should also be reasonably
-accurate when using this option.
 
 **--nosslcertck**  
 (Keyword: no sslcertck, only in v6.4.X)  
@@ -589,9 +587,8 @@ Sets the directory fetchmail uses to look up local certificates. The
 default is your OpenSSL default directory. The directory must be hashed
 the way OpenSSL expects it - every time you add or modify a certificate
 in the directory, you need to use the **c_rehash** tool (which comes
-with OpenSSL in the tools/ subdirectory). Also, after OpenSSL upgrades,
-you may need to run **c_rehash**; particularly when upgrading from 0.9.X
-to 1.0.0.
+with OpenSSL in the tools/ sub-directory). Also, after OpenSSL upgrades,
+you may need to run **c_rehash**.
 
 This can be given in addition to **--sslcertfile** above, which see for
 precedence rules.
@@ -607,10 +604,11 @@ administrator of your upstream server and ask for a proper SSL
 certificate to be used. If that cannot be attained, this option can be
 used to specify the name (CommonName) that fetchmail expects on the
 server certificate. A correctly configured server will have this set to
-the hostname by which it is reached, and by default fetchmail will
+the host name by which it is reached, and by default fetchmail will
 expect as much. Use this option when the CommonName is set to some other
 value, to avoid the "Server CommonName mismatch" warning, and only if
-the upstream server can't be made to use proper certificates.
+the upstream server's operator cannot be made to use proper
+certificates.
 
 **--sslfingerprint \<fingerprint>**  
 (Keyword: sslfingerprint)  
@@ -643,10 +641,10 @@ For details, see **x509**(1ssl).
 
 **-S \<hosts> \| --smtphost \<hosts>**  
 (Keyword: smtp\[host\])  
-Specify a hunt list of hosts to forward mail to (one or more hostnames,
+Specify a hunt list of hosts to forward mail to (one or more host names,
 comma-separated). Hosts are tried in list order; the first one that is
 up becomes the forwarding target for the current run. If this option is
-not specified, 'localhost' is used as the default. Each hostname may
+not specified, 'localhost' is used as the default. Each host name may
 have a port number following the host name. The port number is separated
 from the host name by a slash; the default port is "smtp". If you
 specify an absolute path name (beginning with a /), it will be
@@ -715,13 +713,13 @@ LOGNAME, and USER environment variables are checked in this order. The
 value of the first variable from his list that is defined (even if it is
 empty!) is looked up in the system user database. If none of the
 variables is defined, fetchmail will use the real user id it was started
-with. If one of the variables was defined, but the user stated there
-isn't found, fetchmail continues running as root, without checking
+with. If one of the variables was defined, but the user stated there is
+not found, fetchmail continues running as root, without checking
 remaining variables on the list. Practically, this means that if you run
 fetchmail as root (not recommended), it is most useful to define the
 FETCHMAILUSER environment variable to set the user that the MDA should
 run as. Some MDAs (such as maildrop) are designed to be setuid root and
-setuid to the recipient's user id, so you don't lose functionality this
+setuid to the recipient's user id, so you do not lose functionality this
 way even when running fetchmail as unprivileged user. Check the MDA's
 manual for details.
 
@@ -781,7 +779,7 @@ to an SMTP listener daemon.
 An argument of '-' causes the SMTP batch to be written to standard
 output, which is of limited use: this only makes sense for debugging,
 because fetchmail's regular output is interspersed on the same channel,
-so this isn't suitable for mail delivery. This special mode may be
+so this is not suitable for mail delivery. This special mode may be
 removed in a later release.
 
 Note that fetchmail's reconstruction of MAIL FROM and RCPT TO lines is
@@ -791,10 +789,10 @@ and SMTP/LMTP.
 
 **--bad-header {reject\|accept}**  
 (Keyword: bad-header; since v6.3.15)  
-Specify how fetchmail is supposed to treat messages with bad headers, i.
-e. headers with bad syntax. Traditionally, fetchmail has rejected such
-messages, but some distributors modified fetchmail to accept them. You
-can now configure fetchmail's behaviour per server.
+Specify how fetchmail is supposed to treat messages with bad headers,
+i.e., headers with bad syntax. Traditionally, fetchmail has rejected
+such messages, but some distributors modified fetchmail to accept them.
+You can now configure fetchmail's behaviour per server.
 
 ## Resource Limit Control Options
 
@@ -823,7 +821,7 @@ Takes an interval in seconds. When you call **fetchmail** with a 'limit'
 option in daemon mode, this controls the interval at which warnings
 about oversized messages are mailed to the calling user (or the user
 specified by the 'postmaster' option). One such notification is always
-mailed at the end of the the first poll that the oversized message is
+mailed at the end of the first poll that the oversized message is
 detected. Thereafter, re-notification is suppressed until after the
 warning interval elapses (it will take place at the end of the first
 following poll).
@@ -880,7 +878,7 @@ sending QUIT after each sub-session. This is a good defense against line
 drops on POP3 servers. Under IMAP, **fetchmail** normally issues an
 EXPUNGE command after each deletion in order to force the deletion to be
 done immediately. This is safest when your connection to the server is
-flaky and expensive, as it avoids resending duplicate mail after a line
+flaky and expensive, as it avoids re-sending duplicate mail after a line
 hit. However, on large mailboxes the overhead of re-indexing after every
 message can slam the server pretty hard, so if your connection is
 reliable it is good to do expunges less frequently. Also note that some
@@ -896,8 +894,8 @@ with ETRN or ODMR.
 
 **-u \<name> \| --user \<name> \| --username \<name>**  
 (Keyword: user\[name\])  
-Specifies the user identification to be used when logging in to the
-mailserver. The appropriate user identification is both server and
+Specifies the user identification to be used when logging in to the mail
+server. The appropriate user identification is both server and
 user-dependent. The default is your login name on the client machine
 that is running **fetchmail**. See USER AUTHENTICATION below for a
 complete description.
@@ -907,9 +905,9 @@ complete description.
 Require that a specific interface device be up and have a specific local
 or remote IPv4 (IPv6 is not supported by this option yet) address (or
 range) before polling. Frequently **fetchmail** is used over a transient
-point-to-point TCP/IP link established directly to a mailserver via SLIP
-or PPP. That is a relatively secure channel. But when other TCP/IP
-routes to the mailserver exist (e.g. when the link is connected to an
+point-to-point TCP/IP link established directly to a mail server via
+SLIP or PPP. That is a relatively secure channel. But when other TCP/IP
+routes to the mail server exist (e.g., when the link is connected to an
 alternate ISP), your username and password may be vulnerable to snooping
 (especially when daemon mode automatically polls for mail, shipping a
 clear password over the net at predictable intervals). The --interface
@@ -921,11 +919,11 @@ format is:
 
     	interface/iii.iii.iii.iii[/mmm.mmm.mmm.mmm]
 
-The field before the first slash is the interface name (i.e. sl0, ppp0
+The field before the first slash is the interface name (i.e., sl0, ppp0
 etc.). The field before the second slash is the acceptable IP address.
 The field after the second slash is a mask which specifies a range of IP
 addresses to accept. If no mask is present 255.255.255.255 is assumed
-(i.e. an exact match). This option is currently only supported under
+(i.e., an exact match). This option is currently only supported under
 Linux and FreeBSD. Please see the **monitor** section for below for
 FreeBSD specific information.
 
@@ -934,15 +932,15 @@ Note that this option may be removed from a future fetchmail version.
 **-M \<interface> \| --monitor \<interface>**  
 (Keyword: monitor)  
 Daemon mode can cause transient links which are automatically taken down
-after a period of inactivity (e.g. PPP links) to remain up indefinitely.
-This option identifies a system TCP/IP interface to be monitored for
-activity. After each poll interval, if the link is up but no other
-activity has occurred on the link, then the poll will be skipped.
-However, when fetchmail is woken up by a signal, the monitor check is
-skipped and the poll goes through unconditionally. This option is
-currently only supported under Linux and FreeBSD. For the **monitor**
+after a period of inactivity (e.g., PPP links) to remain up
+indefinitely. This option identifies a system TCP/IP interface to be
+monitored for activity. After each poll interval, if the link is up but
+no other activity has occurred on the link, then the poll will be
+skipped. However, when fetchmail is woken up by a signal, the monitor
+check is skipped and the poll goes through unconditionally. This option
+is currently only supported under Linux and FreeBSD. For the **monitor**
 and **interface** options to work for non root users under FreeBSD, the
-fetchmail binary must be installed SGID kmem. This would be a security
+fetchmail binary must be installed setgid kmem. This would be a security
 hole, but fetchmail runs with the effective GID set to that of the kmem
 group *only* when interface data is being collected.
 
@@ -956,22 +954,29 @@ AUTHENTICATION below for details). The possible values are **any**,
 exactness, **kerberos_v4**), **gssapi**, **cram-md5**, **otp**,
 **ntlm**, **msn** (only for POP3), **external** (only IMAP) and **ssh**.
 When **any** (the default) is specified, fetchmail tries first methods
-that don't require a password (EXTERNAL, GSSAPI, KERBEROS IV, KERBEROS
+that do not require a password (EXTERNAL, GSSAPI, KERBEROS IV, KERBEROS
 5); then it looks for methods that mask your password (CRAM-MD5, NTLM,
-X-OTP - note that MSN is only supported for POP3, but not autoprobed);
-and only if the server doesn't support any of those will it ship your
-password en clair. Other values may be used to force various
-authentication methods (**ssh** suppresses authentication and is thus
-useful for IMAP PREAUTH). (**external** suppresses authentication and is
-thus useful for IMAP EXTERNAL). Any value other than **password**,
+X-OTP - note that MSN is only supported for POP3, but not auto-probed);
+and only if the server does not support any of those will it ship your
+password unencrypted. Other values may be used to force various
+authentication methods: **ssh** suppresses authentication and is thus
+useful for IMAP PREAUTH (if you are using a secure --plugin, for
+instance, a properly configured ssh, you may also need to set --sslproto
+'' or, in the rcfile, sslproto '', in order to avoid fetchmail
+negotiating STARTTLS over SSH). **external** suppresses authentication
+and is thus useful for IMAP EXTERNAL. Any value other than **password**,
 **cram-md5**, **ntlm**, **msn** or **otp** suppresses fetchmail's normal
 inquiry for a password. Specify **ssh** when you are using an end-to-end
-secure connection such as an ssh tunnel; specify **external** when you
+secure connection such as an ssh tunnel (in this case you may also want
+to specify **--sslproto ''**, which see); specify **external** when you
 use TLS with client authentication and specify **gssapi** or
 **kerberos_v4** if you are using a protocol variant that employs GSSAPI
 or K4. Choosing KPOP protocol automatically selects Kerberos
 authentication. This option does not work with ETRN. GSSAPI service
-names are in line with RFC-2743 and IANA registrations, see
+names are in line with RFC-2743 and IANA registrations, see [Generic
+Security Service Application Program Interface
+(GSSAPI)/Kerberos/SimpleAuthentication and Security Layer (SASL) Service
+Names](https://www.iana.org/assignments/gssapi-service-names/).
 
 ## Miscellaneous Options
 
@@ -1003,12 +1008,12 @@ potentially the daemon interval on a second line.
 (Keyword: no rewrite)  
 Normally, **fetchmail** edits RFC-822 address headers (To, From, Cc,
 Bcc, and Reply-To) in fetched mail so that any mail IDs local to the
-server are expanded to full addresses (@ and the mailserver hostname are
-appended). This enables replies on the client to get addressed correctly
-(otherwise your mailer might think they should be addressed to local
-users on the client machine!). This option disables the rewrite. (This
-option is provided to pacify people who are paranoid about having an MTA
-edit mail headers and want to know they can prevent it, but it is
+server are expanded to full addresses (@ and the mail server host name
+are appended). This enables replies on the client to get addressed
+correctly (otherwise your mailer might think they should be addressed to
+local users on the client machine!). This option disables the rewrite.
+(This option is provided to pacify people who are paranoid about having
+an MTA edit mail headers and want to know they can prevent it, but it is
 generally not a good idea to actually turn off rewrite.) When using ETRN
 or ODMR, the rewrite option is ineffective.
 
@@ -1028,7 +1033,7 @@ because it is not fully reliable.
 
 Note that fetchmail expects the Received-line to be in a specific
 format: It must contain "by *host* for *address*", where *host* must
-match one of the mailserver names that fetchmail recognizes for the
+match one of the mail server names that fetchmail recognizes for the
 account in question.
 
 The optional count argument (only available in the configuration file)
@@ -1045,7 +1050,7 @@ applicable). This option is useful if you are using **fetchmail** to
 collect the mail for an entire domain and your ISP (or your mail
 redirection provider) is using qmail. One of the basic features of qmail
 is the *Delivered-To:* message header. Whenever qmail delivers a message
-to a local mailbox it puts the username and hostname of the envelope
+to a local mailbox it puts the username and host name of the envelope
 recipient on this line. The major reason for this is to prevent mail
 loops. To set up qmail to batch mail for a disconnected site the
 ISP-mailhost will have normally put that site in its 'Virtualhosts'
@@ -1083,24 +1088,24 @@ had been discontinued and is no longer available.
 All modes except ETRN require authentication of the client to the
 server. Normal user authentication in **fetchmail** is very much like
 the authentication mechanism of **ftp**(1). The correct user-id and
-password depend upon the underlying security system at the mailserver.
+password depend upon the underlying security system at the mail server.
 
-If the mailserver is a Unix machine on which you have an ordinary user
+If the mail server is a Unix machine on which you have an ordinary user
 account, your regular login name and password are used with
 **fetchmail**. If you use the same login name on both the server and the
 client machines, you needn't worry about specifying a user-id with the
 **-u** option -- the default behavior is to use your login name on the
 client machine as the user-id on the server machine. If you use a
 different login name on the server machine, specify that login name with
-the **-u** option. e.g. if your login name is 'jsmith' on a machine
+the **-u** option. E.g., if your login name is 'jsmith' on a machine
 named 'mailgrunt', you would start **fetchmail** as follows:
 
 > fetchmail -u jsmith mailgrunt
 
-The default behavior of **fetchmail** is to prompt you for your
-mailserver password before the connection is established. This is the
-safest way to use **fetchmail** and ensures that your password will not
-be compromised. You may also specify your password in your
+The default behavior of **fetchmail** is to prompt you for your mail
+server password before the connection is established. This is the safest
+way to use **fetchmail** and ensures that your password will not be
+compromised. You may also specify your password in your
 *\~/.fetchmailrc* file. This is convenient when using **fetchmail** in
 daemon mode or with scripts.
 
@@ -1109,7 +1114,7 @@ daemon mode or with scripts.
 If you do not specify a password, and **fetchmail** cannot extract one
 from your *\~/.fetchmailrc* file, it will look for a *\~/.netrc* file in
 your home directory before requesting one interactively; if an entry
-matching the mailserver is found in that file, the password will be
+matching the mail server is found in that file, the password will be
 used. Fetchmail first looks for a match on poll name; if it finds none,
 it checks for a match on via name. See the **ftp**(1) man page for
 details of the syntax of the *\~/.netrc* file. To show a practical
@@ -1125,27 +1130,19 @@ provide more than one password.
 This feature may allow you to avoid duplicating password information in
 more than one file.
 
-On mailservers that do not provide ordinary user accounts, your user-id
+On mail servers that do not provide ordinary user accounts, your user-id
 and password are usually assigned by the server administrator when you
 apply for a mailbox on the server. Contact your server administrator if
-you don't know the correct user-id and password for your mailbox
+you do not know the correct user-id and password for your mailbox
 account.
 
 ## Secure Socket Layers (SSL) and Transport Layer Security (TLS)
 
 All retrieval protocols can use SSL or TLS wrapping for the transport.
-Additionally, POP3 and IMAP retrival can also negotiate SSL/TLS by means
-of STARTTLS (or STLS).
+Additionally, POP3 and IMAP retrieval can also negotiate SSL/TLS by
+means of STARTTLS (or STLS).
 
-Note that fetchmail currently uses the OpenSSL library, which is
-severely underdocumented, so failures may occur just because the
-programmers are not aware of OpenSSL's requirement of the day. For
-instance, since v6.3.16, fetchmail calls OpenSSL_add_all_algorithms(),
-which is necessary to support certificates using SHA256 on OpenSSL 0.9.8
--- this information is deeply hidden in the documentation and not at all
-obvious. Please do not hesitate to report subtle SSL failures.
-
-You can access SSL encrypted services by specifying the options starting
+You can access TLS-encrypted services by specifying the options starting
 with --ssl, such as --ssl, --sslproto, --sslcertck, and others. You can
 also do this using the corresponding user options in the .fetchmailrc
 file. Some services, such as POP3 and IMAP, have different well known
@@ -1155,12 +1152,16 @@ specified. Also, the --sslcertck command line or sslcertck run control
 file option should be used to force strict certificate checking with
 older fetchmail versions - see below.
 
-If SSL is not configured, fetchmail will usually opportunistically try
-to use STARTTLS. STARTTLS can be enforced by using --sslproto auto and
-defeated by using --sslproto ''. TLS connections use the same port as
-the unencrypted version of the protocol and negotiate TLS via special
-command. The --sslcertck command line or sslcertck run control file
-option should be used to force strict certificate checking - see below.
+If TLS or SSL is not configured, fetchmail will usually still try to use
+STARTTLS somewhat opportunistically. In practice, is it still mandatory
+because --sslcertck is a default setting and implicitly requires
+STARTTLS.
+
+STARTTLS can be enforced by using --sslproto auto and defeated by using
+--sslproto ''. STARTTLS connections use the same port as the unencrypted
+version of the protocol and negotiate TLS via special command. The
+--sslcertck command line or sslcertck run control file option should be
+used to force strict certificate checking - see below.
 
 **--sslcertck is recommended:** When connecting to an SSL or TLS
 encrypted server, the server presents a certificate to the client for
@@ -1174,7 +1175,7 @@ need to be signed by any specific Certifying Authority and may be a
 sslcertck run control file option is used, fetchmail will instead abort
 if any of these checks fail, because it must assume that there is a
 man-in-the-middle attack in this scenario, hence fetchmail must not
-expose cleartext passwords. Use of the sslcertck or --sslcertck option
+expose clear-text passwords. Use of the sslcertck or --sslcertck option
 is therefore advised; it has become the default in fetchmail 6.4.0.
 
 Some SSL encrypted servers may request a client side certificate. A
@@ -1189,20 +1190,20 @@ underlying SSL libraries (OpenSSL in the general case).
 
 A word of care about the use of SSL: While above mentioned setup with
 self-signed server certificates retrieved over the wires can protect you
-from a passive eavesdropper, it doesn't help against an active attacker.
-It's clearly an improvement over sending the passwords in clear, but you
-should be aware that a man-in-the-middle attack is trivially possible
-(in particular with tools such as
-
-). Use of strict certificate checking with a certification authority
-recognized by server and client, or perhaps of an SSH tunnel (see below
-for some examples) is preferable if you care seriously about the
-security of your mailbox and passwords.
+from a passive eavesdropper, it does not help against an active
+attacker. It is clearly an improvement over sending the passwords in
+clear, but you should be aware that a man-in-the-middle attack is
+trivially possible (in particular with tools such as
+[dsniff](https://monkey.org/~dugsong/dsniff/)). Use of strict
+certificate checking with a certification authority recognized by server
+and client, or perhaps of an SSH tunnel (see below for some examples) is
+preferable if you care seriously about the security of your mailbox and
+passwords.
 
 # POP3 VARIANTS
 
 Early versions of POP3 (RFC1081, RFC1225) supported a crude form of
-independent authentication using the *.rhosts* file on the mailserver
+independent authentication using the *.rhosts* file on the mail server
 side. Under this RPOP variant, a fixed per-user ID equivalent to a
 password was sent in clear over a link to a reserved port, with the
 command RPOP rather than PASS to alert the server that it should do
@@ -1253,20 +1254,21 @@ command causes much grief on some servers and is only optional.
 If your **fetchmail** was built with Kerberos support and you specify
 Kerberos authentication (either with --auth or the *.fetchmailrc* option
 **authenticate kerberos_v4**) it will try to get a Kerberos ticket from
-the mailserver at the start of each query. Note: if either the pollname
+the mail server at the start of each query. Note: if either the pollname
 or via name is 'hesiod', fetchmail will try to use Hesiod to look up the
-mailserver.
+mail server.
 
 If you use POP3 or IMAP with GSSAPI authentication, **fetchmail** will
 expect the server to have RFC1731- or RFC1734-conforming GSSAPI
 capability, and will use it. Currently this has only been tested over
-Kerberos V, so you're expected to already have a ticket-granting ticket.
-You may pass a username different from your principal name using the
-standard **--user** command or by the *.fetchmailrc* option **user**.
+Kerberos 5, so you are expected to already have a ticket-granting
+ticket. You may pass a username different from your principal name using
+the standard **--user** command or by the *.fetchmailrc* option
+**user**.
 
 If your IMAP daemon returns the PREAUTH response in its greeting line,
 fetchmail will notice this and skip the normal authentication step. This
-can be useful, e.g. if you start imapd explicitly using ssh. In this
+can be useful, e.g., if you start imapd explicitly using ssh. In this
 case you can declare the authentication value 'ssh' on that site entry
 to stop *.fetchmail* from asking you for a password when it starts up.
 
@@ -1284,13 +1286,13 @@ secrets over the net unencrypted.
 
 Compuserve's RPA authentication is supported. If you compile in the
 support, **fetchmail** will try to perform an RPA pass-phrase
-authentication instead of sending over the password en clair if it
-detects "@compuserve.com" in the hostname.
+authentication instead of sending over the password unencrypted if it
+detects "@compuserve.com" in the host name.
 
 If you are using IMAP, Microsoft's NTLM authentication (used by
 Microsoft Exchange) is supported. If you compile in the support,
 **fetchmail** will try to perform an NTLM authentication (instead of
-sending over the password en clair) whenever the server returns
+sending over the password unencrypted) whenever the server returns
 AUTH=NTLM in its capability response. Specify a user option value that
 looks like 'user@domain': the part to the left of the @ will be passed
 as the username and the part to the right as the NTLM domain.
@@ -1335,10 +1337,11 @@ mode unless you override it with the command-line option --daemon 0 or
 -d0.
 
 Only one daemon process is permitted per user; in daemon mode,
-**fetchmail** sets up a per-user lockfile to guarantee this. (You can
+**fetchmail** sets up a per-user lock file to guarantee this. (You can
 however cheat and set the FETCHMAILHOME environment variable to overcome
 this setting, but in that case, it is your responsibility to make sure
-you aren't polling the same server with two processes at the same time.)
+you are not polling the same server with two processes at the same
+time.)
 
 ## Awakening the background daemon
 
@@ -1367,7 +1370,7 @@ can use the **touch**(1) command with the filename as its sole argument
 to create it.  
 This option allows you to redirect status messages into a specified
 logfile (follow the option with the logfile name). The logfile is opened
-for append, so previous messages aren't deleted. This is primarily
+for append, so previous messages are not deleted. This is primarily
 useful for debugging configurations. Note that fetchmail does not detect
 if the logfile is rotated, the logfile is only opened once when
 fetchmail starts. You need to restart fetchmail after rotating the
@@ -1382,7 +1385,7 @@ indicate the status of the daemon and the results while fetching mail
 from the server(s). Error messages for command line options and parsing
 the *.fetchmailrc* file are still written to stderr, or to the specified
 log file. The **--nosyslog** option turns off use of **syslog**(3),
-assuming it's turned on in the *\~/.fetchmailrc* file. This option is
+assuming it is turned on in the *\~/.fetchmailrc* file. This option is
 overridden, in certain situations, by **--logfile** (which see).
 
 The **-N** or **--nodetach** option suppresses backgrounding and
@@ -1395,9 +1398,9 @@ Note that while running in daemon mode polling a POP2 or IMAP2bis
 server, transient errors (such as DNS failures or sendmail delivery
 refusals) may force the fetchall option on for the duration of the next
 polling cycle. This is a robustness feature. It means that if a message
-is fetched (and thus marked seen by the mailserver) but not delivered
+is fetched (and thus marked seen by the mail server) but not delivered
 locally due to some transient error, it will be re-fetched during the
-next poll cycle. (The IMAP logic doesn't delete messages until they're
+next poll cycle. (The IMAP logic does not delete messages until they are
 delivered, so this problem does not arise.)
 
 If you touch or change the *\~/.fetchmailrc* file while fetchmail is
@@ -1433,7 +1436,7 @@ place in the chain of transmission, and tells the MTA it forwards to
 that the mail came from the machine fetchmail itself is running on. If
 the invisible option is on, the Received header is suppressed and
 fetchmail tries to spoof the MTA it forwards to into thinking it came
-directly from the mailserver host.
+directly from the mail server host.
 
 The **--showdots** option (keyword: set showdots) forces fetchmail to
 show progress dots even if the output goes to a file or fetchmail is not
@@ -1455,7 +1458,7 @@ default is not adding any such header. In *.fetchmailrc*, this is called
 
 # RETRIEVAL FAILURE MODES
 
-The protocols **fetchmail** uses to talk to mailservers are next to
+The protocols **fetchmail** uses to talk to mail servers are next to
 bulletproof. In normal operation forwarding to port 25, no message is
 ever deleted (or even marked for deletion) on the host until the SMTP
 listener on the client side has acknowledged to **fetchmail** that the
@@ -1475,11 +1478,11 @@ failure. If this happens, you will lose mail.
 The normal mode of **fetchmail** is to try to download only 'new'
 messages, leaving untouched (and undeleted) messages you have already
 read directly on the server (or fetched with a previous *fetchmail*
---keep). But you may find that messages you've already read on the
-server are being fetched (and deleted) even when you don't specify
+--keep). But you may find that messages you have already read on the
+server are being fetched (and deleted) even when you do not specify
 --all. There are several reasons this can happen.
 
-One could be that you're using POP2. The POP2 protocol includes no
+One could be that you are using POP2. The POP2 protocol includes no
 representation of 'new' or 'old' state in messages, so **fetchmail**
 must treat all messages as new all the time. But POP2 is obsolete, so
 this is unlikely.
@@ -1491,18 +1494,19 @@ the end of the mailbox; when this is not true it may treat some old
 messages as new and vice versa. Using UIDL whilst setting fastuidl 0
 might fix this, otherwise, consider switching to IMAP.
 
-Yet another POP3 problem is that if they can't make tempfiles in the
-user's home directory, some POP3 servers will hand back an undocumented
-response that causes fetchmail to spuriously report "No mail".
+Yet another POP3 problem is that if they cannot make temporary files in
+the user's home directory, some POP3 servers will hand back an
+undocumented response that causes fetchmail to spuriously report "No
+mail".
 
 The IMAP code uses the presence or absence of the server flag \\Seen to
-decide whether or not a message is new. This isn't the right thing to
-do, fetchmail should check the UIDVALIDITY and use UID, but it doesn't
+decide whether or not a message is new. This is not the right thing to
+do, fetchmail should check the UIDVALIDITY and use UID, but it does not
 do that yet. Under Unix, it counts on your IMAP server to notice the
 BSD-style Status flags set by mail user agents and set the \\Seen flag
 from them when appropriate. All Unix IMAP servers we know of do this,
-though it's not specified by the IMAP RFCs. If you ever trip over a
-server that doesn't, the symptom will be that messages you have already
+though it is not specified by the IMAP RFCs. If you ever trip over a
+server that does not, the symptom will be that messages you have already
 read on your host will look new to the server. In this (unlikely) case,
 only messages you fetched with *fetchmail --keep* will be both undeleted
 and marked old.
@@ -1538,12 +1542,12 @@ Return codes which **fetchmail** treats as antispam responses and
 discards the message can be set with the 'antispam' option. This is one
 of the *only* three circumstance under which fetchmail ever discards
 mail (the others are the 552 and 553 errors described below, and the
-suppression of multidropped messages with a message-ID already seen).
+suppression of multi-dropped messages with a message-ID already seen).
 
 If **fetchmail** is fetching from an IMAP server, the antispam response
 will be detected and the message rejected immediately after the headers
-have been fetched, without reading the message body. Thus, you won't pay
-for downloading spam message bodies.
+have been fetched, without reading the message body. Thus, you will not
+pay for downloading spam message bodies.
 
 By default, the list of antispam responses is empty.
 
@@ -1564,7 +1568,7 @@ Leave the message in the server mailbox for later retrieval.
 Delete the message from the server. Send bounce-mail to the originator.
 
 553 (invalid sending domain)  
-Delete the message from the server. Don't even try to send bounce-mail
+Delete the message from the server. Do not even try to send bounce-mail
 to the originator.
 
 Other errors greater or equal to 500 trigger bounce mail back to the
@@ -1592,7 +1596,7 @@ Comments begin with a '#' and extend through the end of the line.
 Otherwise the file consists of a series of server entries or global
 option statements in a free-format, token-oriented syntax.
 
-There are four kinds of tokens: grammar keywords, numbers (i.e. decimal
+There are four kinds of tokens: grammar keywords, numbers (i.e., decimal
 digit sequences), unquoted strings, and quoted strings. A quoted string
 is bounded by double quotes and may contain whitespace (and quoted
 digits are treated as a string). Note that quoted strings will also
@@ -1628,11 +1632,11 @@ server options or putting user options before the user descriptions.
 For backward compatibility, the word 'server' is a synonym for 'poll'.
 
 You can use the noise keywords 'and', 'with', 'has', 'wants', and
-'options' anywhere in an entry to make it resemble English. They're
-ignored, but but can make entries much easier to read at a glance. The
+'options' anywhere in an entry to make it resemble English. They are
+ignored, but can make entries much easier to read at a glance. The
 punctuation characters ':', ';' and ',' are also ignored.
 
-## Poll vs. Skip
+## Poll versus Skip
 
 The 'poll' verb tells fetchmail to query this host when it is run with
 no arguments. The 'skip' verb tells **fetchmail** not to poll this host
@@ -1640,7 +1644,7 @@ unless it is explicitly named on the command line. (The 'skip' verb
 allows you to experiment with test entries safely, or easily disable
 entries for hosts that are temporarily down.)
 
-## Keyword/Option Summary
+# KEYWORD/OPTION SUMMARY
 
 Here are the legal options. Keyword suffixes enclosed in square brackets
 are optional. Those corresponding to short command-line options are
@@ -1671,7 +1675,7 @@ Here are the legal server options:
 
 | Keyword          | Opt | Mode | Function                                                                                    |
 |:-----------------|:----|:-----|:--------------------------------------------------------------------------------------------|
-| via              |     |      | Specify DNS name of mailserver, overriding poll name                                        |
+| via              |     |      | Specify DNS name of mail server, overriding poll name                                       |
 | proto\[col\]     | -p  |      | Specify protocol (case insensitive): POP2, POP3, IMAP, APOP, KPOP                           |
 | local\[domains\] |     | m    | Specify domain(s) to be regarded as local                                                   |
 | port             |     |      | Specify TCP/IP service port (obsolete, use 'service' instead).                              |
@@ -1681,7 +1685,7 @@ Here are the legal server options:
 | envelope         | -E  | m    | Specify envelope-address header name                                                        |
 | no envelope      |     | m    | Disable looking for envelope address                                                        |
 | qvirtual         | -Q  | m    | Qmail virtual domain prefix to remove from user name                                        |
-| aka              |     | m    | Specify alternate DNS names of mailserver                                                   |
+| aka              |     | m    | Specify alternate DNS names of mail server                                                  |
 | interface        | -I  |      | specify IP interface(s) that must be up for server poll to take place                       |
 | monitor          | -M  |      | Specify IP address to monitor for activity                                                  |
 | plugin           |     |      | Specify command through which to make server connections.                                   |
@@ -1780,9 +1784,9 @@ Here are the legal user descriptions and options:
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sslfingerprint</td>
-<td style="text-align: left;">&lt;HASH&gt;</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify the expected server certificate finger print from an MD5 hash. Fetchmail will disconnect and log an error if it does not match.</td>
+<td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sslkey</td>
@@ -1860,7 +1864,7 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">keep</td>
 <td style="text-align: left;">-k</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't delete seen messages from server (for POP3, uidl is recommended)</td>
+<td style="text-align: left;">Do not delete seen messages from server (for POP3, uidl is recommended)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">flush</td>
@@ -1938,7 +1942,7 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">no flush</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't flush all seen messages before querying (default)</td>
+<td style="text-align: left;">Do not flush all seen messages before querying (default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no fetchall</td>
@@ -1950,49 +1954,49 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">no rewrite</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't rewrite headers</td>
+<td style="text-align: left;">Do not rewrite headers</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no stripcr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't strip carriage returns (default)</td>
+<td style="text-align: left;">Do not strip carriage returns (default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no forcecr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't force carriage returns at EOL (default)</td>
+<td style="text-align: left;">Do not force carriage returns at EOL (default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no pass8bits</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't force BODY=8BITMIME to ESMTP listener (default)</td>
+<td style="text-align: left;">Do not force BODY=8BITMIME to ESMTP listener (default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no dropstatus</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't drop Status headers (default)</td>
+<td style="text-align: left;">Do not drop Status headers (default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no dropdelivered</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't drop Delivered-To headers (default)</td>
+<td style="text-align: left;">Do not drop Delivered-To headers (default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no mimedecode</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't convert quoted-printable to 8-bit in MIME messages (default)</td>
+<td style="text-align: left;">Do not convert quoted-printable to 8-bit in MIME messages (default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no idle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Don't idle waiting for new messages after each poll (IMAP only)</td>
+<td style="text-align: left;">Do not idle waiting for new messages after each poll (IMAP only)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">limit</td>
@@ -2051,7 +2055,7 @@ option) and *follow* all server descriptions and options.
 In the .fetchmailrc file, the 'envelope' string argument may be preceded
 by a whitespace-separated number. This number, if specified, is the
 number of such headers to skip over (that is, an argument of 1 selects
-the second header of the given type). This is sometime useful for
+the second header of the given type). This is sometimes useful for
 ignoring bogus envelope headers created by an ISP's local delivery agent
 or internal forwards (through mail inspection systems, for instance).
 
@@ -2071,9 +2075,9 @@ envelope'.
 
 The 'via' option is for if you want to have more than one configuration
 pointing at the same site. If it is present, the string argument will be
-taken as the actual DNS name of the mailserver host to query. This will
+taken as the actual DNS name of the mail server host to query. This will
 override the argument of poll, which can then simply be a distinct label
-for the configuration (e.g. what you would give on the command line to
+for the configuration (e.g., what you would give on the command line to
 explicitly query this host).
 
 The 'interval' option (which takes a numeric argument) allows you to
@@ -2081,14 +2085,14 @@ poll a server less frequently than the basic poll interval. If you say
 'interval N' the server this option is attached to will only be queried
 every N poll intervals.
 
-## Singledrop vs. Multidrop options
+## Singledrop versus Multidrop options
 
 Please ensure you read the section titled **THE USE AND ABUSE OF
 MULTIDROP MAILBOXES ** if you intend to use multidrop mode.
 
 The 'is' or 'to' keywords associate the following local (client) name(s)
-(or server-name to client-name mappings separated by =) with the
-mailserver user name in the entry. If an is/to list has '\*' as its last
+(or server-name to client-name mappings separated by =) with the mail
+server user name in the entry. If an is/to list has '\*' as its last
 name, unrecognized names are simply passed through. Note that until
 **fetchmail** version 6.3.4 inclusively, these lists could only contain
 local parts of user names (fetchmail would only look at the part before
@@ -2098,20 +2102,20 @@ precedence over any 'localdomains', 'aka', 'via' or similar mappings.
 
 A single local name can be used to support redirecting your mail when
 your username on the client machine is different from your name on the
-mailserver. When there is only a single local name, mail is forwarded to
-that local username regardless of the message's Received, To, Cc, and
+mail server. When there is only a single local name, mail is forwarded
+to that local username regardless of the message's Received, To, Cc, and
 Bcc headers. In this case, **fetchmail** never does DNS lookups.
 
 When there is more than one local name (or name mapping), **fetchmail**
 looks at the envelope header, if configured, and otherwise at the
 Received, To, Cc, and Bcc headers of retrieved mail (this is 'multidrop
-mode'). It looks for addresses with hostname parts that match your poll
+mode'). It looks for addresses with host name parts that match your poll
 name or your 'via', 'aka' or 'localdomains' options, and usually also
-for hostname parts which DNS tells it are aliases of the mailserver. See
-the discussion of 'dns', 'checkalias', 'localdomains', and 'aka' for
+for host name parts which DNS tells it are aliases of the mail server.
+See the discussion of 'dns', 'checkalias', 'localdomains', and 'aka' for
 details on how matching addresses are handled.
 
-If **fetchmail** cannot match any mailserver usernames or localdomain
+If **fetchmail** cannot match any mail server usernames or localdomain
 addresses, the mail will be bounced. Normally it will be bounced to the
 sender, but if the 'bouncemail' global option is off, the mail will go
 to the local postmaster instead. (see the 'postmaster' global option).
@@ -2120,16 +2124,16 @@ See also BUGS.
 The 'dns' option (normally on) controls the way addresses from multidrop
 mailboxes are checked. On, it enables logic to check each host address
 that does not match an 'aka' or 'localdomains' declaration by looking it
-up with DNS. When a mailserver username is recognized attached to a
-matching hostname part, its local mapping is added to the list of local
+up with DNS. When a mail server username is recognized attached to a
+matching host name part, its local mapping is added to the list of local
 recipients.
 
 The 'checkalias' option (normally off) extends the lookups performed by
 the 'dns' keyword in multidrop mode, providing a way to cope with remote
-MTAs that identify themselves using their canonical name, while they're
+MTAs that identify themselves using their canonical name, while they are
 polled using an alias. When such a server is polled, checks to extract
 the envelope address fail, and **fetchmail** reverts to delivery using
-the To/Cc/Bcc headers (See below 'Header vs. Envelope addresses').
+the To/Cc/Bcc headers (See below 'Header versus Envelope addresses').
 Specifying this option instructs **fetchmail** to retrieve all the IP
 addresses associated with both the poll name and the name used by the
 remote MTA and to do a comparison of the IP addresses. This comes in
@@ -2141,10 +2145,10 @@ The 'aka' option is for use with multidrop mailboxes. It allows you to
 pre-declare a list of DNS aliases for a server. This is an optimization
 hack that allows you to trade space for speed. When **fetchmail**, while
 processing a multidrop mailbox, grovels through message headers looking
-for names of the mailserver, pre-declaring common ones can save it from
+for names of the mail server, pre-declaring common ones can save it from
 having to do DNS lookups. Note: the names you give as arguments to 'aka'
 are matched as suffixes -- if you specify (say) 'aka netaxs.com', this
-will match not just a hostname netaxs.com, but any hostname that ends
+will match not just a host name netaxs.com, but any host name that ends
 with '.netaxs.com'; such as (say) pop3.netaxs.com and mail.netaxs.com.
 
 The 'localdomains' option allows you to declare a list of domains which
@@ -2165,13 +2169,13 @@ The **password** option requires a string argument, which is the
 password to be used with the entry's server.
 
 The 'preconnect' keyword allows you to specify a shell command to be
-executed just before each time **fetchmail** establishes a mailserver
+executed just before each time **fetchmail** establishes a mail server
 connection. This may be useful if you are attempting to set up secure
 POP connections with the aid of **ssh**(1). If the command returns a
-nonzero status, the poll of that mailserver will be aborted.
+nonzero status, the poll of that mail server will be aborted.
 
 Similarly, the 'postconnect' keyword similarly allows you to specify a
-shell command to be executed just after each time a mailserver
+shell command to be executed just after each time a mail server
 connection is taken down.
 
 The 'forcecr' option controls whether lines terminated by LF only are
@@ -2207,8 +2211,8 @@ servers are unconditionally discarded.)
 
 The 'dropdelivered' option controls whether Delivered-To headers will be
 kept in fetched mail (the default) or discarded. These headers are added
-by Qmail and Postfix mailservers in order to avoid mail loops but may
-get in your way if you try to "mirror" a mailserver within the same
+by qmail and Postfix mail servers in order to avoid mail loops but may
+get in your way if you try to "mirror" a mail server within the same
 domain. Use with caution.
 
 The 'mimedecode' option controls whether MIME messages using the
@@ -2234,7 +2238,7 @@ can save bandwidth by eliminating TCP/IP connects and LOGIN/LOGOUT
 sequences. On the other hand, an IDLE connection will eat almost all of
 your fetchmail's time, because it will never drop the connection and
 allow other polls to occur unless the server times out the IDLE. It also
-doesn't work with multiple folders; only the first folder will ever be
+does not work with multiple folders; only the first folder will ever be
 polled.
 
 The 'properties' option is an extension mechanism. It takes a string
@@ -2302,8 +2306,7 @@ can happen in random locations even if you use the software the same
 way.
 
 For solving hardware-induced segfaults, find the faulty component and
-repair or replace it.
-
+repair or replace it. [The Sig11 FAQ](https://www.bitwizard.nl/sig11/)
 may help you with details.
 
 For solving software-induced segfaults, the developers may need a "stack
@@ -2361,8 +2364,8 @@ When trying to determine the originating address of a message, fetchmail
 looks through headers in the following order:
 
             Return-Path:
-            Resent-Sender: (ignored if it doesn't contain an @ or !)
-            Sender: (ignored if it doesn't contain an @ or !)
+            Resent-Sender: (ignored if it does not contain an @ or !)
+            Sender: (ignored if it does not contain an @ or !)
             Resent-From:
             From:
             Reply-To:
@@ -2371,22 +2374,23 @@ looks through headers in the following order:
 The originating address is used for logging, and to set the MAIL FROM
 address when forwarding to SMTP. This order is intended to cope
 gracefully with receiving mailing list messages in multidrop mode. The
-intent is that if a local address doesn't exist, the bounce message
-won't be returned blindly to the author or to the list itself, but
+intent is that if a local address does not exist, the bounce message
+will not be returned blindly to the author or to the list itself, but
 rather to the list manager (which is less annoying).
 
 In multidrop mode, destination headers are processed as follows: First,
 fetchmail looks for the header specified by the 'envelope' option in
 order to determine the local recipient address. If the mail is addressed
-to more than one recipient, the Received line won't contain any
+to more than one recipient, the Received line will not contain any
 information regarding recipient addresses.
 
 Then fetchmail looks for the Resent-To:, Resent-Cc:, and Resent-Bcc:
 lines. If they exist, they should contain the final recipients and have
 precedence over their To:/Cc:/Bcc: counterparts. If the Resent-\* lines
-don't exist, the To:, Cc:, Bcc: and Apparently-To: lines are looked for.
-(The presence of a Resent-To: is taken to imply that the person referred
-by the To: address has already received the original copy of the mail.)
+do not exist, the To:, Cc:, Bcc: and Apparently-To: lines are looked
+for. (The presence of a Resent-To: is taken to imply that the person
+referred by the To: address has already received the original copy of
+the mail.)
 
 # CONFIGURATION EXAMPLES
 
@@ -2413,7 +2417,7 @@ Multiple servers may be listed:
     poll pop.provider.net proto pop3 user "jsmith" pass "secret1"
     poll other.provider.net proto pop2 user "John.Smith" pass "My^Hat"
 
-Here's the same version with more whitespace and some noise words:
+Here is the same version with more whitespace and some noise words:
 
     poll pop.provider.net proto pop3
          user "jsmith", with password secret1, is "jsmith" here;
@@ -2424,7 +2428,7 @@ If you need to include whitespace in a parameter string or start the
 latter with a number, enclose the string in double quotes. Thus:
 
     poll mail.provider.net with proto pop3:
-         user "jsmith" there has password "4u but u can't krak this"
+         user "jsmith" there has password "4u but u cannot krak this"
          is jws here and wants mda "/bin/mail"
 
 You may have an initial server description headed by the keyword
@@ -2439,9 +2443,9 @@ individual server descriptions. So, you could write:
     poll mail.provider.net
          user "jjsmith" there has password "secret2"
 
-It's possible to specify more than one user per server. The 'user'
+It is possible to specify more than one user per server. The 'user'
 keyword leads off a user description, and every user specification in a
-multi-user entry must include it. Here's an example:
+multi-user entry must include it. Here is an example:
 
     poll pop.provider.net proto pop3 port 3111
          user "jsmith" with pass "secret1" is "smith" here
@@ -2452,7 +2456,7 @@ username 'jsmith' and the local username 'jjones' with the
 pop.provider.net username 'jones'. Mail for 'jones' is kept on the
 server after download.
 
-Here's what a simple retrieval configuration for a multidrop mailbox
+Here is what a simple retrieval configuration for a multidrop mailbox
 looks like:
 
     poll pop.provider.net:
@@ -2470,7 +2474,7 @@ user@domain specifications here, these would never match. *Fetchmail*
 6.3.5 and newer support user@domain specifications on the left-hand side
 of a user mapping.
 
-Here's an example of another kind of multidrop connection:
+Here is an example of another kind of multidrop connection:
 
     poll pop.provider.net localdomains loonytoons.org toons.org
          envelope X-Envelope-To
@@ -2482,7 +2486,7 @@ or toons.org domains (including sub-domain addresses like
 'joe@daffy.loonytoons.org') should be passed through to the local SMTP
 listener without modification. Be careful of mail loops if you do this!
 
-Here's an example configuration using ssh and the plugin option. The
+Here is an example configuration using ssh and the plugin option. The
 queries are made directly on the stdin and stdout of imapd via ssh. Note
 that in this setup, IMAP authentication can be skipped.
 
@@ -2496,7 +2500,7 @@ Use the multiple-local-recipients feature with caution -- it can bite.
 All multidrop features are ineffective in ETRN and ODMR modes.
 
 Also, note that in multidrop mode duplicate mails may be suppressed. A
-piece of mail is considered duplicate if it does not have a discernable
+piece of mail is considered duplicate if it does not have a discernible
 envelope recipient address, has the same header as the message
 immediately preceding and more than one addressee. Such runs of messages
 may be generated when copies of a message addressed to multiple users
@@ -2514,9 +2518,9 @@ information is available, it should be used for reliable delivery of
 mailing list and blind carbon copy (Bcc) messages. See the subsection
 Duplicate suppression below for suggestions.
 
-## Header vs. Envelope addresses
+## Header versus Envelope addresses
 
-The fundamental problem is that by having your mailserver toss several
+The fundamental problem is that by having your mail server toss several
 peoples' mail in a single maildrop box, you may have thrown away
 potentially vital information about who each piece of mail was actually
 addressed to (the 'envelope address', as opposed to the header addresses
@@ -2524,13 +2528,13 @@ in the RFC822 To/Cc headers - the Bcc is not available at the receiving
 end). This 'envelope address' is the address you need in order to
 reroute mail properly.
 
-Sometimes **fetchmail** can deduce the envelope address. If the
-mailserver MTA is **sendmail** and the item of mail had just one
-recipient, the MTA will have written a 'by/for' clause that gives the
-envelope addressee into its Received header. But this doesn't work
-reliably for other MTAs, nor if there is more than one recipient. By
-default, **fetchmail** looks for envelope addresses in these lines; you
-can restore this default with -E "Received" or 'envelope Received'.
+Sometimes **fetchmail** can deduce the envelope address. If the mail
+server MTA is **sendmail** and the item of mail had just one recipient,
+the MTA will have written a 'by/for' clause that gives the envelope
+addressee into its Received header. But this does not work reliably for
+other MTAs, nor if there is more than one recipient. By default,
+**fetchmail** looks for envelope addresses in these lines; you can
+restore this default with -E "Received" or 'envelope Received'.
 
 **As a better alternative,** some SMTP listeners and/or mail servers
 insert a header in each message containing a copy of the envelope
@@ -2558,7 +2562,7 @@ When they all fail, fetchmail must fall back on the contents of To/Cc
 headers (Bcc headers are not available - see below) to try to determine
 recipient addressees -- and these are unreliable. In particular,
 mailing-list software often ships mail with only the list broadcast
-address in the To header.
+address in the To: header.
 
 **Note that a future version of fetchmail may remove To/Cc parsing!**
 
@@ -2568,15 +2572,15 @@ invoking user, **mail will get lost.** This is what makes the multidrop
 feature risky without proper envelope information.
 
 A related problem is that when you blind-copy a mail message, the Bcc
-information is carried *only*** as envelope address (it's removed from**
-the headers by the sending mail server, so fetchmail can see it only if
-there is an X-Envelope-To header). Thus, blind-copying to someone who
-gets mail over a fetchmail multidrop link will fail unless the the
-mailserver host routinely writes X-Envelope-To or an equivalent header
-into messages in your maildrop.
+information is carried *only*** as envelope address (it is removed
+from** the headers by the sending mail server, so fetchmail can see it
+only if there is an X-Envelope-To header). Thus, blind-copying to
+someone who gets mail over a fetchmail multidrop link will fail unless
+the mail server host routinely writes X-Envelope-To or an equivalent
+header into messages in your maildrop.
 
 **In conclusion, mailing lists and Bcc'd mail can only work if the**
-server you're fetching from
+server you are fetching from
 
 1.  **stores one copy of the message per recipient in your domain and**
 
@@ -2597,19 +2601,19 @@ when mail including 'fetchmail-friends' as a local address gets fetched,
 the list name will be appended to the list of recipients your SMTP
 listener sees. Therefore it will undergo alias expansion locally. Be
 sure to include 'esr' in the local alias expansion of fetchmail-friends,
-or you'll never see mail sent only to the list. Also be sure that your
+or you will never see mail sent only to the list. Also be sure that your
 listener has the "me-too" option set (sendmail's -oXm command-line
-option or OXm declaration) so your name isn't removed from alias
+option or OXm declaration) so your name is not removed from alias
 expansions in messages you send.
 
-This trick is not without its problems, however. You'll begin to see
+This trick is not without its problems, however. You will begin to see
 this when a message comes in that is addressed only to a mailing list
 you do *not*** have declared as a local name. Each such message** will
 feature an 'X-Fetchmail-Warning' header which is generated because
 fetchmail cannot find a valid local name in the recipient addresses.
 Such messages default (as was described above) to being sent to the
 local user running **fetchmail, but the program has no** way to know
-that that's actually the right thing.
+that this is actually the right thing.
 
 ## Bad Ways To Abuse Multidrop Mailboxes
 
@@ -2620,16 +2624,16 @@ typically does not have an individual recipient address on it. Unless
 the account running fetchmail (probably root). Also, blind-copied users
 are very likely never to see their mail at all.
 
-If you're tempted to use **fetchmail** to retrieve mail for multiple
+If you are tempted to use **fetchmail** to retrieve mail for multiple
 users from a single mail drop via POP or IMAP, think again (and reread
 the section on header and envelope addresses above). It would be smarter
-to just let the mail sit in the mailserver's queue and use fetchmail's
+to just let the mail sit in the mail server's queue and use fetchmail's
 ETRN or ODMR modes to trigger SMTP sends periodically (of course, this
-means you have to poll more frequently than the mailserver's expiry
-period). If you can't arrange this, try setting up a UUCP feed.
+means you have to poll more frequently than the mail server's expiry
+period). If you cannot arrange this, try setting up a UUCP feed.
 
 If you absolutely *must*** use multidrop for this purpose, make sure**
-your mailserver writes an envelope-address header that fetchmail can
+your mail server writes an envelope-address header that fetchmail can
 see. Otherwise you *will*** lose mail and it ***will*** come back** to
 haunt you.
 
@@ -2637,14 +2641,14 @@ haunt you.
 
 Normally, when multiple users are declared **fetchmail** extracts
 recipient addresses as described above and checks each host part with
-DNS to see if it's an alias of the mailserver. If so, the name mappings
-described in the "to ... here" declaration are done and the mail locally
-delivered.
+DNS to see if it is an alias of the mail server. If so, the name
+mappings described in the "to ... here" declaration are done and the
+mail locally delivered.
 
 This is a convenient but also slow method. To speed it up, pre-declare
-mailserver aliases with 'aka'; these are checked before DNS lookups are
-done. If you're certain your aka list contains **all** DNS aliases of
-the mailserver (and all MX names pointing at it - note this may change
+mail server aliases with 'aka'; these are checked before DNS lookups are
+done. If you are certain your aka list contains **all** DNS aliases of
+the mail server (and all MX names pointing at it - note this may change
 in a future version) you can declare 'no dns' to suppress DNS lookups
 entirely and *only*** match against the aka list.**
 
@@ -2697,10 +2701,10 @@ untouched, maps 1 to 0, and maps all other codes to 1. See also item #C8
 in the FAQ.
 
 2.  An error was encountered when attempting to open a socket to
-    retrieve mail. If you don't know what a socket is, don't worry about
-    it -- just treat this as an 'unrecoverable error'. This error can
-    also be because a protocol fetchmail wants to use is not listed in
-    /etc/services.
+    retrieve mail. If you do not know what a socket is, do not worry
+    about it -- just treat this as an 'unrecoverable error'. This error
+    can also be because a protocol fetchmail wants to use is not listed
+    in /etc/services.
 
 3.  The user authentication step failed. This usually means that a bad
     user-id, password, or APOP id was specified. Or it may mean that you
@@ -2720,7 +2724,7 @@ in the FAQ.
 
 8.  Client-side exclusion error. This means **fetchmail** either found
     another copy of itself already running, or failed in such a way that
-    it isn't sure whether another copy is running.
+    it is not sure whether another copy is running.
 
 9.  The user authentication step failed because the server responded
     "lock busy". Try again after a brief pause! This error is not
@@ -2793,7 +2797,7 @@ If this environment variable is set to a valid and existing directory
 name, fetchmail will read $FETCHMAILHOME/fetchmailrc (the dot is missing
 in this case), $FETCHMAILHOME/.fetchids (keeping its dot) and
 $FETCHMAILHOME/fetchmail.pid (without dot) rather than from the user's
-home directory. The .netrc file is always looked for in the the invoking
+home directory. The .netrc file is always looked for in the invoking
 user's home directory (or $HOME_ETC) regardless of FETCHMAILHOME's
 setting.
 
@@ -2801,11 +2805,11 @@ FETCHMAILUSER
 If this environment variable is set, it is used as the name of the
 calling user (default local name) for purposes such as mailing error
 notifications. Otherwise, if either the LOGNAME or USER variable is
-correctly set (e.g. the corresponding UID matches the session user ID)
+correctly set (e.g., the corresponding UID matches the session user ID)
 then that name is used as the default local name. Otherwise
 **getpwuid(3) must be able to retrieve a password entry for the**
 session ID (this elaborate logic is designed to handle the case of
-multiple names per userid gracefully).
+multiple names per user ID gracefully).
 
 FETCHMAIL_DISABLE_CBC_IV_COUNTERMEASURE  
 (since v6.3.22): If this environment variable is set and not empty,
@@ -2831,8 +2835,14 @@ system default locations. This is useful in case there are broken
 certificates in the system directories and the user has no administrator
 privileges to remedy the problem.
 
+FETCHMAIL_WOLFSSL_DEBUG  
+(since v6.4.25): If fetchmail is compiled and linked with wolfSSL, if
+wolfSSL was built with --enable-debug, and if this environment variable
+is set and not empty, then enable wolfSSL's debug mode. This will emit
+huge amounts of debug output to stderr.
+
 HOME  
-(documented since 6.4.1): This variable is nomally set to the user's
+(documented since 6.4.1): This variable is normally set to the user's
 home directory. If it is set to a different directory than what is in
 the password database, HOME takes precedence.
 
@@ -2844,7 +2854,7 @@ e. fetchmail will read .fetchmailrc, .fetchids, .fetchmail.pid and
 the passwd file's home directory location).
 
 If HOME_ETC and FETCHMAILHOME are both set, FETCHMAILHOME takes
-prececence and HOME_ETC will be ignored.
+precedence and HOME_ETC will be ignored.
 
 SOCKS_CONF  
 (only if SOCKS support is compiled in) this variable is used by the
@@ -2892,8 +2902,8 @@ known bugs than those listed here.
 
 Fetchmail cannot handle user names that contain blanks after a "@"
 character, for instance "demonstr@ti on". These are rather uncommon and
-only hurt when using UID-based --keep setups, so the 6.3.X versions of
-fetchmail won't be fixed.
+only hurt when using UID-based --keep setups, so the 6.X.Y versions of
+fetchmail will not be fixed.
 
 Fetchmail cannot handle configurations where you have multiple accounts
 that use the same server name and the same login. Any user@server
@@ -2906,10 +2916,10 @@ MX lookups may go away in a future release.
 
 The mda and plugin options interact badly. In order to collect error
 status from the MDA, fetchmail has to change its normal signal handling
-so that dead plugin processes don't get reaped until the end of the poll
-cycle. This can cause resource starvation if too many zombies
-accumulate. So either don't deliver to a MDA using plugins or risk being
-overrun by an army of undead.
+so that dead plugin processes do not get reaped until the end of the
+poll cycle. This can cause resource starvation if too many zombies
+accumulate. So either do not deliver to a MDA using plugins or risk
+being overrun by an army of undead.
 
 The --interface option does not support IPv6 and it is doubtful if it
 ever will, since there is no portable way to query interface IPv6
@@ -2923,10 +2933,10 @@ In a message with multiple envelope headers, only the last one processed
 will be visible to fetchmail.
 
 Use of some of these protocols requires that the program send
-unencrypted passwords over the TCP/IP connection to the mailserver. This
-creates a risk that name/password pairs might be snaffled with a packet
-sniffer or more sophisticated monitoring software. Under Linux and
-FreeBSD, the --interface option can be used to restrict polling to
+unencrypted passwords over the TCP/IP connection to the mail server.
+This creates a risk that name/password pairs might be snaffled with a
+packet sniffer or more sophisticated monitoring software. Under Linux
+and FreeBSD, the --interface option can be used to restrict polling to
 availability of a specific interface device with a specific local or
 remote IP address, but snooping is still possible if (a) either host has
 a network device that can be opened in promiscuous mode, or (b) the
@@ -2938,8 +2948,8 @@ Use of the %F or %T escapes in an mda option could open a security hole,
 because they pass text manipulable by an attacker to a shell command.
 Potential shell characters are replaced by '\_' before execution. The
 hole is further reduced by the fact that fetchmail temporarily discards
-any suid privileges it may have while running the MDA. For maximum
-safety, however, don't use an mda command containing %F or %T when
+any set-uid privileges it may have while running the MDA. For maximum
+safety, however, do not use an mda command containing %F or %T when
 fetchmail is run from the root account itself.
 
 Fetchmail's method of sending bounces due to errors or spam-blocking and
@@ -2948,7 +2958,7 @@ mail via SMTP.
 
 If you modify *\~/.fetchmailrc*** while a background instance is**
 running and break the syntax, the background instance will die silently.
-Unfortunately, it can't die noisily because we don't yet know whether
+Unfortunately, it cannot die noisily because we do not yet know whether
 syslog should be enabled. On some systems, fetchmail dies quietly even
 if there is no syntax error; this seems to have something to do with
 buggy terminal ioctl code in the kernel.
@@ -2968,12 +2978,12 @@ flagged as a syntax error rather than ignored.
 The BSMTP error handling is virtually nonexistent and may leave broken
 messages behind.
 
-Send comments, bug reports, gripes, and the like to the
+Send comments, bug reports, gripes, and the like to the [fetchmail-devel
+list](mailto:fetchmail-devel@lists.sourceforge.net)
 
-An
-
-is available at the fetchmail home page, it should also accompany your
-installation.
+An [fetchmail FAQ (in HTML
+form)](https://fetchmail.sourceforge.io/fetchmail-FAQ.html) is available
+at the fetchmail home page, it should also accompany your installation.
 
 # AUTHOR
 
@@ -2981,14 +2991,14 @@ Fetchmail is currently maintained by Matthias Andree and Rob Funk with
 major assistance from Sunil Shetye (for code) and Rob MacGregor (for the
 mailing lists).
 
-Most of the code is from
+Most of the code is from [Eric S.
+Raymond](mailto:esr@snark.thyrsus.com). Too many other people to name
+here have contributed code and patches.
 
-. Too many other people to name here have contributed code and patches.
-
-This program is descended from and replaces **popclient**, by
-
-; the internals have become quite different, but some of its interface
-design is directly traceable to that ancestral program.
+This program is descended from and replaces **popclient**, by [Carl
+Harris](mailto:ceharris@mal.com); the internals have become quite
+different, but some of its interface design is directly traceable to
+that ancestral program.
 
 This manual page has been improved by Matthias Andree, R. Hannes
 Beinert, and Héctor García.
@@ -2997,13 +3007,26 @@ Beinert, and Héctor García.
 README
 README.SSL
 README.SSL-SERVER
+[The
+Fetchmail
+FAQ](https://www.fetchmail.info/fetchmail-FAQ.html)
 mutt(1)
 elm(1)
 mail(1)
 sendmail(8)
 popd(8)
 [imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/imapd.8),
-netrc(5).
+netrc(5)
+[the
+fetchmail
+home
+page](https://www.fetchmail.info/)
+[(alternative
+URI)](https://fetchmail.sourceforge.io/);
+[the
+maildrop
+home
+page.](https://www.courier-mta.org/maildrop/)
 #
 APPLICABLE
 STANDARDS
@@ -3128,8 +3151,19 @@ RFC
 1508
 RFC
 1734
-<!--
--->
+[Generic
+Security
+Service
+Application
+Program
+Interface
+(GSSAPI)/Kerberos/SimpleAuthentication
+and
+Security
+Layer
+(SASL)
+Service
+Names](https://www.iana.org/assignments/gssapi-service-names/).
 TLS:
 RFC
 2595.

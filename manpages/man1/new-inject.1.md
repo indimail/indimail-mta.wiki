@@ -16,8 +16,8 @@ rewritten message to **qmail-queue**.
 With the **-n** option, **new-inject** prints the message rather than
 feeding it to **qmail-queue**.
 
-See **http://pobox.com/\~djb/proto/immhf.html** for a complete
-description of the Internet mail message header format.
+See **https://cr.yp.to/immhf.html** for a complete description of the
+Internet mail message header format.
 
 The **FIMRS** options can be set as letters inside the **$QMAILINJECT**
 environment variable.
@@ -155,6 +155,6 @@ approach of treating **Resent-\*** as trace fields.
 
 # SEE ALSO
 [leapsecs(3)](https://github.com/mbhangui/indimail-mta/wiki/leapsecs.3),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [rewriting(5)](https://github.com/mbhangui/indimail-mta/wiki/rewriting.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),

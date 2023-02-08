@@ -17,8 +17,9 @@ instead.
 **qmail-rspawn** sets the environment variable MESSID pointing message
 file in the queue.
 
-**qmail-rspawn** invokes **qmail-remote** asynchronously, so the results
-may not be in the same order as the commands.
+**qmail-rspawn** invokes **qmail-remote** or the path defined by
+QMAILREMOTE environment variable asynchronously, so the results may not
+be in the same order as the commands.
 
 # Virtual Package Functionality
 

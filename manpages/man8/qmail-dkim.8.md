@@ -10,46 +10,56 @@ mail message for delivery
 # DESCRIPTION
 
 **qmail-dkim** has the same interface as **qmail-queue** except that it
-inserts an appropriate DKIM header (rfc4871) before it queues the
-message. To invoke **qmail-dkim**, set QMAILQUEUE to point to qmail-dkim
-in the environment when you send or receive email. qmail-dkim will call
-**qmail-multi**. To invoke an executable other than **qmail-multi** set
-DKIMQUEUE=bin/qmail-queue for example.
+inserts an appropriate DKIM header (rfc4871, rfc6376) before it queues
+the message. To invoke **qmail-dkim**, set QMAILQUEUE to point to
+qmail-dkim in the environment when you send or receive email.
+
+**qmail-dkim** will call **qmail-multi**. To invoke an executable other
+than **qmail-multi** set DKIMQUEUE=bin/qmail-queue for example.
+
+**qmail-dkim** supports RSA-SHA1, RSA-SHA256 and ED25519-SHA256
+(rfc8463) encryption methods for signing and verification. By default
+RSA-SHA256 is used.
 
 **qmail-dkim** supports DKIM signing and verification and can optionally
 use **Sender Signing Practice (SSP)** or **Author Domain Signing
-Practice.** It uses the libdkim and OpenSSL libraries.
+Practice**. **qmail-dkim** uses libdkim and OpenSSL libraries for
+signing and verification.
 
 To sign a message, set the **DKIMSIGN** environment variable to the
-pathname of the private key that will be used to sign the message. If
-there is a % character in the environment variable, it is removed and
-replaced by the domain name in the From: header. The selector (s=) will
-be taken from the basename of the file. If, after substituting the %,
-that file does not exist, the % character will be removed to check if
-the file exists. In addition to **DKIMSIGN** environment variable, you
-can have the domain and the pathname of the private key in the control
-file *dkimkeys* which has the following format
+pathname of the private key that will be used to sign the message. You
+can run **dknewkey**(8) to create a private key. Any % character in the
+environment variable are removed and replaced by the domain name in the
+From: header. The selector (s=) will be taken from the basename of the
+file. If, after substituting the %, that file does not exist, the %
+character will be removed to check if the file exists. In addition to
+**DKIMSIGN** environment variable, you can have the domain and the
+pathname of the private key in the control file *dkimkeys* which has the
+following format
 
-    domain:private_key_path
+    domain:private_key_path:envstr
 
-If an entry for *domain* exists in *dkimkeys*, the value of **DKIMSIGN**
-environment variable is ignored.
+Here *envstr* is a string of environment variable additions or removals.
+e.g.
 
-If a private key file does not exist and does not have a % character,
-the message will be rejected with error 35. The private key should be
-created by **dknewkey(8)**.
+    QREGEX=1,DKIMSIGNOPTIONS=-z 4
 
-In the absense of DKSIGN and DKVERIFY environment variable, qmail-dkim
-will sign the message if RELAYCLIENT or AUTHINFO environment variable is
-set. It will verify the message if RELAYCLIENT or AUTHINFO environment
-variable is not set. Even if DKVERIFY is set, you can disable dkim
-verification, if RELAYCLIENT or AUTHINFO is set, by setting
-RELAYCLIENT_NODKVERIFY environment variable.
+    If an entry for domain exists in dkimkeys, the value of
+    DKIMSIGN environment variable is ignored.
 
-You can set various DKIM options in getopt style, by setting the
-environment variable **DKIMSIGNOPTIONS**
+    If a private key file does not exist and does not have a % character, the
+    message will be rejected with error 35.
 
-    b <standard>         1 - allman, 2 - ietf or 3 - both
+    In the absense of DKSIGN and DKVERIFY environment variable, qmail-dkim will
+    sign the message if RELAYCLIENT or AUTHINFO environment variable is set. It
+    will verify the message if RELAYCLIENT or AUTHINFO environment variable is
+    not set. Even if DKVERIFY is set, you can disable dkim verification, if
+    RELAYCLIENT or AUTHINFO is set, by setting RELAYCLIENT_NODKVERIFY
+    environment variable.
+
+    You can set various DKIM options in getopt style, by setting the
+    environment variable DKIMSIGNOPTIONS
+
     c <canonicalization> r for relaxed [DEFAULT], s - simple,
                          t relaxed/simple, u - simple/relaxed
     l                    include body length tag
@@ -62,19 +72,32 @@ environment variable **DKIMSIGNOPTIONS**
     x <expire_time>      the expire time in seconds since epoch
                          ( DEFAULT = current time + 604800)
                          if set to - then it will not be included
-    z <hash>             1 for sha1, 2 for sha256, 3 for both
+    z <hash>             1 for RSA-SHA1, 2 for RSA-SHA256, 3 for
+                         RSA-SHA1+RSA-SHA256, 4 for Ed25519-SHA256
 
-    DKIMSIGNOPTIONS="-b 1 -c r -q"
-    sets allman standard, with relaxed canonicalization and include query method tag
+    DKIMSIGNOPTIONS="-z 2 -c r -q"
+    Use RSA SHA256 hash, set relaxed canonicalization and include query method
+    tag
 
 Apart from setting **DKIMSIGNOPTIONS**, you can set the identity and the
 expire time by setting **DKIMIDENTITY** and **DKIMEXPIRE** respectively.
 **DKIMIDENTITY** takes precedence over -i option specified in
-**DKIMSIGNOPTIONS.** Similarly, **DKIMEXPIRE** takes precedence over -x
-option specifed in **DKIMSIGNOPTIONS.** **qmail-dkim** uses the domain
+**DKIMSIGNOPTIONS**. Similarly, **DKIMEXPIRE** takes precedence over -x
+option specifed in **R DKIMSIGNOPTIONS**. **qmail-dkim** uses the domain
 found in the Return-Path, Sender, From headers to set the domain tag. If
 not it uses the **BOUNCEDOMAIN** environment variable. **BOUNCEDOMAIN**
 can be set to an email address or a domain (without the at sign).
+
+As a default **qmail-dkim** inserts RSA-SHA256 DKIM-Signature and
+expects the private key file to be a RSA private key. This can be
+changed by setting DKIMOPTIONS="-z 4" to insert ed25519 signature.
+**qmail-dkim** can insert an additional DKIM-signature if
+**DKIMSIGNEXTRA** is set. This is useful for inserting both RSA and
+ED25519 signature when signing. As an example you can have **DKIMSIGN**
+pointing to a RSA private key, **DKIMSIGNOPTIONS** having "-z 2" along
+with other options if any. Additionally set **DKIMSIGNEXTRA** pointing
+to an ed25519 private key and set **DKIMSIGNOPTIONSEXTRA** to have "-z
+4" along with other options if any.
 
 To verify a message, set the **DKIMVERIFY** environment variable to a
 desired set of letters. Precisely, if you want a libdkim return status
@@ -131,8 +154,8 @@ given below
     V - DKIM_SELECTOR_ALGORITHM_MISMATCH    - signature error: selector
                                               h= doesn't match signature a=
     W - DKIM_STAT_INCOMPAT                  - signature error: incompatible v=
-    X - DKIM_UNSIGNED_FROM                  - signature error: not all message's
-                                              From headers in signature
+    X - DKIM_UNSIGNED_FROM                  - signature error: not found
+                                              message From headers in signature
 
 For example, if you want to permanently reject messages that have a
 signature that is expired, include the letter 'K' in the **DKIMVERIFY**
@@ -141,10 +164,10 @@ environment variable. A conservative set of letters is
 SIGNATURE_BAD, SIGNATURE_EXPIRED, SELECTOR_INVALID,
 GRANULARITY_MISMATCH, SELECTOR_KEY_REVOKED, DOMAIN_NAME_TOO_LONG,
 SELECTOR_PUBLIC_KEY_INVALID, NO_VALID_SIGNATURES and BODY_HASH_MISMATCH
-errors, and temporarily SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE .
+errors, and temporarily SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE.
 Add in **S** if you want to reject messages that do not have a DKIM
-signature. You can use the control files signaturedomains and
-nosignature domains (See Below) to further fine tune the action to be
+signature. You can use the control files **signaturedomains** and
+**nosignaturedomains** (See Below) to further fine tune the action to be
 taken when a mail arrives with no DKIM signature. Note that
 **qmail-dkim** always inserts the **DKIM-Status** header, so that
 messages can be rejected later at delivery time, or in the mail reader.
@@ -180,32 +203,34 @@ signing practice. You can override this by setting the SIGN_PRACTICE to
 ssp, adsp, local (lowercase). if you set SIGN_PRACTICE to *local***,**
 **qmail-dkim** will check the domain against the control file
 *signaturedomains* (See Below). If the domain is found listed in
-*signaturedomains* **qmail-dkim** will bypass ADSP/SSP and return
-DKIM_FAIL if signature fails to verify. Setting SIGN_PRACTICE to
+*signaturedomains*, **qmail-dkim** will bypass ADSP/SSP and return
+DKIM_FAIL if signature fails to verify. Setting **SIGN_PRACTICE** to
 anything else will cause **qmail-dkim** to disable Signing Practice.
 
-If ADSP or SSP is checked, **qmail-dkim** will insert the
-**X-DKIM-ADSP** or **X-DKIM-SSP** header as given below
+If ADSP or SSP is checked, **qmail-dkim will insert the X-DKIM-ADSP** or
+**X-DKIM-SSP** header as given below
 
     A - DKIM_SUCCESS             - Message passes ADSP test
     B - DKIM_ADSP_UNKNOWN        - some messages may be signed
     C - DKIM_ADSP_ALL            - All message are signed with author signature 
-    D - DKIM_ADSP_DISCARDABLE    - messages which fail verification are Discardable
+    D - DKIM_ADSP_DISCARDABLE    - messages which fail verification are
+                                   Discardable
     E - DKIM_ADSP_SCOPE          - domain is out of scope
     F - DKIM_ADSP_TEMPFAIL       - Temporary Error 
 
     or
 
-    A - DKIM_SUCCESS            - Message passes ADSP test
-    B - DKIM_SSP_UNKNOWN        - some messages may be signed
-    C - DKIM_SSP_ALL            - All message are signed with author signature 
-    D - DKIM_SSP_STRICT         - messages which fail verification are Discardable
-    E - DKIM_SSP_SCOPE          - domain is out of scope
-    F - DKIM_SSP_TEMPFAIL       - Temporary Error 
+    A - DKIM_SUCCESS             - Message passes ADSP test
+    B - DKIM_SSP_UNKNOWN         - some messages may be signed
+    C - DKIM_SSP_ALL             - All message are signed with author signature 
+    D - DKIM_SSP_STRICT          - messages which fail verification are
+                                   Discardable
+    E - DKIM_SSP_SCOPE           - domain is out of scope
+    F - DKIM_SSP_TEMPFAIL        - Temporary Error 
 
 You can have a control file *signaturedomains* containing a list of
 domains which you know are sure to sign messages using DKIM. If a
-message comes from a domain listed in *signaturedomains*, and the
+message comes from a domain listed in *Rsignaturedomains*, and the
 signature fails verification (any of DKIM failure status),
 **qmail-dkim** will bypass ADSP/SSP checks and return DKIM_FAIL. The
 name of this control file can be overriden by the environment variable
@@ -221,10 +246,14 @@ result in all mails which do not have a signature to pass DKIM test
 The name of this control file can be overriden by the environment
 variable **NOSIGNATUREDOMAINS**.
 
+**qmail-dkim** will use the environment variable **SELECTOR_DATA**
+instead of dns for the public key text record. This can be used to test
+signatures without deploying the public key in dns.
+
 Typically, you would sign messages generated on-host by setting
 **DKIMSIGN** in the environment before running an **qmail-smtpd**(8) or
-**sendmail(1)** / **qmail-inject**(8). DKIMSIGN will be carried through
-qmail-smtpd or through qmail's sendmail emulation through
+**sendmail(1)** / **qmail-inject**(8). **DKIMSIGN** will be carried
+through qmail-smtpd or through qmail's sendmail emulation through
 **qmail-inject** to **qmail-dkim**. You would also set it for
 **qmail-smtpd** at the same time **RELAYCLIENT** is set, most often in
 the tcpserver cdb file. If a host is authorized to relay, you probably
@@ -245,9 +274,11 @@ the private key does not exist, qmail-dkim will exit with return code
 By default **qmail-dkim** will use all of the headers when signing a
 message.
 
-**qmail-dkim** will ordinarily spawn **qmail-multi**, but if DKIMQUEUE
-is set in the environment, the program that it points to will be
-executed instead.
+# NOTES
+
+If the environment variable **CONTROLDIR** is set, **qmail-dkim** uses
+that instead of /etc/indimail/control to read control files and the
+private key.
 
 # EXIT CODES
 
@@ -265,6 +296,10 @@ Unable to vfork.
 
 **59**  
 Unable to create a pipe to qmail-queue.
+
+**88**  
+For custom errors. Additionally diagnostic information of the error will
+be written to descriptor 2.
 
 # SEE ALSO
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),

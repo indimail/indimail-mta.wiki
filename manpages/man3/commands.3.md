@@ -6,6 +6,7 @@ commands - read and obey \\n-terminated commands
 
 **#include \<commands.h>**
 
+int *ctl_maxcmdlen*;  
 int **commands**(&*ss*,*c*);
 
 substdio *ss*;  
@@ -18,7 +19,8 @@ corresponding instructions listed in *c*.
 
 **commands** returns 0 when it reaches end of file. It returns -1,
 setting **errno** appropriately, if it runs out of memory or has trouble
-reading *ss*.
+reading *ss*. It returns -2 if the command length is too long. You can
+set the max command length by setting ctl_maxcmdlen.
 
 Each command is terminated by \\n. Partial final lines are ignored. If a
 command ends with \\r, the \\r is removed.

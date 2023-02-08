@@ -10,8 +10,8 @@ a mail message for delivery
 # DESCRIPTION
 
 **dk-filter** is a qfilter which can be set as a filter for
-**spawn-filter**(8). The filter can be set either as **FILTERARGS** or
-in the control file **filterargs**.
+**spawn-filter**(8) or **qmail-qfilter**(1). The filter can be set
+either as **FILTERARGS** or in the control file **filterargs**.
 
 **dk-filter** supports DK/DKIM signing and verification and can
 optionally use **Sender Signing Practice (SSP)** or **Author Domain**
@@ -31,16 +31,17 @@ message will be rejected with error 35. The default private key
 **DKIM_DEFAULT_KEY** environment variable.
 
 The selector (s=) will be taken from the basename of the file. The
-private key should be created by **dknewkey(8)**.
+private key should be created by **dknewkey(8)** with RSA or ED25519
+encryption method.
 
 You can set various DK options in getopt style, by setting the
 environment variable DKSIGNOPTIONS
 
-    b advice_length     Length of Advice
-    c canonicalization  simple, nofws
-    s privkeyfile       Private key
-    h                   show headers included
-    r                   Skip Duplicate Headers
+    b <advice_length>    Length of Advice
+    c <canonicalization> simple, nofws
+    s <privkeyfile>      Private key
+    h                    show headers included
+    r                    Skip Duplicate Headers
 
     DKSIGNOPTIONS="-h -r -c nofws"
     sets the h= tag, skips duplicate headers and sets nofws canonicalization
@@ -54,7 +55,9 @@ environment variable DKIMSIGNOPTIONS
     l                    include body length tag
     q                    include query method tag;
     t                    include a timestamp tag
-    h
+    h                    include copied headers. This adds the z= tag
+                         containing a copy of the message's original
+                         headers.
     i <identity>         the identity, if not provided it will not be included
     x <expire_time>      the expire time in seconds since epoch
                          ( DEFAULT = current time + 604800)
@@ -66,7 +69,7 @@ environment variable DKIMSIGNOPTIONS
     DKIMSIGNOPTIONS="-b 1 -c r -q"
     sets allman standard, with relaxed canonicalization and include query method tag
 
-when signing **dk-filter** uses the domain found in the Return-Path,
+When signing **dk-filter** uses the domain found in the Return-Path,
 Sender, From headers to set the domain tag. If not it uses the value of
 **BOUNCEDOMAIN** environment variable. **BOUNCEDOMAIN** can be set to an
 email address or a domain (without the at sign).
@@ -89,11 +92,20 @@ DKVERIFY) are defined, dk-filter will do signing by default.
 You can set environment variable NODK to disable domainkeys and set
 NODKIM environment variable to disable DKIM.
 
+**dk-filter** can insert an additional DKIM-signature if
+**DKIMSIGNEXTRA** is set. This is useful for inserting both RSA and
+ED25519 signature when signing. As an example you can have **DKIMSIGN**
+pointing to a RSA private key, **DKIMSIGNOPTIONS** having "-z 2" along
+with other options if any. Additionally set **DKIMSIGNEXTRA** pointing
+to an ed25519 private key and set **DKIMSIGNOPTIONSEXTRA** to have "-z
+4" along with other options if any.
+
 # EXIT CODES
 
 0 for success, non-zero failure
 
 # SEE ALSO
+[qmail-qfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1),
 [dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
 [dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
 [dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),

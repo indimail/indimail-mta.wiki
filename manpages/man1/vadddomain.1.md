@@ -24,7 +24,7 @@ Create the **.qmail-default** file in the domains directory.
 Add the domain to qmail assign file.
 
 \[step\]  
-Add the domain to chkrcptdomains ('-C' option).
+Add the domain to chkrcptdomains ('-R' option).
 
 \[step\]  
 Add the domain to rcpthosts, virtualdomains (and etrnhosts for domains
@@ -64,6 +64,53 @@ password.
 **-v**  
 make **vaddomain** be verbose
 
+**-e**  
+Set the encrypted Password field. This options disables the internal
+encryption routine which encrypts the password provided on the command
+line. This option sets the encrypted password field exactly as given on
+the command line without any encryption. It expects you to give a
+standard encrypted password or you can use this to set plaintext/salted
+password for CRAM authentication.
+
+**-r** *len*  
+Generates Random Password of length *len*. Need not give password on
+command line.
+
+**-h** *hash*  
+Specifiy hash which is one of DES, MD5, SHA-256, SHA-512,
+
+    HASH        	Value	Description
+    DES	0	DES encryption (shouldn't be used)
+    MD5	1	MD5 encryption (shouldn't be used)
+    SHA-256	2	SHA256 encryption
+    SHA-512	3	SHA512 encryption
+
+**-m** *scram*  
+Specifiy scram method which is one of SCRAM-SHA-1, SCRAM-SHA-256
+
+    SCRAM method	Description
+    -------------	-----------
+    SCRAM-SHA-1	SHA1 encryption suitable for SCRAM-SHA-1.
+    SCRAM-SHA-256	SHA256 encryption suitable for SCRAM-SHA-256.
+
+**-C**  
+Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
+CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD and DIGEST-MD5
+methods. This works by storing the clear text credentials in the
+database. if the -*m* option is select, this will additionally store a
+hex-encoded salted password for SCRAM methods, which can be used instead
+of clear text passwords by clients (for SCRAM authentication).
+
+**-S** *salt*  
+Specify a base64 encoded salt to be used when generating SCRAM password.
+If not specified, this will be generated using libsodium/gsasl. Here
+base64 implies characters \[0-9\], \[a-z\], \[A-Z\] and the two
+characters \[./\].
+
+**-I** *iteration*  
+Specify the iteration count to be used when generating SCRAM password.
+The default is 4096.
+
 **-B** *base_path*  
 sets the BASE PATH for user's home directory for users created on this
 domain. This overrides the environment variable **BASE_PATH** and the
@@ -86,7 +133,7 @@ sets the quota for postmaster account
 **-b**  
 bounces all mail that doesn't match a user, default
 
-**-e**  
+**-E**  
 email_address (forwards all non matching user to this address)
 
 **-u** *user*  
@@ -104,7 +151,7 @@ sets the uid to use for this domain
 **-g** *gid*  
 sets the gid to use for this domain
 
-**-C**  
+**-R**  
 Sets RECIPIENT Check for this domain. **qmail-smtpd(8)** verifies all
 users in the RCPT TO command.
 
@@ -121,10 +168,10 @@ Enable ETRN support for the domain
 Enable AUTOTURN Support from the IP ip_address
 
 **-D** *database*  
-Adds domain information to dbinfo table. This implies use of the **-S**,
+Adds domain information to dbinfo table. This implies use of the **-H**,
 **-U**, **-P**, **-L** options additionally
 
-**-S** *SqlServer*  
+**-H** *SqlServer*  
 IP address or hostname of MySQL(1) server
 
 **-U** *User*  
@@ -137,7 +184,7 @@ Password for the user to access the MySQL database
 Port to connect to for accessing the database
 
 **-c**  
-Adds a clustered domain. This implies use of the **-S**, **-U**, **-P**,
+Adds a clustered domain. This implies use of the **-H**, **-U**, **-P**,
 **-L** options
 
 *virtual_domain*  

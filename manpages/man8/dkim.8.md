@@ -14,14 +14,25 @@ dkim - exercise the domainkeys library
 merely print out the DKIM header. They do not keep a copy of the input
 file. You will need to do something like this:
 
-     (./dkim -s /usr/control/domainkeys/dog </tmp/testmsg; cat /tmp/testmsg) | ./dkim -v
+    This example verifies using DNS
+
+     (./dkim -s /usr/control/domainkeys/dog </tmp/testmsg; cat /tmp/testmsg)\
+     | ./dkim -v
+
+    This example does not use DNS. Useful for testing
+
+     (./dkim -z 4 -s /tmp/domainkeys/efgh </tmp/mail.txt;cat /tmp/mail.txt) \
+     | ./dkim -v -T \
+     "v=DKIM1; k=ed25519; t=y; p=MCowBQYDK2VwAyEAokZUL1G6RmS4IWfCpCX3xjGKhVssoM4KfKpkmW8IERg="
 
 # OPTIONS
 
 -s *key*  
-*key* is a path to a file containing a PEM-format private key. The base
-name of the file is used as the selector. Reads the email message on
-stdin. Prints the **DKIM-Signature** header.
+*key* is a path to a file containing a PEM-format private key. Without
+the 'y' option, the base name of the file is used as the selector. Reads
+the email message on stdin. Prints the **DKIM-Signature** header. You
+can pass multiple *key* to generate multiple signatures. For each **-s**
+option, you can pass **-y**, **-z** option before the **-s** option.
 
 -v  
 Verifies the email on stdin. Exits with a non-zero exit code and a
@@ -64,9 +75,6 @@ diagnosing a verification error. Its value is not well defined.
 -p *ssp* \| *adsp*  
 0 - disable practice (default), 1- SSP, or 2 - ADSP verification
 
--b *standard*  
-1 - allman, 2 - ietf or 3 - both
-
 -c *canonicalization*  
 r for relaxed \[DEFAULT\], s - simple, t relaxed/simple, u -
 simple/relaxed
@@ -83,13 +91,17 @@ the expire time in seconds since epoch ( DEFAULT = current time +
 604800). If set to - then it will not be included
 
 -z *hash*  
-1 for sha1, 2 for sha256, 3 for both
+1 - sha1, 2 - sha256, 3 - sha1+sha256, 4 - ed25519
 
 -y *selector*  
 the selector tag DEFAULT=private
 
 -s *privkeyfile*  
 sign the message using the private key in privkeyfile
+
+-T *selectorRecord*  
+Bypass DNS and use *selectorRecord* instead of fetching the record using
+DNS.
 
 -H  
 this help

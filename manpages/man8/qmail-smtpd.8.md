@@ -5,7 +5,7 @@ qmail-smtpd - receive mail via SMTP
 # SYNOPSIS
 
 **qmail-smtpd** \[ -v \] \[ *hostname* *checkprogram* *subprogram*
-*subprogram* \]
+*subprogram ..* *falsepgm* \]
 
 # OPTIONS
 
@@ -49,7 +49,9 @@ MAIL FROM, RCPT TO commands unless the client issues a STARTTLS command.
 One can set the environment variable **SSL_BITS** to set the pem file
 that **qmail-smtpd** will use. By default this is set to 2048. This
 makes **qmail-smtpd** to use rsa2048.pem for the RSA private key and
-dh2048.pem for the DH parameters.
+dh2048.pem for the DH parameters. If the environment variable
+**CLIENT_RENEGOTIATION** is set, client-initiated TLS renegotiation will
+be enabled
 
 If the environment variable **SMTPUTF8** is defined and non-empty
 **qmail-smtpd** offers RFC 5336 SMTP Email Address Internationalization
@@ -96,17 +98,19 @@ DISABLE_SCRAM_SHA256_PLUS, environment variable. If you set the
 environment variable **SECURE_AUTH**, AUTH LOGIN and AUTH PLAIN gets
 disabled unless STARTTLS is issued or you run qmail-smtpd under SSL
 (port 465). You may set **FORCE_TLS** environment variable to deny
-authentication, if the client does not provide the STARTTLS command.
+authentication, if the client does not provide the STARTTLS command. The
+*falsepgm* argument is the name a program that fails, such as
+**/bin/false**.
 
 qmail-smtpd supports SASL - Simple Authentication and Security Layer
 framework with the GNU SASL library. For SCRAM authentication types,
 qmail-smtpd uses SASL. For the SCRAM-\*-PLUS methods, **qmail-smtpd**(8)
 supports the **tls-unique** and **tls-exporter** channel binding types
 (See RFC 5929 and RFC 9266). qmail-smtpd fetches server_key, stored_key
-from the indimail MySQL database for authenticaion. If you have used
-vpasswd(1) or vmoduser(1) to set clear text passwords for CRAM
-authentication methods, the same passwords will work for SCRAM
-authentication if the environment variable **GSASL_PASSWORD is set.**
+from the indimail MySQL database for authentication. If you have used
+**vpasswd**(1) or **vmoduser**(1) to set clear text passwords for CRAM
+authentication methods (-C option), the same passwords will work for
+SCRAM authentication.
 
 *checkprogram* returns 0 on successful authentication, terminating the
 chain. Similarly *subprogram* exits 0 on successful authentication,
@@ -120,15 +124,15 @@ you want to support.
 Once a user has authenticated or authentication is enforced MASQUERADE
 env variable can be used to enforce a certain behaviour.
 
-If the environment variable MASQUERADE is set,
+If the environment variable **MASQUERADE** is set,
 
   
 after successful authentication, relaying to outside domains will be
-allowed with any sender address (if MASQUERADE is set but empty).
+allowed with any sender address (if **MASQUERADE** is set but empty).
 
 \[step\]  
 after successful authentication, relaying to outside domains will be
-allowed with the sender address equal to the value of MASQUERADE
+allowed with the sender address equal to the value of **MASQUERADE**
 environment variable
 
 \[step\]  
@@ -186,8 +190,8 @@ authenticate (using AUTH, IMAP or POP3) before accepting mails.
 recipients is determined before accepting the mails. This option is
 turned on by defining the environment variable **CHECKRECIPIENT** to one
 of the following values 1. Reject if recipient not in MySQL 2. Reject if
-recipient not in both MySQL and recipients.cdb (See below) 3. Reject if
-recipient not in recipients.cdb (See below)
+recipient not in both MySQL and recipients extension (See below) 3.
+Reject if recipient not found through recipients extension (See below)
 
 -   *Inactive Recipients* Recipients who have not logged on to the
     mailing system for more than 60 days (works only if CHECKRECIPIENT
@@ -231,8 +235,8 @@ environment variable **SHUTDOWN**.
 
 **qmail-smtpd**(8) supports **Bounce Address Tag Validation (BATV)**. It
 will verify signature in BATV tagged recipient bounce addresses. Having
-the control file *signkey* or setting the environment variable
-**SIGNKEY** enables BATV. When a bounce is received by
+the control file *batvkey* or setting the environment variable
+**BATVKEY** enables BATV. When a bounce is received by
 **qmail-smtpd**(8) it checks recipient address for validity of the
 signature in the tagged bounce address and reject the message in case
 the signature is invalid. **qmail-smtpd**(8) will also unwrap the
@@ -246,6 +250,13 @@ qmail-smtpd sets the environment variable **SPFRESULT** which contains
 the result of the SPF evaluation. You can use this variable in your
 filter scripts or any configured qmail-queue-frontend like
 **qmail-multi**(8), **qmail-qfilter**(1), **qfrontend**(1).
+
+**qmail-smtpd**(8) will decode recipient addresses written using Sender
+Rewriting Scheme (SRS) for srs domain configured in the control file
+*srs_domain*. This enables **qmail-smtpd**(8) to redirect mail to the
+original sender (forwarder) without using a complicated scheme of using
+**.qmail-srs-default** which calls **srsfilter**(1). See
+**indimail-srs**(5) on how to configure **srs**.
 
 If the environment variable **LOGFILTER** is defined, **qmail-smtpd**
 will open a fifo defined by **LOGFILTER** environment variable in
@@ -269,6 +280,15 @@ a SMTP transaction log is as below
      X-Bogosity: No, spamicity=0.578967, cutoff=9.90e-01, ham_cutoff=0.00e+00, \
      queueID=x18cs40485wff, msgID=<Newsletter_xxx@example.com>, \
      ipaddr=217.73.48.143
+
+**qmail-smtpd** writes *Received:* header with details of the SMTP
+connection regarding ESMTP, UTF, TLS, date and time.
+
+    Received: indimail-mta smtpd 28500 (HELO argos.indimail.org) (::1)
+      by unknown with ESMTPS
+      (tls provider dotls, TLS Server=TLSv1.3, Client=TLSv1.3,
+      Ciphers=TLS_AES_256_GCM_SHA384);
+      Mon, 26 Dec 2022 21:02:07 +0530
 
 # Database Connections
 
@@ -388,10 +408,10 @@ environment variable. Some of these control files can also be in cdb
 format if they have the *.cdb* extension. Some of these control files
 can be in MySQL if they have the *.sql* extension. If you desire that
 the control file to be in MySQL, the file (with *.sql* extension) should
-have an entry in the following format
+have an entry in the following format.
 
 **dbase_server_ip:dbase_user:dbase_password:dbase_name:table_name**. See
-qmail-control(5) to see the full list of control files which support
+indimail-control(5) to see the full list of control files which support
 
 *authdomains*  
 Any sender domain listed in this file will require authentication to be
@@ -415,7 +435,7 @@ with a REGEX pattern provided in *badhelo*. To enable badhelo check,
 define the environment variable BADHELOCHECK or set the environment
 variable BADHELO to a control file containing unacceptable HELO/EHLO
 greetings strings. When badhelocheck is enabled, **qmail-smtpd** will
-reject email send using HELO hostname equal to your IP address, your
+reject email sent using HELO hostname equal to your IP address, your
 hostname or any hostname without dots. if ENFORCE_FQDN_HELO is set
 **qmail-smtpd** will reject emails from hosts which pass HELO hostname
 without dots. A line in *badhelo* may be of the form **@*host***,
@@ -525,37 +545,37 @@ SSL certificate to be presented to clients in TLS-encrypted sessions.
 Should contain both the certificate and the private key. Certifying
 Authority (CA) and intermediate certificates can be added at the end of
 the file. The filename can be overriden by the environment variable
-**SERVERCERT**. The default location of /etc/indimail/control can be
+**SERVERCERT**. The default location of /etc/indimail/certs can be
 overriden by environment variable CERTDIR.
 
 *clientca.pem*  
 A list of Certifying Authority (CA) certificates that are used to verify
 the client-presented certificates during a TLS-encrypted session. The
 filename can be overriden by the environment variable **CLIENTCA**. The
-default location of /etc/indimail/control can be overriden by
-environment variable CERTDIR.
+default location of /etc/indimail/certs can be overriden by environment
+variable CERTDIR.
 
 *clientcrl.pem*  
 A list of Certificate Revocation Lists (CRLs). If present it should
 contain the CRLs of the CAs in *clientca.pem* and client certs that will
 be checked for revocation. The filename can be overriden by the
 environment variable **CLIENTCRL**. The default location of
-/etc/indimail/control can be overriden by environment variable CERTDIR.
+/etc/indimail/certs can be overriden by environment variable CERTDIR.
 
 *rsa512.pem*  
 If this 512 bit RSA key is provided, **qmail-smtpd** will use it for TLS
 sessions instead of generating one on-the-fly. The default location of
-/etc/indimail/control can be overriden by environment variable CERTDIR
+/etc/indimail/certs can be overriden by environment variable CERTDIR.
 
 *dh1024.pem*  
 If these 1024 bit DH parameters are provided, **qmail-smtpd** will use
 them for TLS sessions instead of generating one on-the-fly (which is
-very timeconsuming). The default location of /etc/indimail/control can
-be overriden by environment variable CERTDIR
+very timeconsuming). The default location of /etc/indimail/certs can be
+overriden by environment variable CERTDIR.
 
 *dh512.pem*  
 512 bit counterpart for **dh1024.pem.** The default location of
-/etc/indimail/control can be overriden by environment variable CERTDIR
+/etc/indimail/certs can be overriden by environment variable CERTDIR.
 
 *signatures*  
 Unacceptable base64 encoded MIME types in message. **qmail-smtpd** will
@@ -861,17 +881,15 @@ environment. Local IP addresses can be displayed by means of the program
 
 *notipme*  
 **qmail-smtpd** will ignore detected local IP addresses included in
-*notipme*. This has precedence over *moreipme*.
-
-*moreipme*, *notipme* can be used in some configurations that involve
-network address translation or port forwarding. It prevents a problem
-caused by an MX or other mail routing directive instructing qmail to
-connect to itself without realizing it's connecting to itself. When this
-happens, it accepts the message, finds out where to deliver it to
-(itself), and promptly reconnects to itself to deliver the message.
-Eventually, when it has done this 20 or 30 times, it will give up and
-bounce the message, but not before sucking up all of your CPU while it's
-happening.
+*notipme*. This has precedence over *moreipme*. *moreipme*, *notipme*
+can be used in some configurations that involve network address
+translation or port forwarding. It prevents a problem caused by an MX or
+other mail routing directive instructing qmail to connect to itself
+without realizing it's connecting to itself. When this happens, it
+accepts the message, finds out where to deliver it to (itself), and
+promptly reconnects to itself to deliver the message. Eventually, when
+it has done this 20 or 30 times, it will give up and bounce the message,
+but not before sucking up all of your CPU while it's happening.
 
 It may also be useful in some configurations that have multiple qmail
 servers configured on different interfaces of the same system. qmail
@@ -900,28 +918,27 @@ configurations where a "dumb" mailserver is configured to use your qmail
 server as a "smarthost", delivering all mail to it without inspection.
 
 To solve this, other IP addresses which will ultimately connect back to
-your machine can be added to the file "control/moreipme", one per line.
-qmail will treat all addresses in this file exactly as if they were
-local, and if it finds an MX record or other mail routing information
-which would cause it to connect to any of these addresses, it will call
+your machine can be added to the file *moreipme*, one per line. qmail
+will treat all addresses in this file exactly as if they were local, and
+if it finds an MX record or other mail routing information which would
+cause it to connect to any of these addresses, it will call
 perm_ambigmx(), and print the above error message.
 
 Additionally, IP addresses which the system detects but which should
 \*not\* be treated as local can be removed from qmail's ipme list by
-adding them to the file "control/notipme".
+adding them to the file *notipme*.
 
-"control/notipme" takes precedence over "control/moreipme". In other
-words, addresses that appear in both "control/moreipme" and
-"control/notipme" will not be considered local.
+*notipme* takes precedence over *moreipme*. In other words, addresses
+that appear in both *moreipme* and otipme will not be considered local.
 
-You can run the program "ipmeprint" to see what interfaces qmail is
+You can run the program **ipmeprint** to see what interfaces qmail is
 detecting or finds in moreipme.
 
 *morercpthosts*  
 Extra allowed RCPT domains. If *rcpthosts* and *morercpthosts* both
 exist, *morercpthosts* is effectively appended to *rcpthosts*.
 
-You must run /usr/sbin/qmail-newmrh whenever *morercpthosts* changes.
+You must run /usr/sbin/qmail-cdb on *morercpthosts* whenever it changes.
 
 Rule of thumb for large sites: Put your 50 most commonly used domains
 into *rcpthosts*, and the rest into *morercpthosts*.
@@ -937,11 +954,11 @@ here. Addresses can be expressed individually and/or for a domain:
 
 If the environment variable **NODNSCHECK** is set, **qmail-smtpd** will
 ignore *nodnscheck* and the DNS check will be disabled in general. A
-line in *nodnschecks* may be of the form **@*host***, meaning every
-address at *host*.
+line in *nodnschecks* may be of the form **@***host*, meaning every
+address att *host*.
 
 *rcpthosts*  
-Allowed RCPT domains. If *rcpthosts* is supplied, **qmail-smtpd** will
+Allowed RCPT domains. If *rcpthosts is supplied, ***qmail-smtpd** will
 reject any envelope recipient address with a domain not listed in
 *rcpthosts*.
 
@@ -990,9 +1007,9 @@ Addresses in *relaydomains* may be wildcarded:
 *relaymailfrom*  
 envelope senders (MAIL FROM) listed in this file will be allowed to
 relay independently of the $RELAYCLIENT environment variable. Entries in
-*relaymailfrom* can be E-Mail addresses, or just the domain (with the @
+*relaymailfrom * can be E-Mail addresses, or just the domain (with the @
 sign). Unlike *relaydomains* native addresses should be entered. A line
-in *relaymailfrom* may be of the form **@*host***, meaning every address
+in *relaymailfrom* may be of the form **@***host*, meaning every address
 at *host*. *relaymailfrom* can also be in cdb format. If
 *relaymailfrom.cdb* is present, it will be searched first. Examples:
 
@@ -1008,7 +1025,7 @@ verification during the SMTP session.
 
 The external sources can be either **fastforward** compliant cdbs
 including the envelope addresses, where the path to a cdb has to be
-referenced relative to Qmail's home directory - or - **checkpassword**
+referenced relative to /etc/indimail directory - or - **checkpassword**
 compatible Plugable Authentication Modules (PAM), receiving the envelope
 address on FD 3 as 'recip@domain\\0\\0\\0' and returning '0' in case of
 success and '1' in case of failure. The use of a PAM is indicated with a
@@ -1020,22 +1037,31 @@ recipient envelope address until the first positive answer, or a final
 negative response is encountered. Which external source to be queried,
 depends on the domain part of the recipient envelope address specified
 on the left side of the *recipients* file, while the external resource
-is provided right from the delimitor.
+is provided right from the delimiter.
 
-The addresses' domain part is evaluted in lower-case. An exact domain
-match can be encompassed by means of a leading '@'. The '\*' is a
-generic wildcard for all domains. Specific domains can be excluded from
-the lookup by means of a leading '!'; thus all recipient addresses are
-accepted for this domain. Additionally, a '!\*' can be used as wildcard
-for all domains not encountered before in *recipients* (pass-thru).
+The addresses' domain part is evaluted in lower-case.
 
-A *recipients* file is always constructed like
-'domain:cdb','domain\|pam', or simply 'cdb':
+-   An entry 'example.com' is used to match 'example.com' and in
+    addition all subdomain addresses '\*.example.com'; depending of
+    course control/rcpthosts.
+
+-   An entry '@example.com' serves as exact match for the domain address
+
+-   The entry '\*' will match all domains for the respective lookup.
+
+-   Reversely, domains flagged as '!domain.com' are not queried and all
+    recipients for this domain are accepted.
+
+-   Additionally, a '!\*' can be used as wildcard for all domains not
+    encountered before in *recipients* (pass-thru).
+
+A *recipients* file is always constructed like 'domain:cdb',
+'domain\|pam', or simply 'cdb':
 
        !nocheck.com
-       @mydomain.com:recipients.cdb
+       @mydomain.com:users/recipients.cdb
        example.com|ldap_pam ldapserver host port DN passwd
-       *:etc/fastforward.cdb
+       *:control/fastforward.cdb
        *|ldap_pam otherserver
        !*
 
@@ -1045,37 +1071,45 @@ Legacy format:
        etc/fastforward.cdb
 
 NOTE: Particular domains starting with a '!' or a '@' should be placed
-in the beginning of the *recipients* file for performance reasons, while
-the pass-thru statement '!\*' has to be on the last line. The recipients
-check is applied after the *rcpthosts* evaluation.
+in the beginning of the *recipients* control file for performance
+reasons, while the pass-thru statement '!\*' has to be on the last line.
+The recipients check is applied after the *rcpthosts* evaluation.
 
-**recipient-cdb** may be used to construct a
+**qmail-cdb** may be used to construct a
 */etc/indimail/users/recipients.cdb* from
 */etc/indimail/users/recipients*.
 
-The **qmail-smtpd** recipients mechanism supports Qmail's address
+The **qmail-smtpd** recipients mechanism supports qmail's address
 extension (VERP). Unqualified envelope recipients are appended with
 '@localhost'.
 
-*signkey*  
+*batvkey*  
 Key for Bounce Address Tag Validation (BATV) signing. The filename can
-be overriden by the environment variable *SIGNKEY*.
+be overriden by the environment variable *BATVKEY*.
 
-*signkeystale*  
+*batvkeystale*  
 Validity period in days of the BATV signing key after which the key will
-be considered Stale.
+be considered Stale. The validity period can be overriden by setting the
+environment variable **BATVKEYSTALE**.
 
-*nosignhosts*  
+*batvnosignremote*  
 Exclusions of remote hosts for Bounce Address Tag Validation (BATV) that
-do not work with signed addresses.
+do not work with signed addresses. The filename can be overriden by the
+environment variable **BATVNOSIGNREMOTE**.
 
-Attention: If a host has more that one hostname, please list them all in
-*nosignhosts*.
+*batvnosignlocals*  
+Exclusions of hosts for Bounce Address Tag Validation (BATV) that do not
+work with signed addresses. If you want to skip BATV validiation for any
+host in locals or rcpthosts, you need to put them here. The filename can
+be overriden by the environment variable **BATVNOSIGNLOCALS**.
 
 *smtpgreeting*  
 SMTP greeting message. Default: *me*, if that is supplied; otherwise
 **qmail-smtpd** will refuse to run. The first word of *smtpgreeting*
-should be the current host's name.
+should be the current host's name. The first line of greeting includes
+version, revision and local date and time. You can disable printing of
+version, revision and local date and time by setting
+**DISABLE_EXTRA_GREET** environment variable.
 
 *tarpitcount*  
 tarpitcount ist the number of RPCT TO: **qmail-smtpd** accepts before it
@@ -1143,8 +1177,9 @@ includes SMTP-AUTH and similar patches)
 *spfexp*  
 You can add a line with a an SPF explanation that will be shown to the
 sender in case of a reject. It will override the default one. You can
-use SPF macro expansion. If a domain specifies its own explanation it is
-going to be used instead.
+use SPF macro expansions. If a domain specifies its own explanation it
+is going to be used instead. You can override the *spfexp* filename by
+setting **SPFEXP** environment variable.
 
 The SMTP answer when rejecting mails will look like:
 
@@ -1156,39 +1191,38 @@ domain doesn't have a SPF record. The local spfrules are always executed
 afterwards.
 
 It is suggested to add a/24 mx/24 ptr. This isn't needed but generally
-gives good results (for spam filters scoring Received-SPF lines).
+gives good results (for spam filters scoring Received-SPF lines). You
+can override the *spfguess* filename by setting **SPFGUESS** environment
+variable.
 
 *spfrules*  
 Local rules means: Rules that are executed before the real SPF rules for
 a domain would fail (fail, softfail, neutral). This can be used to
-always allow certain machines to send certain mails.
+always allow certain machines to send certain mails. You can override
+*spfrules* filename by setting **SPFRULES** environment variable.
 
 They are also executed for domains that don't publish SPF entries. It is
 suggested to add include:spf.trusted-forwarder.org. You can also add
 mechanisms to trust known mail servers like backup MX servers, though
-you should at least also use tcprules (to modify SPFBEHAVIOR).
+you should at least also use tcprules (to modify **SPFBEHAVIOR**).
 
 *spfipv6*  
 You can turn on spf for ipv6 connections by setting to value 1; 0 to
 disable. You can override this control file with environment variable
-USE_SPFIPV6.
+**USE_SPFIPV6**.
 
-*bouncesubject*  
-
-*doublebouncesubject*  
+*bouncesubject*, *doublebouncesubject*  
 The subject which will be used for bounce messages and double bounce
 messages. Default: failure notice
 
-*bouncemessage*  
-
-*doublebouncemessage*  
+*bouncemessage*, *doublebouncemessage*  
 The text which will be used for bounce messages and double bounce
 messages. Default: QSBMF
 
 *chkrcptdomains*  
 If CHECKRECIPIENT environment variable is defined, user status check
 will be carried out for addresses listed in this file. A line in
-*chkrcptdomains* may be of the form **@*host***, meaning every address
+*chkrcptdomains* may be of the form **@***host*, meaning every address
 at *host*. *chkrcptdomains* can also be in cdb format. if
 *chkrcptdomains*.*cdb* file is present, it will be searched first.
 *chkrcptdomains*.*cdb* can be built using **qmail**-**cdb**(8). You can
@@ -1271,7 +1305,7 @@ envrules *QREGEX*, *ENFORCE_FQDN_HELO*, *DATABYTES*, *TCPPARANOID*,
 *BADMAILFROMPATTERNS*, *BADRCPTTO*, *BADRCPTPATTERNS*, *GOODRCPTTO*,
 *GOODRCPTPATTERNS*, *CLIENTCA*, *TLS_CIPHER_LIST*, *SERVERCERT*,
 *BLACKHOLEDSENDER*, *BLACKHOLEDPATTERNS*, *BLACKHOLERCPT*,
-*BLACKHOLERCPTPATTERNS*, *SIGNKEY*, *SIGNKEYSTALE*, *SPFBEHAVIOR*,
+*BLACKHOLERCPTPATTERNS*, *BATVKEY*, *BATVKEYSTALE*, *SPFBEHAVIOR*,
 *USE_SPFIPV6,* *TMPDIR*, *TARPITCOUNT*, *TARPITDELAY*, *MAXRECIPIENTS*,
 *AUTH_ALL*, *CHECKRELAY*, *CONTROLDIR*, *CHECKRECIPIENT*, *LOGFILTER*,
 *SPAMFILTERARGS*, *SPAMEXITCODE*, *REJECTSPAM*, *SPAMREDIRECT*,
@@ -1418,55 +1452,57 @@ problem with SPAM filter (#4.3.0)" "451 unable to accept non-FQDN HELO
 (#4.3.0)" "451 unable to exec filter (#4.3.0)" "451 unable to exec qq
 (#4.3.0)" "451 unable to fork filter (#4.3.0)" "451 Unable to queue
 messages (#4.3.0)" "451 greylist temporary failure - Timeout (#4.3.0)"
-"451 greylist temporary failure (#4.3.0)" "501 auth exchange cancelled
-(#5.0.0)" "501 invalid parameter syntax (#5.3.2)" "501 malformed auth
-input (#5.5.4)" "501 Syntax error (no parameters allowed) (#5.5.4)" "502
-unimplemented (#5.5.1)" "503 auth not available (#5.3.3)" "503 bad
-sequence of commands (#5.3.2)" "503 MAIL first (#5.5.1)" "503 Polite
-people say hello first (#5.5.4)" "503 RCPT first (#5.5.1)" "503 you're
-already authenticated (#5.5.0)" "504 auth type unimplemented (#5.5.1)"
-"530 authentication required (#5.7.1)" "530 authentication required for
-local users (#5.7.1)" "535 authorization failed (#5.7.1)" "550 we don't
-relay (#5.7.1)" "552 sorry, that message size exceeds my databytes limit
-(#5.3.4)" "552-we don't accept email with the below content (#5.3.4)"
-"553 atrn service unavailable (#5.7.1)" "553 Bad sender's system address
-(#5.1.8)" "553 SMTP Access denied (#5.7.1)" "553 sorry, bounce messages
-should have a single envelope recipient (#5.7.1)" "553 sorry, helo
-domain must exist (#5.1.8)" "553 sorry, sites access list denies
-transaction (#5.7.1)" "553 sorry, that domain isn't allowed to be
-relayed thru this MTA without authentication " "553 sorry, the given
-command is t00 long! (#5.5.2)" "553 sorry, this MTA does not accept
-masquerading/forging " "553 sorry, your envelope recipient has been
-denied (#5.7.1)" "553 sorry, your envelope sender has been denied
-(#5.7.1)" "553 sorry, your HELO/EHLO greeting is in my badhelo list
-(#5.7.1)" "553 sorry, your host has been denied (#5.7.1)" "554 envelope
-address too long for qq (#5.1.3)" "554 mail server permanently rejected
-message (#5.3.0)" "554 Message contains banned attachment (#5.7.1)" "554
-Message contains virus (#5.7.1)" "554 qq permanent problem (#5.3.0)"
-"554 SPAM or junk mail threshold exceeded (#5.7.1)" "554 too many hops,
-this message is looping (#5.4.6)" "554 SMTP protocol violation. Polite
-people say hello after the server greets them (#5.7.1)" "555 syntax
-error in address (#5.1.3)" "557 sorry, too many recipients (#5.7.1)"
+"451 greylist temporary failure (#4.3.0)" "451 failed to decode srs
+address (#4.3.0)" "451 unable to decode SRS address (#4.3.5)" "501 auth
+exchange cancelled (#5.0.0)" "501 invalid parameter syntax (#5.3.2)"
+"501 malformed auth input (#5.5.4)" "501 Syntax error (no parameters
+allowed) (#5.5.4)" "502 unimplemented (#5.5.1)" "503 auth not available
+(#5.3.3)" "503 bad sequence of commands (#5.3.2)" "503 MAIL first
+(#5.5.1)" "503 Polite people say hello first (#5.5.4)" "503 RCPT first
+(#5.5.1)" "503 you're already authenticated (#5.5.0)" "504 auth type
+unimplemented (#5.5.1)" "530 authentication required (#5.7.1)" "530
+authentication required for local users (#5.7.1)" "535 authorization
+failed (#5.7.1)" "550 we don't relay (#5.7.1)" "552 sorry, that message
+size exceeds my databytes limit (#5.3.4)" "552-we don't accept email
+with the below content (#5.3.4)" "553 atrn service unavailable (#5.7.1)"
+"553 Bad sender's system address (#5.1.8)" "553 SMTP Access denied
+(#5.7.1)" "553 sorry, bounce messages should have a single envelope
+recipient (#5.7.1)" "553 sorry, helo domain must exist (#5.1.8)" "553
+sorry, sites access list denies transaction (#5.7.1)" "553 sorry, that
+domain isn't allowed to be relayed thru this MTA without authentication
+" "553 sorry, the given command is t00 long! (#5.5.2)" "553 sorry, this
+MTA does not accept masquerading/forging " "553 sorry, your envelope
+recipient has been denied (#5.7.1)" "553 sorry, your envelope sender has
+been denied (#5.7.1)" "553 sorry, your HELO/EHLO greeting is in my
+badhelo list (#5.7.1)" "553 sorry, your host has been denied (#5.7.1)"
+"554 envelope address too long for qq (#5.1.3)" "554 mail server
+permanently rejected message (#5.3.0)" "554 Message contains banned
+attachment (#5.7.1)" "554 Message contains virus (#5.7.1)" "554 qq
+permanent problem (#5.3.0)" "554 SPAM or junk mail threshold exceeded
+(#5.7.1)" "554 too many hops, this message is looping (#5.4.6)" "554
+SMTP protocol violation. Polite people say hello after the server greets
+them (#5.7.1)" "555 syntax error in address (#5.1.3)" "553 Not our
+message (#5.7.1)" "553 message format wrong (#5.7.1)" "553 message
+expired (#5.7.1)" "557 sorry, too many recipients (#5.7.1)"
 
 # SEE ALSO
+https://github.com/mbhangui/indimail-mta/wiki/0-IndiMail-Wiki
 mysqld(1)
 [tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
 [tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
 [tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
 [tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1),
 [uacl(1)](https://github.com/mbhangui/indimail-mta/wiki/uacl.1),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 MCDFILE(5)
 [qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-newmrh(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newmrh.8),
+[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
 [cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
 [qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[recipient-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/recipient-cdb.8),
 [pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),
 [spfquery(1)](https://github.com/mbhangui/indimail-mta/wiki/spfquery.1),
 pam-checkpwd(8)
@@ -1480,6 +1516,7 @@ dlopen(3)
 [bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
 [greydaemon(8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8),
 [qmail-greyd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-greyd.8),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 rfc-2821(5)
 rfc-1893(5)
 rfc-1894(5)

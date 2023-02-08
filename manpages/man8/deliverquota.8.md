@@ -47,8 +47,10 @@ full.
 **deliverquota** delivers the message to the maildir and terminates with
 exit code 0 if the message can be delivered without going over quota.
 
-If the maildir is over its specified quota, **deliverquota** terminates
-with exit code 77 (EX_NOPERM).
+If the maildir is over its specified quota: the maildrop version of
+**deliverquota** terminates with an exit code 77 (EX_NOPERM); the
+Courier version of **deliverquota** terminates with an exit code 75
+(EX_TEMPFAIL).
 
 # SEE ALSO
 maildirquota(7)\[1\]

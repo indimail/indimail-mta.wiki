@@ -1,20 +1,17 @@
 # NAME
 
-qmail-control - qmail configuration files
+indimail-control - indimail configuration files
 
 # INTRODUCTION
 
-You can change the behavior of the **qmail** system by modifying
-**qmail**'s *control files* in **/etc/indimail/control**.
+You can change the behavior of the **indimail-mta** system by modifying
+**indimail-mta**'s *control files* in **/etc/indimail/control**. You can
+set the environment variable **CONTROLDIR** to make indimail-mta look
+for control files in a different directory.
 
-**qmail** can survive with just one control file, *me*, containing the
-fully-qualified name of the current host. This file is used as the
-default for other hostname-related control files.
-
-If control files are required apart from what is present in
-/etc/indimail/control, you can set the environment variable CONTROLDIR.
-This forces qmail system to look at path defined by CONTROLDIR for all
-control files.
+**indimail-mta** can survive with just one control file, *me*,
+containing the fully-qualified name of the current host. This file is
+used as the default for other hostname-related control files.
 
 Comments are allowed in *accesslist*, *authdomains*, *badext*,
 *badextpatterns*, *badhelo*, *badmailfrom*, *badmailpatterns*,
@@ -29,17 +26,17 @@ Comments are allowed in *accesslist*, *authdomains*, *badext*,
 *qmtproutes*, *spamfilter*, *spamredirect*, *spamignore*,
 *spamignorepatterns*, *from.envrules*, *fromd.envrules*,
 *rcpt.envrules*, *auth.envrules*, *domainqueue*, *signaturedomains*,
-*nosignaturedomains*, *badhost*, *badip*, *mailarchive*,
+*nosignaturedomains*, *badhost*, *badip*, *mailarchive*, *srs_secrets*,
 *removeheaders*, *envheaders*, *logheaders*, and *virtualdomains*.
 Trailing spaces and tabs are allowed in any control file.
 
 The following control files can also be specified in cdb format or be in
-MySQL
+MySQL.
 
 *authdomains*, *badhelo*, *badext*, *badmailfrom*, *badrcptto*,
 *blackholedsender*, *blackholedrcpt*, *chkrcptdomains*, *goodrcptto*,
 *relaymailfrom*, *spamignore*, *greylist.white*, *tlsa.white*,
-*tlsadomains*, and *badip*.
+*tlsadomains*, *morercpthosts*, and *badip*.
 
 To use the cdb format, the control files should be converted to cdb
 using **qmail-cdb** and have a .cdb extension. To have the control files
@@ -56,9 +53,10 @@ The parameters are as given below.
 
     localhost:indimail:ssh-1.5-:qmail:my_badmailfrom
 
-    specifies that entries for  badmailfrom should  be  checked in the MySQL table
-    my_badmailfrom on localhost. The username and password for connecting to MySQL
-    is indimail and ssh-1.5- and the database name to use is qmail.
+    specifies that entries for  badmailfrom should  be  checked in the MySQL
+    table my_badmailfrom on localhost. The username and password for
+    connecting to MySQL is indimail and ssh-1.5- and the database
+    name to use is qmail.
 
 For database connection to MySQL, one can define **MYSQL_LIB**
 environment variable or have the control file *mysql_lib*
@@ -67,8 +65,8 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
 
     Environment variable takes precedence over the control file.
 
-    The following control files can have regular expressions for match if QREGEX environment
-    variable is defined
+    The following control files can have regular expressions for match if
+    QREGEX environment variable is defined
 
     badhelo,
     badhost,
@@ -211,15 +209,22 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     earlytalkerdroptime (none) qmail-smtpd
     signaturedomains (none) qmail-dkim
     nosignaturedomains (none) qmail-dkim
-    signkey (none) qmail-remote, qmail-smtpd
-    signkeystale 7 qmail-smtpd
-    nosignhosts (none) qmail-remote, qmail-smtpd
-    nosignmydoms (none) qmail-remote
+    batvkey (none) qmail-remote, qmail-smtpd
+    batvkeystale 7 qmail-smtpd
+    nosignremote (none) qmail-remote, qmail-smtpd
+    nosignlocals (none) qmail-remote
+    srs_domains (none) qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_secrets (none) qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_maxage 7 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_hashlength 4 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_hashmin 4 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_separator = qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_alwaysrewrite 0 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
     servicedir.conf /service svctool
 
     Defaultvalues
-    following a $ sign (ie. $RELAYCLIENT) depend on the
-    corresponding environment variable.
+    following a $ sign (ie. $RELAYCLIENT) depend on the corresponding
+    environment variable.
         
 
 # SEE ALSO

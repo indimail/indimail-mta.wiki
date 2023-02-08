@@ -250,12 +250,12 @@ imported from the environment:
 > Revert to using the old legacy pattern matching engine. Versions of
 > **maildrop** prior to version 2.0 (included in the Courier mail server
 > 0.51, and earlier), used a built-in pattern matching engine, instead
-> of using the PCRE library (see the “Patterns” section). **maildrop**
-> 1.x used a different syntax for patterns, which is no longer described
-> in this manual page. The old pattern matching engine is still
-> available, by setting *MAILDROP_OLD_REGEXP* to “1”. Setting this
-> variable will use the legacy pattern matching engine for the rest of
-> the **maildrop** recipe file.
+> of using the PCRE library (see the section called “Patterns”).
+> **maildrop** 1.x used a different syntax for patterns, which is no
+> longer described in this manual page. The old pattern matching engine
+> is still available, by setting *MAILDROP_OLD_REGEXP* to “1”. Setting
+> this variable will use the legacy pattern matching engine for the rest
+> of the **maildrop** recipe file.
 >
 > The pattern matching engine will be removed completely in a future
 > version of maildrop. This setting provides for a transitional period
@@ -457,7 +457,7 @@ more information, but note the following exceptions:
 > ·
 >
 > Named subpatterns are not implemented. Numbered subpatterns are
-> implemented, see “Pattern Match Results”, below.
+> implemented, see the section called “Pattern Match Results”, below.
 
 > ·
 >
@@ -602,6 +602,24 @@ illustrative example.
 >   
 >
 > Subpatterns are not processed in the foreach statement.
+
+>   
+>
+> **Note**
+>
+>   
+>
+> The contents of all *MATCH* variables use UTF-8 encoding. As explained
+> in the section called “Patterns” the message gets transcoded into a
+> canonical UTF-8 format, replacing MIME-encoded headers with their
+> UTF-8 equivalent. Consequently, *MATCH* variables that represent
+> matched text are in UTF-8. For example:
+>
+> >     if (/^Subject: *(.*)/)
+>
+> This sets *MATCH* to whats in the “Subject” header, which could
+> possibly use MIME-encoding, for example: “Subject:
+> =?UTF-8?B?SMOzbGEh?=”. The resulting *MATCH* shows “Hóla!”.
 
 ## Conversion of maildrop 1.x patterns to 2.0
 

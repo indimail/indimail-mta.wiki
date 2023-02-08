@@ -55,7 +55,7 @@ customize **qmail-local**(8) behaviour to be recipient specific.
 
 If **Sender Rewriting Scheme** (*SRS*) has been configured, when
 forwarding (due to instructions in a **dot-qmail**(5) file),
-**qmail-local**(8) rewrites the sender. See **qmail-srs**(5) for
+**qmail-local**(8) rewrites the sender. See **indimail-srs**(5) for
 information on how to do this.
 
 If the environment variable **USE_FSYNC** or **USE_FDATASYNC** is set,
@@ -105,7 +105,7 @@ temporary failure.
 
 # SEE ALSO
 [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
 [qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),

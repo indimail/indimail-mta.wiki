@@ -10,13 +10,25 @@ qmail-multi - queue multiplexor and filter
 
 **qmail-multi(8)** is a queue multiplexor and filter for
 **qmail-queue(8)**. The multiplexor can be turned on by defining
-environment variable **QMAILQUEUE**=/usr/sbin/qmail-multi.
+environment variable **QMAILQUEUE**=/usr/sbin/qmail-multi. Following
+programs use **qmail-multi** to deposit the mail to the queue -
+**qmail-dk(8)**, **qmail-dkim(8)**, **qmail-qfilter(1)**,
+**qmail-spamfilter(8)**, **qscanq-stdin(8)**.
+
+**qmail-multi** invokes **qmail-queue** to deposit the mail. This can be
+changed by setting environment variable **QUEUEPROG** to the path of any
+qmail-queue frontend. **QUEUEPROG** is typically used when you want to
+use write your own queue frontend, with the queue path available in
+**QUEUEDIR** environment variable. if **QUEUEDIR is set**
+**qmail-multi** execs **qmail-queue** (or program defined by
+**QUEUEPROG** without any processing or setting up any environment
+variables.
 
 The deposition and balancing of mail across multiple queues is
 controlled by the following environment variables.
 
-**QUEUE_BASE** The base directory having all the indimail queues. If this is not defined,  
-the control file *queue_base* is used. This is typically
+**QUEUE_BASE** The base directory having all the indimail queues. If this  
+is not defined, the control file *queue_base* is used. This is typically
 /var/indimail/queue.
 
 **QUEUE_START** This is a number which defines the first queue that  
@@ -68,15 +80,6 @@ created using **queue-fix(1)** program. One also needs a program like
 **qscheduler(8)** which invokes multiple **qmail-send(8)** with the
 **QUEUEDIR** set individualy to path of these *N* queues.
 
-**qmail-multi** invokes **qmail-queue** to deposit the mail. This can be
-changed by setting environment variable **QUEUEPROG** to the path of any
-qmail-queue frontend. **QUEUEPROG** is typically used when you want to
-use write your own queue frontend, with the queue path available in
-**QUEUEDIR** environment variable. if **QUEUEDIR is set**
-**qmail-multi** execs **qmail-queue** (or program defined by
-**QUEUEPROG** without any processing or setting up any environment
-variables.
-
 **qmail-multi** has the ability to run any filter defined by setting the
 FILTERARGS environment variable. Any command defined by FILTERARGS will
 be run using /bin/sh. The input to this filter will be fd 0 and the
@@ -96,25 +99,22 @@ filter program
 3\. dup read end of the pipe to descriptor 0 in parent and exec  
 **qmail-queue**.
 
-This gives the ability for the FILTERARG program to read the mail message  
-from descriptor 0 before passing it to **qmail-queue** through the pipe.
+This gives the ability for the FILTERARG program to read the mail
+message from descriptor 0 before passing it to **qmail-queue** through
+the pipe.
 
 **qmail-multi** will attempt to make the descriptor 0 seekable if the
 environment variable MAKE_SEEKABLE is defined. This may be necessary for
-certain filter programs which allocate memory to store the message on
-lseek(2) failure.
+certain filter programs which require descriptor to be seekable.
 
 **qmail-multi(8)** will bounce the message if the return status from the
 filter program is 100. The mail will be blackholed if the return status
 is 2. If the return status is non-zero, qmail-multi will exit issuing a
 temporary error.
 
-# Multiplexing LOGIC
-
-**qmail-multi** gets the current time in seconds since epoch and divides
-it by QUEUE_COUNT. This remainder is added to QUEUE_START to arrive at
-which queue to use. It then sets the QUEUEDIR=/usr/sbin/qmail-queue to
-queue the mail.
+**qmail-multi** generates a random number and divides it by QUEUE_COUNT.
+This remainder is added to QUEUE_START to arrive at which queue to use.
+It then sets the QUEUEDIR=/usr/sbin/qmail-queue to queue the mail.
 
 # EXIT CODES
 
@@ -147,7 +147,7 @@ rfc-822(5)
 [qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 sendmail(8)
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),

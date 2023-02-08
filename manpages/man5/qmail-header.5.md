@@ -9,8 +9,7 @@ programs expect the header to carry certain information, as described
 below. The main function of **qmail-inject** is to make sure that each
 outgoing message has an appropriate header.
 
-For more detailed information, see
-**http://pobox.com/\~djb/proto/immhf.html**.
+For more detailed information, see **https://cr.yp.to/immhf.html**
 
 # MESSAGE STRUCTURE
 

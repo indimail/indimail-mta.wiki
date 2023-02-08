@@ -30,7 +30,7 @@ container after execution.
 
     podman run -ti --rm e716bf178990 -- ls -l /tmp
 
-docker-entrypoint(8) uses the hostname to reconfigures qmail control
+docker-entrypoint(8) uses the hostname to reconfigure qmail control
 files. This can be set by passing the -h argument to podman(1) /
 docker(1). The hostname set by podman(1) or docker(1) can be overriden
 by the -d argument. The command
@@ -65,6 +65,9 @@ indimail/indimail-mta services.
 -d *domain* or --domain *domain*  
 By default the hostname argument passed to podman or docker command is
 used as the domain name. This option overrides that value.
+
+-t *timezone*  
+Set *timezone* as the timezone for the container
 
 # SEE ALSO
 docker(1)

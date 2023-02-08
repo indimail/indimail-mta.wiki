@@ -8,7 +8,7 @@ dnsptr - do a PTR lookup and display retrieved fqdn
 
 # DESCRIPTION
 
-**dnsptr** does a DNS *PTR* lookup for an IP addressand displays the
+**dnsptr** does a DNS *PTR* lookup for an IP address and displays the
 retrieved *fqdn*.
 
 # SEE ALSO

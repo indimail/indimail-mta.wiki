@@ -80,4 +80,4 @@ all. Do all of the above
 
 # SEE ALSO
 [svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
-qmail-control(8)
+indimail-control(8)

@@ -1,6 +1,6 @@
 # NAME
 
-dnsfq - retrieve AAAA and A records for a fqdn
+dnsfq - retrieve PTR record for a fqdn
 
 # SYNOPSIS
 
@@ -8,11 +8,8 @@ dnsfq - retrieve AAAA and A records for a fqdn
 
 # DESCRIPTION
 
-**dnsfq** takes the given *fqdn* for a host and employs a *CNAME* DNS
-lookup while finally retrieving the *AAAA* and *A* record following the
-chain of potential alias names. On output, the entire chain of nested
-DNS information is displayed together with the retrieved IP(v4\|v6)
-addresses.
+**dnsfq** takes the given *fqdn* for a host and gets the IP, employs a
+DNS PTR lookup on the IP and displays the retreived records.
 
 # SEE ALSO
 [dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1),

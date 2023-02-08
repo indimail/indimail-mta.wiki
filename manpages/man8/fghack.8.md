@@ -12,6 +12,25 @@ fghack - is an anti-backgrounding tool.
 **fghack** reads and discards any data written to the pipe. After
 *child* has exited and the pipe has been closed, **fghack** exits.
 
+Beware that **supervise**(8) cannot send signals to daemons under
+fghack. fghack creates a pipe from the daemon and reads data until the
+pipe is closed. Normally all the daemon's descendants will inherit the
+open pipe from the daemon, so the pipe will not be closed until they all
+exit.
+
+However, fghack will exit early if the daemon goes out of its way to
+close extra descriptors. A few of these daemons leave descriptor 0 open,
+even though they do not use descriptor 0; so
+
+    #!/bin/sh
+    exec fghack baddaemon <&-
+
+might work.
+
+Instead of using **fghack** to handle daemons that puts themselves in
+background, you can set the sticky bit for the run file for the service.
+See **supervise**(8).
+
 # SEE ALSO
 [supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
 [svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),

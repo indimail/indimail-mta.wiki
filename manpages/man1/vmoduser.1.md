@@ -50,8 +50,8 @@ password given on the command line. Changes the field pw_passwd in
 indimail or indibak. Changes the pw_passwd field in indimail/indibak
 tables.
 
-**-e** *encrypted_passwd*  
-Changes the passwd for the user as given after '**-e**' argument
+**-e**  
+Changes the passwd for the user as given after '**-P**' argument
 (without performing any encryption). It is expected to supply a crypted
 password using crypt(3) library call. You can use this to set clear-text
 password for CRAM/SCRAM methods. Changes the *pw_passwd* field in
@@ -94,10 +94,10 @@ the *scram* field in indimail/indibak tables.
 **-C**  
 Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
 CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD and DIGEST-MD5
-methods. This will additionally store the clear text credentials and a
-hex-encoded salted password for SCRAM methods. This allows the above
-mentioned authentication mechanisms to work along with the PLAIN, LOGIN
-and the SCRAM methods.
+methods. This works by storing the clear text credentials in the
+database. if the -*m* option is select, this will additionally store a
+hex-encoded salted password for SCRAM methods, which can be used instead
+of clear text passwords by clients (for SCRAM authentication).
 
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.
@@ -187,8 +187,6 @@ The values of pw_gid corresponding to the above options are as below.
     V_USER1	0x200
     V_USER2	0x400
     V_USER3	0x800
-    V_USER4	0x2000
-    V_USER6	0x8000
 
 # RETURN VALUES
 

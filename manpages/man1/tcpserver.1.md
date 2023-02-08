@@ -1,6 +1,6 @@
 # NAME
 
-tcpserver - accepts incoming TCP connections.
+tcpserver - accepts incoming TLS/non-TLS TCP IPv4/IPv6 connections
 
 # SYNOPSIS
 
@@ -27,6 +27,11 @@ address; or a dotted-decimal IP address, allowing connections only to
 that address; or a host name, allowing connections to the first IP
 address for that host. Host names are fed through qualification using
 dns_ip4_qualify (dns_ip6_qualify for ipv6).
+
+**tcpserver** can also do SSL/TLS encryption with remote clients. This
+requires a SSL certificate to be provided using the -n option. For
+TLS/SSL sessions, **tcpserver** -z option sets the environment variable
+**TLS_PROVIDER** with details of the TLS connnection.
 
 **tcpserver(1)** works differently on Linux and FreeBSD. By default,
 FreeBSD does not route IPv4 traffic to AF_INET6 sockets. The default
@@ -219,13 +224,25 @@ and 113.
 Give up on the $TCPREMOTEINFO connection attempt after *n* seconds.
 Default: 26.
 
+**-T *n***  
+Terminate connection if no data is received in *n* seconds.
+Default: 300.
+
+**-S *n***  
+Timeout accept for TLS/SSL connection in *n* seconds. Default: 60.
+
 **-s**  
 Use default cert servercert.pem in /etc/indimail/certs. The location of
-certificate directory can be changed by setting $**CERTDIR** environment
-variable.
+certificate directory can be changed by using -i option or setting
+$**CERTDIR** environment variable.
+
+\-**i** *certdir*  
+Directory having certificates. Default is /etc/indimail/certs.
 
 **-n *certfile***  
-Use *certfile* as the default certificate instead of servercert.pem.
+Use *certfile* as the TLS/SSL certificate. If the -n option is not
+provided, tcpserver will not initiate a TLS/SSL session. *certfile* can
+be an empty string to use **TLS_CERTFILE** environment variable.
 
 **-a *cafile***  
 Specify *cafile* as the file containing CA certificates. Sometimes,
@@ -233,7 +250,36 @@ special CA certificates are needed if an intermediate certificate used
 by your issuing CA expires. Note that the file given with -a is passed
 to SSL_CTX_load_verify_locations and thus may contain several CA
 certificates, which will be used during SSL connection negotiation to
-close any gap in the certificate chain.
+close any gap in the certificate chain. If this is not provided, the
+file /etc/indimail/certs/clientca.pem will be used.
+
+\-**L** *crlfile*  
+A list of Certificate Revocation Lists (CRLs). If present it should
+contain the CRLs of the CAs in *cafile* and client certs that will be
+checked for revocation. If this is not provided, the file
+/etc/indimail/certs/clientcrl.pem will be used.
+
+\-**f** *cipher_list*  
+Use ciphers listed in *cipher_list*. Without this **tcpserver** uses
+TLS_CIPHER_LIST environment variable if set or system configured
+PROFILE=SYSTEM ciphers.
+
+\-**M** *tls_method*  
+Use *tls_method* to set client/server method / protocol. This will be
+one of SSLv23, SSLv3, TLSv1, TLSv1_1, TLSv1_2, TLSv1_3 values. The
+actual protocol version used will be negotiated to the highest version
+mutually supported by the client and the server. The supported protocols
+are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. Ths option must not be
+used to avoid version-specific methods since they are now deprecated.
+
+\-**N**  
+Client-initiated renegotiation is disabled by default. This option
+enables it.
+
+\-**z**  
+Set **TLS_PROVIDER** environment variables with details of the TLS/SSL
+connection. This environment variable will be available for
+*prog*\[.so\] when using TLS/SSL.
 
 # IPv4-mapped IPv6 addresses
 
@@ -316,13 +362,81 @@ equivalent to executing the binary versions rblsmtpd, qmail-smtpd.
 
 # ENVIRONMENT
 
+**TLS_CERTFILE**  
+server ssl certificate. This is used when an empty string is passed as
+the argument to the -n option. Default is servercert.pem
+
+**CLIENTCA**  
+CA certificate. This can be overriden by the -c option. Default is
+/etc/indimail/certs/clientca.pem
+
+**CLIENTCRL**  
+Certificate Revocation Lists. Default is
+/etc/indimail/certs/clientcrl.pem
+
 **TLS_CIPHER_LIST**  
-Specifies the ciphers that should be used in SSL/TLS mode. See
-*openssl(1)* for more information.
+A set of OpenSSL cipher strings. Multiple ciphers contained in a string
+should be separated by a colon. This can be overriden by the -f option.
 
 **CERTDIR**  
-Sub-directory relative to /etc/indimail, having servercert.pem. Default
-is /etc/indimail/certs.
+Directory having servercert.pem. Default is /etc/indimail/certs.
+
+# NOTES
+
+A script *update_tmprsadh* in cron uses the following openssl commands
+to pre-generate 2048 bites RSA and DH parameters. You can pass --maxbits
+argument to *update_tmprsadh* to generate these with higher bits. You
+can set the environment variable **SSL_BITS** to make tcpclient choose
+specific bits for the RSA/DH parameters. These files are generated in
+/etc/indimail/certs. *update_rmprsadh* is installed to be run by cron if
+you have installed indimail from Open Build Service.
+
+    cd /etc/indimail/certs
+    /usr/bin/openssl genrsa  -out    rsa2048.pem 2048
+    /usr/bin/openssl dhparam -out -2  dh2048.pem 2048
+
+Some ciphersuites may use ephemeral Diffie-Hellman (DH) key exchange. In
+these cases, the session data is negotiated using the
+ephemeral/temporary DH key and the key supplied and certified by the
+certificate chain is only used for signing. Anonymous ciphers (without a
+permanent server key) also use ephemeral DH keys.
+
+Using ephemeral DH key exchange yields forward secrecy as the connection
+can only be decrypted when the DH key is known. By generating a
+temporary DH key inside the server application that is lost when the
+application is left, it becomes impossible for an attacker to decrypt
+past sessions, even if they get hold of the normal (certified) key, as
+this key was only used for signing.
+
+In order to perform a DH key exchange the server must use a DH group (DH
+parameters) and generate a DH key. The server will always generate a new
+DH key during the negotiation.
+
+As generating DH parameters is extremely time consuming, an application
+should not generate the parameters on the fly. DH parameters can be
+reused, as the actual key is newly generated during the negotiation.
+
+Typically applications should use well known DH parameters that have
+built-in support in OpenSSL. The macro SSL_set_dh_auto(3ossl) configures
+OpenSSL to use the default built-in DH parameters for the SSL object.
+Passing a value of 1 in the onoff parameter switches the feature on, and
+passing a value of 0 switches it off. The default setting is off.
+
+If "auto" DH parameters are switched on then the parameters will be
+selected to be consistent with the size of the key associated with the
+server's certificate. If there is no certificate (e.g. for PSK
+ciphersuites), then it it will be consistent with the size of the
+negotiated symmetric cipher key.
+
+Applications may supply their own DH parameters instead of using the
+built-in values. This approach is discouraged and applications should in
+preference use the built-in parameter support described above.
+Applications wishing to supply their own DH parameters should call
+SSL_set0_tmp_dh_pkey(3ossl) to supply the parameters for SSL. The
+parameters should be supplied in the dhpkey argument as an EVP_PKEY
+containg DH parameters. Ownership of the dhpkey value is passed to the
+SSL_CTX or SSL object as a result of this call, and so the caller should
+not free it if the function call is succesful..
 
 # SEE ALSO
 [tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1),

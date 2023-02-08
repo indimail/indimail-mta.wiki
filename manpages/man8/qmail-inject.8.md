@@ -14,8 +14,8 @@ appropriate information to the message header, and invokes
 **qmail-queue** to send the message to one or more recipients.
 
 **qmail-inject** rewrites the sender using Sender Rewriting Scheme if
-*SRS*** has been configured. see** **qmail-srs(5)** for information on
-how to do this
+*SRS*** has been configured. See** **indimail-srs(5)** for information
+on how to do this
 
 See **qmail-header(5)** for information on how **qmail-inject** rewrites
 header fields.
@@ -49,8 +49,8 @@ Mail-Followup-To field with all the To+Cc addresses. **qmail-inject**
 does not add Mail-Followup-To to a message that already has one.
 
 If **QMAILQUEUE** environment variable is set to /usr/sbin/qmail-multi,
-**qmail-inject** gets the ability to multiplex queues. See
-qmail-multi(8).
+**qmail-inject** gets the ability to multiplex queues and filter emails.
+See qmail-multi(8).
 
 The **QMAILINJECT** environment variable can contain any of the
 following letters:
@@ -182,7 +182,7 @@ queues for a domain.
 domain:QUEUE_COUNT=5,QUEUE_START=6,QUEUE_BASE=/var/indimail/queue
 
 specifies that any emails to \*@domain be queued in
-/var/indimail/queue/queue\[6,7,8,9,10\] You can use *domainqueue* to
+/var/indimail/queue/queue\[6,7,8,9,10\]. You can use *domainqueue* to
 queue mails for certain domains into specific domains and specify
 individual concurrencies for these queues (see qmail-send(8)). e.g.
 having
@@ -196,9 +196,12 @@ will set 10 as the remote concurrency for all emails sent to yahoo.com
 
 *envrules*  
 Specific environment variables can be set for specific senders. The
-format of this file is of the form pat:envar1=val,envar2=val,...\] where
-pat is a regular expression which matches a sender. envar1, envar2 are
-list of environment variables to be set.
+format of this file is of the form
+
+pat:envar1=val,envar2=val,...\]
+
+where pat is a regular expression which matches a sender. envar1, envar2
+are list of environment variables to be set.
 
 The name of the control file can be overriden by the environment
 variable FROMRULES. The following environment variables used by
@@ -219,10 +222,10 @@ variable FROMRULES. The following environment variables used by
 # SEE ALSO
 [envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8),
 sendmail(1)
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 rfc-822(5)
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),

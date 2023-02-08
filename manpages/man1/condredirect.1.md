@@ -30,11 +30,15 @@ files in /etc/indimail/control/defaultqueue directory (for any uid).
 **WARNING:** If you create a **.qmail** file to enable **condredirect**,
 make sure to also add a line specifying delivery to your normal mailbox.
 
+**condredirect** rewrites the sender using Sender Rewriting Scheme if
+*SRS*** has been configured. See** **indimail-srs(5)** for information
+on how to do this.
+
 # SEE ALSO
 [bouncesaying(1)](https://github.com/mbhangui/indimail-mta/wiki/bouncesaying.1),
 [filterto(1)](https://github.com/mbhangui/indimail-mta/wiki/filterto.1),
 [except(1)](https://github.com/mbhangui/indimail-mta/wiki/except.1),
 [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 [qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),

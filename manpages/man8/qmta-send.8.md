@@ -59,7 +59,7 @@ bounces, it can be set by using **BOUNCEQUEUE** environment variable.
 When injecting a bounce for a previously forwarded email, whose sender
 was rewritten using *SRS***, qmta-send** rewrites the recipient to the
 original sender using Sender Rewriting Scheme, if *SRS*** has been**
-configured. see **qmail-srs**(5) for information on how to do this.
+configured. see **indimail-srs**(5) for information on how to do this.
 
 **qmta-send** adds the **X-Bounced-Address** header when creating a
 bounce. It assigns the address that caused the bounce to this header.
@@ -521,8 +521,8 @@ try number
 nice(1)
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
-[qmail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
 [qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),

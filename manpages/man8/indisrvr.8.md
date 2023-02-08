@@ -5,7 +5,7 @@ indisrvr - IndiMail administration server
 # SYNOPSYS
 
 **indisrvr** **-i** *IP_Address* **-p** *port* **-b** *backlog* \[**-n**
-*certfile*\]
+*certfile*\] \[-c cafile -r crlfile\] \[-t timeoutdata -T timeoutconn\]
 
 # DESCRIPTION
 
@@ -52,9 +52,32 @@ bind.
 Max backlog to be maintained after which the client should get
 connection refused
 
+**-d** *certdir*  
+certificate directory for RSA/DH parameter files
+
 **-n** *certfile*  
 A PEM certificate causes indisrvr to negotiate TLS encryption with
 clients.
+
+\-**c** *cafile*  
+Specify *cafile* as the file containing CA certificates. Sometimes,
+special CA certificates are needed if an intermediate certificate used
+by your issuing CA expires. Note that the file given with -c is passed
+to SSL_CTX_load_verify_locations and thus may contain several CA
+certificates, which will be used during SSL connection negotiation to
+close any gap in the certificate chain.
+
+\-**r** *crlfile*  
+A list of Certificate Revocation Lists (CRLs). If present it should
+contain the CRLs of the CAs in *cafile* and client certs that will be
+checked for revocation.
+
+**-t** *timeoutdata*  
+Quit if read or write to/from commands or application exceeds
+*timeoutdata* seconds.
+
+**-T** *timeoutconn*  
+Timeout on TLS/SSL accept if attempt exceeds *timeoutconn* seconds.
 
 # RETURN VALUE
 

@@ -205,4 +205,4 @@ because too many envelope's recipients were encountered.
 # SEE ALSO
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-qmail-control(9)
+indimail-control(9)

@@ -39,8 +39,8 @@ server.
 
 # REFERENCES
 
-See **http://pobox.com/\~djb/proto/qmtp.txt** for further information
-about QMTP.
+See **https://cr.yp.to/proto/qmtp.txt** for further information about
+QMTP.
 
 # SEE ASO
 

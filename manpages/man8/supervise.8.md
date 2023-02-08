@@ -10,15 +10,21 @@ supervise - starts and monitors a service.
 
 **supervise**(8) switches to the directory named *s* and starts ./init
 if it exists. It restarts ./init if ./init exits with non-zero status.
-It pauses for a second after starting ./init, so that it does not loop
+It pauses for 60 seconds after starting ./init, so that it does not loop
 too quickly in case ./init exits immediately. *directory* has to be
 relative to the current working directory and cannot start with the dot
 (**.**) or the slash (**/**) character.
 
-After ./init exits with zero exit status, **supervise**(8) starts ./run.
-It restarts ./run if ./run exits. It pauses for a second after starting
+After ./init exits with zero exit status, **supervise** starts ./run. It
+restarts ./run if ./run exits. It pauses for a second after starting
 ./run, so that it does not loop too quickly in case ./run exits
-immediately.
+immediately. **supervise** expects ./run to run in the foreground.
+Sometimes daemon fork themselves into background, which some consider
+bad software design. If you want to supervise such a daemon, set the
+sticky bit on ./run. This makes **supervise** go into **subreaper** mode
+using **prctl**(2) **PR_SET_CHILD_SUBREAPER** on Linux or **procctl**(2)
+**PROC_REAP_ACQUIRE** on FreeBSD. This allows **supervise** to supervise
+daemons that fork themselves into background.
 
 If the file *s*/down exists, **supervise**(8) does not start ./run
 immediately. You can use **svc**(8) to start ./run or to give other
@@ -32,19 +38,20 @@ if the file *s*/alert exists **supervise**(8) executes *alert* whenever
 run exits. The pid of the process that exited is passed as the first
 argument to *alert*. The exit value or signal (if killed by signal) is
 passed as the second argument to *alert*. The third argument is either
-*exited* or *stopped / signalled*.
+*exited* or *stopped* / *signalled*.
 
 **supervise**(8) creates the directory *s*/*supervise* in *run*/*svscan*
-where *run* is either /run or /var/run, depending on your operating
-system. **supervise**(8) maintains status information in a binary format
-in the directory *s*/*supervise*. The directory *s* must be writable to
-**supervise**(8). The status information can be read by **svstat**(8).
+where *run* is either /run or /var/run tmpfs filesystem depending on
+your operating system. **supervise**(8) maintains status information in
+a binary format in the directory *s*/*supervise*. The directory *s* must
+be writable to **supervise**(8). The status information can be read by
+**svstat**(8).
 
 **supervise**(8) may exit immediately after startup if it cannot find
 the files it needs in *s* or if another copy of **supervise**(8) is
 already running in *s*. Once **supervise**(8) is successfully running,
-it will not exit unless it is killed or specifically asked to exit. Once
-**supervise**(8) is successfully running, it opens the fifo
+it will not exit unless it is killed or specifically asked to exit. On a
+successful startup **supervise**(8) it opens the fifo
 *s*/*supervise*/*ok* in O_RDONLY\|O_NDELAY mode. You can use **svok**(8)
 to check whether **supervise**(8) is successfully running. You can use
 **svscan**(8) to reliably start a collection of **supervise**(8)
@@ -62,7 +69,11 @@ up. The amount of time *t* is limited to a max of 32767 secs. Any value
 above this value will be limited to 60 secs. *supervise*(8) opens
 *w*/*supervise*/*up* in write mode. If service *w* is up, the write
 returns immediately. If service *w* is done, write will block till *w*
-is up and running.
+is up and running. If service *w* doesn't have **supervise** running,
+**supervise** will wait for 60 seconds before opening for write the file
+*w*/*supervise*/*up* again. The default value of 60 seconds gets
+overriden by the **SCANINTERVAL** environment variable used by
+**svscan**(8).
 
 **supervise**(8) creates the following FIFOs for with O_RDONLY\|O_NDELAY
 mode. See open(2) for description of O_RDONLY, O_NDELAY
@@ -78,6 +89,11 @@ mode. See open(2) for description of O_RDONLY, O_NDELAY
     (O_WRONLY) to test if service *s* is up. Any client that opens this
     fifo will block until the service *s* is up. If write returns, it
     means service **s**(8) is running.
+
+**supervise** logs informational, warning and error messages to
+descriptor 2. Informational messages can be turned on by setting the
+environment variable **VERBOSE**. Warning messages can be turned off by
+setting the environment variable **SILENT**.
 
 # SEE ALSO
 [svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),

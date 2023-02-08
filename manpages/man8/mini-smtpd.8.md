@@ -24,7 +24,7 @@ options.**
 **mini-smtpd** converts the SMTP newline convention into the UNIX
 newline convention by converting CR LF into LF. It returns a temporary
 error and drops the connection on bare LFs; see
-**http://pobox.com/\~djb/docs/smtplf.html**.
+**https://cr.yp.to/docs/smtplf.html**.
 
 **mini-smtpd** accepts messages that contain long lines or non-ASCII
 characters, even though such messages violate the SMTP protocol.
@@ -58,7 +58,7 @@ replaces *\[d.d.d.d\]* with *localiphost*. This is done before
 Extra allowed RCPT domains. If *rcpthosts* and *morercpthosts* both
 exist, *morercpthosts* is effectively appended to *rcpthosts*.
 
-You must run **qmail-newmrh** whenever *morercpthosts* changes.
+You must run **qmail-cdb**(8) on *morercpthosts* whenever it changes.
 
 Rule of thumb for large sites: Put your 50 most commonly used domains
 into *rcpthosts*, and the rest into *morercpthosts*.
@@ -91,9 +91,9 @@ from the remote SMTP client. Default: 1200.
 # SEE ALSO
 [tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
 [tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
-[qmail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5),
+[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-newmrh(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newmrh.8),
+[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8),
 [qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
