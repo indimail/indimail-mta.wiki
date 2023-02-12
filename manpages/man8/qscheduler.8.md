@@ -37,7 +37,7 @@ queues, the number of queues can be increased or decreased at runtime
 depending on the queue load. The queue load is an indicator of the
 average concurrency of all queues. When it reaches **MAX_LOAD**
 environment variable for both the local queue or the remote queue for
-all the queues (default compile time value=@qload@ for each queue),
+all the queues (default compile time value=90 for each queue),
 **qscheduler** configures an additional queue using **queue-fix**(8) and
 invokes **qmail-send**, **todo-proc**, **qmail-lspawn**,
 **qmail-rspawn** and **qmail-clean** on the new queue. **qscheduler**
@@ -51,15 +51,15 @@ counts will not be increased or decreased.
 **qscheduler** also monitors each **todo-proc**, **qmail-send**
 instances and restarts them if they go down.
 
-**qmail-start** or **qscheduler** arranges for **qmail-send 's**
-activity record to be sent to **qmail-start**'s output. See
-**qmail-log**(5) for the format of the activity record. Other than this,
-**qmail-start** does not print anything, even on failure. **qscheduler**
-announces its startup, exit and failures on stdout and stderr.
-**qscheduler** sets the environment variable **QIDENT** representing the
-queue directory number. This is used by **qmail-send** to append the
-**QIDENT** number to the delivery number in the logs, facilitating
-processing of logs by **matchup**(1).
+**qmail-start** or **qscheduler** arranges for **qmail-send**'s activity
+record to be sent to **qmail-start**'s output. See **qmail-log**(5) for
+the format of the activity record. Other than this, **qmail-start** does
+not print anything, even on failure. **qscheduler** announces its
+startup, exit and failures on stdout and stderr. **qscheduler** sets the
+environment variable **QIDENT**, before invoking **qmail-start**.
+**QIDENT** is the queue directory number and this is used by
+**qmail-send** to append the **QIDENT** number to the delivery number in
+the logs, facilitating processing of logs by **matchup**(1).
 
 Resource limits, controlling ttys, et al. are also passed from
 **qmail-start** or **qscheduler** to **qmail-local**.
