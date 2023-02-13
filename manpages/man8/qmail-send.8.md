@@ -142,6 +142,10 @@ process a queue created with *todo*, *intd* with subdirectory split
 instead of without any split. This can be done by setting the
 **BIGTODO** environment variable.
 
+**qmail-send** runs as *qmails* user, *qmail* group and with
+supplementary groups defined for *qmails* user if the environment
+variable **USE_SETGROUPS** is set for **qmail-start**(8).
+
 # OPTIONS
 
 **-s**  

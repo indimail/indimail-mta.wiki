@@ -68,8 +68,10 @@ delivery agent like **vdelivermail(8)** reroutes the email to the
 correct destination host which has the user account, using
 **qmail-remote**.
 
-**qmail-lspawn goes ahead without attempting to load external library
-if** AUTHSELF was not set.
+**qmail-lspawn** goes ahead without attempting to load external library
+if AUTHSELF was not set.
+
+**qmail-lspawn** runs with uid 0.
 
 # SEE ALSO
 [envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),

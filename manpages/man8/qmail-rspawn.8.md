@@ -21,6 +21,10 @@ file in the queue.
 QMAILREMOTE environment variable asynchronously, so the results may not
 be in the same order as the commands.
 
+**qmail-rspawn** runs as *qmailr* user, *qmail* group and with
+supplementary groups defined for *qmailr* user if the environment
+variable **USE_SETGROUPS** is set for **qmail-start**(8).
+
 # Virtual Package Functionality
 
 **qmail-rspawn** can load an external library to add functionality. The

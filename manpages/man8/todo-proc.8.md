@@ -119,6 +119,8 @@ the environment variables USE_FSYNC, USE_SYNCDIR. This feature is
 exploited by **qmail-local(8)**. The fsync(2) system call is used for
 doing this.
 
+**todo-proc** runs as user *qmails*, group *qmail*.
+
 # OPTIONS
 
 **-s**  
