@@ -131,7 +131,7 @@ qfrontend
 [qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
 [qmail-direct(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-direct.8),
 [qmaildirwatch(1)](https://github.com/mbhangui/indimail-mta/wiki/qmaildirwatch.1),
-[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
+qmail-dk(8)
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
 [qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-getpw.8),
 [qmail-greyd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-greyd.8),

@@ -307,10 +307,8 @@ be written to descriptor 2.
 [qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
 [dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
 [dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
-[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
 [qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
 [qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
+[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)

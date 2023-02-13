@@ -107,6 +107,5 @@ to an ed25519 private key and set **DKIMSIGNOPTIONSEXTRA** to have "-z
 # SEE ALSO
 [qmail-qfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1),
 [dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
-[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
 [dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
 [spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),

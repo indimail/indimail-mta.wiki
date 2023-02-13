@@ -78,11 +78,9 @@ Create a production key. This will not have the t=y in the selector
 record
 
 # SEE ALSO
-[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
-[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
 [dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
 openssl(1)

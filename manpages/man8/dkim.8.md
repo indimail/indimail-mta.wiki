@@ -183,8 +183,8 @@ so that messages can be rejected later at delivery time, or in the mail
 reader. In that case you need not set **DKIMVERIFY**.
 
 # SEE ALSO
-[dktest(8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8),
-[qmail-dk(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dk.8),
+dktest(8)
+qmail-dk(8)
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
 [dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
 rfc-4870(5)
