@@ -16,23 +16,30 @@ file. You will need to do something like this:
 
     This example verifies using DNS
 
-     (./dkim -s /usr/control/domainkeys/dog </tmp/testmsg; cat /tmp/testmsg)\
+     (./dkim -s /etc/indimail/control/domainkeys/dog </tmp/testmsg; cat /tmp/testmsg)\
      | ./dkim -v
 
     This example does not use DNS. Useful for testing
 
      (./dkim -z 4 -s /tmp/domainkeys/efgh </tmp/mail.txt;cat /tmp/mail.txt) \
      | ./dkim -v -T \
-     "v=DKIM1; k=ed25519; t=y; p=MCowBQYDK2VwAyEAokZUL1G6RmS4IWfCpCX3xjGKhVssoM4KfKpkmW8IERg="
+     "v=DKIM1; k=ed25519; t=y; p=okZUL1G6RmS4IWfCpCX3xjGKhVssoM4KfKpkmW8IERg="
 
 # OPTIONS
 
--s *key*  
-*key* is a path to a file containing a PEM-format private key. Without
-the 'y' option, the base name of the file is used as the selector. Reads
-the email message on stdin. Prints the **DKIM-Signature** header. You
-can pass multiple *key* to generate multiple signatures. For each **-s**
-option, you can pass **-y**, **-z** option before the **-s** option.
+-s *privkey*  
+*privkey* is a path to a file containing a PEM-format private key.
+Without the 'y' option, the base name of the file is used as the
+selector. Reads the email message on stdin. Prints the
+**DKIM-Signature** header. You can pass multiple *key* to generate
+multiple signatures. For each **-s** option, you can pass **-y**, **-z**
+option before the **-s** option.
+
+-z *hash*  
+1 - sha1, 2 - sha256, 3 - sha1+sha256, 4 - ed25519
+
+-y *selector*  
+the selector tag DEFAULT=private
 
 -v  
 Verifies the email on stdin. Exits with a non-zero exit code and a
@@ -90,18 +97,12 @@ the identity, if not provided it will not be included
 the expire time in seconds since epoch ( DEFAULT = current time +
 604800). If set to - then it will not be included
 
--z *hash*  
-1 - sha1, 2 - sha256, 3 - sha1+sha256, 4 - ed25519
-
--y *selector*  
-the selector tag DEFAULT=private
-
--s *privkeyfile*  
-sign the message using the private key in privkeyfile
-
 -T *selectorRecord*  
 Bypass DNS and use *selectorRecord* instead of fetching the record using
 DNS.
+
+-V  
+Sets verbose output
 
 -H  
 this help

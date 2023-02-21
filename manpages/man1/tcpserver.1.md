@@ -130,13 +130,20 @@ before looking up $TCPREMOTEINFO, and before checking *cdb*. This
 feature can be used to reduce latency in protocols where the client
 waits for a greeting from the server.
 
-**-g *gid***  
-Switch group ID to *gid* after preparing to receive connections. *gid*
-must be a positive integer.
+**-u ***uid* \| **-u ***user*  
+One can either pass a positive integer *uid* or a user in /etc/passwd.
 
-**-u *uid***  
-Switch user ID to *uid* after preparing to receive connections. *uid*
-must be a positive integer.
+If *uid* is passed, then switch user ID to *uid* after preparing to
+receive connections.
+
+If *user* is passed, then switch user ID to uid, group ID to gid and
+supplementary groups associated with the user *user* after preparing to
+receive connnection.
+
+**-g ***gid* \| **-g ***gid*,*gid*,..  
+Switch group ID to *gid* after preparing to receive connections. *gid*
+can be a positive integer or group id from /etc/group. It can also be a
+comma separated list of numerical IDs or groups from /etc/group.
 
 **-U**  
 Same as **-g** *GID* **-u** *UID*. Typically $*GID* and $*UID* are set

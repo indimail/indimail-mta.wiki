@@ -45,7 +45,8 @@ e.g.
     QREGEX=1,DKIMSIGNOPTIONS=-z 4
 
     If an entry for domain exists in dkimkeys, the value of
-    DKIMSIGN environment variable is ignored.
+    DKIMSIGN environment variable is ignored. You can disable
+    dkimkeys by setting NODKIMKEYS environment variable.
 
     If a private key file does not exist and does not have a % character, the
     message will be rejected with error 35.

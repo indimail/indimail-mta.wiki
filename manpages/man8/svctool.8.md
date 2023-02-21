@@ -145,6 +145,7 @@ state by running the command
       [--dksign=dk|dkim|both|none --private_key=private_key]
       [--password-cache] [--query-cache]
       [--smtp-plugin]
+      [--setgroups]
       [--utf8]
       --default-domain=domain
 
@@ -245,6 +246,7 @@ state by running the command
       shared-objects - Enabled tcpserver plugins, 0 - disabled, 1 - enabled
       use-dlmopen    - Use dlmopen() instead of dlopen() to load shared objects
       smtp-plugin    - Enable SMTP Plugin support
+      setgroups      - Add addition supplementary groups
       utf8           - Enable Email Address Internationalization Support (SMTPUTF8)
 
     --delivery=ident --qbase=queue_path --qcount=N --qstart=I
@@ -270,6 +272,7 @@ state by running the command
       [--dksign=dk|dkim|both|none --private_key=private_key]
       [--remote-authsmtp=b]
       [--ssl]
+      [--setgroups]
       [--utf8]
       --default-domain=domain
 
@@ -323,6 +326,7 @@ state by running the command
                        delivery times.
       b              - Authenticated SMTP method to use by qmail-remote (plain, login, cram-md5)
       ssl            - Use SSL encrypted communication in qmail-remote
+      setgroups      - Add addition supplementary groups
       utf8           - Enable Email Address Internationalization Support (SMTPUTF8)
 
     --slowq --qbase=queue_path
@@ -343,6 +347,7 @@ state by running the command
       [--dksign=dk|dkim|both|none --private_key=private_key]
       [--remote-authsmtp=b]
       [--ssl]
+      [--setgroups]
       [--utf8]
       --default-domain=domain
 
@@ -381,6 +386,7 @@ state by running the command
                        delivery times.
       b              - Authenticated SMTP method to use by qmail-remote (plain, login, cram-md5)
       ssl            - Use SSL encrypted communication in qmail-remote
+      setgroups      - Add addition supplementary groups
       utf8           - Enable Email Address Internationalization Support (SMTPUTF8)
 
     --queueParam=dir --qbase=queue_path --qcount=N --qstart=I

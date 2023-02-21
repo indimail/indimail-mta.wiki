@@ -49,7 +49,6 @@ environment variable DKSIGNOPTIONS
 You can set various DKIM options in getopt style, by setting the
 environment variable DKIMSIGNOPTIONS
 
-    b <standard>         1 - allman, 2 - ietf or 3 - both
     c <canonicalization> r for relaxed [DEFAULT], s - simple,
                          t relaxed/simple, u - simple/relaxed
     l                    include body length tag
@@ -66,39 +65,55 @@ environment variable DKIMSIGNOPTIONS
     s <privkeyfile>
     y <selector>
 
-    DKIMSIGNOPTIONS="-b 1 -c r -q"
-    sets allman standard, with relaxed canonicalization and include query method tag
+    DKIMSIGNOPTIONS="-c r -q"
+    sets relaxed canonicalization and include query method tag
 
 When signing **dk-filter** uses the domain found in the Return-Path,
 Sender, From headers to set the domain tag. If not it uses the value of
 **BOUNCEDOMAIN** environment variable. **BOUNCEDOMAIN** can be set to an
 email address or a domain (without the at sign).
 
-To verify a message, set the **DKIMVERIFY** or **DKVERIFY** environment
-variables. **dk-filter** always inserts the **DKIM-Status** or
-**DomainKey-Status** header, so that messages can be rejected later at
-delivery time, or in the mail reader. In that case you may set
-**DKIMVERIFY** or **DKVERIFY** to an empty string. The exit code of
-**dk-filter** can be fine tuned by setting **DKIMVERIFY** environment
-variable. See **dkim(8)** for a detailed description on setting the
-**DKIMVERIFY** environment variable.
+In addition to **DKIMSIGN** environment variable, you can have the
+domain and the pathname of the private key in the control file
+*dkimkeys* which has the following format
 
-**dk-filter** does not use any signing practice by default. You can
-override this by setting the SIGN_PRACTICE to ssp or adsp (lowercase).
+    domain:private_key_path:envstr
 
-If neither of these environment variables (DKIMSIGN, DKSIGN, DKIMVERIFY,
-DKVERIFY) are defined, dk-filter will do signing by default.
+Here *envstr* is a string of environment variable additions or removals.
+e.g.
 
-You can set environment variable NODK to disable domainkeys and set
-NODKIM environment variable to disable DKIM.
+    QREGEX=1,DKIMSIGNOPTIONS=-z 4
 
-**dk-filter** can insert an additional DKIM-signature if
-**DKIMSIGNEXTRA** is set. This is useful for inserting both RSA and
-ED25519 signature when signing. As an example you can have **DKIMSIGN**
-pointing to a RSA private key, **DKIMSIGNOPTIONS** having "-z 2" along
-with other options if any. Additionally set **DKIMSIGNEXTRA** pointing
-to an ed25519 private key and set **DKIMSIGNOPTIONSEXTRA** to have "-z
-4" along with other options if any.
+    If an entry for domain exists in dkimkeys, the value of
+    DKIMSIGN environment variable is ignored. You can disable
+    dkimkeys by setting NODKIMKEYS environment variable.
+
+
+    To verify a message, set the DKIMVERIFY or DKVERIFY environment
+    variables. dk-filter always inserts the DKIM-Status or
+    DomainKey-Status header, so that messages can be rejected later at
+    delivery time, or in the mail reader. In that case you may set
+    DKIMVERIFY or DKVERIFY to an empty string. The exit code of
+    dk-filter can be fine tuned by setting DKIMVERIFY environment
+    variable. See dkim(8) for a detailed description on setting the
+    DKIMVERIFY environment variable.
+
+    dk-filter does not use any signing practice by default. You can
+    override this by setting the SIGN_PRACTICE to ssp or adsp (lowercase).
+
+    If neither of these environment variables (DKIMSIGN, DKSIGN, DKIMVERIFY,
+    DKVERIFY) are defined, dk-filter will do signing by default.
+
+    You can set environment variable NODK to disable domainkeys and set NODKIM
+    environment variable to disable DKIM.
+
+    dk-filter can insert an additional DKIM-signature if
+    DKIMSIGNEXTRA is set. This is useful for inserting both RSA and
+    ED25519 signature when signing. As an example you can have DKIMSIGN
+    pointing to a RSA private key, DKIMSIGNOPTIONS having "-z 2" along
+    with other options if any. Additionally set DKIMSIGNEXTRA pointing to
+    an ed25519 private key and set DKIMSIGNOPTIONSEXTRA to have "-z 4"
+    along with other options if any.
 
 # EXIT CODES
 

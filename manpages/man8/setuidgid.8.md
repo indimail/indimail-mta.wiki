@@ -16,8 +16,8 @@ arguments.
 Set supplementary group ids
 
 **-g** *groups*  
-Set additional group ids from a comma separated list of groups in
-*groups*
+Set additional supplementary groups from a comma separated list of
+groups. *groups* can be numeric group IDs or group IDs from /etc/groups.
 
 **setuidgid**(8) sets its uid and gid to *account*'s uid and gid,
 removing all supplementary groups. It then runs *child*. If -s option is
