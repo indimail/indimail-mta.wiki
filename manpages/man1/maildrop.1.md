@@ -251,42 +251,42 @@ temporary file is automatically removed when the message is delivered.
 >
 >     Note that **maildrop** looks for -default files ONLY if **-M** is
 >     used.
-
--D *uuu/ggg*
-
-> This option is reserved for use by the version of **maildrop** that
-> comes integrated with the **Courier mail server**\[1\].
-
--V *level*
-
-> Initialize the *VERBOSE* variable to *level*. Because **maildrop**
-> parses the entire file before running it, this option is used to
-> produce debugging output in the parsing phase. Otherwise, if filename
-> has syntax errors, then no debugging output is possible because the
-> *VERBOSE* variable is not yet set.
 >
-> **-V** is ignored when **maildrop** runs in delivery mode.
-
--w *N*
-
-> The **-w N** option places a warning message into the maildir if the
-> maildir has a quota setting, and after the message was successfully
-> delivered the maildir was at least *N* percent full.
-
--W *filename*
-
-> Copy the warning message from *filename*, or from
-> /etc/indimail/quotawarnmsg if this option is not specified, with the
-> addition of the "Date:" and "Message-Id:" headers. The warning is
-> repeated every 24 hours (at least), until the maildir drops below *N*
-> percent full.
-
--t *socket*
-
-> This option is available if maildrop is compiled with optional Dovecot
-> authentication support. *socket* specifies the location of Dovecot
-> master authentication socket, for example
-> /var/run/dovecot/auth-master.
+> -D *uuu/ggg*
+>
+> > This option is reserved for use by the version of **maildrop** that
+> > comes integrated with the **Courier mail server**\[1\].
+>
+> -V *level*
+>
+> > Initialize the *VERBOSE* variable to *level*. Because **maildrop**
+> > parses the entire file before running it, this option is used to
+> > produce debugging output in the parsing phase. Otherwise, if
+> > filename has syntax errors, then no debugging output is possible
+> > because the *VERBOSE* variable is not yet set.
+> >
+> > **-V** is ignored when **maildrop** runs in delivery mode.
+>
+> -w *N*
+>
+> > The **-w N** option places a warning message into the maildir if the
+> > maildir has a quota setting, and after the message was successfully
+> > delivered the maildir was at least *N* percent full.
+>
+> -W *filename*
+>
+> > Copy the warning message from *filename*, or from
+> > /etc/indimail/quotawarnmsg if this option is not specified, with the
+> > addition of the "Date:" and "Message-Id:" headers. The warning is
+> > repeated every 24 hours (at least), until the maildir drops below
+> > *N* percent full.
+>
+> -t *socket*
+>
+> > This option is available if maildrop is compiled with optional
+> > Dovecot authentication support. *socket* specifies the location of
+> > Dovecot master authentication socket, for example
+> > /var/run/dovecot/auth-master.
 
 # DELIVERY MODE
 
