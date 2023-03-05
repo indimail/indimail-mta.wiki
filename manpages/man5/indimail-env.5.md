@@ -187,14 +187,6 @@ Disables loading of external plugins in **qmail-smtpd**(8)
 Overrides the default Disposition-Notification-To header used by
 **qnotify**(1) for sending notifications.
 
-*DKDOMAIN*  
-Override the default behaviour of **qmail-dk**(8) from using the domain
-from the Return-Path, when setting the d= tag
-
-*DKEXCLUDEHEADERS*  
-Colon seperated list of headers to exclude from signing by
-**qmail-dk**(8).
-
 *DKIMEXPIRE*  
 Used by **qmail-dkim**(8) to set the expire time in seconds for the
 signature. This overrides the x option in DKIMSIGNOPTIONS
@@ -226,20 +218,11 @@ getopt sytle list of DKIM options used by **qmail-dkim**(8)
 *DKIMVERIFY*  
 If set, **qmail-dkim**(8) performs DKIM verification for messages.
 
-*DKKEY*  
-When both DKSIGN and DKVERIFY are not set, this turns on DK signing by
-**qmail-dk**(8), only for authenticated users and overrides the default
-domainkeys private key /etc/indimail/control/domainkeys/default.
-
-*DKSIGN*  
-Path to domainkeys private key. By default **qmail-dk**(8) uses
-/etc/indimail/control/domainkeys/default
-
-*DKSIGNOPTIONS*  
-getopt sytle list of domainkeys options used by **qmail-dk**(8)
-
-*DKVERIFY*  
-If set, **qmail-dk**(8) performs domainkeys verification on the message.
+*BOUNCEDOMAIN*  
+qmail-dkim uses the domain found in the Return-Path, Sender, From
+headers to set the domain tag. If not it uses the BOUNCEDOMAIN
+environment variable. BOUNCEDOMAIN can be set to an email address or a
+domain (without the at sign).
 
 *DNSBLLIST*  
 Override /etc/indimail/control/dnsbllist. A list of dnsbl providers that
@@ -650,9 +633,6 @@ sendimail, **tcpserver**(1)
 *RELAYCLIENT_NODKIMVERIFY*  
 used by **qmail-dkim**(8)
 
-*RELAYCLIENT_NODKVERIFY*  
-used by **qmail-dk**(8)
-
 *REMOTEINFO*  
 Used by ofmipd
 
@@ -714,8 +694,12 @@ used by **qmail-smtpd**(8).
 Used by **autoresponder**(1)
 
 *SETSID*  
-Used by svscan. If set, the svscan calls setsid(2) to make the child a
+Used by svscan. If set, svscan calls setsid(2) to make the child a
 session leader.
+
+*TERMINATE_SESSION*  
+Used by svscan. If set along with **SETSID**, svscan calls kill(0, 15)
+to terminate all supervise processes started by it.
 
 *SHUTDOWN*  
 Path to a script / command used by svscan to execute on -d option to
@@ -804,9 +788,8 @@ Used by sslerator, **qmail-smtpd**(8)
 
 *TMPDIR*  
 Used as path for creating temporary files by **autoresponder**(1), qarf,
-**qmail-dk**(8), **qmail-dkim**(8), **qmail-qfilter**(1),
-**qmail-multi**(8), **qnotify**(1), **qmail-smtpd**(8),
-**spawn-filter**(8)
+**qmail-dkim**(8), **qmail-qfilter**(1), **qmail-multi**(8),
+**qnotify**(1), **qmail-smtpd**(8), **spawn-filter**(8)
 
 *TODO_INTERVAL*  
 Used by **todo-proc**(8), **slowq-send**(8) and **qmta-send**(8)

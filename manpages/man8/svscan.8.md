@@ -12,9 +12,13 @@ svscan - starts and monitors a collection of services
 of the current directory, up to a limit of 1000 subdirectories.
 **svscan**(8) skips subdirectory names starting with dots.
 **supervise**(8) must be in **svscan**'s path. **svscan**(8) calls
-**setsid(2)** if the environment variable **SETSID** is set. If
+**setsid(2)** to become a session leader if the environment variable
+**SETSID** is set. When running as a session leader, svscan will
+terminate process group if the environment vairable
+**TERMINATE_SESSION** is set. This will terminate all supervise proceses
+started by **svscan**. The call kill(0, 15) is used to achieve this. If
 **svscan**(8) is given a command-line argument *directory*, it switches
-to that *directory* when it starts.
+to that directory when it starts.
 
 **svscan**(8) optionally starts a pair of supervise(8) processes, one
 for a subdirectory *s*, one for *s*/*log*, with a pipe between them. It
@@ -56,12 +60,10 @@ subdirectory, it starts a new **supervise**(8) process. If it sees an
 old subdirectory where a **supervise**(8) process has exited, it
 restarts the **supervise**(8) process. In the **log** case it reuses the
 same pipe so that no data is lost. The default scan interval of 60 secs
-can be changed by setting **SCANINTERVAL** environment variable. Set
-**SCANINTERVAL** to 0 to disable the automatic scanning of the service
-directory completely. You can also send a HUP signal to svscan to force
-a directory scan. If running as PID 1, **svscan** will automatically
-scan for new subdirectories when any of it's children or any orphaned
-process die.
+can be changed by setting **SCANINTERVAL** environment variable. You can
+also send a HUP signal to svscan to force a directory scan. If running
+as PID 1, **svscan** will automatically scan for new subdirectories when
+any of it's children or any orphaned process die.
 
 svscan can auto-start or auto-stop a service based on the presence or
 absence of *s*/down file. During each scan, svscan will automatically
@@ -79,7 +81,11 @@ scripts and eliminates the use of **readproctitle**, which does not work
 on some platforms, e.g. FreeBSD 5.1. Redirecting **svscan** output
 through **multilog** also provides a much better solution than other
 **svscan** startup scripts which direct output exclusively to console,
-causing problems to go undetected for a long time.
+causing problems to go undetected for a long time. The other big
+advantage of setting **SCANLOG** is that all **supervise** processes
+started by **svscan** (and also the children of supervise) inherit the
+descriptors 0, 1 and 2. Any output of these processes not redirected to
+a log file will get logged along with **svscan** log.
 
 **svscan** can be run with a PID of 1 (init replacement) and reap child
 processes. This feature exploited in docker/podman/kubernates
@@ -97,13 +103,13 @@ a signal handler for **SIGCHILD**.
 If **INITCMD** environment variable is defined and set to an empty
 string and if */service*/.*svscan*/*run* exists and has the executable
 bit set, *run* is executed. **INITCMD** can be set to full path of an
-executable or script to override */service*/.*svscan*/*run* If
-**WAIT_INITCMD** env variable is set, it will additionally wait for
-*run* to exit, before starting the scan of *directory*. Typical use of
-**INITCMD** is to mount --bind /etc/indimail/resolv.conf as
+executable or script to override */service*/.*svscan*/*run*. If
+**WAIT_INITCMD** environment variable is set, it will additionally wait
+for *run* to exit, before starting the scan of *directory*. Typical use
+of **INITCMD** is to mount --bind /etc/indimail/resolv.conf as
 /etc/resolv.conf, to redirect all dns resolver requests, to locally
-running **dnscache**(8). A typical *run* to exploit **INITCMD** looks
-like this
+running **dnscache**(8). A typical *run* script to exploit **INITCMD**
+looks like this
 
     #!/bin/sh
     /usr/bin/mount --bind /etc/indimail/resolv.conf /etc/resolv.conf
@@ -112,13 +118,28 @@ like this
     	openrc indimail
     fi
 
+If */service*/.*svscan*/*shutdown* exists, it will be executed when
+**svscan** receives a TERM signal. This can be used to terminate all
+supervise processes started by **svscan**. A typical example of a
+*shutdown* script looks like this. The -G argument to **svc**(8) sends
+signal to the entire process group of **svscan**.
+
+    #!/bin/sh
+    exec 2>&1
+    /usr/bin/umount /etc/resolv.conf
+    exec /usr/bin/svc -Gdx /service/* /service/*/log /service/.svscan/log
+
+The above can also be achieved by setting **SETSID** and
+**TERMINATE_SESSION** environment variables as explained earlier.
+
 On most Linux distros, svscan is started using a systemd(1) unit file
 /usr/lib/systemd/system/svscan.service. On FreeBSD, it is started using
 rc script in /usr/local/etc/rc.d/svscan. On Darwin, it is started by
 launchd(8) using /Library/LaunchDaemons/org.indimail.svscan.plist. On
 alpine linux, it is started by openrc using /etc/init.d/svscan. In a
-container environment, it is the entrypoint and starts as PID 1. The
-entrypoint is enabled using the **docker-entrypoint**(8) script.
+container environment, it is started using an docker/podman entrypoint
+and starts as PID 1. The entrypoint is enabled using the
+**docker-entrypoint**(8) script.
 
 # OPTIONS
 
@@ -133,6 +154,8 @@ error. You can toggle this by sending **svscan** **USR2** signal.
 # SEE ALSO
 proc(5)
 mount(8)
+kill(2)
+setsid(2)
 [supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
 [svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
 [svok(8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8),
@@ -153,5 +176,5 @@ mount(8)
 dnscache(8)
 [softlimit(8)](https://github.com/mbhangui/indimail-mta/wiki/softlimit.8),
 [setlock(8)](https://github.com/mbhangui/indimail-mta/wiki/setlock.8),
-[docker-entrypoint(8)](https://github.com/mbhangui/indimail-mta/wiki/docker-entrypoint.8)
+[docker-entrypoint(8)](https://github.com/mbhangui/indimail-mta/wiki/docker-entrypoint.8),
 http://cr.yp.to/daemontools.html

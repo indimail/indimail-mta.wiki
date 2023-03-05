@@ -4,16 +4,19 @@ supervise - starts and monitors a service.
 
 # SYNOPSIS
 
-**supervise** *s*
+**supervise** *s* \[*parent_ident*\]
 
 # DESCRIPTION
 
 **supervise**(8) switches to the directory named *s* and starts ./init
 if it exists. It restarts ./init if ./init exits with non-zero status.
 It pauses for 60 seconds after starting ./init, so that it does not loop
-too quickly in case ./init exits immediately. *directory* has to be
-relative to the current working directory and cannot start with the dot
-(**.**) or the slash (**/**) character.
+too quickly in case ./init exits immediately. *s* has to be relative to
+the current working directory and cannot start with the dot (**.**) or
+the slash (**/**) character. *parent_ident* is passed as a command line
+argument by **svscan**(8) when starting supervise log process when
+*s*/*log* exists. This is useful when listing supervised log processes
+using the **ps**(1) command.
 
 After ./init exits with zero exit status, **supervise** starts ./run. It
 restarts ./run if ./run exits. It pauses for a second after starting
@@ -40,12 +43,14 @@ argument to *alert*. The exit value or signal (if killed by signal) is
 passed as the second argument to *alert*. The third argument is either
 *exited* or *stopped* / *signalled*.
 
-**supervise**(8) creates the directory *s*/*supervise* in *run*/*svscan*
-where *run* is either /run or /var/run tmpfs filesystem depending on
-your operating system. **supervise**(8) maintains status information in
-a binary format in the directory *s*/*supervise*. The directory *s* must
-be writable to **supervise**(8). The status information can be read by
-**svstat**(8).
+If the directory *run*/*svscan* exists, **supervise**(8) creates the
+directory *s*/*supervise* in *run*/*svscan* where *run* is either /run
+or /var/run tmpfs filesystem (depending on your operating system). The
+directory *run*/*svscan* is created by **svscan**(8) when
+**DISABLE_RUN** isn't set. **supervise**(8) maintains status information
+in a binary format in the directory *s*/*supervise*. The directory *s*
+must be writable to **supervise**(8). The status information can be read
+by **svstat**(8).
 
 **supervise**(8) may exit immediately after startup if it cannot find
 the files it needs in *s* or if another copy of **supervise**(8) is
