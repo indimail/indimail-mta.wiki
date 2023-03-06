@@ -23,11 +23,15 @@ restarts ./run if ./run exits. It pauses for a second after starting
 ./run, so that it does not loop too quickly in case ./run exits
 immediately. **supervise** expects ./run to run in the foreground.
 Sometimes daemon fork themselves into background, which some consider
-bad software design. If you want to supervise such a daemon, set the
+bad software design. If you want to monitor such a daemon, set the
 sticky bit on ./run. This makes **supervise** go into **subreaper** mode
 using **prctl**(2) **PR_SET_CHILD_SUBREAPER** on Linux or **procctl**(2)
-**PROC_REAP_ACQUIRE** on FreeBSD. This allows **supervise** to supervise
-daemons that fork themselves into background.
+**PROC_REAP_ACQUIRE** on FreeBSD. In subpreaper mode or If the
+environment variable **SETPGID** is set, ./run will have it's process
+Group ID set to the value of it's PID. Setting the process Group ID is
+required to monitor ./run reliably when ./run has a command which double
+forks. It is also required in such cases to make **svc**(8) command
+operate reliably for such double forked daemon/commands in ./run.
 
 If the file *s*/down exists, **supervise**(8) does not start ./run
 immediately. You can use **svc**(8) to start ./run or to give other

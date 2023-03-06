@@ -697,6 +697,10 @@ Used by **autoresponder**(1)
 Used by svscan. If set, svscan calls setsid(2) to make the child a
 session leader.
 
+*SETPGID*  
+Used by supervise. If set, supervise calls setpgid(2) to make the child
+run in its own process group.
+
 *TERMINATE_SESSION*  
 Used by svscan. If set along with **SETSID**, svscan calls kill(0, 15)
 to terminate all supervise processes started by it.
