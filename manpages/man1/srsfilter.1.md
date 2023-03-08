@@ -4,7 +4,7 @@ srsfilter - in dot-qmail filter messages using SRS
 
 # SYNOPSIS
 
-in **.qmail-srs-default**:**\|/bin/srsfilter**
+in .**qmail-srs-default**: \| /bin/srsfilter
 
 # DESCRIPTION
 
@@ -17,8 +17,8 @@ an empty envelope sender which go to my main email address must be spam.
 Real bounces will go to an SRS address instead, and will then be
 forwarded to a real address. **srsfilter** rewrites To header with the
 SRS decoded address. It only accepts messages from null-sender,
-Return-Path:\<\>. It also rejects messages without body. **srsfilter**
-discards double and triple bounces.
+Return-Path:\<\>. **srsfilter** discards double and triple bounces. It
+also rejects messages without body.
 
 # SEE ALSO
 [srs(1)](https://github.com/mbhangui/indimail-mta/wiki/srs.1),
