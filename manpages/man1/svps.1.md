@@ -10,12 +10,14 @@ svps - prints the status of all services started by **svscan**
 # DESCRIPTION
 
 **svps** prints one human-readable line for all supervise services
-started by *svscan*(8). It prints human readable information for all
-directories where **supervise**(8) is successfully running in that
-directory, and reporting the status information maintained by
-**supervise**(8).
+started by *svscan*(8). It prints human readable information for each
+directory where **supervise**(8) is successfully running and reporting
+the status information maintained by **supervise**(8).
 
-    Typical output of svps on a fully configured IndiMail system will be like below
+Typical output of svps on a fully configured IndiMail system will be
+like below. If a service is up, svps displays the PID of the service. If
+the service is down, the PID of the **supervise**(8) process is
+displayed.
 
     ------------ svscan ---------------
     /usr/sbin/svscan /service          up         3 secs  pid   74847
@@ -83,7 +85,7 @@ directory, and reporting the status information maintained by
 
 Status can be down, wait or up. When service is in wait status, svps
 will display the number of seconds supervise will wait before starting
-it up The process id can be of the service (pid) or the supervise
+it up. The process id can be of the service (pid) or the supervise
 process (spid)
 
 # OPTIONS

@@ -189,8 +189,8 @@ Connected to *host* but authentication was rejected (password).
 
 Z  
 Connected to *host* but authentication was rejected (AUTH LOGIN, PLAIN,
-CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-RIPEMD,
-DIGEST-MD5, SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS,
+CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512,
+CRAM-RIPEMD, DIGEST-MD5, SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS,
 SCRAM-SHA-256-PLUS)
 
 Z  
@@ -472,12 +472,12 @@ When sender address matches joe.shmoe@indimail.org, the username,
 password for authenticated SMTP will be set as testuser@example.com,
 supersecret. When mail is sent to *gmail.com*, the username, password
 will be set as some_user@gmail.com with password gmail_app_password.
-Also the environment variable AUTH_SMTP will be to "LOGIN" since gmail
-supports AUTH=LOGIN authenticated SMTP. The cdb file remote_auth.cdb
-allows you to store username and passwords more securely compared to
-storing them in *smtproutes* control file. You can set read access for
-remote_auth.cdb only for the qmailr user. You can have simple or
-wildcard assignments
+Also the environment variable AUTH_SMTP will be set to "LOGIN" since
+gmail supports AUTH=LOGIN authenticated SMTP. The cdb file
+remote_auth.cdb allows you to store username and passwords more securely
+compared to storing them in *smtproutes* control file. You can set read
+access for remote_auth.cdb only for the qmailr user. You can have simple
+or wildcard assignments
 
 A simple assignment in remote_auth.cdb is a line of the form
 
@@ -519,10 +519,16 @@ You can create */etc/indimail/control/remote_auth.cdb* from
 */etc/indimail/control/remote_auth* using the program
 **cdb-database**(8).
 
-AUTH_SMTP can have the values SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA256,
-SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS, DIGEST-MD5, CRAM-RIPEMD,
-CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-MD5,
-LOGIN or PLAIN to use the desired authentication method.
+**AUTH_SMTP** can have the values SCRAM-SHA-256-PLUS, SCRAM-SHA-256,
+SCRAM-SHA-1-PLUS, SCRAM-SHA-1, DIGEST-MD5, CRAM-RIPEMD, CRAM-SHA512,
+CRAM-SHA384, CRAM-SHA256, CRAM-SHA224, CRAM-SHA1, CRAM-MD5, LOGIN or
+PLAIN to use the desired authentication method. AUTH_SMTP can also be an
+empty string to let qmail-remote choose an authentication method in the
+order listed above. If no method from the above list is found supported
+by the remote server, qmail-remote will continue without using
+authentication. Remember that authenticated smtp gets disabled if
+username and password have not been configured in **smtproutes** control
+file or the **SMTPROUTE** / **X-SMTPROUTES** environment variable.
 
 When using SCRAM authentication, the secret can be a clear text password
 or a salted password. The salted password should be a hex-encoded string
