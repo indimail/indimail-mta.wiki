@@ -470,6 +470,7 @@ Apart from the above, IndiMail has all logs in the directory
 | qmtpd.209 \| Log for qmail-qmtpd on QMTP port                            |     |
 | qmqpd.628 \| Log for qmail-qmqpd on QMQP port                            |     |
 | deliver.25 \| qmail-send deliver log                                     |     |
+| slowq \| slowq-send deliver log                                          |     |
 | fetchmail \| fetchmail log                                               |     |
 | greylist.1999 \| greylist daemon log                                     |     |
 | imapd.143 \| Log for imapd running on port 143                           |     |
@@ -487,8 +488,8 @@ Apart from the above, IndiMail has all logs in the directory
 | mysql.3306 \| Log for MySQL service                                      |     |
 | qmail-logfifo \| Log for clients using fifologger                        |     |
 | svscan \| Log for svscan service                                         |     |
-| qmail-daned \| service for getting TLSA records                          |     |
-| udplogger \| Log for udplogger service                                   |     |
+| daned.1998 \| service for getting TLSA records                           |     |
+| udplogger.3000 \| Log for udplogger service                              |     |
 | mrtg \| MRTG service                                                     |     |
 | .svscan \| svscan service and local /etc/resolv.conf namespace           |     |
 | resolvconf \| Provide private local namespace for /etc/resolv.conf       |     |

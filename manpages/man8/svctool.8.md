@@ -1096,3 +1096,5 @@ IndiMail(7)
 [svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
 [supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
 [multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
+[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7),
+[qmail-showctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-showctl.8)

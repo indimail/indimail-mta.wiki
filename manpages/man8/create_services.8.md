@@ -67,4 +67,6 @@ Add indimail startup on boot
 Create staged configuration in *dir*.
 
 # SEE ALSO
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8)
+[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
+[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7),
+[qmail-showctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-showctl.8),
