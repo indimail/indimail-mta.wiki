@@ -18,12 +18,17 @@ will exit. This option gets activated only when the first argument to
 # DESCRIPTION
 
 **qmail-smtpd** receives mail messages via the Simple Mail Transfer
-Protocol (SMTP) and invokes **qmail-queue** or **qmail-multi** (if
-QMAILQUEUE environment variables is defined as /usr/sbin/qmail-multi) to
-deposit them into the outgoing queue. **qmail-smtpd** must be supplied
-several environment variables; see **tcp-environ(5)**. One important
-environment variable is **TCPREMOTEIP** which is the IP address of the
-connecting remote host.
+Protocol (SMTP) and invokes the program defined by **QMAILQUEUE**
+environment variables to deposit the message into the outgoing queue. If
+**QMAILQUEUE** isn't defined then /usr/sbin/qmail-queue is used as a
+default.
+
+**qmail-smtpd** uses /etc/indimail as its working directory which can be
+changed by setting **SYSCONFDIR** environment variable.
+
+**qmail-smtpd** must be supplied several environment variables; see
+**tcp-environ(5)**. One important environment variable is
+**TCPREMOTEIP** which is the IP address of the connecting remote host.
 
 If the environment variable **TCPPARANOID** is set (**tcpserver(1)**
 with -p option), **qmail-smtpd** returns a permanent error code 553 to
@@ -1047,7 +1052,7 @@ The addresses' domain part is evaluted in lower-case.
 
 -   An entry '@example.com' serves as exact match for the domain address
 
--   The entry '\*' will match all domains for the respective lookup.
+-   The entry '\*' will match all domains for the cdb or pam lookup.
 
 -   Reversely, domains flagged as '!domain.com' are not queried and all
     recipients for this domain are accepted.
@@ -1075,9 +1080,8 @@ in the beginning of the *recipients* control file for performance
 reasons, while the pass-thru statement '!\*' has to be on the last line.
 The recipients check is applied after the *rcpthosts* evaluation.
 
-**qmail-cdb** may be used to construct a
-*/etc/indimail/users/recipients.cdb* from
-*/etc/indimail/users/recipients*.
+**qmail-cdb** may be used to construct *recipients.cdb* from
+*recipients* in the */etc/indimail/users* directory.
 
 The **qmail-smtpd** recipients mechanism supports qmail's address
 extension (VERP). Unqualified envelope recipients are appended with

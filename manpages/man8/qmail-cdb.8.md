@@ -8,30 +8,29 @@ qmail-cdb - prepare data in cdb format for **qmail**.
 
 # DESCRIPTION
 
-With the -*r* option **qmail-cdb** does a chdir to /etc/indimail/users
-and reads the addresses provided in *recipients*, converts them into
-lowercase, and writes them into *filename.cdb* in a binary format suited
-for quick access by **qmail-smtpd**. Each line in *filename* should be a
-local email address. *filename.cdb* is compatible with
-**setforward**(1)'s generated 'fastforward' cdbs and it's format is
-portable across machines. With the -*r* option, and
-/etc/indimail/users/recipients is used as the *filename*.
+With the -*r* option **qmail-cdb** does a chdir to */etc/indimail*
+directory. Without the -*r* option **qmail-cdb** does a chdir to
+*/etc/indimail/control* directory. */etc/indimail* directory can be
+overriden by setting **SYSCONFDIR** environment variable.
+*/etc/indimail/control* directory can be overriden by setting
+**CONTROLDIR** environment variable. for -*r* option *filename* can be
+omitted to use a default of *recipients* for the filename.
 
-Without the -*r* option **qmail-cdb** does a chdir to
-/etc/indimail/control and reads the instructions in *filename*, converts
+**qmail-cdb** then reads the addresses provided in *filename*, converts
 them into lowercase, and writes them into *filename.cdb* in a binary
-format suited for quick access by **qmail-smtpd** or **spawn-filter**.
+format suited for quick access by **qmail-smtpd**. Each line in
+*filename* should be a local email address. *filename.cdb* is compatible
+with **setforward**(1)'s generated 'fastforward' cdbs and it's format is
+portable across machines.
 
-If there is a problem with *filename*, **qmail-cdb** complains and
-leaves *filename.cdb* alone.
+The cdb binary format suited for quick access by **qmail-smtpd**,
+**spawn-filter** and many other programs. If there is a problem with
+*filename*, **qmail-cdb** complains and leaves *filename.cdb* alone.
 
 **qmail-cdb** ensures that *filename.cdb* is updated atomically, so
 **qmail-smtpd** or **spawn-filter** never has to wait for **qmail-cdb**
 to finish. However, **qmail-cdb** makes no attempt to protect against
 two simultaneous updates of **filename.cdb**.
-
-The binary *filename.cdb* format is portable across machines.
-**qmail-cdb** renames *filename* to *filename.bak* if it succeeds.
 
 The *-m* option moves *filename* to *filename.bak* after a successfull
 conversion to cdb.
@@ -52,3 +51,5 @@ The following control files can also be converted to cdb format using
 [setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),
 [fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+make-recipients(8)
+test-recipients(8)

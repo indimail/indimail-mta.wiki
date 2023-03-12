@@ -2565,6 +2565,7 @@ following
 
 # SEE ALSO
 [indimail-env(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-env.5),
+[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7),
 [dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),
 [inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
 [pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),
