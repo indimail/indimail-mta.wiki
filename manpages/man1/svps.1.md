@@ -116,3 +116,4 @@ Do not use print output through a pager
 [svok(8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8),
 [svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
 [svscanboot(8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8)
+[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7)
