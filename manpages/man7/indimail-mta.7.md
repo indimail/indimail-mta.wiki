@@ -16,11 +16,12 @@ include **qmaildirmake**(1), **maildir2mbox**(1), and
 
 System administrators who want to control the entire **indimail-mta**
 system should start with **svscan**(8), **supervise**(8),
-**indimail-control**(5) and **qmail-start**(8) / **slowq-start**(8)
-(**qmail-start** also has documentation on **qscheduler**(8)). There is
-a web administration tool **iwebadmin** (1) to carry out basic admin
-activities like user addition, deletion, modification, basic mailing
-list adminisration, setting forwards and autoresponders.
+**indimail-control**(5), **indimail-env**(5), **indimail-services**(7)
+and **qmail-start**(8) / **slowq-start**(8) (**qmail-start** also has
+documentation on **qscheduler**(8)). There is a web administration tool
+**iwebadmin**(1) to carry out basic admin activities like user addition,
+deletion, modification, basic mailing list adminisration, setting
+forwards and autoresponders.
 
 There are four queue-monitoring tools: **qmail-qread**(8),
 **qmonitor**(8), **qtop**(8), and **qmail-tcpto**(8). Incoming SMTP
@@ -63,6 +64,7 @@ batv
 [columnt(1)](https://github.com/mbhangui/indimail-mta/wiki/columnt.1),
 [condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/condredirect.1),
 [config(3)](https://github.com/mbhangui/indimail-mta/wiki/config.3),
+[create_services(8)](https://github.com/mbhangui/indimail-mta/wiki/create_services.8),
 [ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8),
 [date@(1)](https://github.com/mbhangui/indimail-mta/wiki/date@.1),
 [datetime(3)](https://github.com/mbhangui/indimail-mta/wiki/datetime.3),
@@ -99,6 +101,8 @@ error(3)
 [getln(3)](https://github.com/mbhangui/indimail-mta/wiki/getln.3),
 [http@(1)](https://github.com/mbhangui/indimail-mta/wiki/http@.1),
 [indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
+[indimail-env(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-env.5),
+indimail-servies(7)
 ipmeprint
 [ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8),
 [leapsecs(3)](https://github.com/mbhangui/indimail-mta/wiki/leapsecs.3),
