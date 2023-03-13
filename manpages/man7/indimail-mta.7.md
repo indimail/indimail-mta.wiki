@@ -102,7 +102,7 @@ error(3)
 [http@(1)](https://github.com/mbhangui/indimail-mta/wiki/http@.1),
 [indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
 [indimail-env(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-env.5),
-indimail-servies(7)
+[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7),
 ipmeprint
 [ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8),
 [leapsecs(3)](https://github.com/mbhangui/indimail-mta/wiki/leapsecs.3),
