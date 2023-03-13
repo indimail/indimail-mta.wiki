@@ -5,7 +5,7 @@ svps - prints the status of all services started by **svscan**
 # SYNOPSIS
 
 **svps** \[--*all* \| -a\] \[--*main* \| -m\] \[--*logs* \| -l\]
-\[--*hup* \| -h \| \] \[--no-pager \| -n\]
+\[--*hup* \| -h \| \] \[--*term* \| -t \| \] \[--no-pager \| -n\]
 
 # DESCRIPTION
 
@@ -96,11 +96,14 @@ Print status for both main and log processes
 **--main or -m**  
 Print status for main processes
 
-**--logs or -l**  
-Print status for log processes
-
 --*hup* or -h  
 Send HUP signal to svscan
+
+--*term* or -t  
+Send TERM signal to svscan
+
+**--logs or -l**  
+Print status for log processes
 
 **--no-pager or -n**  
 Do not use print output through a pager
