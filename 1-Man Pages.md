@@ -187,7 +187,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [vlimit (1)](https://github.com/mbhangui/indimail-mta/wiki/vlimit.1) - Set / Modify Domain wide Limits  
 [vmoddomain (1)](https://github.com/mbhangui/indimail-mta/wiki/vmoddomain.1) - Modify delivery instruction for a virtual domain or set domain limits  
 [vmoduser (1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1) - Modify virtual user attributes  
-[vmoveuser (1)](https://github.com/mbhangui/indimail-mta/wiki/vmoveuser.1) - move homedir of a virtual user to a new path  
+[vmoveuserdir (1)](https://github.com/mbhangui/indimail-mta/wiki/vmoveuserdir.1) - move homedir of a virtual user to a new path  
 [vpasswd (1)](https://github.com/mbhangui/indimail-mta/wiki/vpasswd.1) - change passwd for virtual domain user  
 [vrenamedomain (1)](https://github.com/mbhangui/indimail-mta/wiki/vrenamedomain.1) - rename a virtual domain or an alias_domain to a new name  
 [vrenameuser (1)](https://github.com/mbhangui/indimail-mta/wiki/vrenameuser.1) - change email address of a virtual user to a new email address  
