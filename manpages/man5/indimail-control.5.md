@@ -59,9 +59,10 @@ The parameters are as given below.
     name to use is qmail.
 
 For database connection to MySQL, one can define **MYSQL_LIB**
-environment variable or have the control file *mysql_lib*
+environment variable or have the control file *mysql_lib*. e.g.
 
 MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
+
 
     Environment variable takes precedence over the control file.
 

@@ -10,9 +10,8 @@ domain limits
 # DESCRIPTION
 
 **vmoddomain** modifies delivery instructions for a virtual domain by
-modifying **.qmail-default**. **vmoddomain** has the setuid bit set and
-runs with the *virtual_domain's* uid. **vmoddomain** can also be used to
-set domain limits when using the -**l** option.
+modifying **.qmail-default**. **vmoddomain** can also be used to set
+domain limits when using the -**l** option.
 
 # OPTIONS
 

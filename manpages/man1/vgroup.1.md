@@ -79,7 +79,7 @@ Specifiy scram method which is one of SCRAM-SHA-1, SCRAM-SHA-256
 Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
 CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD and DIGEST-MD5
 methods. This works by storing the clear text credentials in the
-database. if the -*m* option is select, this will additionally store a
+database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 

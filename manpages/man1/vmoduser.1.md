@@ -9,15 +9,23 @@ vmoduser - Modify virtual user attributes
 # DESCRIPTION
 
 **vmoduser** modifies attributes of an email account by modifying fields
-in the authentication tables indimail or indibak. **vmoduser** has the
-setuid bit set to root and must be run as root or indimail user.
+in the authentication tables indimail or indibak. **vmoduser** has
+setuid bit set and can be run by the root user, by user having uid/gid
+of the domain in /etc/indimail/users/assign or if the user has the gid
+of the domain as a supplementary group. For the -q and -l options,
+**vmoduser** is executed with root privileges.
 
 # POST HANDLE
 
 If the environment variable POST_HANDLE is set, **vmoduser** executes
-the program defined by the POST_HANDLE environment variable, passing all
-arguments passed to vmoduser. If POST_HANDLE is not defined, the
-program/script /usr/libexec/indimail/vmoduser will be executed.
+the program defined by the **POST_HANDLE** environment variable with the
+uid/gid of the domain in */etc/indimail/users/assign*. If
+**POST_HANDLE** is not defined, the program
+/usr/libexec/indimail/vmoduser will be executed. For the -l option,
+**POST_HANDLE** is not executed at all. The **POST_HANDLE** program is
+passed the same command line arguments as passed to **vmoduser**. The
+**POST_HANDLE** program is executed as the last step after all earlier
+steps have been successful.
 
 # OPTIONS
 
@@ -95,7 +103,7 @@ the *scram* field in indimail/indibak tables.
 Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
 CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD and DIGEST-MD5
 methods. This works by storing the clear text credentials in the
-database. if the -*m* option is select, this will additionally store a
+database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 

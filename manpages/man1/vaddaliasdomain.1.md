@@ -10,8 +10,10 @@ vaddaliasdomain - Create an domain aliased to an existing virtual domain
 
 **vaddaliasdomain** takes an existing virtual domain and links a new
 domain to all the accounts on the existing virtual domain.
-**vaddaliasdomain** Has setuid bit set and runs with domain's uid.
-Carries out the following steps to create an alias domain.
+**vaddaliasdomain** has setuid bit set and can be run by the root user,
+by user having uid/gid of the domain in /etc/indimail/users/assign or if
+the user has the gid of the domain as a supplementary group. Carries out
+the following steps to create an alias domain.
 
   
 Insert into table aliasdomain on the Control Host (if old_domain is
@@ -36,11 +38,15 @@ old_domain.
 
 # POST HANDLE
 
-If the environment variable POST_HANDLE is set, **vaddaliasdomain**
-executes the program defined by the POST_HANDLE environment variable,
-passing *new_domain* *old_domain* as arguments. If POST_HANDLE is not
-defined, the program/script LIBEXECDIR/vaddaliasdomain will be executed
-with *new_domain*,*old_domain* as arguments.
+If the environment variable **POST_HANDLE** is set, **vaddaliasdomain**
+executes the program defined by the **POST_HANDLE** environment variable
+with uid/gid of the domain in */etc/indimail/users/assign*. If
+**POST_HANDLE** is not defined, the program
+/usr/libexec/indimail/vaddaliasdomain will be executed with the
+effective uid 0. The **POST_HANDLE** program is passed the same command
+line arguments as passed to **vaddaliasdomain**. The **POST_HANDLE**
+program is executed as the last step after all earlier steps have been
+successful.
 
 # OPTIONS
 

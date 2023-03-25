@@ -17,10 +17,12 @@ alpha-numeric or have the characters '.', '-', '\_'. The username, gecos
 and domain component cannot have the ':' character. The case is changed
 to lower case before adding to the database. For a clustered domain, the
 user is also added to the table **hostcntrl** on the **control host**.
-**vadduser** has setuid bit as root and must be run as root or indimail
-user. Password is encrypted using **crypt(3)** and supports all
-encryption methods supported by **crypt(3)**. The Directory Structure
-Layout's hashed component (See Below) is incremented by one.
+**vadduser** has setuid bit set and can be run by the root user, by user
+having uid/gid of the domain in /etc/indimail/users/assign or if the
+user has the gid of the domain as a supplementary group. Password is
+encrypted using **crypt(3)** and supports all encryption methods
+supported by **crypt(3)**. The Directory Structure Layout's hashed
+component (See Below) is incremented by one.
 
 The user's home dirctory has four components
 
@@ -46,8 +48,7 @@ environment variable and value in the .*base_path* file. If **vfstab**
 (**-b** option) is run periodically, **-b** option in **vadduser** can
 be used to balance optimally user creation across filesystems to
 distribute the load. The **-b** option overrides **-B** option,
-environment variable **BASE_PATH** and the file .*base_path* in the
-domains directory.
+environment variable **BASE_PATH** and the file
 
 The Directory Prefix depends on the first character of the username. It
 can have one of the five values
@@ -142,7 +143,7 @@ Specifiy scram method which is one of SCRAM-SHA-1, SCRAM-SHA-256
 Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
 CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD and DIGEST-MD5
 methods. This works by storing the clear text credentials in the
-database. if the -*m* option is select, this will additionally store a
+database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 
@@ -178,11 +179,11 @@ enabled in cron. This option overrides the **-B** option.
 **-l** users_per_level  
 By default, **vadduser** uses an adaptive directory structure based on a
 table dir-control which is automatically managed by **vadduser(1)**,
-**vdeluser(1)** and **vreorg(8).** The basic idea is to break up the
-user Maildir directories across multiple directories and sub directories
-so that there are never more than 100 user directories in a single
-directory. Use this option to change the default compile time value of
-100 users per directory.
+**vdeluser(1)** and **vreorg(8). The basic idea is to break up the
+user** Maildir directories across multiple directories and sub
+directories so that there are never more than 100 user directories in a
+single directory. Use this option to change the default compile time
+value of 100 users per directory.
 
 **-q** \[*quota in bytes*\]  
 Set the hard quota limit for the user. If not supplied then the default
@@ -225,7 +226,8 @@ If the environment variable POST_HANDLE is set, **vadduser** executes
 the program defined by the POST_HANDLE environment variable, passing
 *address* as a parameter. If POST_HANDLE is not defined, the
 program/script /usr/libexec/indimail/vadduser will be executed with
-*address* as a parameter.
+*address* as a parameter. The **POST_HANDLE** program is executed as the
+last step after all earlier steps have been successful.
 
 # RETURN VALUE
 

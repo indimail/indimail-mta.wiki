@@ -12,13 +12,17 @@ vdeldomain - Delete a virtual domain
 deletes all qmail files for the domain and removes all email users and
 their directories. For a clustered domain, **vdeldomain** should be run
 on the host having the postmaster account. **vdeldomain** has setuid bit
-set and runs as root.
+set and can be run by the root user, by user having uid/gid of the
+domain in /etc/indimail/users/assign or if the user has the gid of the
+domain as a supplementary group.
 
 For real domain, it does the following
 
   
 Delete all domains aliased to the real domain being removed (from the
-file .aliasdomains)
+file
+
+<!-- -->
 
 \[step\]  
 Remove entry for real domain in qmail assign file
@@ -90,11 +94,14 @@ Send SIGHUP to qmail-send
 
 # POST HANDLE
 
-If the environment variable POST_HANDLE is set, **vdeldomain** executes
-the program defined by the POST_HANDLE environment variable, passing
-*virtual_domain* as a parameter. If POST_HANDLE is not defined, the
-program/script /usr/libexec/indimail/vdeldomain will be executed with
-*virtual_domain* as a parameter.
+If the environment variable **POST_HANDLE** is set, **vdeldomain**
+executes the program defined by the **POST_HANDLE** environment variable
+with uid/gid of the domain in **/etc/indimail/users/assign**. If
+**POST_HANDLE** is not defined, the program
+/usr/libexec/indimail/vdeldomain will be executed with root privileges.
+The **POST_HANDLE** program/script is executed with *virtual_domain* as
+the command line argument. The **POST_HANDLE** program is executed as
+the last step after all earlier steps have been successful.
 
 # OPTIONS
 

@@ -11,7 +11,8 @@ vpriv - Set privilege for admin user to run IndiMail commands
 **vpriv** sets privileges for users to run IndiMail programs with a set
 of command line options. The users can be created with the
 **mgmtpass(8)** program. This allows access control on programs run by
-**adminclient(8)**.
+**adminclient(8)**. **vpriv** can be run by the root or indimai user
+user, or if the user has the indimail gid as a supplementary group.
 
 # OPTIONS
 

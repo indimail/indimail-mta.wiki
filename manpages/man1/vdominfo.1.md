@@ -9,8 +9,10 @@ vdominfo - Display domain information for virtual domains
 # DESCRIPTION
 
 **vdominfo** displays domain information for all domains (or for a
-particular domain given on the command line). The information is given
-as below
+particular domain given on the command line). **vdominfo** has setuid
+bit set and can be run by root user, or by user having uid/gid of the
+domain in @sysconfdir@/users/assign or if the user has the gid of the
+domain as a supplementary group. The information is given as below
 
 **Domain**  
 The domain name (the real domain in case of an alias domain).

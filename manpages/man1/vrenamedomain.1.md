@@ -9,10 +9,12 @@ vrenamedomain - rename a virtual domain or an alias_domain to a new name
 # DESCRIPTION
 
 **vrenamedomain** renames a virtual_domain or an alias domain to a new
-name. In case of an alias domain, it adds *new_domain_name* as a new
+name. In case of an alias domain it adds *new_domain_name* as a new
 alias domain and deletes the old alias domain *old_domain_name*.
-**vrenamedomain** has setuid bit set and runs as root. In case of a real
-domain, it does the following
+**vrenamedomain** has setuid bit set and can be run by the root user, by
+user having uid/gid of the domain in /etc/indimail/users/assign or if
+the user has the gid of the domain as a supplementary group. In case of
+a real domain, it does the following.
 
   
 renames the domain directory.
@@ -57,12 +59,14 @@ all the users.
 
 # POST HANDLE
 
-If the environment variable POST_HANDLE is set, **vrenamedomain**
-executes the program defined by the POST_HANDLE environment variable,
-passing *old_domain_name* and *new_domain_name* as parameters. If
+If the environment variable **POST_HANDLE** is set, **vrenamedomain**
+executes the program defined by the POST_HANDLE environment variable
+with uid/gid of the domain in */etc/indimail/users/assign*. If
 POST_HANDLE is not defined, the program/script
-/usr/libexec/indimail/vrenamedomain will be executed with
-*old_domain_name* and *new_domain_name* as parameters.
+/usr/libexec/indimail/vrenamedomain will be executed with root user
+privileges. The **POST_HANDLE** program is passed *old_domain_name* and
+*new_domain_name* as arguments. The **POST_HANDLE** program is executed
+as the last step after all earlier steps have been successful.
 
 # OPTIONS
 

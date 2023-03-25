@@ -5,26 +5,16 @@ vcfilter - create, modify, delete vfilters
 # SYNOPSYS
 
 **vcfilter** \[*options*\] *emailid*
-\[*mailing_list1*..*mailing_listn*\]
-
-**vcfilter** **-m** *emailid* \[*options*\]
-\[*mailing_list1*..*mailing_listn*\]
 
 # DESCRIPTION
 
 **vcfilter** is a utility for creating, modifying, deleting IndiMail's
-powerful filter called as vfilter. There are two options; one for
-administration of filters and another for administration of mailing
-lists subscribed by the user. For mailing lists special action needs to
-be performed by **vfilter**, so that valid mails do not get rejected.
-Currently, **vcfilter** allows maximum of 255 filters to be created.
+powerful filter called as vfilter. Currently, **vcfilter** allows
+maximum of 255 filters to be created.
 
-The first form of usage is primarily for creating filters (though some
-amount of mailing list updation is also possible). The second form of
-usage is for mailing list updation only.
-
-**vcfilter** has the setuid bit set to root and must be run as root or
-domain user
+**vcfilter** has setuid bit set and can be run by the root user, by user
+having uid/gid of the domain in /etc/indimail/users/assign or if the
+user has the gid of the domain as a supplementary group.
 
 # OPTIONS (for filters)
 
@@ -86,7 +76,7 @@ Note: Mailing List can be specified for Comparison 5 or 6
 A keyword or string which will be used in comparison with the header
 value (depending on -c option). The string should be a NULL "" string if
 -c option is either 5 or 6. The keyword can also be any Regular
-Expression (i.e. \*, ? \[\], etc) if comparison equals 7.
+Expression (i.e. \*, ? \[\], etc) if comparison equals 7..
 
 **-f** *Folder*  
 Folder to which the mail should be delivered if a filter match occurs.
@@ -105,41 +95,6 @@ number. An ampersand '&' sign must separate the number and the address.
 i.e. 2&editor@indimail.org will forward all emails to the mailbox
 editor@indimail.org (replace '&' with '\|' to feed the message through a
 program) 3 - Same as above but bounce as well.
-
-*mailing_list1*...*mailing_listn*  
-List of mailing lists which should be recognized by vfilter (if the
-filter comparison (-c option) is 5 or 6. This could also be a NULL ""
-string in which case, vfilter will intelligently try to figure out mails
-from mailing lists.
-
-# OPTIONS (for mailing lists)
-
-**-v**  
-Sets verbose option
-
-**-m**  
-Show Mailing list which should be allowed in case filter rule rejects
-the mail.
-
-**-i**  
-add mailing lists
-
-**-D**  
-delete mailing lists
-
-**-U** *old_mailing_list_name* *new_mailing_list_name*  
-Change name of an existing mailing list to another name.
-
-**-o** *option* (used only for comparison 5 or 6)  
-Change behavior when figuring out mailing lists for comparison 5 or 6.
-Following are the valid options
-
-0 - Do not consider mailing lists in filtering 1 - Consider mailing
-lists while filtering intelligently 2 - Consider only mailing lists
-specified in the filter when filtering.
-
-*mailing_list1*...*mailing_listn*  
-List of mailing lists to be added or deleted.
 
 # RETURN VALUE
 

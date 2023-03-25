@@ -28,7 +28,7 @@ The name of the virtual domain.
 [vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
 [vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
 [vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
-[vmoveuser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoveuser.1),
+vmoveuser(1)
 [vrenameuser(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenameuser.1),
 [vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8),
 [vuserinfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vuserinfo.1),

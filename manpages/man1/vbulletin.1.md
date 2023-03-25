@@ -13,7 +13,9 @@ file*\] \[**-V**\] \[**-n**\] \[**-c**\] \[**-h**\] \[**-s**\]
 **vbulletin** implements instant bulletin for IndiMail. It does this by
 copying an email file in the user's inbox (Maildir). The various options
 given on the command line decide how this copying is to be done.
-vbulletin has setuid set to root and runs as user indimail.
+**vbulletin** has setuid bit set and can be run by the root user, by
+user having uid/gid of the domain in @sysconfdir@/users/assign or if the
+user has the gid of the domain as a supplementary group.
 
 # OPTIONS
 

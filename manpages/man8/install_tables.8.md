@@ -44,9 +44,6 @@ valias
 vfilter
 
 \[step\]  
-mailing_list
-
-\[step\]  
 vlimits
 
 \[step\]  

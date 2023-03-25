@@ -4,7 +4,7 @@ vdeluser - remove a user from a virtual domain
 
 # SYNOPSYS
 
-**vdeluser** \[ *options* \] *email address*
+**vdeluser** \[ *options* \] *email_address*
 
 # DESCRIPTION
 
@@ -14,17 +14,22 @@ forwarding, aliases, entries in database are also removed. The Directory
 Structure Layout's Hashed Component is decremented by one. For a
 clustered domain, the user will be deleted only if the user lies on the
 host where **vdeluser** is being run. **vdeluser** has the setuid bit
-set and must be run as root or as indimail user. When run **vdeluser**
-changes its uid to the uid defined for the domain defined in the assign
-file (See qmail-users(5)).
+set and must be run as root or as uid for the domain in
+*/etc/indimail/users/assign, or* if the user as the gid of the domain as
+a supplementary group. When run **vdeluser** changes its uid to the uid
+defined for the domain in the assign file (See qmail-users(5)).
 
 # POST HANDLE
 
-If the environment variable POST_HANDLE is set, **vdeluser** executes
-the program defined by the POST_HANDLE environment variable, passing
-*email_address* as a parameter. If POST_HANDLE is not defined, the
-program/script /usr/libexec/indimail/vdeluser will be executed with
-*email_address* as a parameter.
+If the environment variable **POST_HANDLE** is set, **vdeluser**
+executes the program defined by the **POST_HANDLE** environment
+variable. If **POST_HANDLE** is not defined, **vdeluser** runs the
+program /usr/libexec/indimail/vdeluser. The **POST_HANDLE** program is
+always executed with uid/gid of the domain of *@email_address* in
+*/etc/indimail/users/assign*. For both cases *email_address* is passed
+as a command line argument to the **POST_HANDLE** program. The
+**POST_HANDLE** program is executed as the last step after all earlier
+steps have been successful.
 
 # OPTIONS
 
