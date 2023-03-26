@@ -1218,8 +1218,7 @@ Often you will find program like MS outlook, notorious for sending duplicate ema
 $ sudo /bin/bash
 # echo 1>/service/qmail-send.25/variables/ELIMINATE_DUPS
 # echo 1>/service/qmail-send.25/variables/MAKE_SEEKABLE
-# svc -d /service/qmail-send.25
-# svc -u /service/qmail-send.25
+# svc -r /service/qmail-send.25
 ```
 
 If you do not use <b>vdelivermail</b> and want to use your own delivery agent? Fear not by using <b>ismaildup</b>(1). <b>ismaildup</b> expects the email on standard input and is easily scriptable like the example below in a .qmail file.
@@ -1233,8 +1232,7 @@ If you are not happy with the 900 seconds (15 minutes) time interval for checkin
 ```
 $ sudo /bin/bash
 # echo 86400 > /service/qmail-send.25/variables/DUPLICATE_INTERVAL
-# svc -d /service/qmail-send.25
-# svc -u /service/qmail-send.25
+# svc -r /service/qmail-send.25
 # exit
 ```
 
@@ -1297,8 +1295,7 @@ The below configuration causes all inbound SMTP email to be fed through the filt
 ```
 $ sudo /bin/bash
 # echo /usr/local/bin/myfilter > /service/qmail-smtpd.25/variables/FILTERARGS
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 
 NOTE: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
 ```
@@ -1313,8 +1310,7 @@ $ sudo /bin/bash
 # chmod +x /usr/local/bin/qfilter
 # echo /usr/local/bin/qfilter > /service/qmail-smtpd.25/variables/QMAILQUEUE
 # echo /usr/bin/qmail-dk > /service/qmail-smtpd.25/variables/QQF_QMAILQUEUE
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 ```
 
 To make it easy, indimail-mta provides a qmail-qfilter frontend, <b>qfrontend</b> that calls all your filters. All you have to do is write your script with a filename that starts with `qf-` and place them in /usr/libexec/indimail/qfilters directory. To enable the filters edit the file /etc/indimail/control/qfilters and add the filename (without the full path) in this file. Take a look at existing filters in the /usr/libexec/indimail/qfilters.
@@ -1330,8 +1326,7 @@ $ sudo /bin/bash
 # echo /usr/local/bin/myfilter > /service/qmail-smtpd.25/variables/QMAILQUEUE
 # echo /usr/bin/qmail-dkim  > /service/qmail-smtpd.25/variables/DKQUEUE
 # echo /usr/bin/qmail-queue > /service/qmail-smtpd.25/variables/DKIMQUEUE
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 ```
 
 NOTE: You can set the environment variable NULLQUEUE before calling <b>qmail-queue</b> to discard the mail completely (blackhole).
@@ -1345,8 +1340,7 @@ The below configuration causes all local / remote deliveries to be fed through t
 ```
 $ sudo /bin/bash
 # echo /usr/local/bin/myfilter > /service/qmail-send.25/variables/FILTERARGS
-# svc -d /service/qmail-send.25
-# svc -u /service/qmail-send.25
+# svc -r /service/qmail-send.25
 ```
 
 If you want to filter only for local delivery or only for remote delivery, you can use the environment variable QMAILLOCAL or QMAILREMOTE. QMAILLOCAL is defined only for local deliveries while QMAILREMOTE is defined only for remote deliveries.
@@ -2339,8 +2333,7 @@ To set BOUNCEPROCESSOR, you would do the following
 ```
 $ sudo /bin/bash
 # echo "bounce_processor_path" > /service/qmail-send.25/variables/BOUNCEPROCESSOR
-# svc -d /service/qmail-send.25
-# svc -u /service/qmail-send.25
+# svc -r /service/qmail-send.25
 ```
 
 There are few email marketing companies who are using BOUNCEPROCESSOR to insert the status of all bounces in MySQL table for their email marketing campaigns.
@@ -2369,8 +2362,7 @@ e.g
 ```
 $ sudo /bin/bash
 # echo /usr/bin/qmail-nullqueue > /service/qmail-send.25/variables/BOUNCEQUEUE
-# svc -d /service/qmail-send.25
-# svc -u /service/qmail-send.25
+# svc -r /service/qmail-send.25
 ```
 
 disables bounces system-wide. Though disabling bounces may not be the right thing to do but in some situations where bounces are not at all needed, disabling bounces will surely result in performance improvements of your system, especially so if your system does mass-mailing.
@@ -2404,8 +2396,7 @@ Just like filterargs control file, the environment variable FILTERARGS allows yo
 $ sudo /bin/bash
 # echo /usr/bin/altermime --input=- --disclaimer=/etc/indimail/control/disclaimer \
   > /service/qmail-smtpd.587/variables/FILTERARGS
-# svc -d /service/qmail-smtpd.587
-# svc -u /service/qmail-smtpd.587
+# svc -r /service/qmail-smtpd.587
 ```
 
 Read **altermime**(1) man page for more details
@@ -2421,8 +2412,7 @@ If EXTRAQUEUE environment variable is set to any environment variable, <b>qmail-
 ```
 $ sudo /bin/bash
 # echo "archive@example.com" > /service/qmail-smtpd.25/variables/EXTRAQUEUE
-# svc -d /service/qmail-smtpd.25 /service/qmail-smtpd.587
-# svc -u /service/qmail-smtpd.25 /service/qmail-smtpd.587
+# svc -r /service/qmail-smtpd.25 /service/qmail-smtpd.587
 ```
 
 Now all your emails coming in and going out of the system, a copy will be sent to archive@example.com. If archive@example.com lies on IndiMail Messaging Platform, you can set filters (using vfilter(1)) to automatically deposit the mails in different folders. The folders can be decided on various criteria like date, sender, recipient, domain, etc.
@@ -2471,8 +2461,7 @@ Some of these environment variables can be set during the startup of various ser
 ```
 $ sudo /bin/bash
 # echo 1 > /service/qmail-smtpd.587/variables/REQUIREAUTH
-# svc -d /service/qmail-smtpd.587
-# svc -u /service/qmail-smtpd.587
+# svc -r /service/qmail-smtpd.587
 ```
 
 sets the <b>qmail-smtpd</b> running on port 587 to force authentication.
@@ -3390,8 +3379,7 @@ If you do not have large number of users
 ```
 $ sudo /bin/bash
 # echo 1 > /service/qmail-smtpd.25/variables/CHECKRECIPIENT
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 # exit
 $
 ```
@@ -3732,8 +3720,7 @@ The value "Yes" in X-Bogosity indicates spam. You can tell <b>qmail-smtpd</b> to
 
 ```
 # echo 1 > /service/qmail-smtpd.25/variables/REJECTSPAM
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 ```
 
 SMTP clients which tries to send a spam mail will get the following error at the end of the SMTP transaction
@@ -3746,8 +3733,7 @@ For turning on the BADIP functionality, you need to set the BADIPCHECK or the BA
 
 ```
 # echo badip > /service/qmail-smtpd.25/variables/BADIP
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 ```
 
 Clients whose IP match an entry in badip will be greeted as below
@@ -3871,8 +3857,7 @@ The default configuration of IndiMail will allow these emails to be delivered to
 ```
 $ sudo /bin/bash
 # echo 1 > /service/qmail.smtpd/variables/REJECTVIRUS
-# svc -d /service/qmail-smtpd.25
-# svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 ```
 
 One can also create a vfilter to deliver such email to the quarantine folder
@@ -4604,7 +4589,7 @@ $ sudo /bin/bash
 # cd /service/qmail-smtpd.25/variables
 # echo "/usr/bin/qmail-dkim" > QMAILQUEUE
 # echo "/etc/indimail/control/domainkeys/default" > DKIMSIGN
-# svc -d /service/qmail-smtpd.25; svc -u /service/qmail-smtpd.25
+# svc -r /service/qmail-smtpd.25
 ```
 
 ## Set SMTP to verify DKIM signatures
@@ -4615,8 +4600,8 @@ You can setup <b>qmail-smtpd</b> for verification by setting DKIMIVERIFY environ
 $ sudo /bin/bash
 # cd /service/qmail-smtpd.25/variables
 # echo "/usr/bin/qmail-dkim" > QMAILQUEUE
-# echo "/etc/indimail/control/domainkeys/default" > DKIMVERIFY
-# svc -d /service/qmail-smtpd.25; svc -u /service/qmail-smtpd.25
+# echo FGHIKLMNOQRTUVWjp > DKIMVERIFY
+# svc -r /service/qmail-smtpd.25
 ```
 
 ## DKIM Author Domain Signing Practices
@@ -4645,7 +4630,7 @@ $ sudo /bin/bash
 # echo "/usr/bin/dk-filter" > FILTERARGS
 # echo "/etc/indimail/control/domainkeys/default" > DKIMSIGN
 # echo "-h" > DKSIGNOPTIONS
-# svc -d /service/qmail-send.25; svc -u /service/qmail-send.25
+# svc -r /service/qmail-send.25
 ```
 
 ## DKIM sign during local delivery
@@ -4657,8 +4642,8 @@ $ sudo /bin/bash
 # cd /service/qmail-send.25/variables
 # echo "/usr/bin/spawn-filter" > QMAILLOCAL
 # echo "/usr/bin/dk-filter" > FILTERARGS
-# echo "/etc/indimail/control/domainkeys/default" > DKIMVERIFY
-# svc -d /service/qmail-send.25; svc -u /service/qmail-send.25
+# echo FGHIKLMNOQRTUVWjp > DKIMVERIFY
+# svc -r /service/qmail-send.25
 ```
 
 
