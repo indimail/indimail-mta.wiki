@@ -47,6 +47,8 @@ argument to *alert*. The exit value or signal (if killed by signal) is
 passed as the second argument to *alert*. The third argument is either
 *exited* or *stopped* / *signalled*.
 
+The last argument to ./run, ./shutdown and ./alert is full path of *s*.
+
 If the directory *run*/*svscan* exists, **supervise**(8) creates the
 directory *s*/*supervise* in *run*/*svscan* where *run* is either /run
 or /var/run tmpfs filesystem (depending on your operating system). The

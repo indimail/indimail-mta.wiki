@@ -5,26 +5,33 @@ mail message for delivery
 
 # SYNOPSIS
 
-**qmail-dkim**
+**qmail-dkim** \[ *qqf*\] *arg1*\] \[*arg2*\] ... \]
 
 # DESCRIPTION
 
 **qmail-dkim** has the same interface as **qmail-queue** except that it
 inserts an appropriate DKIM header (rfc4871, rfc6376) before it queues
-the message. To invoke **qmail-dkim**, set QMAILQUEUE to point to
-qmail-dkim in the environment when you send or receive email.
+the message. To invoke **qmail-dkim**, set QMAILQUEUE to full path of
+qmail-dkim in the environment, when you send or receive email.
 
-**qmail-dkim** will call **qmail-multi**. To invoke an executable other
-than **qmail-multi** set DKIMQUEUE=bin/qmail-queue for example.
+After inserting the DKIM header, **qmail-dkim** will call
+**qmail-multi** as a default, to deposit message in the queue. If you
+want to call something pass it as in the command line arguments to
+**qmail-dkim** or set the **DKIMQUEUE** environment variable. Command
+line arguments takes precedence over environment variable.
+
+    DKIMQUEUE=PREFIX/sbin/qmail-queue
+
+Will make qmail-dkim call qmail-queue instead of qmail-multi.
 
 **qmail-dkim** supports RSA-SHA1, RSA-SHA256 and ED25519-SHA256
 (rfc8463) encryption methods for signing and verification. By default
 RSA-SHA256 is used.
 
 **qmail-dkim** supports DKIM signing and verification and can optionally
-use **Sender Signing Practice (SSP)** or **Author Domain Signing
-Practice**. **qmail-dkim** uses libdkim and OpenSSL libraries for
-signing and verification.
+use **Sender Signing Practice (SSP)** or **Author Domain Signing**
+Practice. **qmail-dkim** uses libdkim and OpenSSL libraries for signing
+and verification.
 
 To sign a message, set the **DKIMSIGN** environment variable to the
 pathname of the private key that will be used to sign the message. You

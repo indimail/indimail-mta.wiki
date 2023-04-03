@@ -4,7 +4,7 @@ qmail-multi - queue multiplexor and filter
 
 # SYNOPSIS
 
-**qmail-multi**
+**qmail-multi** \[*qqf*\] \[*arg1*\] \[*arg2*\] ...
 
 # DESCRIPTION
 
@@ -12,17 +12,20 @@ qmail-multi - queue multiplexor and filter
 **qmail-queue(8)**. The multiplexor can be turned on by defining
 environment variable **QMAILQUEUE**=/usr/sbin/qmail-multi. Following
 programs use **qmail-multi** to deposit the mail to the queue -
-**qmail-dk(8)**, **qmail-dkim(8)**, **qmail-qfilter(1)**,
-**qmail-spamfilter(8)**, **qscanq-stdin(8)**.
+**qmail-dkim(8)**, **qmail-qfilter(1)**, **qmail-spamfilter(8)**,
+**qscanq-stdin(8)**.
 
-**qmail-multi** invokes **qmail-queue** to deposit the mail. This can be
-changed by setting environment variable **QUEUEPROG** to the path of any
-qmail-queue frontend. **QUEUEPROG** is typically used when you want to
-use write your own queue frontend, with the queue path available in
-**QUEUEDIR** environment variable. if **QUEUEDIR is set**
-**qmail-multi** execs **qmail-queue** (or program defined by
-**QUEUEPROG** without any processing or setting up any environment
-variables.
+**qmail-multi** invokes **qmail-queue** to deposit the mail. One can
+call any other program by passing command line arguments. If passed
+arguments, **qmail-queue** will call *qqf* and any arguments after *qqf*
+will be passed as arguments to *qqf*. Without any command line arguments
+you can change the program that **qmail-multi** calls, by setting the
+environment variable **QUEUEPROG**, to the path of any qmail-queue
+frontend. **QUEUEPROG** is typically used when you want to use write
+your own queue frontend, with the queue path available in **QUEUEDIR**
+environment variable. if **QUEUEDIR is set** **qmail-multi** execs
+**qmail-queue** (or program defined by **QUEUEPROG** without any
+processing or setting up any environment variables.
 
 The deposition and balancing of mail across multiple queues is
 controlled by the following environment variables.

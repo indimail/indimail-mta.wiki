@@ -626,7 +626,7 @@ equal to 1. Setting VIRUSFORWARD sets the X-Quarantine-ID containing the
 list of original recipient list is added.
 
 *RELAYCLIENT*  
-Used by dnsbl, ofmipd, qmail-dk, **qmail-dkim**(8), qmail-qmtpd,
+Used by dnsbl, ofmipd, **qmail-dkim**(8), qmail-qmtpd,
 **qmail-queue**(8), **qmail-spamfilter**(8), **qmail-smtpd**(8). Set by
 sendimail, **tcpserver**(1)
 

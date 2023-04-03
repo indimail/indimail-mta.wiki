@@ -29,11 +29,15 @@ command line in seperated with **--**.
 
 Returns 51 (out of memory), 53 (write error), or 81 (internal error) if
 it can't create the temporary files or has problems executing the
-filters. Returns 79 (bad envelope data) if it can't read or parse the
-envelope data. **qmail-qfilter** returns exit code of filter, if the
-filter returns anything other than 0 or 99. If your filter exits 88, you
-can put your custom error string on standard error. This enables client
-like **qmail-smtpd** to report the error. If a filter returns 99,
+filters.
+
+Returns 79 (bad envelope data) if it can't read or parse the envelope
+data.
+
+**qmail-qfilter** returns exit code of filter, if the filter returns
+anything other than 0 or 99. If your filter exits 88, you can put your
+custom error string on standard error. This enables client like
+**qmail-smtpd** to report the error. If a filter returns 99,
 **qmail-qfilter** returns 0 immediately without running any other
 filters. Otherwise returns the exit code of **qmail-multi**.
 
@@ -76,8 +80,7 @@ with
 configurations
 that
 set
-$QMAILQUEUE
-.
+$QMAILQUEUE.
 #
 WARNINGS
 If
@@ -85,6 +88,7 @@ you
 are
 using
 qmail-inject
+
 as
 one
 of
@@ -109,6 +113,7 @@ MAILNAME
 -u
 NAME
 qmail-inject
+
 as
 the
 command

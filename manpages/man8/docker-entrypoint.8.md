@@ -76,4 +76,4 @@ podman(1)
 [svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
 [svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
 [supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-runpod(1)
+[runpod(1)](https://github.com/mbhangui/indimail-mta/wiki/runpod.1)

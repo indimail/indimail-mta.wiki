@@ -23,9 +23,8 @@ message from descriptor 0. It then reads envelope information from
 descriptor 1. This allow a qmail-queue frontend to intercept mail
 message before it goes into the outgoing queue. This opens the
 possibility to act on the mail message before it reaches the outgoing
-queue. indimail-mta provides **qmail-dk**(8), **qmail-dkim**(8),
-**qmail-spamfilter**(8), **qmail-multi**(8), and **qmail-nullqueue**(8)
-as qmail queue frontends.
+queue. indimail-mta provides **qmail-dkim**(8), **qmail-spamfilter**(8),
+**qmail-multi**(8), and **qmail-nullqueue**(8) as qmail queue frontends.
 
 If the environment variable **NULLQUEUE** is set, the program
 /usr/sbin/qmail-nullqueue is used instead of **qmail-queue**(8), which
@@ -83,7 +82,6 @@ outgoing queue.
 The following programs are qmail-queue frontends and get called by the
 above programs by setting the QMAILQUEUE environment variable.
 
-    qmail-dk(8)         - sign/verify using domainkeys
     qmail-dkim(8)       - sign/verify using DKIM
     qmail-spamfilter(8) - spam filter
     qmail-multi(8)      - queue multiplexor and filter

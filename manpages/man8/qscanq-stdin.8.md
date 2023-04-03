@@ -12,7 +12,7 @@ qscanq-stdin - qmail virus scanner
 on stdin is seekable, extracts its MIME components to the current
 directory, and runs the virus / bad attachment scanner on them.
 
-Like **qscanq** and **qmail-multi**, **qscanq-stdin** needs no
+Like **qscanq** and ** qmail-multi** **qscanq-stdin** needs no
 arguments. If arguments are supplied, they are used as the command to
 run instead of **qmail-multi**. In this way, further qmail-multi
 wrappers--such as spam filters--can be chained with **qscanq**.
@@ -20,7 +20,7 @@ wrappers--such as spam filters--can be chained with **qscanq**.
 **qscanq-stdin** expects an email message on file descriptor 1, its
 envelope on file descriptor 0, and writes nothing to descriptor 2. It
 returns an exit code which is interpreted by the caller (usually
-**qmail-smtpd** or **qmail-inject** ).
+**qmail-smtpd** or **qmail-inject**).
 
 The first thing **qscanq-stdin** does is to copy stdin to a file in the
 current directory named "msg". It then closes and reopens the file
@@ -32,10 +32,10 @@ After making stdin seekable, **qscanq-stdin** creates a second copy of
 the message in a file also named "msg". Some viruses are only detected
 by looking at the raw message, so we need a copy in the working folder.
 
-Once stdin is seekable, **qscanq-stdin** runs **RipMIME** to extract the
-MIME components of stdin into files in the current directory.
-**RipMIME** is run with descriptors 1 and 2 closed, so it can't read the
-message envelope or print any output. If **RipMIME** fails,
+Once stdin is seekable, **qscanq-stdin** runs **RipMIME**(1) to extract
+the MIME components of stdin into files in the current directory.
+**RipMIME**(1) is run with descriptors 1 and 2 closed, so it can't read
+the message envelope or print any output. If **RipMIME** fails,
 **qscanq-stdin** returns temporary error code 71, resulting in message
 deferral. After **RipMIME** exits, stdin is rewound to the start of the
 file.
@@ -63,30 +63,34 @@ Upon startup, **qscanq-stdin** sets an alarm for the time specified in
 conf-ageout (default: 1 hour). When the alarm fires, **qscanq-stdin**
 sends SIGKILL to **RipMIME** or to the virus scanner, whichever may be
 running, and exits with code 71 (or code 54 if **ripmime** is killed).
-Once **qmail-queue** has started (invoked by **qmail-multi** ), it sets
+Once **qmail-queue** has started (invoked by **qmail-multi**), it sets
 its own alarm, independent of qscanq's alarm (default: 1 day).
 **qscanq** will wait forever if need be, so its longest runtime is equal
-to conf-ageout plus the timeout used by **qmail-queue**.
+to conf-ageout plus the timeout used by **qmail-queue**
 
 # CONTROL FILES
 
 *badext*  
 Unacceptable extensions for attachments. **qscanq-stdin** will reject
 mail if extensions of attachments in the mail matches lines in *badext*.
-A line in *badext* may be of the form **.*ext***, meaning any attachment
+A line in *badext* may be of the form .*ext*, meaning any attachment
 having the extension *ext*. The filename can be overriden by the
-environment variable BADEXT.
+environment variable **BADEXT**.
 
 *badextpatterns*  
 Gives **qscanq-stdin** the ability to filter E-Mails by comparing the
-attachment extensions with a REGEX pattern in *badextpatterns*. Example:
+attachment extensions with a REGEX pattern in *badextpatterns*.
 
-\*.doc !document.doc
-\[0-9\]\[0-9\]\[0-9\]\[0-9\]\[0-9\]@\[0-9\]\[0-9\]\[0-9\].doc \*%\*
+Example:
+
+      *.doc
+      !document.doc
+      [0-9][0-9][0-9][0-9][0-9]@[0-9][0-9][0-9].doc
+      *%*
 
 *badextpatterns* file with this contents stops all mail having
 attachment with extension .doc except for document.doc. It also rejects
-all mail with extensions like: 12345@123.doc. Further, any E-Mail with a
+all mail with extensions like 12345@123.doc. Further, any E-Mail with a
 sender address containing a percent sign (%) is rejected. The filename
 can be overriden by the environment variable BADEXTPATTERNS.
 
@@ -117,13 +121,17 @@ You can run **qscanq** with virus checkers other than **clamdscan**.
 Just edit conf-scancmd with the command-line you want **qscanq** to use.
 The command must obey the following rules:
 
-1\. The current directory is recursively scanned.
+  
+The current directory is recursively scanned.
 
-2\. The scanner returns a 0 exit code if directory is clean.
+\[step\]  
+The scanner returns a 0 exit code if directory is clean.
 
-3\. The scanner returns a 1 exit code if a virus is found.
+\[step\]  
+The scanner returns a 1 exit code if a virus is found.
 
-4\. The scanner returns a 2 if some runtime error prevented the current
+\[step\]  
+The scanner returns a 2 if some runtime error prevented the current
 directory from being scanned completely.
 
 If your scanner's exit codes do not conform to the specification above,

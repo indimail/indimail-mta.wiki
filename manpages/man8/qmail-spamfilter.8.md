@@ -4,24 +4,25 @@ qmail-spamfilter - spam filter for indimail
 
 # SYNOPSIS
 
-**qmail-spamfilter**
+**qmail-spamfilter** \[ *qqf*\] *arg1*\] \[*arg2*\] ... \]
 
 # DESCRIPTION
 
 **qmail-spamfilter(8)** allows indimail to execute antispam filter. It
-gets invoked by indimail programs using qmail-queue frontend by defining
-the **QMAILQUEUE** environment variable
+gets invoked by indimail programs using qmail-queue frontend when the
+**QMAILQUEUE** environment is defined or when passed as a command line
+argument to the qmail-queue frontend.
 
     QMAILQUEUE=/usr/sbin/qmail-spamfilter
 
 **qmail-spamfilter** also calls **qscanq**(8) to perform virus scanning
-or bad attachment scan by setting VIRUSCHECK environment variable
+or bad attachment scan by setting **VIRUSCHECK** environment variable
 between 2 and 7.
 
-**qmail-spamfilter** uses SPAMFILTER environment variable to execute the
-actual spam filter. The SPAMFILTER env variable can contain command line
-arguments. The spam filter defined by SPAMFILTER environment variable
-should read descriptor 0 and write to descriptor 1
+**qmail-spamfilter** uses **SPAMFILTER** environment variable to execute
+the actual spam filter. The **SPAMFILTER** env variable can contain
+command line arguments. The spam filter defined by SPAMFILTER
+environment variable should read descriptor 0 and write to descriptor 1.
 
 The sequence in which the filter program is run is given below
 
@@ -37,9 +38,9 @@ This gives the ability for the SPAMFILTER program to read the mail message
 from descriptor 0 before passing it to **qmail-queue** through the pipe.
 
 **qmail-spamfilter** will attempt to make the descriptor 0 seekable if
-the environment variable MAKE_SEEKABLE is defined. This may be necessary
-for certain filter programs like bogofilter which allocate memory for
-the mail message when lseek(2) fails.
+the environment variable **MAKE_SEEKABLE** is defined. This may be
+necessary for certain filter programs like bogofilter which allocate
+memory for the mail message when lseek(2) fails.
 
 In this case following interpretations on the exit status will be made
 
@@ -54,22 +55,25 @@ like spamassasin, bogofilter, etc
 When the exit code of the filter program matches SPAMEXITCODE, the mail
 is considered to be spam.
 
-If REJECTSPAM is set to 1, the mail will be bounced back to the sender.
-If NOTIFYSPAM is set, mails will be redirected to the recipient
-specified by the NOTIFYSPAM environment variable. If NOTIFYSPAM is not
-set, the recipient can be specified by the **globalspamredirect**
-control file. The email id in **globalspamdirect** can be overriden by
-the environment variable **GLOBALSPAMREDIRECT**. If both REJECTSPAM and
-NOTIFYSPAM are set, spam mails will be bounced back to the sender with a
-copy redirected to the recipient specified in by the NOTIFYSPAM
-environment variable as well (or the **globalspamredirect** control
-file). you may decide not to generate a bounce to the sender by setting
-the environment variable **REJECTSPAM** to a value greater than 1 (i.e.
-black hole SPAM mails).
+If **REJECTSPAM** is set to 1, the mail will be bounced back to the
+sender. If **NOTIFYSPAM** is set, mails will be redirected to the
+recipient specified by the **NOTIFYSPAM** environment variable. If
+**NOTIFYSPAM** is not set, the recipient can be specified by the
+*globalspamredirect* control file. The email id in *globalspamdirect*
+can be overriden by the environment variable **GLOBALSPAMREDIRECT**. If
+both **REJECTSPAM** and **NOTIFYSPAM** are set, spam mails will be
+bounced back to the sender with a copy redirected to the recipient
+specified in by the NOTIFYSPAM environment variable as well (or the
+**globalspamredirect** control file). you may decide not to generate a
+bounce to the sender by setting the environment variable **REJECTSPAM**
+to a value greater than 1 (i.e. black hole SPAM mails).
 
 **qmail-spamfilter** invokes **qmail-multi** to deposit the mail. This
 can be changed by setting environment variable **SPAMQUEUE** to the path
-of any qmail-queue frontend.
+of any qmail-queue frontend. It can also be changed by passing the path
+of any qmail-queue frontend (along with arguments to the qmail-queue
+frontend) on the command line. Passing command line arguments takes
+precedence over environment variable.
 
 # EXIT CODES
 
