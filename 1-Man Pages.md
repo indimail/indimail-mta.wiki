@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 365 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 366 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -12,12 +12,13 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 ## Section 1 - General Commands
 
 ### daemontools
-9 manuals  
+10 manuals  
 
 [inotify (1)](https://github.com/mbhangui/indimail-mta/wiki/inotify.1) - monitor file system events  
 [multipipe (1)](https://github.com/mbhangui/indimail-mta/wiki/multipipe.1) - supervise a pipeline of commands  
 [qfilelog (1)](https://github.com/mbhangui/indimail-mta/wiki/qfilelog.1) - log messages to a single file  
 [qlogselect (1)](https://github.com/mbhangui/indimail-mta/wiki/qlogselect.1) - selectively copy entries from a qmail log file  
+[runpod (1)](https://github.com/mbhangui/indimail-mta/wiki/runpod.1) - Run indimail podman / docker image using podman / docker  
 [spipe (1)](https://github.com/mbhangui/indimail-mta/wiki/spipe.1) - supervise a pipeline of commands  
 [svps (1)](https://github.com/mbhangui/indimail-mta/wiki/svps.1) - prints the status of all services started by svscan  
 [tai2tai64n (1)](https://github.com/mbhangui/indimail-mta/wiki/tai2tai64n.1) - convert TAI timestamps to TAI64N  
