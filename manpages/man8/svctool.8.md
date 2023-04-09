@@ -34,13 +34,14 @@ for this variable.
 passwords used for accessing MySQL. You can set
 
     MYSQL_PASS - password for accessing IndiMail MySQL database
-    PRIV_PASS  - password for accessing MySQL as an admin user
-    ADMIN_PASS - password for MySQL user having shutdown privileges
+    PRIV_PASS  - password for MySQL user with admin privileges
+    ADMIN_PASS - password for MySQL user with shutdown privileges
+    REPL_PASS  - password for MySQL user with replication privileges
 
 If the above file is not present, svctool uses hard coded, installation
 time defaults in the script. If you change any of the above passwords,
-you can store them in svctool.conf. Please ensure that no unprivileged
-users have read/write access to svctool.conf. When you run **svctool**
+you can store them in svctool.cnf. Please ensure that no unprivileged
+users have read/write access to svctool.cnf. When you run **svctool**
 the permissions of these file will be automatically changed for not
 allowing non-root users to have read/write access.
 

@@ -11,9 +11,10 @@ qmailmrtg - log indimail statistics to MRTG
 **qmailmrtg**(1) reads multilog output files in *logdir* and prints
 output suitable for Multi Router Traffic Gropher **MRTG**(1). If the
 optional *servicedir* is given, **qmailmrtg** prints the uptime for the
-**supervise**(1) service configured in that directory.
+**supervise**(1) service configured in that directory. **qmailmrtg**
+reads from stdin if *logdir* is **-**.
 
-qmailmrtg processes only entries which are not older than 5 minutes than
+qmailmrtg processes entries which aren't more than 5 minutes older than
 the start time and not newer than the start time. The default interval
 of 5 minutes can be changed by using the **-I** option, the end time can
 be changed by specifying the **-E** option. You can process the full log
@@ -37,15 +38,16 @@ directory.
 Turn on debugging
 
 **-E** *end_time*  
-Use *end_time* as the timestamp of the last record to be processed.
+Use *end_time* as the maximum timestamp of records to be processed in
+logs in *logdir*.
 
 **-I** *interval*  
 Change the time interval of records to process from the current time. As
-a default **qmailmrtg** processes only those records which are not older
-than 5 minutes than *end_time*.
+a default **qmailmrtg** processes only records which are less than 5
+minutes older from *end_time*.
 
 **-f**  
-Process all records found in the logs in *logdir*.
+Process all records in logs present in *logdir*.
 
 **-t**  
 print current and configured concurrency for **tcpserver**(1)
