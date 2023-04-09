@@ -4724,7 +4724,11 @@ You need to execute the following steps (assuming your web server document root 
 
 `$ sudo /usr/sbin/svctool --mrtg=/var/www/html/mailmrtg --servicedir=/service`
 
-After carrying out the above step,  check the status of mrtg service
+After carrying out the above step,  check the status of mrtg service. You should see graphs like below
+
+![MRTG Graphs for IndiMail](mrtg1.png)
+![MRTG Graphs cont..](mrtg2.png)
+![MRTG Graphs cont..](mrtg3.png)
 
 ```
 $ sudo svstat /service/mrtg
