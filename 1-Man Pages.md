@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 366 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 367 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -146,7 +146,7 @@ This page documents 366 manuals for indimail, indimail-mta and associated softwa
 [xsender (1)](https://github.com/mbhangui/indimail-mta/wiki/xsender.1) - locate all messages from one sender  
   
 ### indimail-virtualdomains
-48 manuals  
+49 manuals  
 
 [altermime (1)](https://github.com/mbhangui/indimail-mta/wiki/altermime.1) - MIME encoded email pack alteration tool  
 [crc (1)](https://github.com/mbhangui/indimail-mta/wiki/crc.1) - checksum files  
@@ -167,6 +167,7 @@ This page documents 366 manuals for indimail, indimail-mta and associated softwa
 [munpack (1)](https://github.com/mbhangui/indimail-mta/wiki/munpack.1) - unpack messages in MIME or split-uuencode format  
 [printdir (1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1) - display directory structure layout for a virtual domain  
 [procmail (1)](https://github.com/mbhangui/indimail-mta/wiki/procmail.1) - autonomous mail processor  
+[qmailmrtg (1)](https://github.com/mbhangui/indimail-mta/wiki/qmailmrtg.1) - log indimail statistics to MRTG  
 [randstr (1)](https://github.com/mbhangui/indimail-mta/wiki/randstr.1) - fetch a random text string from a specified file  
 [ripmime (1)](https://github.com/mbhangui/indimail-mta/wiki/ripmime.1) - email attachment / decomposition tool.  
 [ripole (1)](https://github.com/mbhangui/indimail-mta/wiki/ripole.1) - extracts attachments from OLE2 data files (ie, M$ Office docs)  
