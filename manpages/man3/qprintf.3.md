@@ -392,7 +392,8 @@ specification is '%%'.
 # RETURN VALUE
 
 Upon successful return, these functions return the number of characters
-printed (excluding the null byte used to end output to strings).
+printed pluse one (including the null byte used to end output to
+strings).
 
 The functions **snprintf**() and **vsnprintf**() do not write more than
 *size* bytes (including the terminating null byte ('\\0')). If the
