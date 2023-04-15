@@ -161,7 +161,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [ismaildup (1)](https://github.com/mbhangui/indimail-mta/wiki/ismaildup.1) - Duplicate Email eliminator  
 [iwebadmin (1)](https://github.com/mbhangui/indimail-mta/wiki/iwebadmin.1) - CGI program for indimail administration frontend  
 [lockfile (1)](https://github.com/mbhangui/indimail-mta/wiki/lockfile.1) - conditional semaphore-file creator  
-[logclient (1)](https://github.com/mbhangui/indimail-mta/wiki/logclient.1) - Send incremental messages in log files to a log server  
+[logclient (1)](https://github.com/mbhangui/indimail-mta/wiki/logclient.1) - Send incremental messages in local logfiles to a remote log server.  
 [mailstat (1)](https://github.com/mbhangui/indimail-mta/wiki/mailstat.1) - shows mail-arrival statistics  
 [mpack (1)](https://github.com/mbhangui/indimail-mta/wiki/mpack.1) - pack a file in MIME format  
 [munpack (1)](https://github.com/mbhangui/indimail-mta/wiki/munpack.1) - unpack messages in MIME or split-uuencode format  
@@ -354,7 +354,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [install\_tables (8)](https://github.com/mbhangui/indimail-mta/wiki/install_tables.8) - create All IndiMail MySQL tables using builtin templates  
 [ipchange (8)](https://github.com/mbhangui/indimail-mta/wiki/ipchange.8) - Modify IP Address records in IndiMail Database  
 [logalert (8)](https://github.com/mbhangui/indimail-mta/wiki/logalert.8) - watch files for specific patterns  
-[logsrv (8)](https://github.com/mbhangui/indimail-mta/wiki/logsrv.8) - monitor log messages  
+[logsrv (8)](https://github.com/mbhangui/indimail-mta/wiki/logsrv.8) - receive log messages  
 [mgmtpass (8)](https://github.com/mbhangui/indimail-mta/wiki/mgmtpass.8) - Create, Modify Admin Passwords for IndiMail administration  
 [osh (8)](https://github.com/mbhangui/indimail-mta/wiki/osh.8) - operator shell, a privileged restricted shell  
 [pam-multi (8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8) - PAM module supporting multiple configurable methods  
@@ -363,7 +363,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [proxypop3 (8)](https://github.com/mbhangui/indimail-mta/wiki/proxypop3.8) - POP3 Proxy  
 [resetquota (8)](https://github.com/mbhangui/indimail-mta/wiki/resetquota.8) - resets/corrects maildirquota for a Maildir  
 [rpclog (8)](https://github.com/mbhangui/indimail-mta/wiki/rpclog.8) - RPC based log collector  
-[showbytes (8)](https://github.com/mbhangui/indimail-mta/wiki/showbytes.8) - monitor log messages  
+[showbytes (8)](https://github.com/mbhangui/indimail-mta/wiki/showbytes.8) - receive log messages  
 [tcplookup (8)](https://github.com/mbhangui/indimail-mta/wiki/tcplookup.8) - TCP/IP frontend for inlookup  
 [updaterules (8)](https://github.com/mbhangui/indimail-mta/wiki/updaterules.8) - Rebuild tcp.smtp.cdb with list of static ip stored in tcprules  
 [vacation (8)](https://github.com/mbhangui/indimail-mta/wiki/vacation.8) - auto responder for virtual domain user  
