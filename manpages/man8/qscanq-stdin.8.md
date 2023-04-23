@@ -49,10 +49,10 @@ crashes, then **qscanq-stdin** returns code 71, causing the message to
 be deferred.
 
 If **clamdscan** returns code 2, indicating that a virus has been found,
-then **clamdscan** returns error code 33, permanently rejecting the
-message. **qscanq-stdin** will return 34, permanently rejecting the
-message, in case the attachment extension matches any prohibited
-extensions in the *badext* control file.
+then **qscanq-stdin** returns error code 33, permanently rejecting the
+message. In case the attachment extension matches any prohibited
+extensions in the *badext* control file,**qscanq-stdin** will return 34,
+permanently rejecting the message
 
 If the virus scanning or bad attachment scanning passes all tests,
 **qscanq-stdin** will run the command supplied on its command line, or

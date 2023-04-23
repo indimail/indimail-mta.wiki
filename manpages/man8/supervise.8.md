@@ -79,12 +79,12 @@ service which service *s* should wait *t* secs after service *w* starts
 up. The amount of time *t* is limited to a max of 32767 secs. Any value
 above this value will be limited to 60 secs. *supervise*(8) opens
 *w*/*supervise*/*up* in write mode. If service *w* is up, the write
-returns immediately. If service *w* is done, write will block till *w*
+returns immediately. If service *w* is down, write will block till *w*
 is up and running. If service *w* doesn't have **supervise** running,
 **supervise** will wait for 60 seconds before opening for write the file
 *w*/*supervise*/*up* again. The default value of 60 seconds gets
 overriden by the **SCANINTERVAL** environment variable used by
-**svscan**(8).
+**svscan**(8). If service *w* doesn't exist, *s*/*wait* will be ignored.
 
 **supervise**(8) creates the following FIFOs for with O_RDONLY\|O_NDELAY
 mode. See open(2) for description of O_RDONLY, O_NDELAY

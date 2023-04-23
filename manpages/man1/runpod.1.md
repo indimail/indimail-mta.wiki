@@ -42,7 +42,7 @@ e.g. The below passes the timezone parameter to indimail's
 
 # OPTIONS
 
-**--id**=*imageID*  
+**--id**=*imageID* \| -i *imageID*  
 Use this option to specify image id
 
 **--name**=*name* \| -**n** *name*  
@@ -60,6 +60,10 @@ special significance if name is either of **indimail**,
 *name* is what you see in the **podman** ps or the **docker** ps
 command.
 
+**--args**=*extra_args* \| -**a** *extra_args*  
+Pass extra arguments to podman or docker command. You need use this for
+every extra arg that you need to supply to the podman or docker command.
+
 **--capability**=*cap* \| -**C** *cap*  
 Use this option to add capabilities like SYS_PTRACE, SYS_ADMIN,
 IPC_LOCK, SYS_RESOURCE. You can specify this option multiple times.
@@ -75,9 +79,9 @@ specify this option multiple times.
 Use **docker**(1) or **podman**(1) to run the container. Default is
 **podman**(1).
 
-**--volume**=*local_dir*:*remote_dir* \| **-v** *local_dir*:*remote_dir*  
-mount *local_dir* as *remote_dir* in the container. You can specify this
-option multiple times.
+**--volume**=*local_dir*:*remote_dir* \| **-v**  
+*local_dir*:*remote_dir* mount *local_dir* as *remote_dir* in the
+container. You can specify this option multiple times.
 
 **--cgroup**=*group* \| -**g** *group*  
 Specify *group* for cgroups. You can specify this option multiple times.

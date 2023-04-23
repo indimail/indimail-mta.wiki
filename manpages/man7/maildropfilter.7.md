@@ -245,24 +245,6 @@ imported from the environment:
 
 > Name of the user to who the message is being delivered.
 
-*MAILDROP_OLD_REGEXP*
-
-> Revert to using the old legacy pattern matching engine. Versions of
-> **maildrop** prior to version 2.0 (included in the Courier mail server
-> 0.51, and earlier), used a built-in pattern matching engine, instead
-> of using the PCRE library (see the section called “Patterns”).
-> **maildrop** 1.x used a different syntax for patterns, which is no
-> longer described in this manual page. The old pattern matching engine
-> is still available, by setting *MAILDROP_OLD_REGEXP* to “1”. Setting
-> this variable will use the legacy pattern matching engine for the rest
-> of the **maildrop** recipe file.
->
-> The pattern matching engine will be removed completely in a future
-> version of maildrop. This setting provides for a transitional period
-> of converting old recipes. *MAILDROP_OLD_REGEXP* can be set to “1” in
-> the global maildroprc file, then reset to “0” in each individual
-> **maildrop** recipe file, after it gets converted to the new syntax.
-
 *MAILFILTER*
 
 > This is the name of the original filter file that was given to
@@ -601,14 +583,6 @@ illustrative example.
 >
 >   
 >
-> Subpatterns are not processed in the foreach statement.
-
->   
->
-> **Note**
->
->   
->
 > The contents of all *MATCH* variables use UTF-8 encoding. As explained
 > in the section called “Patterns” the message gets transcoded into a
 > canonical UTF-8 format, replacing MIME-encoded headers with their
@@ -848,17 +822,15 @@ is converted back into a text literal.
 > The **foreach** statement executes a block of statements for each
 > occurrence of the given pattern in the given message, or expression.
 > On every iteration *MATCH* variable will be set to the matched string.
+> Subpatterns set *MATCH1*, *MATCH2*, and so on, before beginning each
+> iteration.
+>
 > All the usual options may be applied to the pattern match, EXCEPT the
 > following:
 >
 > ,xxx,yyy
 >
 > > Weighted scoring is meaningless, in this context.
->
-> ( ... )
->
-> > Subpatterns are not processed. Only the *MATCH* variable will be set
-> > for each found pattern.
 
   
 
