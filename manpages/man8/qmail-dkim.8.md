@@ -5,7 +5,7 @@ mail message for delivery
 
 # SYNOPSIS
 
-**qmail-dkim** \[ *qqf*\] *arg1*\] \[*arg2*\] ... \]
+**qmail-dkim** \[ *qqf* \[*arg1*\] \[*arg2*\] \[...\] \]
 
 # DESCRIPTION
 
@@ -306,8 +306,8 @@ Unable to vfork.
 Unable to create a pipe to qmail-queue.
 
 **88**  
-For custom errors. Additionally diagnostic information of the error will
-be written to descriptor 2.
+For custom errors, any error will be written to descriptor 2 or the
+value of the environment variable **ERROR_FD**, if set.
 
 # SEE ALSO
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),

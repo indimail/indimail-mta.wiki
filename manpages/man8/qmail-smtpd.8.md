@@ -211,15 +211,17 @@ Reject if recipient not found through recipients extension (See below)
 If the status of the recipient fall into any of the above category, the
 mail is rejected with a permanent error.
 
-NOTE: To turn on recipient status check for selected domains, include
-the domains in the control file *chkrcptdomains*. Check the **CONTROL
-FILES** section below for the syntax for *chkrcptdomains* control file.
+**NOTE**: To turn on recipient status check for selected domains,
+include the domains in the *chkrcptdomains* control file. Check the
+**CONTROL** FILES section below for the syntax for *chkrcptdomains*
+control file.
 
-If the control file *chkrcptdomains* is absent, the recipient status
-check is turned on for all domains. If the environment variable
-**MAX_RCPT_ERRCOUNT** is set, **qmail-smtpd** will reject mails if
-number of errors while doing recipient status Check equals/exceeds the
-value defined by **BR MAX_RCPT_ERRCOUNT**.
+If **CHECKRECIPIENT** is defined and if the control file
+*chkrcptdomains* is absent, the recipient status check is turned on for
+all domains. If the environment variable **MAX_RCPT_ERRCOUNT** is set,
+**qmail-smtpd** will reject mails if number of errors while doing
+recipient status check equals/exceeds the value defined by
+**MAX_RCPT_ERRCOUNT**.
 
 \[step\]  
 **Check Sender Status** by looking up in the **MySQL**, status of the
