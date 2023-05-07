@@ -30,8 +30,8 @@ exits 0, so the rest of .qmail is processed. If it encounters a
 permanent error in handling a message, **replier** exits 100. If it
 encounters a temporary error a message, **replier** exits 111.
 **replier** does not distribute bounce messages: if the environment
-variable $SENDER is set, and is either empty or #@\[\], then **replier**
-rejects the message.
+variable \$SENDER is set, and is either empty or \#@\[\], then
+**replier** rejects the message.
 
 To create a replier that handles email sent to an address, use
 **replier-config**.
@@ -45,22 +45,22 @@ line of **dir/inlocal**, or request@domain, when **dir/inlocal** has an
 empty first line. In either case, **replier** sets the following
 environment variables:
 
-$REQUEST is request in the recipient address.
+\$REQUEST is request in the recipient address.
 
-$REQUEST2 is the portion of request in the recipient address that
+\$REQUEST2 is the portion of request in the recipient address that
 follows the first hyphen.
 
-$REQUEST3 is the portion of request in the recipient address that
+\$REQUEST3 is the portion of request in the recipient address that
 follows the second hyphen.
 
-$REQUEST4 is the portion of request in the recipient address that
+\$REQUEST4 is the portion of request in the recipient address that
 follows the third hyphen.
 
 NB: These environment variables are not quoted. They are under the
 control of the sender.
 
 If running as non-root, **replier** uses environment set according to
-files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 

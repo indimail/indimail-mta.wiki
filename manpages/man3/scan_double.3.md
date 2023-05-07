@@ -5,7 +5,7 @@ representation
 
 # SYNTAX
 
-**#include \<scan.h>**
+**\#include \<scan.h\>**
 
 unsigned int **scan_double**(const char \**src*,double \**dest*);
 

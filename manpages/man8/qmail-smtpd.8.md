@@ -198,15 +198,15 @@ of the following values 1. Reject if recipient not in MySQL 2. Reject if
 recipient not in both MySQL and recipients extension (See below) 3.
 Reject if recipient not found through recipients extension (See below)
 
--   *Inactive Recipients* Recipients who have not logged on to the
-    mailing system for more than 60 days (works only if CHECKRECIPIENT
-    is set to 1)
+- *Inactive Recipients* Recipients who have not logged on to the mailing
+  system for more than 60 days (works only if CHECKRECIPIENT is set to
+  1)
 
--   *Invalid Recipients* Recipients who do not have any accounts on the
-    mailing system
+- *Invalid Recipients* Recipients who do not have any accounts on the
+  mailing system
 
--   *Overquota Recipients* Recipients who have exhausted their current
-    mailbox quota. (works only if CHECKRECIPIENT is set to 1)
+- *Overquota Recipients* Recipients who have exhausted their current
+  mailbox quota. (works only if CHECKRECIPIENT is set to 1)
 
 If the status of the recipient fall into any of the above category, the
 mail is rejected with a permanent error.
@@ -353,7 +353,7 @@ command and uses the best MX for the domain, thus avoiding security
 problems.
 
 For AUTOTURN, no client support is required. A connect to port 25 will
-cause **qmail-smtpd** to connect back to $TCPREMOTEIP on port 25. For
+cause **qmail-smtpd** to connect back to \$TCPREMOTEIP on port 25. For
 enabling AUTOTURN, the following entry should be present in
 **virtualdomains.**
 
@@ -531,7 +531,7 @@ variable. You can set regex patterns in *badmailfrom* itself if
 *tlsservermethod*  
 The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1,
 TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1.2 for OpenSSL Version \<
-1.0.1. OpenSSL Version >= 1.0.1 uses TLS_server_method() where the
+1.0.1. OpenSSL Version \>= 1.0.1 uses TLS_server_method() where the
 actual protocol version used will be negotiated to the highest version
 mutually supported by the client and the server. The supported protocols
 are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3
@@ -614,8 +614,8 @@ regex pattern in this file will be matched againt all lines entered in
 the SMTP data session. e.g. To block files with an extension created by
 a widely used brain-dead word processor used by some modern cave men
 
-^Content-Disposition:.\*filename=".\*.doc":Prehistoric documents from M$
-^X-QHPSI:.\*Virus found: Virus email from M$
+^Content-Disposition:.\*filename=".\*.doc":Prehistoric documents from
+M\$ ^X-QHPSI:.\*Virus found: Virus email from M\$
 
 By default the pattern is matched in both the headers and the body The
 word -header or -body can be appended (with colon **:** as a separator)
@@ -793,18 +793,18 @@ badmailfrompatterns, badrcpttopatterns, blackholedpatterns,
 blackholedrcptpatterns, goodrcptpatterns etc are not required and get
 disabled).
 
-# drop everything containing the word spam
+\# drop everything containing the word spam
 
 .\*spam.\*
 
-# force users to fully qualify themselves (ie deny "user", accept
+\# force users to fully qualify themselves (ie deny "user", accept
 "user@domain")
 
 !@
 
-For badrcptto you then can have the following # must not contain invalid
-characters, brakets or multiple @'s \[\\W\\D!%#:\\\*\\^\] \[\\(\\)\]
-\[\\{\\}\] @.\*@
+For badrcptto you then can have the following \# must not contain
+invalid characters, brakets or multiple @'s \[\W\D!%#:\\\*\\^\]
+\[\\(\\)\] \[\\{\\}\] @.\*@
 
 *maxrecipients*  
 maxrecipients is the number of RCPT TO:'s **qmail-smtpd** will accept in
@@ -1013,11 +1013,11 @@ Addresses in *relaydomains* may be wildcarded:
 
 *relaymailfrom*  
 envelope senders (MAIL FROM) listed in this file will be allowed to
-relay independently of the $RELAYCLIENT environment variable. Entries in
-*relaymailfrom * can be E-Mail addresses, or just the domain (with the @
-sign). Unlike *relaydomains* native addresses should be entered. A line
-in *relaymailfrom* may be of the form **@***host*, meaning every address
-at *host*. *relaymailfrom* can also be in cdb format. If
+relay independently of the \$RELAYCLIENT environment variable. Entries
+in *relaymailfrom * can be E-Mail addresses, or just the domain (with
+the @ sign). Unlike *relaydomains* native addresses should be entered. A
+line in *relaymailfrom* may be of the form **@***host*, meaning every
+address at *host*. *relaymailfrom* can also be in cdb format. If
 *relaymailfrom.cdb* is present, it will be searched first. Examples:
 
 <!-- -->
@@ -1027,14 +1027,14 @@ at *host*. *relaymailfrom* can also be in cdb format. If
 
 *recipients*  
 List of external resources providing acceptable, full-qualified envelope
-addresses ('RCPT to: \<recip@domain>') to be used for recipient
+addresses ('RCPT to: \<recip@domain\>') to be used for recipient
 verification during the SMTP session.
 
 The external sources can be either **fastforward** compliant cdbs
 including the envelope addresses, where the path to a cdb has to be
 referenced relative to /etc/indimail directory - or - **checkpassword**
 compatible Plugable Authentication Modules (PAM), receiving the envelope
-address on FD 3 as 'recip@domain\\0\\0\\0' and returning '0' in case of
+address on FD 3 as 'recip@domain\0\0\0' and returning '0' in case of
 success and '1' in case of failure. The use of a PAM is indicated with a
 delimiting '\|' and it will be called with up to five additional
 parameters; while a cdb follows a ':', which can be omitted.
@@ -1048,19 +1048,19 @@ is provided right from the delimiter.
 
 The addresses' domain part is evaluted in lower-case.
 
--   An entry 'example.com' is used to match 'example.com' and in
-    addition all subdomain addresses '\*.example.com'; depending of
-    course control/rcpthosts.
+- An entry 'example.com' is used to match 'example.com' and in addition
+  all subdomain addresses '\*.example.com'; depending of course
+  control/rcpthosts.
 
--   An entry '@example.com' serves as exact match for the domain address
+- An entry '@example.com' serves as exact match for the domain address
 
--   The entry '\*' will match all domains for the cdb or pam lookup.
+- The entry '\*' will match all domains for the cdb or pam lookup.
 
--   Reversely, domains flagged as '!domain.com' are not queried and all
-    recipients for this domain are accepted.
+- Reversely, domains flagged as '!domain.com' are not queried and all
+  recipients for this domain are accepted.
 
--   Additionally, a '!\*' can be used as wildcard for all domains not
-    encountered before in *recipients* (pass-thru).
+- Additionally, a '!\*' can be used as wildcard for all domains not
+  encountered before in *recipients* (pass-thru).
 
 A *recipients* file is always constructed like 'domain:cdb',
 'domain\|pam', or simply 'cdb':

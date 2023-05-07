@@ -13,7 +13,7 @@ descriptor 3. There must be at most 512 bytes of data before end of
 file.
 
 The information supplied on descriptor 3 is a login name terminated by
-\\0, a password terminated by \\0, a timestamp terminated by \\0, and
+\0, a password terminated by \0, a timestamp terminated by \0, and
 possibly more data. There are no other restrictions on the form of the
 login name, password, and timestamp.
 

@@ -13,7 +13,7 @@ arguments appear, then **ifaddr** uses **To** and **CC**
 **ifaddr** reads a message from standard input, exiting 0 if any *addr*
 appears in a *field* header, and exiting 100 if there is no match.
 Invoked with no addr arguments, **ifaddr** looks for the address in the
-environment variable $RECIPIENT. Address comparisons are case
+environment variable \$RECIPIENT. Address comparisons are case
 insensitive.
 
 If it encounters a temporary error while reading input, **ifaddr** exits

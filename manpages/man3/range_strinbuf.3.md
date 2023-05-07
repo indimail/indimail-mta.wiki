@@ -4,7 +4,7 @@ range_strinbuf - range check for string in buffer
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **range_strinbuf**(const void\* buf,size_t len,const void\*
 stringstart);
@@ -24,7 +24,7 @@ overflow), return 0.
 
 If *stringstart* points before or after the buffer, return 0.
 
-If there is no '\\0' within the buffer, return 0.
+If there is no '\0' within the buffer, return 0.
 
 Otherwise, return 1.
 

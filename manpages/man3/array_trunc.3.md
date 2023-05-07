@@ -4,7 +4,7 @@ array_trunc - reduce number of initialized bytes
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_trunc**(array\* *x*);
 

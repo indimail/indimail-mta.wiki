@@ -4,7 +4,7 @@ iarray_init - initialize iarray data structure
 
 # SYNTAX
 
-**#include \<iarray.h>**
+**\#include \<iarray.h\>**
 
 void **iarray_init**(array\* *x*, size_t *elemsize*);
 

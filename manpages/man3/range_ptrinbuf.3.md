@@ -4,7 +4,7 @@ range_ptrinbuf - range check pointer in buffer
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **range_ptrinbuf**(const void\* buf,size_t len,const void\* ptr);
 

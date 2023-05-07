@@ -4,7 +4,7 @@ datetime - convert between TAI labels and seconds
 
 # SYNTAX
 
-**#include \<datetime.h>**
+**\#include \<datetime.h\>**
 
 void **datetime_tai**(&*dt*,*t*);
 

@@ -4,7 +4,7 @@ greylist - query **qmail-greyd** for greylisted records
 
 # SYNTAX
 
-**#include \<tlsacheck.h>**
+**\#include \<tlsacheck.h\>**
 
 int **greylist**(char \**ip*, char \**client_ip*, char \**from*, char
 \**tolist*, int *len*, void (\**timeoutfn*)(), void (\**errfn*)());

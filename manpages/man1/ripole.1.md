@@ -1,6 +1,6 @@
 # NAME
 
-ripole - extracts attachments from OLE2 data files (ie, M$ Office docs)
+ripole - extracts attachments from OLE2 data files (ie, M\$ Office docs)
 
 # SYNOPSYS
 
@@ -57,7 +57,7 @@ written
 by
 Adam
 Cecile
-\<gandalf@le-vert.net>
+\<gandalf@le-vert.net\>
 for
 the
 Debian

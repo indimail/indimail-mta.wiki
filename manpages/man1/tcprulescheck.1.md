@@ -9,9 +9,9 @@ tcprulescheck - checks tcprules
 # DESCRIPTION
 
 **tcprulescheck** says what **tcpserver**(1) will do with a connection
-from IP address $TCPREMOTEIP with host name $TCPREMOTEHOST and remote
-connection information $TCPREMOTEINFO, following the rules compiled into
-*cdb* by **tcprules**(1).
+from IP address \$TCPREMOTEIP with host name \$TCPREMOTEHOST and remote
+connection information \$TCPREMOTEINFO, following the rules compiled
+into *cdb* by **tcprules**(1).
 
 # SEE ALSO
 [tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),

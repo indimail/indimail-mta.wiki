@@ -4,7 +4,7 @@ str_start - compare prefixes of strings
 
 # SYNTAX
 
-**#include \<str.h>**
+**\#include \<str.h\>**
 
 size_t **str_start**(const char\* *a*,const char\* *b*);
 

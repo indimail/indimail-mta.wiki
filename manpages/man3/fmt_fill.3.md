@@ -4,7 +4,7 @@ fmt_fill - append spaces to a string
 
 # SYNTAX
 
-**#include \<fmt.h>**
+**\#include \<fmt.h\>**
 
 unsigned int **fmt_fill**(char \**dest*, unsigned int *srclen*, unsigned
 int *padlen*, unsigned int *maxlen*);
@@ -17,7 +17,7 @@ the length would exceed *maxlen*.
 
 It returns the number of bytes it wrote.
 
-fmt_fill does not append \\0.
+fmt_fill does not append \0.
 
 If *dest* equals FMT_LEN (i.e. is zero), fmt_fill returns the number of
 bytes it would have written.

@@ -27,7 +27,7 @@ database.
 The **qendpwent**() function is used to close the password database
 after all processing has been performed.
 
-The *passwd* structure is defined in *\<pwd.h>* as follows:
+The *passwd* structure is defined in *\<pwd.h\>* as follows:
 
     struct passwd {
         char   *pw_name;       /* username */

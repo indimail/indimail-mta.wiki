@@ -4,7 +4,7 @@ array_catb - append bytes to an array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_catb**(array\* *x*,const char\* *y*,int64 *len*);
 

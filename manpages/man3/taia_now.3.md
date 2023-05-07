@@ -4,7 +4,7 @@ taia_now - get current time, with 1-attosecond precision
 
 # SYNTAX
 
-**#include \<taia.h>**
+**\#include \<taia.h\>**
 
 void **taia_now**(&*t*);
 

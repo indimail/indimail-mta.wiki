@@ -4,7 +4,7 @@ array_start - get pointer to first element in array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void\* **array_start**(array\* *x*);
 

@@ -31,15 +31,15 @@ itself rather than by **qmail-send** This reduces the run time in
 **qmail-send.**
 
 **todo-proc** prepares incoming messages for local and remote deliveries
-(by creating info/\<messid> local/\<messid> and remote/\<messid> and
-removing todo/\<messid> See also INTERNALS). Next **todo-proc**
-transmits the \<messid> to qmail-send which will add this message into
+(by creating info/\<messid\> local/\<messid\> and remote/\<messid\> and
+removing todo/\<messid\> See also INTERNALS). Next **todo-proc**
+transmits the \<messid\> to qmail-send which will add this message into
 the priority queue which schedules the message for delivery.
 **todo-proc** can be optimized further by making it to transmit the
-\<messids> in chunks rather than every time a file is found in todo
+\<messids\> in chunks rather than every time a file is found in todo
 directory. The chunk size can be set by defining TODO_CHUNK_SIZE.
 odo-proc will wait for **CHUNK_WAIT** seconds (set by environment
-variable **CHUNK_WAIT**) before transmitting accumulated all \<messids>
+variable **CHUNK_WAIT**) before transmitting accumulated all \<messids\>
 to qmail-send.
 
 todo-proc can work in two modes - static queue mode or dynamic queue
@@ -56,7 +56,7 @@ communications happens through *QUEUE/lock/trigger*. Here *QUEUE* refers
 to the base path of the queue. e.g. /var/indimail/queue/queue1.
 
 In static queue mode, todo-proc normally does a queue run for every
-injected message and then transmits the \<messid> to qmail-send which
+injected message and then transmits the \<messid\> to qmail-send which
 schedules it for local/remote delivery. If we get too many injections
 the queue runs will stall scheduling of local/remote deliveries. Usually
 we see a sharp drop in concurrent deliveries while new messages arrive
@@ -148,22 +148,22 @@ when system is configured to use POSIX IPC for dynamic queues.
 
 Communication between qmail-send and todo-proc
 
-todo-proc -> qmail-send D\[LRB\]\<mesgid>\\0 Start delivery for new
-message with id \<messid>. the character L, R or B defines the type of
-delivery, local, remote or both respectively. L\<string>\\0 Dump string
-to the logger without adding additional \\n or similar.
+todo-proc -\> qmail-send D\[LRB\]\<mesgid\>\0 Start delivery for new
+message with id \<messid\>. the character L, R or B defines the type of
+delivery, local, remote or both respectively. L\<string\>\0 Dump string
+to the logger without adding additional \n or similar.
 
-qmail-send -> todo-proc H Got a SIGHUP reread
+qmail-send -\> todo-proc H Got a SIGHUP reread
 /etc/indimail/control/locals and /etc/indimail/control/virtualdomains X
 Quit ASAP.
 
-todo-proc sends "\\0" terminated messages whereas qmail-send sends just
+todo-proc sends "\0" terminated messages whereas qmail-send sends just
 one character to todo-proc.
 
 # CREDITS
 
 **todo-proc** borrows its basic design from the ext-todo patch by
-Claudio Jeker \<jeker@n-r-g.com> and Andre Oppermann \<opi@nrg4u.com>
+Claudio Jeker \<jeker@n-r-g.com\> and Andre Oppermann \<opi@nrg4u.com\>
 (c) 1998,1999,2000,2001,2002 Internet Business Solutions Ltd.
 
 # SEE ALSO

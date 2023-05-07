@@ -62,7 +62,7 @@ If **QQF_QMAILQUEUE** is set, its value is used in place of
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 #
 NOTES
-$QMAILQUEUE
+\$QMAILQUEUE
 is
 deliberately
 not
@@ -80,7 +80,7 @@ with
 configurations
 that
 set
-$QMAILQUEUE.
+\$QMAILQUEUE.
 #
 WARNINGS
 If

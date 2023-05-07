@@ -8,10 +8,10 @@ mailstat - shows mail-arrival statistics
 
 # DESCRIPTION
 
-**mailstat** parses a procmail-generated $LOGFILE and displays a summary
-about the messages delivered to all folders (total size, average size,
-nr of messages). The $LOGFILE is truncated to zero length, unless the
-**-k** option is used. Exit code 0 if mail arrived, 1 if no mail
+**mailstat** parses a procmail-generated \$LOGFILE and displays a
+summary about the messages delivered to all folders (total size, average
+size, nr of messages). The \$LOGFILE is truncated to zero length, unless
+the **-k** option is used. Exit code 0 if mail arrived, 1 if no mail
 arrived.
 
 # OPTIONS
@@ -41,5 +41,5 @@ guideline.
 
 # AUTHOR
 
-This manual page was written by Santiago Vila \<sanvila@debian.org> for
+This manual page was written by Santiago Vila \<sanvila@debian.org\> for
 the Debian GNU/Linux distribution (but may be used by others).

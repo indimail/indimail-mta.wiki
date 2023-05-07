@@ -35,7 +35,7 @@ only delimiters will thus cause **str_tok**() to return NULL on the
 first call.)
 
 The end of each token is found by scanning forward until either the next
-delimiter byte is found or until the terminating null byte ('\\0') is
+delimiter byte is found or until the terminating null byte ('\0') is
 encountered. If a delimiter byte is found, it is overwritten with a null
 byte to terminate the current token, and **str_tok**() saves a pointer
 to the following byte; that pointer will be used as the starting point
@@ -60,14 +60,14 @@ if there are no more tokens.
 
 Be cautious when using these functions. If you do use them, note that:
 
--   This function modify its first argument.
+- This function modify its first argument.
 
--   This function cannot be used on constant strings.
+- This function cannot be used on constant strings.
 
--   The identity of the delimiting byte is lost.
+- The identity of the delimiting byte is lost.
 
--   The **str_tok**() function uses a static buffer while parsing, so
-    it's not thread safe.
+- The **str_tok**() function uses a static buffer while parsing, so it's
+  not thread safe.
 
 # SEE ALSO
 index(3)

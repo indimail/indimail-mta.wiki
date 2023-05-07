@@ -4,7 +4,7 @@ array_cat0 - append 0 byte to an array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_cat0**(array\* *x*);
 

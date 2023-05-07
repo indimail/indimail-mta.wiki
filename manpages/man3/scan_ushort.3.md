@@ -5,7 +5,7 @@ representation
 
 # SYNTAX
 
-**#include \<scan.h>**
+**\#include \<scan.h\>**
 
 size_t **scan_ushort**(const char \**src*,unsigned short \**dest*);
 

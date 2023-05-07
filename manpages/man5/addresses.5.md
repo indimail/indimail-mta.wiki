@@ -50,8 +50,8 @@ being at *envnoathost*. For example, if *envnoathost* is
 **heaven.af.mil**, the address **God** will be rewritten as
 **God@heaven.af.mil**.
 
-Second, the address **#@\[\]** is used as an envelope sender address for
-double bounces.
+Second, the address **\#@\[\]** is used as an envelope sender address
+for double bounces.
 
 Third, envelope sender addresses of the form *pre**@***host***-@\[\]***
 are used to support variable envelope return paths (VERPs).
@@ -147,7 +147,7 @@ There are several restrictions in RFC 821 on the mail addresses that can
 be used over SMTP. Non-ASCII characters are prohibited. The local part
 must not be empty. The domain part must be a sequence of elements
 separated by dots, where each element is either a component, a sequence
-of digits preceded by #, or a dotted-decimal IP address surrounded by
+of digits preceded by \#, or a dotted-decimal IP address surrounded by
 brackets. The only allowable characters in components are letters,
 digits, and dashes. Every component must (believe it or not) have at
 least three characters; the first character must be a letter; the last

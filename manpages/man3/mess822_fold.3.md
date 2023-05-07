@@ -4,7 +4,7 @@ mess822_fold - wrap lines in an RFC 822 field
 
 # SYNTAX
 
-**#include \<mess822.h>**
+**\#include \<mess822.h\>**
 
 int **mess822_fold**(&*out*,&*in*,*prefix*,*linelen*);
 

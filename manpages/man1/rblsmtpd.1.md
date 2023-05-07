@@ -32,18 +32,18 @@ Change the timeout to *n* seconds.
 
 **Blocked clients**
 
-If the $RBLSMTPD environment variable is set and is nonempty,
-**rblsmtpd** blocks mail. It uses $RBLSMTPD as an error message for the
+If the \$RBLSMTPD environment variable is set and is nonempty,
+**rblsmtpd** blocks mail. It uses \$RBLSMTPD as an error message for the
 client. Normally **rblsmtpd** runs under **tcpserver**(1); you can use
-**tcprules**(1) to set $RBLSMTPD for selected clients. Any occurrence of
-%IP% in $RBLSMTPD gets replaced with the IP address of the remote
+**tcprules**(1) to set \$RBLSMTPD for selected clients. Any occurrence
+of %IP% in \$RBLSMTPD gets replaced with the IP address of the remote
 client.
 
-If $RBLSMTPD is set and is empty, **rblsmtpd** does not block mail.
+If \$RBLSMTPD is set and is empty, **rblsmtpd** does not block mail.
 
-If $RBLSMTPD is not set, **rblsmtpd** looks up $TCPREMOTEIP in the RBL,
-and blocks mail if $TCPREMOTEIP is listed. **tcpserver** sets up
-$TCPREMOTEIP as the IP address of the remote host.
+If \$RBLSMTPD is not set, **rblsmtpd** looks up \$TCPREMOTEIP in the
+RBL, and blocks mail if \$TCPREMOTEIP is listed. **tcpserver** sets up
+\$TCPREMOTEIP as the IP address of the remote host.
 
 **-r *base***  
 Use *base* as an RBL source. An IP address *a.b.c.d* is listed by that
@@ -57,7 +57,7 @@ by that source if *d.c.b.a.base* has an A record. In this case
 
 You may supply any number of **-r** and **-a** options. **rblsmtpd**
 tries each source in turn until it finds one that lists or anti-lists
-$TCPREMOTEIP. It also tries an RBL source of rbl.maps.vix.com if you do
+\$TCPREMOTEIP. It also tries an RBL source of rbl.maps.vix.com if you do
 not supply any **-r** options. See http://maps.vix.com/rbl/ for more
 information about rbl.maps.vix.com.
 
@@ -66,13 +66,13 @@ If you want to run your own RBL source or anti-RBL source for
 
 **Temporary errors**
 
-Normally, if $RBLSMTPD is set, and does not start with a hyphen '-'
+Normally, if \$RBLSMTPD is set, and does not start with a hyphen '-'
 **rblsmtpd** uses a 451 error code in its limited SMTP conversation.
 This tells legitimate clients to try again later. It gives innocent
 relay operators a chance to see the problem, prohibit relaying, get off
 the RBL, and get the mail delivered.
 
-However, if $RBLSMTPD begins with a hyphen, **rblsmtpd** removes the
+However, if \$RBLSMTPD begins with a hyphen, **rblsmtpd** removes the
 hyphen and uses a 553 error code. This tells legitimate clients to
 bounce the message immediately.
 

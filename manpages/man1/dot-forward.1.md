@@ -95,15 +95,15 @@ names are handled specially, as described below.
 # DIRECT DELIVERY
 
 If an address does not contain a domain name, and matches the
-environment variable **$USER** (without regard to case), it specifies
+environment variable **\$USER** (without regard to case), it specifies
 delivery directly to you.
 
-If an address matches **$USER@$HOST** (without regard to case), it
+If an address matches **\$USER@\$HOST** (without regard to case), it
 specifies delivery directly to you.
 
 **COMPATIBILITY WARNING:** sendmail's handling of quotes and backslashes
 violates RFC 821 and RFC 822, and is not supported by **dot-forward**.
-**dot-forward** treats **\\joe** the same way as **joe**. The
+**dot-forward** treats **\joe** the same way as **joe**. The
 **dot-qmail** delivery mechanism lets each user manage several
 addresses, so there is no need for a special syntax to get around
 forwarding.
@@ -116,10 +116,10 @@ bar, **dot-forward** takes the rest of the address as a command to run:
        bob, "|vacation bob"
 
 **dot-forward** feeds the message to the command, preceded by the
-environment variables **$UFLINE**, **$RPLINE**, and **$DTLINE**.
+environment variables **\$UFLINE**, **\$RPLINE**, and **\$DTLINE**.
 
 If running as non-root, **dot-forward** uses environment set according
-to files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+to files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 
@@ -130,7 +130,7 @@ coping with these addresses, and with commands that contain @ signs.
 
 # COMMENTS
 
-Any line in *file* that begins with # is ignored:
+Any line in *file* that begins with \# is ignored:
 
        # this is a comment
 

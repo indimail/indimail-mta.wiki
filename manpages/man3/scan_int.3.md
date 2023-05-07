@@ -4,7 +4,7 @@ scan_int - parse an integer in decimal ASCII representation
 
 # SYNTAX
 
-**#include \<scan.h>**
+**\#include \<scan.h\>**
 
 unsigned int **scan_int**(const char \**src*,int \**dest*);
 

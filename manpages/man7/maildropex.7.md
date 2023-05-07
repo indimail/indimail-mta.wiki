@@ -4,20 +4,20 @@ maildropex - maildrop filtering language examples
 
 # SYNOPSIS
 
-$HOME/.mailfilter, $HOME/.mailfilters/\*
+\$HOME/.mailfilter, \$HOME/.mailfilters/\*
 
 # DESCRIPTION
 
-If $HOME/.mailfilter exists, filtering instructions in this file will be
-carried out prior to delivering the message. The filtering instructions
-may instruct **maildrop** to discard the message, save the message in a
-different mailbox, or forward the message to another address. If
-$HOME/.mailfilter does not exist, or does not provide explicit delivery
-instructions, **maildrop** delivers the message to the users system
-mailbox.
+If \$HOME/.mailfilter exists, filtering instructions in this file will
+be carried out prior to delivering the message. The filtering
+instructions may instruct **maildrop** to discard the message, save the
+message in a different mailbox, or forward the message to another
+address. If \$HOME/.mailfilter does not exist, or does not provide
+explicit delivery instructions, **maildrop** delivers the message to the
+users system mailbox.
 
-The files in $HOME/.mailfilters are used when **maildrop** is invoked in
-embedded mode.
+The files in \$HOME/.mailfilters are used when **maildrop** is invoked
+in embedded mode.
 
 # EXAMPLES
 
@@ -32,7 +32,7 @@ After the **to** command delivers the message, **maildrop**
 automatically stops filtering and terminates without executing the
 subsequent instructions in the filter file.
 
-Take all mail from \<boss@domain.com> about the current project status,
+Take all mail from \<boss@domain.com\> about the current project status,
 save it in Mail/project, then forward a copy to John:
 
 >     if (/^From: *boss@domain\.com/ \ 

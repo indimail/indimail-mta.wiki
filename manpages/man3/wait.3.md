@@ -4,7 +4,7 @@ wait - check child process status
 
 # SYNTAX
 
-**#include \<wait.h>**
+**\#include \<wait.h\>**
 
 int **wait_nohang**(&*wstat*);  
 int **wait_stop**(&*wstat*);  

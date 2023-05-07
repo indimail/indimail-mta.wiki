@@ -4,7 +4,7 @@ tai - manipulate times with 1-second precision
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 double **tai_approx**(&*t*);
 

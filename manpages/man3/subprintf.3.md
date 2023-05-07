@@ -25,15 +25,15 @@ described below. The function **subprintf**() write output to *ssout*,
 write to the character string *str*.
 
 The functions **snprintf**() and **vsnprintf**() write at most *size*
-bytes (including the terminating null byte ('\\0')) to *str*.
+bytes (including the terminating null byte ('\0')) to *str*.
 
 The function **qsnprintf**() pre-allocates *size* bytes, but
 re-allocates as many bytes required to accomodate the string (including
-the terminating null byte ('\\0')) in **stralloc**(3) variable *sa*.
+the terminating null byte ('\0')) in **stralloc**(3) variable *sa*.
 *sa.len* will be the number of bytes in the string.
 
 The function **qsprintf**() allocates as many bytes required to
-accomodate the string (including the terminating null byte ('\\0')) in
+accomodate the string (including the terminating null byte ('\0')) in
 **stralloc**(3) variable *sa*. *sa.len* will be the number of bytes in
 the string.
 
@@ -69,7 +69,7 @@ given, where each '\*' (see *Field width* and *Precision* below) and
 each conversion specifier asks for the next argument (and it is an error
 if insufficiently many arguments are given). One can also specify
 explicitly which argument is taken, at each place where an argument is
-required, by writing "%m$" instead of '%' and "\*m$" instead of '\*',
+required, by writing "%m\$" instead of '%' and "\*m\$" instead of '\*',
 where the decimal integer *m* denotes the position in the argument list
 of the desired argument, indexed starting from 1. Thus,
 
@@ -80,12 +80,12 @@ and
     subprintf(ssout, "%2$*1$d", width, num);
 
 are equivalent. The second style allows repeated references to the same
-argument. The C99 standard does not include the style using '$', which
-comes from the Single UNIX Specification. If the style using '$' is
+argument. The C99 standard does not include the style using '\$', which
+comes from the Single UNIX Specification. If the style using '\$' is
 used, it must be used throughout for all conversions taking an argument
 and all width and precision arguments, but it may be mixed with "%%"
 formats, which do not consume an argument. There may be no gaps in the
-numbers of arguments specified using '$'; for example, if arguments 1
+numbers of arguments specified using '\$'; for example, if arguments 1
 and 3 are specified, argument 2 must also be specified somewhere in the
 format string.
 
@@ -104,7 +104,7 @@ nl_NL locale, and in "1.234.567,89" in the da_DK locale.
 
 The character % is followed by zero or more of the following flags:
 
-**#**  
+**\#**  
 The value should be converted to an "alternate form". For **o**
 conversions, the first character of the output string is made zero (by
 prefixing a 0 if it was not zero already). For **x** and **X**
@@ -165,7 +165,7 @@ An optional decimal digit string (with nonzero first digit) specifying a
 minimum field width. If the converted value has fewer characters than
 the field width, it will be padded with spaces on the left (or right, if
 the left-adjustment flag has been given). Instead of a decimal digit
-string one may write "\*" or "\*m$" (for some decimal integer *m*) to
+string one may write "\*" or "\*m\$" (for some decimal integer *m*) to
 specify that the field width is given in the next argument, or in the
 *m*-th argument, respectively, which must be of type *int*. A negative
 field width is taken as a '-' flag followed by a positive field width.
@@ -177,7 +177,7 @@ field is expanded to contain the conversion result.
 
 An optional precision, in the form of a period ('.') followed by an
 optional decimal digit string. Instead of a decimal digit string one may
-write "\*" or "\*m$" (for some decimal integer *m*) to specify that the
+write "\*" or "\*m\$" (for some decimal integer *m*) to specify that the
 precision is given in the next argument, or in the *m*-th argument,
 respectively, which must be of type *int*. If the precision is given as
 just '.', the precision is taken to be zero. A negative precision is
@@ -339,7 +339,7 @@ multibyte string is written.
 If no **l** modifier is present: the *const char \** argument is
 expected to be a pointer to an array of character type (pointer to a
 string). Characters from the array are written up to (but not including)
-a terminating null byte ('\\0'); if a precision is specified, no more
+a terminating null byte ('\0'); if a precision is specified, no more
 than the number specified are written. If a precision is given, no null
 byte need be present; if the precision is not specified, or is greater
 than the size of the array, the array must contain a terminating null
@@ -374,10 +374,10 @@ The *void \** pointer argument is printed in hexadecimal (as if by
 
 **n**  
 The number of characters written so far is stored into the integer
-pointed to by the corresponding argument. That argument shall be an
-*int \**, or variant whose size matches the (optionally) supplied
-integer length modifier. No argument is converted. (This specifier is
-not supported by the bionic C library.) The behavior is undefined if the
+pointed to by the corresponding argument. That argument shall be an *int
+\**, or variant whose size matches the (optionally) supplied integer
+length modifier. No argument is converted. (This specifier is not
+supported by the bionic C library.) The behavior is undefined if the
 conversion specification includes any flags, a field width, or a
 precision.
 
@@ -396,12 +396,12 @@ printed pluse one (including the null byte used to end output to
 strings).
 
 The functions **snprintf**() and **vsnprintf**() do not write more than
-*size* bytes (including the terminating null byte ('\\0')). If the
-output was truncated due to this limit, then the return value is the
-number of characters (excluding the terminating null byte) which would
-have been written to the final string if enough space had been
-available. Thus, a return value of *size* or more means that the output
-was truncated. (See also below under NOTES.)
+*size* bytes (including the terminating null byte ('\0')). If the output
+was truncated due to this limit, then the return value is the number of
+characters (excluding the terminating null byte) which would have been
+written to the final string if enough space had been available. Thus, a
+return value of *size* or more means that the output was truncated. (See
+also below under NOTES.)
 
 If an output error is encountered, a negative value is returned.
 

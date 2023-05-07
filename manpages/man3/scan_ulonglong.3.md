@@ -5,7 +5,7 @@ representation
 
 # SYNTAX
 
-**#include \<scan.h>**
+**\#include \<scan.h\>**
 
 unsigned int **scan_ulonglong**(const char \**src*,unsigned long long
 \**dest*);

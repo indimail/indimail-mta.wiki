@@ -20,7 +20,7 @@ Written by Manvendra Bhangui
 # REPORTING BUGS
 
 Report cat bugs to mbhangui@gmail.com  
-IndiMail Home page: \<http://www.indimail.org/>
+IndiMail Home page: \<http://www.indimail.org/\>
 
 # SEE ALSO
 cat(1)

@@ -39,37 +39,37 @@ variable SERVICE_RESPONDER. The value of SERVICE_RESPONDER can be set to
 a friendly name which will appear in the 'from address'. For a service
 responder, the address will be determined by the *bouncefrom* and
 *bouncehost* control files. The Return-Path however in both the cases
-will be null to prevent brain damaged MTA like M$Exchange to send
+will be null to prevent brain damaged MTA like M\$Exchange to send
 bounces/reply to autoresponder.
 
 **autoresponder** replaces occurrences of the following special
 characters in the *messagefile*.
 
--   %S - Subject of the original mail
+- %S - Subject of the original mail
 
--   %D - Date header in the original mail
+- %D - Date header in the original mail
 
--   %d - Date of the auto response
+- %d - Date of the auto response
 
--   %t - Envelope recipient
+- %t - Envelope recipient
 
--   %T - Recipient(s) to whom the mail has been addressed
+- %T - Recipient(s) to whom the mail has been addressed
 
--   %C - Recipient(s) to whom the mail has been Copied
+- %C - Recipient(s) to whom the mail has been Copied
 
--   %B - Recipient(s) to whom the mail has been Blind Copied
+- %B - Recipient(s) to whom the mail has been Blind Copied
 
--   %F - Sender of the orignal mail
+- %F - Sender of the orignal mail
 
--   %R - Return Path of the orignal mail
+- %R - Return Path of the orignal mail
 
--   %r - Bogosity value of the orignal mail (Spam Rating)
+- %r - Bogosity value of the orignal mail (Spam Rating)
 
--   %M - Mailer used by the sender
+- %M - Mailer used by the sender
 
--   %m - Message ID of the original mail
+- %m - Message ID of the original mail
 
--   %% - The % sign itself
+- %% - The % sign itself
 
 # Features
 

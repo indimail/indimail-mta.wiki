@@ -4,7 +4,7 @@ uint32_read - read an unsigned little-endian 32-bit integer
 
 # SYNTAX
 
-**#include \<uint32.h>**
+**\#include \<uint32.h\>**
 
 uint32 **uint32_read**(const char *s*\[4\]);
 

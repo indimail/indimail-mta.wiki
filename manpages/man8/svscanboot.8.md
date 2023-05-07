@@ -1,12 +1,7 @@
-#!/bin/sh # WARNING: This file was auto-generated. Do not edit!
-
 # NAME
 
-**svscanboot** - starts **svscan**(8) in the service directories, with
-output and error messages logged through **multilog**(8).
-
-**svscanboot** is available in **indimail(7)** and **indimail-mta**
-package.
+**svscanboot** - start svscan in service directories, with output/error
+logged through multilog.
 
 # SYNOPSIS
 
@@ -17,7 +12,7 @@ package.
 **svscanboot** (without any command-line arguments) runs **svscan**
 command
 
-svscan /service 2>&1
+svscan /service 2\>&1
 
 If **svscanboot** is given a command-line argument, it startups up
 svscan for the directory *servicedir* given on the command line (instead

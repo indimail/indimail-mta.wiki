@@ -41,7 +41,7 @@ defaults to "1". For example, the following three lines:
 Three key/value pairs are created: example.com, value "1"; domain.com,
 value "ok", and "foo.domain.com", value "bad".
 
-Empty lines in *textfile*, and lines starting with the # character, are
+Empty lines in *textfile*, and lines starting with the \# character, are
 ignored.
 
 *textfile* can be "-", in which case standard input is used.

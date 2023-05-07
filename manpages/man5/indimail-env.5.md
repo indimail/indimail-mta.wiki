@@ -166,7 +166,7 @@ dangerous too.
 
 *DEFAULT*  
 Used by **qmail-local**(8) and **fastforward**(1) as the default
-recipient address. If this is not set, $EXT@$HOST is used.
+recipient address. If this is not set, \$EXT@\$HOST is used.
 
 *DEFAULT_DOMAIN*  
 Used by various indimail-virtual programs and **qmail-smtpd**(8) when
@@ -232,10 +232,10 @@ Override /etc/indimail/control/dnsbllist. A list of dnsbl providers that
 Set DNSCACHEIP to make **tcpserver**(1) set the DNS resolver's IP(s)
 dynamically irrespectively of settings in /etc/resolv.conf. The
 individual IPs are separated by blanks; If the environment variable
-$LOCALDOMAIN is populated, this name will be appended to unqualified
+\$LOCALDOMAIN is populated, this name will be appended to unqualified
 host names. Additional rewriting of local to public names is facilitated
 in case the file /etc/dnsrewrite exists and is populated, or
-alternatively, the environment variable $DNSREWRITEFILE points to a
+alternatively, the environment variable \$DNSREWRITEFILE points to a
 different file. See djbdns(7), qualification(5) for more detailsk
 
 *DOMAINBINDINGS*  
@@ -321,7 +321,7 @@ Overrides the control file /etc/indimail/control/greetdelay used by
 
 *GREYIP*  
 If set, **qmail-smtpd**(8) enables GREYLISTING against qmail-greyd
-running on the IP $GREYIP
+running on the IP \$GREYIP
 
 *SPAMFILTER*, *HAMEXITCODE*, *SPAMEXITCODE*, *SPAMIGNORE*,  
 
@@ -341,7 +341,7 @@ Used by **condredirect**(1) **dot-forward**(1) **fastforward**(1)
 **qmail-inject**(8) **qmail-qread**(8) **qmail-showctl**(8)
 **qmta-send**(8) **qnotify**(1) **qreceipt**(1) **queue-fix**(8)
 **replier**(1) **rrforward**(1) **rrt**(1) to load envirnment variables
-from $HOME/.defaultqueue directory
+from \$HOME/.defaultqueue directory
 
 *HONOR_BODYLENGTHTAG*  
 If set, **qmail-dkim**(8) honors body length tag.
@@ -872,7 +872,7 @@ Used by **vadddomain**(1), **vadduser**(1), **vdominfo**(1)
 
 *BULK_MAILDIR*  
 The bulk mail directory. e.g. for indimail.org the bulk mail directory
-will be /var/indimail/indimail.org/$BULK_MAILDIR
+will be /var/indimail/indimail.org/\$BULK_MAILDIR
 
 *BULK_HOST*  
 Environment variables to be set when the bulkmail table lies on a remote

@@ -32,15 +32,15 @@ written back on descriptor 4. The alternate program is invoked when
 sys-checkpwd doesn't support authentication for the supplied login name.
 
 For LOGIN, PLAIN AUTH types, the information supplied on descriptor 3 is
-a login name terminated by \\0 and password terminated by \\0.
+a login name terminated by \0 and password terminated by \0.
 **sys-checkpwd** encrypts the password using cyrpt(3) routine and
 compares it against the value present in the passwd database. The
 encrypted password can be in DES, MD5, SHA-256 or SHA-512 hash.
 
 For CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384,
 CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5 AUTH type, the information supplied
-on descriptor 3 is a login name terminated by \\0, a cram-md5 challenge
-terminated by \\0, and a cram-md5 response terminated by \\0.
+on descriptor 3 is a login name terminated by \0, a cram-md5 challenge
+terminated by \0, and a cram-md5 response terminated by \0.
 **sys-checkpwd** encrypts the challenge with keyed MD5 using passwords
 from passwd database. It's compared with response (3rd parameter) and if
 they are the same then sys-checkpwd uses execvp to run subprogram with
@@ -82,21 +82,21 @@ program/script.
 
 MUAs and AUTH types tested with this software are:
 
--   Netscape Communicator 4.76 - LOGIN & PLAIN
+- Netscape Communicator 4.76 - LOGIN & PLAIN
 
--   Microsoft Outlook 2000 - LOGIN
+- Microsoft Outlook 2000 - LOGIN
 
--   Microsoft Outlook Express 5 - LOGIN
+- Microsoft Outlook Express 5 - LOGIN
 
--   Eudora 5.0.2 – CRAM-MD5
+- Eudora 5.0.2 – CRAM-MD5
 
--   sylpheed 0.8.2 – LOGIN, PLAIN and CRAM-MD5
+- sylpheed 0.8.2 – LOGIN, PLAIN and CRAM-MD5
 
--   evolution - LOGIN, PLAIN
+- evolution - LOGIN, PLAIN
 
--   Thunderbird - LOGIN, PLAIN
+- Thunderbird - LOGIN, PLAIN
 
--   RoundCube Mail - LOGIN, PLAIN
+- RoundCube Mail - LOGIN, PLAIN
 
 # OPTIONS
 

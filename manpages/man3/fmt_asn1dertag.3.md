@@ -4,7 +4,7 @@ fmt_asn1dertag - encode unsigned integer like ASN.1 DER tag
 
 # SYNTAX
 
-**#include \<fmt.h>**
+**\#include \<fmt.h\>**
 
 size_t **fmt_asn1dertag**(char \**dest*,unsigned long long *source*);
 

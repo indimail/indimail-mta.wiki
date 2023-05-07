@@ -126,10 +126,10 @@ control file
 | Format \| \| \| \|                                                        |     |
 | \_                                                                        |     |
 |                                                                           |     |
-| mbox \|Mailbox \| $HOME \| ./Mailbox \| most common, works with           |     |
+| mbox \|Mailbox \| \$HOME \| ./Mailbox \| most common, works with          |     |
 | \| \| \| \| most MUA's                                                    |     |
 | \_                                                                        |     |
-| maildir \|Maildir \| $HOME \| ./Maildir/ \| more reliable, less           |     |
+| maildir \|Maildir \| \$HOME \| ./Maildir/ \| more reliable, less          |     |
 | \| \| \| \| MUA support                                                   |     |
 | \_                                                                        |     |
 | mbox \|username\|/var/spool/mail\| See INSTALL.vsm \| traditional mailbox |     |

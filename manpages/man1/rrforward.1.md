@@ -16,7 +16,7 @@ sequence and update the sequence number in *.qmailrr-extension* file. If
 *extension* is empty, sequence number is read from *.qmailrr* file.
 
 If running as non-root, **rrforward** uses environment set according to
-files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 

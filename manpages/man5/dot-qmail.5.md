@@ -141,7 +141,7 @@ qmail-local will skip down to the :label line; delivery instructions in
 the intervening lines are ignored. If the command exits with status
 other than 99, the result is the same as with a \|command line (See
 **qmail-command**(8)). :label lines are otherwise ignored, just like
-#comment lines.
+\#comment lines.
 
 A label is a (possibly empty) sequence of non-space, non-tab, nonzero
 bytes. Text following a label on a ":" line is ignored. If there is no
@@ -230,7 +230,7 @@ When **qmail-local** forwards a message as instructed in
 *local**-owner@***domain** as the envelope sender for the forwarded
 message. Otherwise it retains the envelope sender of the original
 message. Exception: **qmail-local** always retains the original envelope
-sender if it is the empty address or **#@\[\]**, i.e., if this is a
+sender if it is the empty address or **\#@\[\]**, i.e., if this is a
 bounce message.
 
 **qmail-local** also supports **variable envelope return paths**

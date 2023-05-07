@@ -14,7 +14,7 @@ The function **qgetgrent_r**() is the reentrant versions of
 **qgetgrent**(3). It reads the next group entry from the stream
 initialized by **qsetgrent**(3).
 
-The *group* structure is defined in *\<grp.h>* as follows:
+The *group* structure is defined in *\<grp.h\>* as follows:
 
     struct group {
         char   *gr_name;        /* group name */

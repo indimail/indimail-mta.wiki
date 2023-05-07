@@ -4,7 +4,7 @@ taia_pack - convert TAI64NA labels to external format
 
 # SYNTAX
 
-**#include \<taia.h>**
+**\#include \<taia.h\>**
 
 void **taia_pack**(*buf*,&*t*);  
 void **taia_unpack**(*buf*,&*t*);

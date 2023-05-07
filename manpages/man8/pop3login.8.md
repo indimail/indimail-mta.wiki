@@ -48,7 +48,7 @@ environment variable **MAILDIR** is set, thats where we go. That should
 be the pathname to the accounts Maildir. The environment variable
 **MAILDIR** may be set by the authentication module. If **MAILDIR** is
 not set, **pop3d** uses its first argument. Usually, the default maildir
-is $HOME/Maildir, therefore the first argument to **pop3d** is
+is \$HOME/Maildir, therefore the first argument to **pop3d** is
 "./Maildir".
 
 # SEE ALSO
@@ -65,8 +65,8 @@ NOTES
 1.
 [authlib(7)](https://github.com/mbhangui/indimail-mta/wiki/authlib.7)
 \[set
-$man.base.url.for.relative.links\]/authlib.html
+\$man.base.url.for.relative.links\]/authlib.html
 2.
 userdb(8)
 \[set
-$man.base.url.for.relative.links\]/userdb.html
+\$man.base.url.for.relative.links\]/userdb.html

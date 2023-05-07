@@ -44,8 +44,8 @@ variables QUEUE_START and QUEUE_COUNT are set, **qmail-qread** will
 process multiple queues present in the queue base.
 
 **qmail-qread** uses environment set according to files in
-$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is not
-set, it additionally uses environment set according to files in
+\$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is
+not set, it additionally uses environment set according to files in
 /etc/indimail/control/defaultqueue directory.
 
 When using dynamic queues (See multi-queue(7)), -i option can be used to

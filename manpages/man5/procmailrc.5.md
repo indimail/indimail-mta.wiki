@@ -2,7 +2,7 @@
 
 procmailrc - procmail rcfile  
 
-**$HOME/.procmailrc**
+**\$HOME/.procmailrc**
 
   
 
@@ -15,7 +15,7 @@ most simple appearance, the recipes are simply one line regular
 expressions that are searched for in the header of the arriving mail.
 The first recipe that matches is used to determine where the mail has to
 go (usually a file). If processing falls off the end of the rcfile,
-procmail will deliver the mail to **$DEFAULT**.
+procmail will deliver the mail to **\$DEFAULT**.
 
 There are two kinds of recipes: delivering and non-delivering recipes.
 If a *delivering recipe* is found to match, procmail considers the mail
@@ -61,9 +61,9 @@ started by procmail will have the entire mail at its stdin.
 
   
 
-A word beginning with # and all the following characters up to a NEWLINE
-are ignored. This does not apply to condition lines, which cannot be
-commented.  
+A word beginning with \# and all the following characters up to a
+NEWLINE are ignored. This does not apply to condition lines, which
+cannot be commented.  
 
 A line starting with ':' marks the beginning of a recipe. It has the
 following format:
@@ -139,7 +139,7 @@ regular expressions. To select them, the condition must start with:
 
 **!** Invert the condition.  
 
-**$** Evaluate the remainder of this condition according to **sh**(1)
+**\$** Evaluate the remainder of this condition according to **sh**(1)
 substitution rules inside double quotes, skip leading whitespace, then
 reparse it.  
 
@@ -162,18 +162,18 @@ If you put a second (trailing) ':' on the first recipe line, then
 procmail will use a *locallockfile* (for this recipe only). You can
 optionally specify the locallockfile to use; if you don't however,
 procmail will use the destination filename (or the filename following
-the first '>\>') and will append $LOCKEXT to it.  
+the first '\>\>') and will append \$LOCKEXT to it.  
 
 The action line can start with the following characters:  
 
 **!** Forwards to all the specified mail addresses.  
 
-**\|** Starts the specified program, possibly in $SHELL if any of the
-characters $SHELLMETAS are spotted. You can optionally prepend this pipe
-symbol with *variable=*, which will cause stdout of the program to be
-captured in the environment *variable* (procmail will **not** terminate
-processing the rcfile at this point). If you specify just this pipe
-symbol, without any program, then procmail will pipe the mail to
+**\|** Starts the specified program, possibly in \$SHELL if any of the
+characters \$SHELLMETAS are spotted. You can optionally prepend this
+pipe symbol with *variable=*, which will cause stdout of the program to
+be captured in the environment *variable* (procmail will **not**
+terminate processing the rcfile at this point). If you specify just this
+pipe symbol, without any program, then procmail will pipe the mail to
 stdout.  
 
 **{** Followed by at least one space, tab or newline will mark the start
@@ -191,7 +191,7 @@ If it is a (possibly yet nonexistent) filename, the mail will be
 appended to it.
 
 If it is a directory, the mail will be delivered to a newly created,
-guaranteed to be unique file named $MSGPREFIX\* in the specified
+guaranteed to be unique file named \$MSGPREFIX\* in the specified
 directory. If the mailbox name ends in "/.", then this directory is
 presumed to be an MH folder; i.e., procmail will use the next number it
 finds available. If the mailbox name ends in "/", then this directory is
@@ -223,15 +223,15 @@ during the processing of an /etc/procmailrc file, when it will be set to
 
 **SHELLFLAGS** -c  
 
-**ORGMAIL** /var/spool/mail/$LOGNAME  
+**ORGMAIL** /var/spool/mail/\$LOGNAME  
 (Unless **-m** has been specified, in which case it is unset)  
 
-**MAILDIR** $HOME  
+**MAILDIR** \$HOME  
 (Unless the name of the first successfully opened rcfile starts with
 \`./' or if **-m** has been specified, in which case it defaults to
 \`.')  
 
-**DEFAULT** $ORGMAIL  
+**DEFAULT** \$ORGMAIL  
 
 **MSGPREFIX** msg.  
 
@@ -244,13 +244,13 @@ during the processing of an /etc/procmailrc file, when it will be set to
 **COMSAT** no  
 (If an rcfile is specified on the command line)  
 
-**PROCMAIL_VERSION** v3.22 2001/09/10\\n Copyright (c) 1990-2001,
-Stephen R. van den Berg\\t\<srb@cuci.nl>\\n Copyright (c) 1997-2001,
-Philip A. Guenther\\t\\t\<guenther@sendmail.com>\\n\\nSubmit
-questions/answers to the procmail-related mailinglist by sending to 'u'
-:\\n\\t\<procmail-users@procmail.org>\\n\\nAnd of course, subscription
-and information requests for this list to 'u'
-:\\n\\t\<procmail-users-request@procmail.org>\\n  
+**PROCMAIL_VERSION** v3.22 2001/09/10\n Copyright (c) 1990-2001, Stephen
+R. van den Berg\t\<srb@cuci.nl\>\n Copyright (c) 1997-2001, Philip A.
+Guenther\t\t\<guenther@sendmail.com\>\n\nSubmit questions/answers to the
+procmail-related mailinglist by sending to 'u'
+:\n\t\<procmail-users@procmail.org\>\n\nAnd of course, subscription and
+information requests for this list to 'u'
+:\n\t\<procmail-users-request@procmail.org\>\n  
 
 **LOCKEXT** .lock
 
@@ -264,11 +264,11 @@ Before you get lost in the multitude of environment variables, keep in
 mind that all of them have reasonable defaults.  
 
 **MAILDIR** Current directory while procmail is executing (that means
-that all paths are relative to $MAILDIR).  
+that all paths are relative to \$MAILDIR).  
 
 **DEFAULT** Default **mailbox** file (if not told otherwise, procmail
 will dump mail in this mailbox). Procmail will automatically use
-$DEFAULT$LOCKEXT as lockfile prior to writing to this mailbox. You do
+\$DEFAULT\$LOCKEXT as lockfile prior to writing to this mailbox. You do
 not need to set this variable, since it already points to the standard
 system mailbox.  
 
@@ -282,14 +282,14 @@ variable to \`yes' or \`on', to turn it off again set it to \`no' or
 \`off'.  
 
 **LOGABSTRACT** Just before procmail exits it logs an abstract of the
-delivered message in $LOGFILE showing the \`From ' and \`Subject:'
+delivered message in \$LOGFILE showing the \`From ' and \`Subject:'
 fields of the header, what folder it finally went to and how long (in
 bytes) the message was. By setting this variable to \`no', generation of
 this abstract is suppressed. If you set it to \`all', procmail will log
 an abstract for every successful *delivering recipe* it processes.  
 
 **LOG** Anything assigned to this variable will be appended to
-$LOGFILE.  
+\$LOGFILE.  
 
 **ORGMAIL** Usually the system mailbox (**OR**i**G**inal **MAIL**box).
 If, for some obscure reason (like \`**filesystem full**') the mail could
@@ -346,22 +346,22 @@ the mailboxes procmail delivers to directly will receive an o+x mode
 change. This can be used to check if new mail arrived.  
 
 **SHELLMETAS** If any of the characters in SHELLMETAS appears in the
-line specifying a filter or program, the line will be fed to $SHELL
+line specifying a filter or program, the line will be fed to \$SHELL
 instead of being executed directly.  
 
-**SHELLFLAGS** Any invocation of $SHELL will be like:  
-"$SHELL" "$SHELLFLAGS" "$\*";  
+**SHELLFLAGS** Any invocation of \$SHELL will be like:  
+"\$SHELL" "\$SHELLFLAGS" "\$\*";  
 
 **SENDMAIL** If you're not using the *forwarding* facility don't worry
 about this one. It specifies the program being called to forward any
 mail.  
-It gets invoked as: "$SENDMAIL" $SENDMAILFLAGS "$@";  
+It gets invoked as: "\$SENDMAIL" \$SENDMAILFLAGS "\$@";  
 
 **NORESRETRY** Number of retries that are to be made if any \`**process
 table full**', \`**file table full**', \`**out of memory**' or \`**out
 of swap space**' error should occur. If this number is negative, then
 procmail will retry indefinitely; if not specified, it defaults to 4
-times. The retries occur with a $SUSPEND second interval. The idea
+times. The retries occur with a \$SUSPEND second interval. The idea
 behind this is that if, e.g., the *swap* *space* has been exhausted or
 the *process* *table* is full, usually several other programs will
 either detect this as well and abort or crash 8-), thereby freeing
@@ -372,7 +372,7 @@ for something that is currently unavailable (memory, fork, etc.); if not
 specified, it will default to 16 seconds. See also: **LOCKSLEEP**.  
 
 **LINEBUF** Length of the internal line buffers, cannot be set smaller
-than 128. All lines read from the *rcfile* should not exceed $LINEBUF
+than 128. All lines read from the *rcfile* should not exceed \$LINEBUF
 characters before and after expansion. If not specified, it defaults to
 2048. This limit, of course, does *not* apply to the mail itself, which
 can have arbitrary line lengths, or could be a binary file for that
@@ -386,7 +386,7 @@ will not bounce).
 **TRAP** When procmail terminates of its own accord and not because it
 received a signal, it will execute the contents of this variable. A copy
 of the mail can be read from stdin. Any output produced by this command
-will be appended to $LOGFILE. Possible uses for TRAP are: removal of
+will be appended to \$LOGFILE. Possible uses for TRAP are: removal of
 temporary files, logging customised abstracts, etc. See also
 **EXITCODE** and **LOGABSTRACT**.  
 
@@ -403,7 +403,7 @@ set it shortly before calling up the **TRAP** program.
 **LASTFOLDER** This variable is assigned to by procmail whenever it is
 delivering to a folder or program. It always contains the name of the
 last file (or program) procmail delivered to. If the last delivery was
-to several directory folders together then $LASTFOLDER will contain the
+to several directory folders together then \$LASTFOLDER will contain the
 hardlinked filenames as a space separated list.  
 
 **MATCH** This variable is assigned to by procmail whenever it is told
@@ -457,7 +457,7 @@ include other non-standard extensions):
 
 **^** Start of a line.  
 
-**$** End of a line.  
+**\$** End of a line.  
 
 **.** Any character except a newline.  
 
@@ -475,7 +475,7 @@ or newline.
 **(abc)\*** Zero or more times the sequence \`abc'.  
 
 **\\.** Matches a single dot; use \\ to quote any of the magic
-characters to get rid of their special meaning. See also $\\ variable
+characters to get rid of their special meaning. See also \$\\ variable
 substitution.
 
 These were only samples, of course, any more complex combination is
@@ -483,7 +483,7 @@ valid as well.
 
 The following token meanings are special procmail extensions:  
 
-**^** or **$** Match a newline (for multiline matches).  
+**^** or **\$** Match a newline (for multiline matches).  
 
 **^^** Anchor the expression at the very start of the search area, or if
 encountered at the end of the expression, anchor it at the very end of
@@ -547,16 +547,16 @@ body respectively the header of the mail will be silently lost.
   
 
 The only substitutions of environment variables that can be handled by
-procmail itself are of the type $name, ${name}, ${name:-text},
-${name:+text}, ${name-text}, ${name+text}, $\\name, $#, $n, $$, $?, $\_,
-$- and $=; whereby $\\name will be substituted by the
-all-magic-regular-expression-characters-disarmed equivalent of $name,
-$\_ by the name of the current rcfile, $- by $LASTFOLDER and $= will
-contain the score of the last recipe. Furthermore, the result of $\\name
+procmail itself are of the type \$name, \${name}, \${name:-text},
+\${name:+text}, \${name-text}, \${name+text}, \$\name, \$#, \$n, \$\$,
+\$?, \$\_, \$- and \$=; whereby \$\name will be substituted by the
+all-magic-regular-expression-characters-disarmed equivalent of \$name,
+\$\_ by the name of the current rcfile, \$- by \$LASTFOLDER and \$= will
+contain the score of the last recipe. Furthermore, the result of \$\name
 substitution will never be split on whitespace. When the **-a** or
-**-m** options are used, $# will expand to the number of arguments so
-specified and "$@" (the quotes are required) will expand to the
-specified arguments. However, "$@" will only be expanded when used in
+**-m** options are used, \$# will expand to the number of arguments so
+specified and "\$@" (the quotes are required) will expand to the
+specified arguments. However, "\$@" will only be expanded when used in
 the argument list to a program, and then only one such occurrence will
 be expanded.
 
@@ -566,7 +566,7 @@ internally.
 
 Procmail does not support the expansion of \`\~'.
 
-A line buffer of length $LINEBUF is used when processing the *rcfile*,
+A line buffer of length \$LINEBUF is used when processing the *rcfile*,
 any expansions that don't fit within this limit will be truncated and
 PROCMAIL_OVERFLOW will be set. If the overflowing line is a condition or
 an action line, then it will be considered failed and procmail will
@@ -615,26 +615,27 @@ substituted by
 \`**(^(Mailing-List 'u' : 'u' \|Precedence 'u' :.\*(junk 'u' \|bulk 'u'
 \|list) 'u' \|To 'u' : Multiple recipients of \|(((Resent-)?(From 'u'
 \|Sender) 'u' \|X-Envelope-From) 'u' : 'u' \|\>?From
-)(\[^>\]\*\[^(.%@a-z0-9\])?(Post(ma?(st(e?r)? 'u' \|n) 'u' \|office) 'u'
-\|(send)?Mail(er)? 'u' \|daemon 'u' \|m(mdf 'u' \|ajordomo) 'u' \|n?uucp
-'u' \|LIST(SERV 'u' \|proc) 'u' \|NETSERV 'u' \|o(wner 'u' \|ps) 'u'
-\|r(e(quest 'u' \|sponse) 'u' \|oot) 'u' \|b(ounce 'u' \|bs\\.smtp) 'u'
-\|echo 'u' \|mirror 'u' \|s(erv(ices? 'u' \|er) 'u' \|mtp(error)? 'u'
-\|ystem) 'u' \|A(dmin(istrator)? 'u' \|MMGR 'u' \|utoanswer))((\[^).!
-'u' :a-z0-9\]\[-\_a-z0-9\]\*)?\[%@>\\t
-\]\[^\<)\]\*(\\(.\*\\).\*)?)?$(\[^>\] 'u' \|$)))**', which should catch
-mails coming from most daemons (how's that for a regular expression :-).
+)(\[^\>\]\*\[^(.%@a-z0-9\])?(Post(ma?(st(e?r)? 'u' \|n) 'u' \|office)
+'u' \|(send)?Mail(er)? 'u' \|daemon 'u' \|m(mdf 'u' \|ajordomo) 'u'
+\|n?uucp 'u' \|LIST(SERV 'u' \|proc) 'u' \|NETSERV 'u' \|o(wner 'u'
+\|ps) 'u' \|r(e(quest 'u' \|sponse) 'u' \|oot) 'u' \|b(ounce 'u'
+\|bs\\.smtp) 'u' \|echo 'u' \|mirror 'u' \|s(erv(ices? 'u' \|er) 'u'
+\|mtp(error)? 'u' \|ystem) 'u' \|A(dmin(istrator)? 'u' \|MMGR 'u'
+\|utoanswer))((\[^).! 'u' :a-z0-9\]\[-\_a-z0-9\]\*)?\[%@\>\t
+\]\[^\<)\]\*(\\(.\*\\).\*)?)?\$(\[^\>\] 'u' \|\$)))**', which should
+catch mails coming from most daemons (how's that for a regular
+expression :-).
 
 If the regular expression contains \`**^FROM_MAILER**' it will be
 substituted by
 
 \`**(^(((Resent-)?(From 'u' \|Sender) 'u' \|X-Envelope-From) 'u' : 'u'
-\|\>?From )(\[^>\]\*\[^(.%@a-z0-9\])?(Post(ma(st(er)? 'u' \|n) 'u'
+\|\>?From )(\[^\>\]\*\[^(.%@a-z0-9\])?(Post(ma(st(er)? 'u' \|n) 'u'
 \|office) 'u' \|(send)?Mail(er)? 'u' \|daemon 'u' \|mmdf 'u' \|n?uucp
 'u' \|ops 'u' \|r(esponse 'u' \|oot) 'u' \|(bbs\\.)?smtp(error)? 'u'
 \|s(erv(ices? 'u' \|er) 'u' \|ystem) 'u' \|A(dmin(istrator)? 'u'
-\|MMGR))((\[^).! 'u' :a-z0-9\]\[-\_a-z0-9\]\*)?\[%@>\\t
-\]\[^\<)\]\*(\\(.\*\\).\*)?)?$(\[^>\] 'u' \|$))**' (a stripped down
+\|MMGR))((\[^).! 'u' :a-z0-9\]\[-\_a-z0-9\]\*)?\[%@\>\t
+\]\[^\<)\]\*(\\(.\*\\).\*)?)?\$(\[^\>\] 'u' \|\$))**' (a stripped down
 version of \`**^FROM_DAEMON**'), which should catch mails coming from
 most mailer-daemons.
 
@@ -654,7 +655,7 @@ Since unquoted leading whitespace is generally ignored in the rcfile you
 can indent everything to taste.
 
 The leading \`\|' on the action line to specify a program or filter is
-stripped before checking for $SHELLMETAS.
+stripped before checking for \$SHELLMETAS.
 
 Files included with the INCLUDERC directive containing only environment
 variable assignments can be shared with sh.

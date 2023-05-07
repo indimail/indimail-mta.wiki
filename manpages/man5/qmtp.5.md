@@ -21,7 +21,7 @@ programs in the qmail package.
 In this document, a string of 8-bit bytes may be written in two
 different forms: as a series of hexadecimal numbers between angle
 brackets, or as a sequence of ASCII characters between double quotes.
-For example, \<68 65 6c 6c 6f 20 77 6f 72 6c 64 21> is a string of
+For example, \<68 65 6c 6c 6f 20 77 6f 72 6c 64 21\> is a string of
 length 12; it is the same as the string "hello world!". Note that these
 notations are part of this document, not part of the protocol.
 
@@ -71,17 +71,17 @@ close the connection after this time.
 In this document, an \`\`8-bit mail message'' means a sequence of lines.
 Each line is a string of zero or more 8-bit bytes.
 
-A message is called \`\`safe'' if none of its bytes are \<0a>.
+A message is called \`\`safe'' if none of its bytes are \<0a\>.
 
 Implementation note: Here is the intended interpretation of text files
 as messages under some current operating systems. Under DOS, a message
 is stored on disk as
 
-first line, \<0d 0a>, second line, \<0d 0a> ... \<0d 0a>, last line.
+first line, \<0d 0a\>, second line, \<0d 0a\> ... \<0d 0a\>, last line.
 
 Under UNIX, a message is stored on disk as
 
-first line, \<0a>, second line, \<0a> ... \<0a>, last line.
+first line, \<0a\>, second line, \<0a\> ... \<0a\>, last line.
 
 Notice that both of these encodings are reversible for safe messages.
 
@@ -105,21 +105,21 @@ addresses is in turn encoded as a netstring.
 
 A message is encoded as a string of 8-bit bytes in one of two ways:
 
-Encoding #1 is \<0d>, the first line, \<0d 0a>, the second line, \<0d
-0a>, the third line, ..., \<0d 0a>, the last line.
+Encoding \#1 is \<0d\>, the first line, \<0d 0a\>, the second line, \<0d
+0a\>, the third line, ..., \<0d 0a\>, the last line.
 
-Encoding #2 is \<0a>, the first line, \<0a>, the second line, \<0a>, the
-third line, ..., \<0a>, the last line.
+Encoding \#2 is \<0a\>, the first line, \<0a\>, the second line, \<0a\>,
+the third line, ..., \<0a\>, the last line.
 
 This string of 8-bit bytes is in turn encoded as a netstring, as
 discussed in section 6.
 
-Every server must be prepared to handle encoding #1 and encoding #2. A
+Every server must be prepared to handle encoding \#1 and encoding \#2. A
 server must not reject a message merely because of its encoding.
 
-Implementation note: The intent of encoding #1 and encoding #2 is to
+Implementation note: The intent of encoding \#1 and encoding \#2 is to
 allow very straightforward handling of text files under DOS and UNIX
-respectively. The programmer can print \<0d> or \<0a> and then simply
+respectively. The programmer can print \<0d\> or \<0a\> and then simply
 copy the file.
 
 # 5. Responses
@@ -139,13 +139,13 @@ SMTP; it is subject to the reliability requirements of RFC 1123, section
 The remaining bytes are a description of what happened. It is expected
 that the description, when interpreted as UTF-2 characters, (1) will be
 human-readable, (2) will not repeat the envelope recipient address, and
-(3) will not include formatting characters other than \<20>. However,
+(3) will not include formatting characters other than \<20\>. However,
 these expectations are not requirements, and the client should be ready
 for arbitrary bytes from the server.
 
-Descriptions beginning with \<20> are reserved for future extensions. In
-descriptions not beginning with \<20>, the character "#" must not appear
-except in HCMSSC codes.
+Descriptions beginning with \<20\> are reserved for future extensions.
+In descriptions not beginning with \<20\>, the character "#" must not
+appear except in HCMSSC codes.
 
 A server must NOT accept a safe message unless it can store the message
 without corruption. More precisely: if the encoded message sent by the
@@ -164,12 +164,12 @@ Servers are permitted to change unsafe messages.
 Any string of 8-bit bytes may be encoded as \[len\]":"\[string\]",".
 Here \[string\] is the string and \[len\] is a nonempty sequence of
 ASCII digits giving the length of \[string\] in decimal. The ASCII
-digits are \<30> for 0, \<31> for 1, and so on up through \<39> for 9.
-Extra zeros at the front of \[len\] are prohibited: \[len\] begins with
-\<30> exactly when \[string\] is empty.
+digits are \<30\> for 0, \<31\> for 1, and so on up through \<39\> for
+9. Extra zeros at the front of \[len\] are prohibited: \[len\] begins
+with \<30\> exactly when \[string\] is empty.
 
 For example, the string "hello world!" is encoded as \<31 32 3a 68 65 6c
-6c 6f 20 77 6f 72 6c 64 21 2c>, i.e., "12:hello world!,". The empty
+6c 6f 20 77 6f 72 6c 64 21 2c\>, i.e., "12:hello world!,". The empty
 string is encoded as "0:,".
 
 \[len\]":"\[string\]"," is called a netstring. \[string\] is called the
@@ -185,21 +185,21 @@ connections on port 209.
 A client opens a connection and sends the concatenation of the following
 strings:
 
-"246:" \<0a> "Received: (qmail-queue invoked by uid 0);" " 29 Jul 1996
-09:36:40 -0000" \<0a> "Date: 29 Jul 1996 11:35:35 -0000" \<0a>
-"Message-ID: \<19960729113535.375.qmail@heaven.af.mil>" \<0a> "From:
-God@heaven.af.mil" \<0a> "To: djb@silverton.berkeley.edu (D. J.
-Bernstein)" \<0a> \<0a> "This is a test." \<0a> "," "24:"
+"246:" \<0a\> "Received: (qmail-queue invoked by uid 0);" " 29 Jul 1996
+09:36:40 -0000" \<0a\> "Date: 29 Jul 1996 11:35:35 -0000" \<0a\>
+"Message-ID: \<19960729113535.375.qmail@heaven.af.mil\>" \<0a\> "From:
+God@heaven.af.mil" \<0a\> "To: djb@silverton.berkeley.edu (D. J.
+Bernstein)" \<0a\> \<0a\> "This is a test." \<0a\> "," "24:"
 "God-DSN-37@heaven.af.mil" "," "30:" "26:djb@silverton.berkeley.edu,"
 ","
 
-"356:" \<0d> "From: MAILER-DAEMON@heaven.af.mil" \<0d 0a> "To:" \<0d 0a>
-" Hate." \<22> "The Quoting" \<22> "@SILVERTON.berkeley.edu," \<0d 0a> "
-" \<22> "\\Backslashes!" \<22> "@silverton.BERKELEY.edu" \<0d 0a> \<0d
-0a> "The recipient addresses here could" " have been encoded in SMTP as"
-\<0d 0a> "" \<0d 0a> " RCPT TO:\<Hate.The
-Quoting@silverton.berkeley.EDU>" \<0d 0a> " RCPT
-TO:\<\\Backslashes!@silverton.berkeley.edu>" \<0d 0a> \<0d 0a> "This
+"356:" \<0d\> "From: MAILER-DAEMON@heaven.af.mil" \<0d 0a\> "To:" \<0d
+0a\> " Hate." \<22\> "The Quoting" \<22\> "@SILVERTON.berkeley.edu,"
+\<0d 0a\> " " \<22\> "\Backslashes!" \<22\> "@silverton.BERKELEY.edu"
+\<0d 0a\> \<0d 0a\> "The recipient addresses here could" " have been
+encoded in SMTP as" \<0d 0a\> "" \<0d 0a\> " RCPT TO:\<Hate.The
+Quoting@silverton.berkeley.EDU\>" \<0d 0a\> " RCPT
+TO:\<\Backslashes!@silverton.berkeley.edu\>" \<0d 0a\> \<0d 0a\> "This
 ends with a partial last line, right here" "," "0:" "," "83:"
 "39:Hate.The Quoting@silverton.berkeley.edu,"
 "36:ackslashes!@silverton.berkeley.EDU," "," The server sends the

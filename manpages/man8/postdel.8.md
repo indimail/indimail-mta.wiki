@@ -35,19 +35,19 @@ Sender's email address.
 
 # RETURN VALUE
 
--   0 if all steps were successful.
+- 0 if all steps were successful.
 
--   67 for permanent errors. i.e. if user is over quota or
-    bounce-no-mailbox is set and no matching user is found.
+- 67 for permanent errors. i.e. if user is over quota or
+  bounce-no-mailbox is set and no matching user is found.
 
--   75 for all temporary error occurs during mail delivery and without
-    the error, the mail would have got delivered.
+- 75 for all temporary error occurs during mail delivery and without the
+  error, the mail would have got delivered.
 
--   71 for Operating System Errors.
+- 71 for Operating System Errors.
 
--   70 for Software Bugs
+- 70 for Software Bugs
 
--   64 for errors due to misconfiguration.
+- 64 for errors due to misconfiguration.
 
 # SEE ALSO
 [vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8)

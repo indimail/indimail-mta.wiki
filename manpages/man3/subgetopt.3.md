@@ -4,7 +4,7 @@ subgetopt - get option character from command line
 
 # SYNTAX
 
-**#include \<subgetopt.h>**
+**\#include \<subgetopt.h\>**
 
 char \***sgoptarg**;  
 int **sgoptind**;  
@@ -176,8 +176,8 @@ to *c* and returns ?.
 
 **sgopt** is actually a macro abbreviation for **subgetopt**. The
 external **sg** variables are also macros for **subget**. These macros
-are defined in **\<subgetopt.h>**, unless **SUBGETOPTNOSHORT** is
-defined when **\<subgetopt.h>** is included.
+are defined in **\<subgetopt.h\>**, unless **SUBGETOPTNOSHORT** is
+defined when **\<subgetopt.h\>** is included.
 
 # VERSION
 

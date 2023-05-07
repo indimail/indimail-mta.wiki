@@ -36,8 +36,8 @@ E-mail address.
 
 If /etc/maildroprc does not exist, or its mail delivery instructions do
 not completely dispose of this message, **maildrop** then reads the mail
-delivery instructions from $HOME/.mailfilter. If it doesnt exist, or its
-mail delivery instructions do not completely dispose of the message,
+delivery instructions from \$HOME/.mailfilter. If it doesnt exist, or
+its mail delivery instructions do not completely dispose of the message,
 **maildrop** then saves the E-mail message in the default mailbox.
 
 **maildrop** knows how to deliver mail to an standard mailbox files; it
@@ -65,7 +65,7 @@ Delivery mode
 > **maildrop** is the mail servers mail delivery agent. **maildrop**
 > runs in delivery mode when no *filename* is specified on the command
 > line. **maildrop** changes the current directory to the users home
-> directory, then reads /etc/maildroprc, then $HOME/.mailfilter.
+> directory, then reads /etc/maildroprc, then \$HOME/.mailfilter.
 
 Embedded mode
 
@@ -85,7 +85,7 @@ program by default, in order to be able to use **maildrop** in embedded
 mode. If root runs **maildrop** (or it is setuided to root) the **-d**
 option may be used to specify the messages recipient. **maildrop**
 immediately resets its userid to the one specified by the **-d** option.
-The users $HOME/.mailfilter is read (if it exists), and the message is
+The users \$HOME/.mailfilter is read (if it exists), and the message is
 delivered to the indicated user.
 
 The system administrator can configure **maildrop** to restrict the
@@ -96,7 +96,7 @@ If in delivery mode the users home directory has the sticky bit set,
 **EX_TEMPFAIL**, without doing anything. Mail servers interpret the
 **EX_TEMPFAIL** exit code as a request to reschedule the message for
 another delivery attempt later. Setting the sticky bit allows
-$HOME/.mailfilter to be edited while temporarily holding all incoming
+\$HOME/.mailfilter to be edited while temporarily holding all incoming
 mail.
 
 **maildrop** also terminates with **EX_TEMPFAIL** if the users home
@@ -104,12 +104,12 @@ directory has world write permissions.
 
 **maildrop** immediately terminates with **EX_TEMPFAIL** if the filename
 is not owned by the user, or if it has any group or world permissions.
-This includes read permissions. The permissions on $HOME/.mailfilter may
-only include read and write privileges to the user.
+This includes read permissions. The permissions on \$HOME/.mailfilter
+may only include read and write privileges to the user.
 
 When using the special embedded mode (see below) **maildrop**
 immediately terminates with the exit code set to **EX_TEMPFAIL** if
-$HOME/.mailfilters is not owned by the user, or if it has any group or
+\$HOME/.mailfilters is not owned by the user, or if it has any group or
 world permissions.
 
 # TEMPORARY FILES
@@ -173,8 +173,8 @@ temporary file is automatically removed when the message is delivered.
 >
 > If **-d** is not specified, the first argument following all the
 > options is a name of the file containing filtering instructions. The
-> remaining arguments, if any, are assigned to the variables *$1*, *$2*,
-> and so on (see **"Environment"**\[2\] and **"Variable
+> remaining arguments, if any, are assigned to the variables *\$1*,
+> *\$2*, and so on (see **"Environment"**\[2\] and **"Variable
 > substitution"**\[3\]).
 
 -f *address*
@@ -194,7 +194,7 @@ temporary file is automatically removed when the message is delivered.
 > The filename argument to **maildrop** should be specified. filename is
 > a file that includes filtering instructions to be processed in
 > embedded mode. The -m option is used for debugging filter files which
-> are later placed in $HOME/.mailfilters, and used with the **-M**
+> are later placed in \$HOME/.mailfilters, and used with the **-M**
 > option.
 
 -M *filterfile*
@@ -207,11 +207,11 @@ temporary file is automatically removed when the message is delivered.
 > either be executed by root, or the **maildrop** program must be owned
 > by root with the setuid bit set. **maildrop** immediately gives up
 > root privileges by changing its user ID to the one specified by
-> **-d**, then reads $HOME/.mailfilters/*filterfile*. For security
+> **-d**, then reads \$HOME/.mailfilters/*filterfile*. For security
 > reasons the name of the file may not begin with a slash or include
-> periods. **maildrop** is very paranoid: both $HOME/.mailfilters, and
-> $HOME/.mailfilters/*filterfile* must be owned by the user, and may not
-> have any group or world permissions.
+> periods. **maildrop** is very paranoid: both \$HOME/.mailfilters, and
+> \$HOME/.mailfilters/*filterfile* must be owned by the user, and may
+> not have any group or world permissions.
 >
 > The **-M** option allows for some friendly cooperation between the
 > user running the application, and the user who provides a filter for
@@ -223,34 +223,34 @@ temporary file is automatically removed when the message is delivered.
 >
 > **maildrop** supports the concept of "default" filter files. If the
 > file specified by the **-M** option cannot be found in
-> $HOME/.mailfilters, **maildrop** will try to open
-> $HOME/.mailfilters/*filterfileprefix*-default. *filterfileprefix* is
+> \$HOME/.mailfilters, **maildrop** will try to open
+> \$HOME/.mailfilters/*filterfileprefix*-default. *filterfileprefix* is
 > the initial part of *filterfile* up until the last - character in
 > *filterfile*.
 >
-> If $HOME/.mailfilters/*filterfileprefix*-default does not exist, and
+> If \$HOME/.mailfilters/*filterfileprefix*-default does not exist, and
 > there are any other dashes left in *filterfileprefix*, maildrop
 > removes the last dash and everything following it, then tries again.
 >
 > As a last resort **maildrop** tries to open
-> $HOME/.mailfilters/default.
+> \$HOME/.mailfilters/default.
 >
 > For example, if the parameter to the **-M** option is
 > *mailfilter-lists-maildrop*, **maildrop** will try to open the
 > following files, in order:
 >
-> -   $HOME/.mailfilters/mailfilter-lists-maildrop
+> - \$HOME/.mailfilters/mailfilter-lists-maildrop
 >
-> -   $HOME/.mailfilters/mailfilter-lists-maildrop-default
+> - \$HOME/.mailfilters/mailfilter-lists-maildrop-default
 >
-> -   $HOME/.mailfilters/mailfilter-lists-default
+> - \$HOME/.mailfilters/mailfilter-lists-default
 >
-> -   $HOME/.mailfilters/mailfilter-default
+> - \$HOME/.mailfilters/mailfilter-default
 >
-> -   $HOME/.mailfilters/default
+> - \$HOME/.mailfilters/default
 >
->     Note that **maildrop** looks for -default files ONLY if **-M** is
->     used.
+>   Note that **maildrop** looks for -default files ONLY if **-M** is
+>   used.
 >
 > -D *uuu/ggg*
 >
@@ -294,15 +294,15 @@ If a filename is not specified on the command line, or if the **-d**
 option is used, **maildrop** will run in delivery mode. In delivery
 mode, **maildrop** changes to the home directory of the user specified
 by the **-d** option (or the user who is running **maildrop** if the
-**-d** option was not given) and reads $HOME/.mailfilter for filtering
-instructions. $HOME/.mailfilter must be owned by the user, and have no
+**-d** option was not given) and reads \$HOME/.mailfilter for filtering
+instructions. \$HOME/.mailfilter must be owned by the user, and have no
 group or global permissions (**maildrop** terminates if it does).
 
-If $HOME/.mailfilter does not exist, **maildrop** will simply deliver
+If \$HOME/.mailfilter does not exist, **maildrop** will simply deliver
 the message to the users mailbox.
 
 If the file /etc/maildroprc exists, **maildrop** reads filtering
-instructions from this file first, before reading $HOME/.mailfilter.
+instructions from this file first, before reading \$HOME/.mailfilter.
 This allows the system administrator to provide global filtering
 instructions for all users.
 
@@ -431,11 +431,11 @@ interval (defined by the system administrator, usually five minutes),
 > Program to forward mail (exact program defined by the system
 > administrator).
 
-$HOME/.mailfilter
+\$HOME/.mailfilter
 
 > Filtering instructions in delivery mode.
 
-$HOME/.mailfilters
+\$HOME/.mailfilters
 
 > Directory containing files used in special embedded mode.
 

@@ -4,7 +4,7 @@ tai_approx - return double-precision approximation
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 extern int **tai_approx**(const struct tai\* *t*);
 

@@ -11,9 +11,9 @@ tcpclient - creates an outgoing TLS/non-TLS TCP IPv4/IPv6 connection.
 *opts* is a series of getopt-style options. *host* is one argument.
 *port* is one argument. *prog* consists of one or more arguments. If
 *prog* is omitted, tcpclient enters client mode where it passes data
-from descriptor 0 to the network and data from the network to descriptor
-1. client mode is similar to how you would use programs like telnet(1),
-ssh(1), etc.
+from descriptor 0 to the network and data from the network to
+descriptor 1. client mode is similar to how you would use programs like
+telnet(1), ssh(1), etc.
 
 **tcpclient** attempts to connect to a TCP server. If it is successful,
 it runs *prog*, with descriptor 6 reading from the network and
@@ -147,24 +147,24 @@ Timeout if read or write to/from *host* exceeds *timeoutdata* seconds.
 
 **-h**  
 (Default.) Look up the remote host name in DNS to set the environment
-variable $TCPREMOTEHOST.
+variable \$TCPREMOTEHOST.
 
 **-H**  
 Do not look up the remote host name in DNS; remove the environment
-variable $TCPREMOTEHOST.
+variable \$TCPREMOTEHOST.
 
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
-environment variable $TCPLOCALHOST. A common choice for localname is 0.
+environment variable \$TCPLOCALHOST. A common choice for localname is 0.
 
 **-r**  
-(Default.) Attempt to obtain $TCPREMOTEINFO from the remote host.
+(Default.) Attempt to obtain \$TCPREMOTEINFO from the remote host.
 
 **-R**  
-Do not attempt to obtain $TCPREMOTEINFO from the remote host.
+Do not attempt to obtain \$TCPREMOTEINFO from the remote host.
 
 **-t *n***  
-Timeout on the $TCPREMOTEINFO connection attempt after *n* seconds.
+Timeout on the \$TCPREMOTEINFO connection attempt after *n* seconds.
 Default: 26.
 
 # ENVIRONMENT

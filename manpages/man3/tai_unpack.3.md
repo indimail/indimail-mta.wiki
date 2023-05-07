@@ -4,7 +4,7 @@ tai_unpack - convert to external TAI64 format
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 extern int **tai_unpack**(const char\* buf,struct tai\* *t*);
 

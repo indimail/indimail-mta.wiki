@@ -4,7 +4,7 @@ sub_of - subtract two integers, check for arithmetic overflow
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **sub_of**(dest,a,b);
 

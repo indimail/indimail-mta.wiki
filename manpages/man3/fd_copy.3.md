@@ -4,7 +4,7 @@ fd_copy - duplicate a descriptor
 
 # SYNTAX
 
-**#include \<fd.h>**
+**\#include \<fd.h\>**
 
 int **fd_copy**(*to*,*from*);
 

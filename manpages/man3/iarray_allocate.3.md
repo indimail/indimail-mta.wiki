@@ -4,7 +4,7 @@ iarray_allocate - get pointer to nth element in iarray
 
 # SYNTAX
 
-**#include \<iarray.h>**
+**\#include \<iarray.h\>**
 
 void\* **iarray_allocate**(iarray\* *x*, size_t *pos*);
 

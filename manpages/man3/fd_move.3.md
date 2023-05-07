@@ -4,7 +4,7 @@ fd_move - renumber a descriptor
 
 # SYNTAX
 
-**#include \<fd.h>**
+**\#include \<fd.h\>**
 
 int **fd_move**(*to*,*from*);
 

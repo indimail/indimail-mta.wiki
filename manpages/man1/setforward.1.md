@@ -34,8 +34,8 @@ For example,
 says that mail for **root@yp.to** should be forwarded to the recipient
 addresses **god@heaven.af.mil** and **staff@af.mil**.
 
-When **setforward** sees # it ignores all text from # to the end of the
-line:
+When **setforward** sees \# it ignores all text from \# to the end of
+the line:
 
        # this is a comment
 
@@ -110,7 +110,7 @@ run:
 
 For a vertical bar, **fastforward** feeds the message to that program.
 An exclamation point works the same way except that **fastforward**
-inserts **$UFLINE**, **$RPLINE**, and **$DTLINE** in front of the
+inserts **\$UFLINE**, **\$RPLINE**, and **\$DTLINE** in front of the
 message.
 
 # DUPLICATES

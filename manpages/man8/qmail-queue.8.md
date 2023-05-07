@@ -66,17 +66,16 @@ file as well. After creating a link to the envelope in *queue/todo* to
 *queue/intd*, qmail-queue syncs the directory using the following two
 methods.
 
--   BSD Style Synchronous Directory - This gets enabled if
-    **USE_SYNCDIR** environment variable is defined. This forces
-    directory syncing.
+- BSD Style Synchronous Directory - This gets enabled if **USE_SYNCDIR**
+  environment variable is defined. This forces directory syncing.
 
--   Using FSYNC - **qmail-queue** opens the file in **queue/todo** and
-    uses the fsync(2) call to flush data buffers to the disk
+- Using FSYNC - **qmail-queue** opens the file in **queue/todo** and
+  uses the fsync(2) call to flush data buffers to the disk
 
--   Using FDATASYNC - **qmail-queue** opens the file in **queue/todo**
-    and uses the fdatasync(2) instead of fsync(2) call to flush data
-    buffers to the disk. fdatasync(2) is faster than fsync(2), but does
-    not flush few of the file's metadata.
+- Using FDATASYNC - **qmail-queue** opens the file in **queue/todo** and
+  uses the fdatasync(2) instead of fsync(2) call to flush data buffers
+  to the disk. fdatasync(2) is faster than fsync(2), but does not flush
+  few of the file's metadata.
 
 **qmail-queue**(8) communicates with **todo-proc**(8) when it places a
 message in the outgoing queue using either of the two below methods.
@@ -225,8 +224,8 @@ restrictions on its contents. However, the recipients probably expect to
 see a proper header, as described in **qmail-header(5)**.
 
 Programs included with qmail which invoke **qmail-queue** will invoke
-the contents of **$QMAILQUEUE** instead, if that environment variable is
-set.
+the contents of **\$QMAILQUEUE** instead, if that environment variable
+is set.
 
 # FILESYSTEM RESTRICTIONS
 
@@ -331,7 +330,7 @@ default is 0.
 If set to 1, infected mails will be bounced to sender. If set to 2,
 infected mails will be blackholed. If set to 0, infected mails will be
 accepted. Blackholing does not work if VIRUSFORWARD or QUARANTINE is
-defined. Setting to a value > 2 will bounce infected mails to sender
+defined. Setting to a value \> 2 will bounce infected mails to sender
 
 **VIRUSFORWARD**  
 Infected mails will be quarantined to the email defined by VIRUSFORWARD.
@@ -481,7 +480,7 @@ Comments:
 has to provide this value. - The virus scanning is omitted, if the size
 of the message exceeds 9.000.000 byte, \~ 8.5MB.
 
-You can also set these variables outside tcp.smtp. e.g. # echo
+You can also set these variables outside tcp.smtp. e.g. \# echo
 /usr/bin/clamdscan %s --quiet --no-summary \\ \>
 /service/qmail.smtpd.25/variables/QHPSI
 

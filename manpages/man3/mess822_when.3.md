@@ -4,7 +4,7 @@ mess822_when - extract a timestamp from an RFC 822 field
 
 # SYNTAX
 
-**#include \<mess822.h>**
+**\#include \<mess822.h\>**
 
 int **mess822_when**(&*out*,*in*);
 

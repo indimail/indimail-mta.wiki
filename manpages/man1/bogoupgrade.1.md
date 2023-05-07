@@ -80,8 +80,8 @@ version.
 
 # AUTHOR
 
-**bogoupgrade** was written by Gyepi Sam \<gyepi@praxis-sw.com> and
-David Relson \<relson@osagesoftware.com>.
+**bogoupgrade** was written by Gyepi Sam \<gyepi@praxis-sw.com\> and
+David Relson \<relson@osagesoftware.com\>.
 
 For updates, see **the bogofilter project page**\[1\].
 

@@ -25,9 +25,9 @@ also known as FIPS PUB 71 and FED-STD-1003, the U.S. version of CCITT's
 X.25 link-level protocol).
 
 **crcdiff** compares two crc lists and reports the differences. report:
-corrupt - crc changed w/o date change replaced - crc + date changed perm
-- permissions changed own/grp - owner or group changed removed - added -
-Print the info for the new file except for deleted.
+corrupt - crc changed w/o date change replaced - crc + date changed
+perm - permissions changed own/grp - owner or group changed removed -
+added - Print the info for the new file except for deleted.
 
 To generate crclist you can use
 

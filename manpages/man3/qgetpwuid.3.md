@@ -27,7 +27,7 @@ The **qgetpwuid**() function returns a pointer to a structure containing
 the broken-out fields of the record in the password database that
 matches the user ID *uid*.
 
-The *passwd* structure is defined in *\<pwd.h>* as follows:
+The *passwd* structure is defined in *\<pwd.h\>* as follows:
 
     struct passwd {
         char   *pw_name;       /* username */
@@ -100,10 +100,10 @@ The *pw_dir* field contains the name of the initial working directory of
 the user. Login programs use the value of this field to initialize the
 **HOME** environment variable for the login shell. An application that
 wants to determine its user's home directory should inspect the value of
-**HOME** (rather than the value *qgetpwuid(getuid())->pw_dir*) since
+**HOME** (rather than the value *qgetpwuid(getuid())-\>pw_dir*) since
 this allows the user to modify their notion of "the home directory"
 during a login session. To determine the (initial) home directory of
-another user, it is necessary to use *qgetpwnam("username")->pw_dir* or
+another user, it is necessary to use *qgetpwnam("username")-\>pw_dir* or
 similar.
 
 # SEE ALSO

@@ -49,11 +49,11 @@ granted. The comparision will utilize one of the four hashing schemes.
   
 ?? .. DES
 
-$1$ .. MD5
+\$1\$ .. MD5
 
-> $5$ .. SHA256
+> \$5\$ .. SHA256
 
-> $6$ .. SHA512
+> \$6\$ .. SHA512
 
 The following three methods are supported in configuration file in /etc/pam.d  
 
@@ -139,7 +139,7 @@ indimail -H localhost -P 3306
 
 \[step\]  
 auth optional pam-multi.so args -c \[grep "^%u:" /etc/passwd \| awk -F:
-'{print $2}'\]
+'{print \$2}'\]
 
 \[step\]  
 auth optional pam-multi.so args -s /usr/lib/indimail/modules/iauth.so
@@ -159,7 +159,7 @@ account include system-auth
 
 password include system-auth
 
-# pam_selinux.so close should be the first session rule
+\# pam_selinux.so close should be the first session rule
 
 session required pam_selinux.so close
 
@@ -167,8 +167,8 @@ session include system-auth
 
 session required pam_loginuid.so
 
-# pam_selinux.so open should only be followed by sessions to be executed
-in the user context
+\# pam_selinux.so open should only be followed by sessions to be
+executed in the user context
 
 session required pam_selinux.so open env_params
 

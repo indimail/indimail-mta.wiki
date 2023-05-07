@@ -20,7 +20,7 @@ end of input or output.
 **recordio** prints every packet of input and output immediately. It
 does not attempt to combine packets into coherent lines. For example,
 
-> recordio sh -c 'cat /dev/fd/8 2>&1' \> /dev/null
+> recordio sh -c 'cat /dev/fd/8 2\>&1' \> /dev/null
 
 could produce
 

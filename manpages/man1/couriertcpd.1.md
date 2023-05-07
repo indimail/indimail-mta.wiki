@@ -259,7 +259,7 @@ currently considered to be experimental.
 The access file is a binary database file thats usually created by a
 script, such as **makesmtpaccess**(8)\[2\], or
 **makeimapaccess**(8)\[3\], from one or more plain text files. Blank
-lines in the text file are ignored. Lines that start with the #
+lines in the text file are ignored. Lines that start with the \#
 character are also ignored.
 
 ## Rejecting and accepting connections by IP address
@@ -269,9 +269,9 @@ from an IP address range:
 
 >     netblock<tab>deny
 
-*netblock* is an IP address, such as 192.68.0.2. \<tab> is the ASCII tab
-character. There MUST be exactly one tab character after the IP address
-and the word "deny".
+*netblock* is an IP address, such as 192.68.0.2. \<tab\> is the ASCII
+tab character. There MUST be exactly one tab character after the IP
+address and the word "deny".
 
 You can also block connections from an entire network C block:
 

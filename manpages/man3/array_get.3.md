@@ -4,7 +4,7 @@ array_get - get pointer to nth element in array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void\* **array_get**(array\* *x*, uint64 *membersize*, int64 *pos*);
 

@@ -4,7 +4,7 @@ array_reset - deallocate array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_reset**(array\* *x*);
 

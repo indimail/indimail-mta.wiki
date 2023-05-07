@@ -4,7 +4,7 @@ tlsacheck - query **qmail-daned** for TLSA domain verification
 
 # SYNTAX
 
-**#include \<tlsacheck.h>**
+**\#include \<tlsacheck.h\>**
 
 int **tlsacheck**(*char* \**ip*, *char* \**domain*, *char* *rbuf\[2\]*,
 void (\**timeoutfn*)(), void (\**errfn*)());

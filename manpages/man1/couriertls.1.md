@@ -128,7 +128,7 @@ TLS_CERTFILE=*filename*
 TLS_PRIVATE_KEYFILE=*filename*
 
 > SSL/TLS private key for decrypting client data. **TLS_PRIVATE_KEY** is
-> optional because \<term>TLS_CERTFILE\</term> is generated including
+> optional because \<term\>TLS_CERTFILE\</term\> is generated including
 > cert and private key both. *filename* must not be world-readable, and
 > must be accessible without a pass-phrase, i.e. it must not be
 > encrypted.

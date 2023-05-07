@@ -52,8 +52,8 @@ ends with a plus sign, change the plus sign to a dot and add
 add a dot and add *defaultdomain*.
 
 The *defaultdomain*, *defaulthost*, and *plusdomain* control files can
-be overridden by the environment variables **$QMAILDEFAULTDOMAIN**,
-**$QMAILDEFAULTHOST**, and **$QMAILPLUSDOMAIN** respectively. They all
+be overridden by the environment variables **\$QMAILDEFAULTDOMAIN**,
+**\$QMAILDEFAULTHOST**, and **\$QMAILPLUSDOMAIN** respectively. They all
 default to *me*.
 
 # SEE ALSO

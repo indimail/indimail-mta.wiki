@@ -38,7 +38,7 @@ database.
 The **qendservent**() function is used to close the services database
 after all processing has been performed.
 
-The *servent* structure is defined in *\<netdb.h>* as follows:
+The *servent* structure is defined in *\<netdb.h\>* as follows:
 
     struct servent {
         char  *s_name;       /* official service name */

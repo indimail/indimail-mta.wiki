@@ -4,7 +4,7 @@ uint64_read_big - read an unsigned big-endian 64-bit integer
 
 # SYNTAX
 
-**#include \<uint64.h>**
+**\#include \<uint64.h\>**
 
 uint64 **uint64_read_big**(const char *s*\[4\]);
 

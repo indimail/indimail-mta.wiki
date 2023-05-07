@@ -4,18 +4,18 @@ array - The array library interface
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 # DESCRIPTION
 
 An **allocated** array variable keeps track of
 
--   a (nonzero) pointer to a dynamically allocated region of memory;
+- a (nonzero) pointer to a dynamically allocated region of memory;
 
--   the number of bytes allocated (always positive); and
+- the number of bytes allocated (always positive); and
 
--   the number of bytes initialized (between 0 and the number of bytes
-    allocated).
+- the number of bytes initialized (between 0 and the number of bytes
+  allocated).
 
 There are two other possibilities for the state of an array variable:
 **unallocated** and *failed*. In both cases, there is no dynamically
@@ -23,7 +23,7 @@ allocated region of memory.
 
 A new array variable is normally created as a static variable:
 
-#include "array.h"
+\#include "array.h"
 
 static array x;
 
@@ -78,9 +78,9 @@ array_catb(&x,"fnord",5);
 
 array_cats(&x,"fnord");
 
-array_cats0(&x,"fnord"); /\* also append the \\0 \*/
+array_cats0(&x,"fnord"); /\* also append the \0 \*/
 
-array_cat0(&x); /\* append \\0 \*/
+array_cat0(&x); /\* append \0 \*/
 
 array_cate(&x,"fnord",1,4); /\* append "nor" \*/
 

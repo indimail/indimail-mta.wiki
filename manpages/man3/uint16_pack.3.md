@@ -4,7 +4,7 @@ uint16_pack - write an unsigned little-endian 16-bit integer
 
 # SYNTAX
 
-**#include \<uint16.h>**
+**\#include \<uint16.h\>**
 
 uint16 *u*;
 

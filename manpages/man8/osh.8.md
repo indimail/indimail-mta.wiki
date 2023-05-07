@@ -46,13 +46,13 @@ commands.
 
 ## Comments
 
-A word beginning with **#** and all the following characters up to a
+A word beginning with **\#** and all the following characters up to a
 
 are ignored.
 
 ## Environment Substitution
 
-The character **$** may be used to reference environment variables.
+The character **\$** may be used to reference environment variables.
 Environment variables may NOT be assigned values inside **osh**.
 
 ## Input/Output
@@ -69,7 +69,7 @@ Use file *word* as standard input (file descriptor 0).
 Use file *word* as standard output (file descriptor 1). If the file does
 not exist it is created; otherwise, it is truncated to zero length.
 
-**\> >***word*  
+**\> \>***word*  
 Use file *word* as standard output. If the file exists output is
 appended to it (by first seeking to the
 
@@ -151,7 +151,7 @@ Help will usually give the user the list of commands allowed to be
 executed by him.
 
 **logout**  
-Logout or ^D \<eof> will always exit the user from Osh.
+Logout or ^D \<eof\> will always exit the user from Osh.
 
 **cd*** directory *  
 Change the current directory.

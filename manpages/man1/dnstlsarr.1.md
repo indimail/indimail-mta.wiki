@@ -118,7 +118,7 @@ server. Default: *me*, if that is supplied;
 *tlsclientmethod*  
 The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1,
 TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1_2 for OpenSSL Version \<
-1.0.1. Without this control file OpenSSL Version >= 1.0.1 uses
+1.0.1. Without this control file OpenSSL Version \>= 1.0.1 uses
 TLS_client_method(3ossl) where the actual protocol version used will be
 negotiated to the highest version mutually supported by the client and
 the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2
@@ -141,8 +141,8 @@ directory defined by the **CERTDIR** environment variable.
 For TLS sessions, the default location of /etc/indimail/certs can be
 overriden by environment variable CERTDIR. This affects the location of
 below files/directories *clientcert.pem*, *servercert.pem*,
-*tlshosts/\<FQDN>.pem*, *tlshosts/exhaustivelist*, *notlshosts/\<FQDN>*,
-*notlshosts/host*.
+*tlshosts/\<FQDN\>.pem*, *tlshosts/exhaustivelist*,
+*notlshosts/\<FQDN\>*, *notlshosts/host*.
 
 *clientcert.pem*  
 SSL certificate that is used to authenticate with the remote server
@@ -151,9 +151,9 @@ will not negotiate TLS. The default location of /etc/indimail/certs can
 be overriden by environment variable CERTDIR. *clientcert.pem* can be
 overriden by environment variable **CLIENTCERT**.
 
-*tlshosts/\<FQDN>.pem*  
+*tlshosts/\<FQDN\>.pem*  
 **qmail-remote** requires TLS authentication from servers for which this
-file exists (**\<FQDN>** is the fully-qualified domain name of the
+file exists (**\<FQDN\>** is the fully-qualified domain name of the
 remote SMTP server). One of the *dNSName* or the *CommonName* attributes
 have to match. The file contains the trusted CA certificates. The
 default location of /etc/indimail/certs can be overriden by environment
@@ -161,23 +161,23 @@ variable **CERTDIR**.
 
 *tlshosts/exhaustivelist*  
 if this file exists no TLS will be tried on hosts other than those for
-which a file **tlshosts/\<FQDN>.pem** exists. The default location of
+which a file **tlshosts/\<FQDN\>.pem** exists. The default location of
 /etc/indimail/certs can be overriden by environment variable
 **CERTDIR**.
 
 **WARNING:** this option may cause mail to be delayed, bounced,
 doublebounced, or lost.
 
-*notlshosts/\<FQDN>*  
+*notlshosts/\<FQDN\>*  
 **dnstlsarr** will not try TLS on servers for which this file exists
-(**\<FQDN>** is the fully-qualified domain name of the remote SMTP
-server). *(tlshosts/\<FQDN>.pem* takes precedence over this file
+(**\<FQDN\>** is the fully-qualified domain name of the remote SMTP
+server). *(tlshosts/\<FQDN\>.pem* takes precedence over this file
 however). The default location of /etc/indimail/certs can be overriden
 by environment variable **CERTDIR**.
 
 *notlshosts/host*  
 **dnstlsarr** will not try TLS on servers for which this file exists
-(**host** is the domain name of the recipient). *(tlshosts/\<FQDN>.pem*
+(**host** is the domain name of the recipient). *(tlshosts/\<FQDN\>.pem*
 takes precedence over this file however). The default location of
 /etc/indimail/certs can be overriden by environment variable
 **CERTDIR**.

@@ -84,5 +84,5 @@ Directory to store temporary files. Default is /usr/tmp.
 
 # FILES
 
-**$TMPDIR/m-prts-$USER/**  
+**\$TMPDIR/m-prts-\$USER/**  
 Directory used to store partial messages awaiting reassembly.

@@ -9,11 +9,11 @@ iftocc - check for blind carbon copies
 # DESCRIPTION
 
 **iftocc** reads a mail message from its standard input. It exits 0 if
-**$RECIPIENT** is listed in a **To** or **Cc** field, 100 if not.
+**\$RECIPIENT** is listed in a **To** or **Cc** field, 100 if not.
 Addresses are compared without regard to case.
 
 If you list some *okaddr*s, **iftocc** will use them in place of
-**$RECIPIENT**. It exits 100 if none of them are listed in **To** or
+**\$RECIPIENT**. It exits 100 if none of them are listed in **To** or
 **Cc**.
 
 For example, with qmail 1.03 and above, you can put

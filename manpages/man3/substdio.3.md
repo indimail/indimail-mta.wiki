@@ -4,7 +4,7 @@ substdio - the Sub-Standard Input/Output Library
 
 # SYNTAX
 
-**#include \<substdio.h>**
+**\#include \<substdio.h\>**
 
 void **substdio_fdbuf**(&*s*,*op*,*fd*,*buf*,*len*);
 

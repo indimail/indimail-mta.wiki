@@ -4,7 +4,7 @@ array_bytes - get number of allocated members in array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 int64 **array_bytes**(array\* *x*);
 

@@ -37,11 +37,11 @@ signature file holding the private key.
 **dknewkey** uses the following **openssl** command to generate the
 private/public keys
 
--   openssl -genrsa -out *selector* *bits* # for RSA
+- openssl -genrsa -out *selector* *bits* \# for RSA
 
--   openssl genpkey -algorithm Ed25519 -out *selector* # for Ed25519
+- openssl genpkey -algorithm Ed25519 -out *selector* \# for Ed25519
 
--   openssl rsa -in *selector* -out *selector.pub* -pubout -outform PEM
+- openssl rsa -in *selector* -out *selector.pub* -pubout -outform PEM
 
 # OPTIONS
 

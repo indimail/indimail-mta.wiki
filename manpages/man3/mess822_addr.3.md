@@ -4,7 +4,7 @@ mess822_addr - extract addresses from an RFC 822 field
 
 # SYNTAX
 
-**#include \<mess822.h>**
+**\#include \<mess822.h\>**
 
 int **mess822_addrlist**(&*out*,*in*);
 

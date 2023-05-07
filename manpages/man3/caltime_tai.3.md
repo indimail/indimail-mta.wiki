@@ -4,8 +4,8 @@ caltime_tai - convert calendar dates and times
 
 # SYNTAX
 
-**#include \<caltime.h>**  
-**#include \<tai.h>**
+**\#include \<caltime.h\>**  
+**\#include \<tai.h\>**
 
 void **caltime_tai**(&*ct*,&*t*);  
 void **caltime_utc**(&*ct*,&*t*,&*weekday*,&*yearday*);

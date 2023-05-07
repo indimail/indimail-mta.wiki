@@ -4,7 +4,7 @@ setuser_privileges - set user identity
 
 # SYNTAX
 
-**#include \<setuserid.h>**
+**\#include \<setuserid.h\>**
 
 int **setuser_privileges**(uid_t *uid*, gid_t *gid*, char\* *user*);
 

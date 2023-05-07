@@ -88,13 +88,13 @@ discarded completely.
 **-b** *bounce_action*  
 bounce_action can be one of the four numbers 0 - Do not bounce 1 -
 Bounce mail to sender with the following custom message "Hi. This is the
-IndiMail MDA for \<domain_name>. I'm afraid I cannot accept your message
-as my SPAM filter has decided to reject this email. Please refrain from
-sending such mail in future." 2 - Forward mail to address following the
-number. An ampersand '&' sign must separate the number and the address.
-i.e. 2&editor@indimail.org will forward all emails to the mailbox
-editor@indimail.org (replace '&' with '\|' to feed the message through a
-program) 3 - Same as above but bounce as well.
+IndiMail MDA for \<domain_name\>. I'm afraid I cannot accept your
+message as my SPAM filter has decided to reject this email. Please
+refrain from sending such mail in future." 2 - Forward mail to address
+following the number. An ampersand '&' sign must separate the number and
+the address. i.e. 2&editor@indimail.org will forward all emails to the
+mailbox editor@indimail.org (replace '&' with '\|' to feed the message
+through a program) 3 - Same as above but bounce as well.
 
 # RETURN VALUE
 

@@ -4,7 +4,7 @@ direntry - read directory entries
 
 # SYNTAX
 
-**#include \<direntry.h>**
+**\#include \<direntry.h\>**
 
 DIR \***opendir**(*fn*);
 

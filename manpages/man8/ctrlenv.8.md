@@ -1,7 +1,7 @@
 # NAME
 
-ctrlenv - runs another program with environment modified, according to a
-match in control file having key value pairs, key being any address
+ctrlenv - fetch environment from a control file using a key match and
+run a program
 
 # SYNOPSIS
 
@@ -11,12 +11,12 @@ match in control file having key value pairs, key being any address
 
 **ctrlenv**(8) supports three formats for *filename*.
 
--   A plain text file without any extension.
+- A plain text file without any extension.
 
--   A file with .cdb extension. This imples a cdb file created from the
-    plain text file using **cdb-database**(8).
+- A file with .cdb extension. This imples a cdb file created from the
+  plain text file using **cdb-database**(8).
 
--   A file with .sql extension. This implies data to be in MySQL.
+- A file with .sql extension. This implies data to be in MySQL.
 
 *child* consists of one or more arguments.
 

@@ -4,7 +4,7 @@ umult16 - integer multiplication with overflow checking
 
 # SYNTAX
 
-**#include \<safemult.h>**
+**\#include \<safemult.h\>**
 
 int **umult16**(uint16 a,uint16 b,uint16\* c);
 

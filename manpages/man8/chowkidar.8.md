@@ -24,7 +24,7 @@ derived from the language Hindi, which means 'guard'. It looks for
 either of the following two entries in the **qmail-send**'s log file.
 
 @400000003d95f1d71571b154 info msg 181462: bytes 403 from
-\<root@indimail.org> qp 8087 uid 0 @400000003d95f1d71571b155 starting
+\<root@indimail.org\> qp 8087 uid 0 @400000003d95f1d71571b155 starting
 delivery 145: msg 523306 to local manny@technology.indimail.org
 
 chowkidar has two modes of operation

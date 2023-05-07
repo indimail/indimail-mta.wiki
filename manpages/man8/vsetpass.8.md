@@ -48,15 +48,15 @@ a user's password would look like this:
 
 Connected to localhost.localdomain (127.0.0.1).  
 Escape character is '^\]'.  
-200 indimail.org hello, who are you?\\r\\n  
-user \<username>\\r\\n  
-200 Your password please.\\r\\n  
-pass \<current password>  
-200 Your new password please.\\r\\n  
-newpass \<new password>\\r\\n  
-200 Password changed, thank-you.\\r\\n  
-quit\\r\\n  
-200 Bye.\\r\\n  
+200 indimail.org hello, who are you?\r\n  
+user \<username\>\r\n  
+200 Your password please.\r\n  
+pass \<current password\>  
+200 Your new password please.\r\n  
+newpass \<new password\>\r\n  
+200 Password changed, thank-you.\r\n  
+quit\r\n  
+200 Bye.\r\n  
 Connection closed by foreign host.
 
 # BUGS
@@ -75,7 +75,7 @@ written
 by
 Manvendra
 Bhangui
-\<mbhangui@gmail.com>
+\<mbhangui@gmail.com\>
 poppassd
 was
 written

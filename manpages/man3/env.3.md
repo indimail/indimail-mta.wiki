@@ -4,7 +4,7 @@ env - manage the environment
 
 # SYNTAX
 
-**#include \<env.h>**
+**\#include \<env.h\>**
 
 char \*\***environ**;
 

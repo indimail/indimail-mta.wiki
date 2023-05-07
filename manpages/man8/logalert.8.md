@@ -161,7 +161,7 @@ And starts logalert in PARENT mode:
 # BUGS, FEEDBACK
 
 I welcome any feedback about logalert. Please email them to
-\<gabriel@icaro.com.br>
+\<gabriel@icaro.com.br\>
 
 # AUTHOR
 

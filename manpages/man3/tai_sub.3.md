@@ -4,7 +4,7 @@ tai_sub - subtract two struct tai
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 extern int **tai_sub**(struct tai\* *t*,const struct tai\* *a*, const
 struct tai\* *b*);

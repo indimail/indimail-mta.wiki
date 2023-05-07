@@ -9,7 +9,7 @@ date@ - prints the date on a remote host.
 # DESCRIPTION
 
 **date@** connects to TCP port 13 (Daytime) on *host* and prints any
-data it receives. It removes CR (\\015) and converts unprintable
+data it receives. It removes CR (\015) and converts unprintable
 characters to a visible format.
 
 If *host* is not supplied, **date@** connects to the local host.

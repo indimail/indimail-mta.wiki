@@ -24,7 +24,7 @@ Note that failure to connect to *host* is not temporary rejection. If
 **maildirsmtp** uses *helohost* as the local host name for saying hello
 to the SMTP server.
 
-**maildirsmtp** needs **tcpclient** in **$PATH**.
+**maildirsmtp** needs **tcpclient** in **\$PATH**.
 
 # SEE ALSO
 [maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirserial.1),

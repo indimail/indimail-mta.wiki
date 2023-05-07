@@ -15,7 +15,7 @@ The function **qgetpwent_r**() is the reentrant versions of
 **qgetpwent**(3). It reads the next passwd entry from the stream
 initialized by **setpwent**(3).
 
-The *passwd* structure is defined in *\<pwd.h>* as follows:
+The *passwd* structure is defined in *\<pwd.h\>* as follows:
 
     struct passwd {
         char    *pw_name;      /* username */

@@ -108,16 +108,16 @@ the string bounce-no-mailbox to bounce the email back to the sender.
 
 # RETURN VALUE
 
--   0 if all steps were successful.
+- 0 if all steps were successful.
 
 <!-- -->
 
--   100 for permanent errors. i.e. if user is over quota or
-    bounce-no-mailbox is set and no matching user is found.
+- 100 for permanent errors. i.e. if user is over quota or
+  bounce-no-mailbox is set and no matching user is found.
 
 <!-- -->
 
--   111 for all temporary error occurring during mail delivery.
+- 111 for all temporary error occurring during mail delivery.
 
 # SEE ALSO
 [vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),

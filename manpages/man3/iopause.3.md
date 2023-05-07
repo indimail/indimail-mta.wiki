@@ -5,7 +5,7 @@ file descriptors
 
 # SYNTAX
 
-**#include "ioause.h"**
+**\#include "ioause.h"**
 
 int **iopause**(iopause_fd \**x*,unsigned int *len*,struct taia
 \**deadline*,struct taia \**stamp*);

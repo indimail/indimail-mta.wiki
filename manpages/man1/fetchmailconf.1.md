@@ -44,7 +44,7 @@ you'd normally use.
 > (This command line actually runs fetchmail with verbose English
 > output.)
 
-Also see [item #G3 in fetchmail's
+Also see [item \#G3 in fetchmail's
 FAQ](https://fetchmail.sourceforge.io/fetchmail-FAQ.html#G3).
 
 You can omit the LC_ALL=C part above if you want output in the local
@@ -263,7 +263,7 @@ with ETRN or ODMR.
 
 ## Protocol and Query Options
 
-**-p \<proto> \| --proto \<proto> \| --protocol \<proto>**  
+**-p \<proto\> \| --proto \<proto\> \| --protocol \<proto\>**  
 (Keyword: proto\[col\])  
 Specify the protocol to use when communicating with the remote mail
 server. If no protocol is specified, the default is AUTO. **proto** may
@@ -334,7 +334,7 @@ command-line option was added in version 6.3.3. IDLE use means that
 fetchmail tells the IMAP server to send notice of new messages, so they
 can be retrieved sooner than would be possible with regular polls.
 
-**-P \<portnumber> \| --service \<servicename>**  
+**-P \<portnumber\> \| --service \<servicename\>**  
 (Keyword: service) Since version 6.3.0.  
 The service option permits you to specify a service name to connect to.
 You can specify a decimal port number here, if your services database
@@ -348,19 +348,19 @@ is TLS-wrapped, meaning it starts to negotiate TLS before sending
 application data in the clear, you may need to specify --ssl on the
 command line or ssl in your rcfile.
 
-**--port \<portnumber>**  
+**--port \<portnumber\>**  
 (Keyword: port)  
 Obsolete version of --service that does not take service names.
 **Note:** this option may be removed from a future version.
 
-**--principal \<principal>**  
+**--principal \<principal\>**  
 (Keyword: principal)  
 The principal option permits you to specify a service principal for
 mutual authentication. This is applicable to POP3 or IMAP with Kerberos
 4 authentication only. It does not apply to Kerberos 5 or GSSAPI. This
 option may be removed in a future fetchmail version.
 
-**-t \<seconds> \| --timeout \<seconds>**  
+**-t \<seconds\> \| --timeout \<seconds\>**  
 (Keyword: timeout)  
 The timeout option allows you to set a server-non-response timeout in
 seconds. If a mail server does not send a greeting message or respond to
@@ -383,23 +383,23 @@ timeout to respond "OK", which it eventually will; that would mean the
 mail gets delivered properly, but fetchmail cannot notice it and will
 thus re-fetch this big message over and over again.
 
-**--plugin \<command>**  
+**--plugin \<command\>**  
 (Keyword: plugin)  
 The plugin option allows you to use an external program to establish the
 TCP connection. This is useful if you want to use ssh, or need some
-special firewall setup. The program will be looked up in $PATH and can
+special firewall setup. The program will be looked up in \$PATH and can
 optionally be passed the host name and port as arguments using "%h" and
 "%p" respectively (note that the interpolation logic is rather
 primitive, and these tokens must be bounded by whitespace or beginning
 of string or end of string). Fetchmail will write to the plugin's stdin
 and read from the plugin's stdout.
 
-**--plugout \<command>**  
+**--plugout \<command\>**  
 (Keyword: plugout)  
 Identical to the plugin option above, but this one is used for the SMTP
 connections.
 
-**-r \<name> \| --folder \<name>**  
+**-r \<name\> \| --folder \<name\>**  
 (Keyword: folder\[s\])  
 Causes a specified non-default mail folder on the mail server (or
 comma-separated list of folders) to be retrieved. The syntax of the
@@ -440,7 +440,7 @@ the --service option and specify the numeric port number as given in the
 previous paragraph (unless your ISP had directed you to different ports,
 which is uncommon however).
 
-**--sslcert \<name>**  
+**--sslcert \<name\>**  
 (Keyword: sslcert)  
 For certificate-based client authentication. Some SSL encrypted servers
 require client side keys and certificates for authentication. In most
@@ -455,7 +455,7 @@ below.
 from the certificate's CommonName and overrides the name set with
 --user.
 
-**--sslkey \<name>**  
+**--sslkey \<name\>**  
 (Keyword: sslkey)  
 Specifies the file name of the client side private SSL key. Some SSL
 encrypted servers require client side keys and certificates for
@@ -472,7 +472,7 @@ cause some complications in daemon mode.
 
 Also see --sslcert above.
 
-**--sslproto \<value>**  
+**--sslproto \<value\>**  
 (Keyword: sslproto, NOTE: semantic changes since v6.4.0)  
 This option has a dual use, out of historic fetchmail behaviour. It
 controls both the SSL/TLS protocol version and, if --ssl is not
@@ -566,7 +566,7 @@ fetchmail to continue connecting even if the server certificate failed
 the verification checks. Should only be used together with
 --sslfingerprint.
 
-**--sslcertfile \<file>**  
+**--sslcertfile \<file\>**  
 (Keyword: sslcertfile, since v6.3.17)  
 Sets the file fetchmail uses to look up local certificates. The default
 is empty. This can be given in addition to **--sslcertpath** below, and
@@ -581,7 +581,7 @@ Note that using this option will suppress loading the default SSL
 trusted CA certificates file unless you set the environment variable
 **FETCHMAIL_INCLUDE_DEFAULT_X509_CA_CERTS** to a non-empty value.
 
-**--sslcertpath \<directory>**  
+**--sslcertpath \<directory\>**  
 (Keyword: sslcertpath)  
 Sets the directory fetchmail uses to look up local certificates. The
 default is your OpenSSL default directory. The directory must be hashed
@@ -597,7 +597,7 @@ Note that using this option will suppress adding the default SSL trusted
 CA certificates directory unless you set the environment variable
 **FETCHMAIL_INCLUDE_DEFAULT_X509_CA_CERTS** to a non-empty value.
 
-**--sslcommonname \<common name>**  
+**--sslcommonname \<common name\>**  
 (Keyword: sslcommonname; since v6.3.9)  
 Use of this option is discouraged. Before using it, contact the
 administrator of your upstream server and ask for a proper SSL
@@ -610,7 +610,7 @@ value, to avoid the "Server CommonName mismatch" warning, and only if
 the upstream server's operator cannot be made to use proper
 certificates.
 
-**--sslfingerprint \<fingerprint>**  
+**--sslfingerprint \<fingerprint\>**  
 (Keyword: sslfingerprint)  
 Specify the fingerprint of the server key (an MD5 hash of the key) in
 hexadecimal notation with colons separating groups of two digits. The
@@ -639,7 +639,7 @@ For details, see **x509**(1ssl).
 
 ## Delivery Control Options
 
-**-S \<hosts> \| --smtphost \<hosts>**  
+**-S \<hosts\> \| --smtphost \<hosts\>**  
 (Keyword: smtp\[host\])  
 Specify a hunt list of hosts to forward mail to (one or more host names,
 comma-separated). Hosts are tried in list order; the first one that is
@@ -662,13 +662,13 @@ between the ODMR server and SMTP or LMTP receiver.
 > --smtpaddress or --smtpname (either of which see) with a valid SMTP
 > address literal!
 
-**--fetchdomains \<hosts>**  
+**--fetchdomains \<hosts\>**  
 (Keyword: fetchdomains)  
 In ETRN or ODMR mode, this option specifies the list of domains the
 server should ship mail for once the connection is turned around. The
 default is the FQDN of the machine running **fetchmail**.
 
-**-D \<domain> \| --smtpaddress \<domain>**  
+**-D \<domain\> \| --smtpaddress \<domain\>**  
 (Keyword: smtpaddress)  
 Specify the domain to be appended to addresses in RCPT TO lines shipped
 to SMTP. When this is not specified, the name of the SMTP server (as
@@ -680,13 +680,13 @@ literals per the SMTP standard, write them in proper SMTP syntax, for
 instance --smtpaddress "\[192.0.2.6\]" or --smtpaddress
 "\[IPv6:2001:DB8::6\]".
 
-**--smtpname \<user@domain>**  
+**--smtpname \<user@domain\>**  
 (Keyword: smtpname)  
 Specify the domain and user to be put in RCPT TO lines shipped to SMTP.
 The default user is the current local user. Please also see the NOTE
 about --smtpaddress and address literals above.
 
-**-Z \<nnn> \| --antispam \<nnn\[, nnn\]...>**  
+**-Z \<nnn\> \| --antispam \<nnn\[, nnn\]...\>**  
 (Keyword: antispam)  
 Specifies the list of numeric SMTP errors that are to be interpreted as
 a spam-block response from the listener. A value of -1 disables this
@@ -697,7 +697,7 @@ default configuration, qmail) defer the anti-spam response code until
 after the RCPT TO. --antispam does not work in these circumstances. Also
 see --softbounce (default) and its inverse.
 
-**-m \<command> \| --mda \<command>**  
+**-m \<command\> \| --mda \<command\>**  
 (Keyword: mda)  
 This option lets **fetchmail** use a Message or Local Delivery Agent
 (MDA or LDA) directly, rather than forward via SMTP or LMTP.
@@ -770,7 +770,7 @@ and port **must** be explicitly specified on each host in the smtphost
 hunt list (see above) if this option is selected; the default port 25
 will (in accordance with RFC 2033) not be accepted.
 
-**--bsmtp \<filename>**  
+**--bsmtp \<filename\>**  
 (Keyword: bsmtp)  
 Append fetched mail to a BSMTP file. This simply contains the SMTP
 commands that would normally be generated by fetchmail when passing mail
@@ -796,7 +796,7 @@ You can now configure fetchmail's behaviour per server.
 
 ## Resource Limit Control Options
 
-**-l \<maxbytes> \| --limit \<maxbytes>**  
+**-l \<maxbytes\> \| --limit \<maxbytes\>**  
 (Keyword: limit)  
 Takes a maximum octet size argument, where 0 is the default and also the
 special value designating "no limit". If nonzero, messages larger than
@@ -815,7 +815,7 @@ waiting on a server. In daemon mode, oversize notifications are mailed
 to the calling user (see the --warnings option). This option does not
 work with ETRN or ODMR.
 
-**-w \<interval> \| --warnings \<interval>**  
+**-w \<interval\> \| --warnings \<interval\>**  
 (Keyword: warnings)  
 Takes an interval in seconds. When you call **fetchmail** with a 'limit'
 option in daemon mode, this controls the interval at which warnings
@@ -826,7 +826,7 @@ detected. Thereafter, re-notification is suppressed until after the
 warning interval elapses (it will take place at the end of the first
 following poll).
 
-**-b \<count> \| --batchlimit \<count>**  
+**-b \<count\> \| --batchlimit \<count\>**  
 (Keyword: batchlimit)  
 Specify the maximum number of messages that will be shipped to an SMTP
 listener before the connection is deliberately torn down and rebuilt
@@ -839,14 +839,14 @@ This may produce annoying delays when **fetchmail** is processing very
 large batches. Setting the batch limit to some nonzero size will prevent
 these delays. This option does not work with ETRN or ODMR.
 
-**-B \<number> \| --fetchlimit \<number>**  
+**-B \<number\> \| --fetchlimit \<number\>**  
 (Keyword: fetchlimit)  
 Limit the number of messages accepted from a given server in a single
 poll. By default there is no limit. An explicit --fetchlimit of 0
 overrides any limits set in your run control file. This option does not
 work with ETRN or ODMR.
 
-**--fetchsizelimit \<number>**  
+**--fetchsizelimit \<number\>**  
 (Keyword: fetchsizelimit)  
 Limit the number of sizes of messages accepted from a given server in a
 single transaction. This option is useful in reducing the delay in
@@ -855,7 +855,7 @@ By default, the limit is 100. If set to 0, sizes of all messages are
 downloaded at the start. This option does not work with ETRN or ODMR.
 For POP3, the only valid non-zero value is 1.
 
-**--fastuidl \<number>**  
+**--fastuidl \<number\>**  
 (Keyword: fastuidl)  
 Do a binary instead of linear search for the first unseen UID. Binary
 search avoids downloading the UIDs of all mails. This saves time
@@ -868,7 +868,7 @@ if 'n' is 0. In non-daemon mode, binary search is used if 'n' is 1;
 otherwise linear search is used. The default value of 'n' is 4. This
 option works with POP3 only.
 
-**-e \<count> \| --expunge \<count>**  
+**-e \<count\> \| --expunge \<count\>**  
 (Keyword: expunge)  
 Arrange for deletions to be made final after a given number of messages.
 Under POP2 or POP3, fetchmail cannot make deletions final without
@@ -892,7 +892,7 @@ with ETRN or ODMR.
 
 ## Authentication Options
 
-**-u \<name> \| --user \<name> \| --username \<name>**  
+**-u \<name\> \| --user \<name\> \| --username \<name\>**  
 (Keyword: user\[name\])  
 Specifies the user identification to be used when logging in to the mail
 server. The appropriate user identification is both server and
@@ -900,7 +900,7 @@ user-dependent. The default is your login name on the client machine
 that is running **fetchmail**. See USER AUTHENTICATION below for a
 complete description.
 
-**-I \<specification> \| --interface \<specification>**  
+**-I \<specification\> \| --interface \<specification\>**  
 (Keyword: interface)  
 Require that a specific interface device be up and have a specific local
 or remote IPv4 (IPv6 is not supported by this option yet) address (or
@@ -929,7 +929,7 @@ FreeBSD specific information.
 
 Note that this option may be removed from a future fetchmail version.
 
-**-M \<interface> \| --monitor \<interface>**  
+**-M \<interface\> \| --monitor \<interface\>**  
 (Keyword: monitor)  
 Daemon mode can cause transient links which are automatically taken down
 after a period of inactivity (e.g., PPP links) to remain up
@@ -946,7 +946,7 @@ group *only* when interface data is being collected.
 
 Note that this option may be removed from a future fetchmail version.
 
-**--auth \<type>**  
+**--auth \<type\>**  
 (Keyword: auth\[enticate\])  
 This option permits you to specify an authentication type (see USER
 AUTHENTICATION below for details). The possible values are **any**,
@@ -980,14 +980,14 @@ Names](https://www.iana.org/assignments/gssapi-service-names/).
 
 ## Miscellaneous Options
 
-**-f \<pathname> \| --fetchmailrc \<pathname>**  
+**-f \<pathname\> \| --fetchmailrc \<pathname\>**  
 Specify a non-default name for the *\~/.fetchmailrc* run control file.
 The pathname argument must be either "-" (a single dash, meaning to read
 the configuration from standard input) or a filename. Unless the
 --version option is also on, a named file argument must have permissions
 no more open than 0700 (u=rwx,g=,o=) or else be /dev/null.
 
-**-i \<pathname> \| --idfile \<pathname>**  
+**-i \<pathname\> \| --idfile \<pathname\>**  
 (Keyword: idfile)  
 Specify an alternate name for the .fetchids file used to save message
 UIDs. NOTE: since fetchmail 6.3.0, write access to the directory
@@ -996,7 +996,7 @@ and renames it into the place of the real idfile only if the temporary
 file has been written successfully. This avoids the truncation of
 idfiles when running out of disk space.
 
-**--pidfile \<pathname>**  
+**--pidfile \<pathname\>**  
 (Keyword: pidfile; since fetchmail v6.3.4)  
 Override the default location of the PID file that is used as a lock
 file. Default: see "ENVIRONMENT" below. Note that many places in the
@@ -1017,10 +1017,10 @@ an MTA edit mail headers and want to know they can prevent it, but it is
 generally not a good idea to actually turn off rewrite.) When using ETRN
 or ODMR, the rewrite option is ineffective.
 
-**-E \<line> \| --envelope \<line>**  
+**-E \<line\> \| --envelope \<line\>**  
 (Keyword: envelope; Multidrop only)  
 In the configuration file, an enhanced syntax is used:  
-**envelope \[\<count>\] \<line>**
+**envelope \[\<count\>\] \<line\>**
 
 This option changes the header **fetchmail** assumes will carry a copy
 of the mail's envelope address. Normally this is 'X-Envelope-To'. Other
@@ -1041,7 +1041,7 @@ determines how many header lines of this kind are skipped. A count of 1
 means: skip the first, take the second. A count of 2 means: skip the
 first and second, take the third, and so on.
 
-**-Q \<prefix> \| --qvirtual \<prefix>**  
+**-Q \<prefix\> \| --qvirtual \<prefix\>**  
 (Keyword: qvirtual; Multidrop only)  
 The string prefix assigned to this option will be removed from the user
 name found in the header specified with the *envelope* option (*before*
@@ -1315,11 +1315,11 @@ polling interval.
 ## Starting the daemon mode
 
 There are several ways to make fetchmail work in daemon mode. On the
-command line, **--daemon \<interval>** or **-d \<interval>** option runs
-**fetchmail** in daemon mode. You must specify a numeric argument which
-is a polling interval (time to wait after completing a whole poll cycle
-with the last server and before starting the next poll cycle with the
-first server) in seconds.
+command line, **--daemon \<interval\>** or **-d \<interval\>** option
+runs **fetchmail** in daemon mode. You must specify a numeric argument
+which is a polling interval (time to wait after completing a whole poll
+cycle with the last server and before starting the next poll cycle with
+the first server) in seconds.
 
 Example: simply invoking
 
@@ -1331,10 +1331,10 @@ often than once every 15 minutes (exactly: 15 minutes + time that the
 poll takes).
 
 It is also possible to set a polling interval in your *\~/.fetchmailrc*
-file by saying 'set daemon \<interval>', where \<interval> is an integer
-number of seconds. If you do this, fetchmail will always start in daemon
-mode unless you override it with the command-line option --daemon 0 or
--d0.
+file by saying 'set daemon \<interval\>', where \<interval\> is an
+integer number of seconds. If you do this, fetchmail will always start
+in daemon mode unless you override it with the command-line option
+--daemon 0 or -d0.
 
 Only one daemon process is permitted per user; in daemon mode,
 **fetchmail** sets up a per-user lock file to guarantee this. (You can
@@ -1363,8 +1363,8 @@ then continue running with the other options.
 
 ## Useful options for daemon mode
 
-The **-L \<filename>** or **--logfile \<filename>** option (keyword: set
-logfile) is only effective when fetchmail is detached and in daemon
+The **-L \<filename\>** or **--logfile \<filename\>** option (keyword:
+set logfile) is only effective when fetchmail is detached and in daemon
 mode. Note that **the logfile must exist** before fetchmail is run, you
 can use the **touch**(1) command with the filename as its sole argument
 to create it.  
@@ -1414,7 +1414,7 @@ startup.
 
 # ADMINISTRATIVE OPTIONS
 
-The **--postmaster \<name>** option (keyword: set postmaster) specifies
+The **--postmaster \<name\>** option (keyword: set postmaster) specifies
 the last-resort username to which multidrop mail is to be forwarded if
 no matching local recipient can be found. It is also used as destination
 of undeliverable mail if the 'bouncemail' global option is off and
@@ -1422,9 +1422,10 @@ additionally for spam-blocked mail if the 'bouncemail' global option is
 off and the 'spambounce' global option is on. This option defaults to
 the user who invoked **fetchmail**. If the invoking user is root, then
 the default of this option is the user 'postmaster'. Setting postmaster
-to the empty string causes such mail as described above to be discarded
-- this however is usually a bad idea. See also the description of the
-'FETCHMAILUSER' environment variable in the ENVIRONMENT section below.
+to the empty string causes such mail as described above to be
+discarded - this however is usually a bad idea. See also the description
+of the 'FETCHMAILUSER' environment variable in the ENVIRONMENT section
+below.
 
 The **--nobounce** behaves like the "set no bouncemail" global option,
 which see.
@@ -1499,11 +1500,11 @@ the user's home directory, some POP3 servers will hand back an
 undocumented response that causes fetchmail to spuriously report "No
 mail".
 
-The IMAP code uses the presence or absence of the server flag \\Seen to
+The IMAP code uses the presence or absence of the server flag \Seen to
 decide whether or not a message is new. This is not the right thing to
 do, fetchmail should check the UIDVALIDITY and use UID, but it does not
 do that yet. Under Unix, it counts on your IMAP server to notice the
-BSD-style Status flags set by mail user agents and set the \\Seen flag
+BSD-style Status flags set by mail user agents and set the \Seen flag
 from them when appropriate. All Unix IMAP servers we know of do this,
 though it is not specified by the IMAP RFCs. If you ever trip over a
 server that does not, the symptom will be that messages you have already
@@ -1606,22 +1607,22 @@ is any whitespace-delimited token that is neither numeric, string quoted
 nor contains the special characters ',', ';', ':', or '='.
 
 Any amount of whitespace separates tokens in server entries, but is
-otherwise ignored. You may use backslash escape sequences (\\n for LF,
-\\t for HT, \\b for BS, \\r for CR, \\*nnn* for decimal (where nnn
-cannot start with a 0), \\0*ooo* for octal, and \\x*hh* for hex) to
-embed non-printable characters or string delimiters in strings. In
-quoted strings, a backslash at the very end of a line will cause the
-backslash itself and the line feed (LF or NL, new line) character to be
-ignored, so that you can wrap long strings. Without the backslash at the
-line end, the line feed character would become part of the string.
+otherwise ignored. You may use backslash escape sequences (\n for LF, \t
+for HT, \b for BS, \r for CR, \\*nnn* for decimal (where nnn cannot
+start with a 0), \0*ooo* for octal, and \x*hh* for hex) to embed
+non-printable characters or string delimiters in strings. In quoted
+strings, a backslash at the very end of a line will cause the backslash
+itself and the line feed (LF or NL, new line) character to be ignored,
+so that you can wrap long strings. Without the backslash at the line
+end, the line feed character would become part of the string.
 
 **Warning:** while these resemble C-style escape sequences, they are not
 the same. fetchmail only supports these eight styles. C supports more
 escape sequences that consist of backslash (\\) and a single character,
 but does not support decimal codes and does not require the leading 0 in
-octal notation. Example: fetchmail interprets \\233 the same as \\xE9
-(Latin small letter e with acute), where C would interpret \\233 as
-octal 0233 = \\x9B (CSI, control sequence introducer).
+octal notation. Example: fetchmail interprets \233 the same as \xE9
+(Latin small letter e with acute), where C would interpret \233 as octal
+0233 = \x9B (CSI, control sequence introducer).
 
 Each server entry consists of one of the keywords 'poll' or 'skip',
 followed by a server name, followed by server options, followed by any
@@ -1725,8 +1726,11 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">user[name]</td>
 <td style="text-align: left;">-u</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><p>This is the user description and must come first after server description and after possible server options, and before user options.</p>
-<p>It sets the remote user name if by itself or followed by 'there', or the local user name if followed by 'here'.</p></td>
+<td style="text-align: left;"><p>This is the user description and must
+come first after server description and after possible server options,
+and before user options.</p>
+<p>It sets the remote user name if by itself or followed by 'there', or
+the local user name if followed by 'here'.</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">is</td>
@@ -1750,49 +1754,59 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">ssl</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Connect to server over the specified base protocol using SSL encryption</td>
+<td style="text-align: left;">Connect to server over the specified base
+protocol using SSL encryption</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sslcert</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify file for <strong>client side</strong> public SSL certificate</td>
+<td style="text-align: left;">Specify file for <strong>client
+side</strong> public SSL certificate</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sslcertck</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Enable strict certificate checking and abort connection on failure. Default only since fetchmail v6.4.0.</td>
+<td style="text-align: left;">Enable strict certificate checking and
+abort connection on failure. Default only since fetchmail v6.4.0.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no sslcertck</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Disable strict certificate checking and permit connections to continue on failed verification. Discouraged. Should only be used together with sslfingerprint.</td>
+<td style="text-align: left;">Disable strict certificate checking and
+permit connections to continue on failed verification. Discouraged.
+Should only be used together with sslfingerprint.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sslcertfile</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify file with trusted CA certificates</td>
+<td style="text-align: left;">Specify file with trusted CA
+certificates</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sslcertpath</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify c_rehash-ed directory with trusted CA certificates.</td>
+<td style="text-align: left;">Specify c_rehash-ed directory with trusted
+CA certificates.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sslfingerprint</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify the expected server certificate finger print from an MD5 hash. Fetchmail will disconnect and log an error if it does not match.</td>
+<td style="text-align: left;">Specify the expected server certificate
+finger print from an MD5 hash. Fetchmail will disconnect and log an
+error if it does not match.</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sslkey</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify file for <strong>client side</strong> private SSL key</td>
+<td style="text-align: left;">Specify file for <strong>client
+side</strong> private SSL key</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sslproto</td>
@@ -1816,25 +1830,29 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">fetchdomains</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">m</td>
-<td style="text-align: left;">Specify domains for which mail should be fetched</td>
+<td style="text-align: left;">Specify domains for which mail should be
+fetched</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">smtpaddress</td>
 <td style="text-align: left;">-D</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify the domain to be put in RCPT TO lines</td>
+<td style="text-align: left;">Specify the domain to be put in RCPT TO
+lines</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">smtpname</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify the user and domain to be put in RCPT TO lines</td>
+<td style="text-align: left;">Specify the user and domain to be put in
+RCPT TO lines</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">antispam</td>
 <td style="text-align: left;">-Z</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Specify what SMTP returns are interpreted as spam-policy blocks</td>
+<td style="text-align: left;">Specify what SMTP returns are interpreted
+as spam-policy blocks</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">mda</td>
@@ -1852,55 +1870,64 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">preconnect</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Command to be executed before each connection</td>
+<td style="text-align: left;">Command to be executed before each
+connection</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">postconnect</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Command to be executed after each connection</td>
+<td style="text-align: left;">Command to be executed after each
+connection</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">keep</td>
 <td style="text-align: left;">-k</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not delete seen messages from server (for POP3, uidl is recommended)</td>
+<td style="text-align: left;">Do not delete seen messages from server
+(for POP3, uidl is recommended)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">flush</td>
 <td style="text-align: left;">-F</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Flush all seen messages before querying (DANGEROUS)</td>
+<td style="text-align: left;">Flush all seen messages before querying
+(DANGEROUS)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">limitflush</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Flush all oversized messages before querying</td>
+<td style="text-align: left;">Flush all oversized messages before
+querying</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fetchall</td>
 <td style="text-align: left;">-a</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Fetch all messages whether seen or not</td>
+<td style="text-align: left;">Fetch all messages whether seen or
+not</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">rewrite</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Rewrite destination addresses for reply (default)</td>
+<td style="text-align: left;">Rewrite destination addresses for reply
+(default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">stripcr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Strip carriage returns from ends of lines</td>
+<td style="text-align: left;">Strip carriage returns from ends of
+lines</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">forcecr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Force carriage returns at ends of lines</td>
+<td style="text-align: left;">Force carriage returns at ends of
+lines</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pass8bits</td>
@@ -1912,37 +1939,43 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">dropstatus</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Strip Status and X-Mozilla-Status lines out of incoming mail</td>
+<td style="text-align: left;">Strip Status and X-Mozilla-Status lines
+out of incoming mail</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">dropdelivered</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Strip Delivered-To lines out of incoming mail</td>
+<td style="text-align: left;">Strip Delivered-To lines out of incoming
+mail</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">mimedecode</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Convert quoted-printable to 8-bit in MIME messages</td>
+<td style="text-align: left;">Convert quoted-printable to 8-bit in MIME
+messages</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">idle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Idle waiting for new messages after each poll (IMAP only)</td>
+<td style="text-align: left;">Idle waiting for new messages after each
+poll (IMAP only)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no keep</td>
 <td style="text-align: left;">-K</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Delete seen messages from server (default)</td>
+<td style="text-align: left;">Delete seen messages from server
+(default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no flush</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not flush all seen messages before querying (default)</td>
+<td style="text-align: left;">Do not flush all seen messages before
+querying (default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no fetchall</td>
@@ -1960,19 +1993,22 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">no stripcr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not strip carriage returns (default)</td>
+<td style="text-align: left;">Do not strip carriage returns
+(default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no forcecr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not force carriage returns at EOL (default)</td>
+<td style="text-align: left;">Do not force carriage returns at EOL
+(default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no pass8bits</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not force BODY=8BITMIME to ESMTP listener (default)</td>
+<td style="text-align: left;">Do not force BODY=8BITMIME to ESMTP
+listener (default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no dropstatus</td>
@@ -1984,19 +2020,22 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">no dropdelivered</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not drop Delivered-To headers (default)</td>
+<td style="text-align: left;">Do not drop Delivered-To headers
+(default)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no mimedecode</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not convert quoted-printable to 8-bit in MIME messages (default)</td>
+<td style="text-align: left;">Do not convert quoted-printable to 8-bit
+in MIME messages (default)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">no idle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Do not idle waiting for new messages after each poll (IMAP only)</td>
+<td style="text-align: left;">Do not idle waiting for new messages after
+each poll (IMAP only)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">limit</td>
@@ -2014,37 +2053,43 @@ Here are the legal user descriptions and options:
 <td style="text-align: left;">batchlimit</td>
 <td style="text-align: left;">-b</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Max # messages to forward in single connect</td>
+<td style="text-align: left;">Max # messages to forward in single
+connect</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fetchlimit</td>
 <td style="text-align: left;">-B</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Max # messages to fetch in single connect</td>
+<td style="text-align: left;">Max # messages to fetch in single
+connect</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fetchsizelimit</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Max # message sizes to fetch in single transaction</td>
+<td style="text-align: left;">Max # message sizes to fetch in single
+transaction</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fastuidl</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Use binary search for first unseen message (POP3 only)</td>
+<td style="text-align: left;">Use binary search for first unseen message
+(POP3 only)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">expunge</td>
 <td style="text-align: left;">-e</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Perform an expunge on every #th message (IMAP and POP3 only)</td>
+<td style="text-align: left;">Perform an expunge on every #th message
+(IMAP and POP3 only)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">properties</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">String value is ignored by fetchmail (may be used by extension scripts)</td>
+<td style="text-align: left;">String value is ignored by fetchmail (may
+be used by extension scripts)</td>
 </tr>
 </tbody>
 </table>
@@ -2162,7 +2207,7 @@ envelope', which disables **fetchmail**'s normal attempt to deduce an
 envelope address from the Received line or X-Envelope-To header or
 whatever header has been previously set by 'envelope'. If you set 'no
 envelope' in the defaults entry it is possible to undo that in
-individual entries by using 'envelope \<string>'. As a special case,
+individual entries by using 'envelope \<string\>'. As a special case,
 'envelope "Received"' restores the default parsing of Received lines.
 
 The **password** option requires a string argument, which is the
@@ -2396,7 +2441,7 @@ the mail.)
 
 Note that although there are password declarations in a good many of the
 examples below, this is mainly for illustrative purposes. We recommend
-stashing account/password pairs in your $HOME/.netrc file, where they
+stashing account/password pairs in your \$HOME/.netrc file, where they
 can be used not just by fetchmail but by ftp(1) and other programs.
 
 The basic format is:
@@ -2582,9 +2627,9 @@ header into messages in your maildrop.
 **In conclusion, mailing lists and Bcc'd mail can only work if the**
 server you are fetching from
 
-1.  **stores one copy of the message per recipient in your domain and**
+1)  **stores one copy of the message per recipient in your domain and**
 
-2.  **records the envelope information in a special header
+2)  **records the envelope information in a special header
     (X-Original-To,** Delivered-To, X-Envelope-To).
 
 ## Good Ways To Use Multidrop Mailboxes
@@ -2697,8 +2742,8 @@ The exit codes returned by **fetchmail** are as follows:
     || [ $? -eq 1 ]
 
 to the end of the fetchmail command line, note that this leaves 0
-untouched, maps 1 to 0, and maps all other codes to 1. See also item #C8
-in the FAQ.
+untouched, maps 1 to 0, and maps all other codes to 1. See also item
+\#C8 in the FAQ.
 
 2.  An error was encountered when attempting to open a socket to
     retrieve mail. If you do not know what a socket is, do not worry
@@ -2758,20 +2803,20 @@ error status is that of the last host queried.
 
 # FILES
 
-\~/.fetchmailrc, $HOME/.fetchmailrc, $HOME_ETC/.fetchmailrc, $FETCHMAILHOME/fetchmailrc  
+\~/.fetchmailrc, \$HOME/.fetchmailrc, \$HOME_ETC/.fetchmailrc, \$FETCHMAILHOME/fetchmailrc  
 default run control file (location can be overridden with environment
 variables)
 
-\~/.fetchids, $HOME/.fetchids, $HOME_ETC/.fetchids, $FETCHMAILHOME/.fetchids  
+\~/.fetchids, \$HOME/.fetchids, \$HOME_ETC/.fetchids, \$FETCHMAILHOME/.fetchids  
 default location of file recording last message UIDs seen per host.
 (location can be overridden with environment variables)
 
-\~/.fetchmail.pid, $HOME/.fetchmail.pid, $HOME_ETC/.fetchmail.pid, $FETCHMAILHOME/fetchmail.pid  
+\~/.fetchmail.pid, \$HOME/.fetchmail.pid, \$HOME_ETC/.fetchmail.pid, \$FETCHMAILHOME/fetchmail.pid  
 default location of lock file (sometimes called pidfile or PID file, see
 option pidfile) to help prevent concurrent runs (non-root mode).
 (location can be overridden with environment variables)
 
-\~/.netrc, $HOME/.netrc, $HOME_ETC/.netrc  
+\~/.netrc, \$HOME/.netrc, \$HOME_ETC/.netrc  
 your FTP run control file, which (if present) will be searched for
 passwords as a last resort before prompting for one interactively.
 (location can be overridden with environment variables)
@@ -2794,11 +2839,11 @@ daemon for environment changes to take effect.
 
 FETCHMAILHOME  
 If this environment variable is set to a valid and existing directory
-name, fetchmail will read $FETCHMAILHOME/fetchmailrc (the dot is missing
-in this case), $FETCHMAILHOME/.fetchids (keeping its dot) and
-$FETCHMAILHOME/fetchmail.pid (without dot) rather than from the user's
+name, fetchmail will read \$FETCHMAILHOME/fetchmailrc (the dot is
+missing in this case), \$FETCHMAILHOME/.fetchids (keeping its dot) and
+\$FETCHMAILHOME/fetchmail.pid (without dot) rather than from the user's
 home directory. The .netrc file is always looked for in the invoking
-user's home directory (or $HOME_ETC) regardless of FETCHMAILHOME's
+user's home directory (or \$HOME_ETC) regardless of FETCHMAILHOME's
 setting.
 
 FETCHMAILUSER  
@@ -2848,10 +2893,10 @@ the password database, HOME takes precedence.
 
 HOME_ETC  
 (documentation corrected to match behaviour of code since 6.4.1): If the
-HOME_ETC variable is set, it will override fetchmail's idea of $HOME, i.
-e. fetchmail will read .fetchmailrc, .fetchids, .fetchmail.pid and
-.netrc from $HOME_ETC instead of $HOME (or if HOME is also unset, from
-the passwd file's home directory location).
+HOME_ETC variable is set, it will override fetchmail's idea of
+\$HOME, i. e. fetchmail will read .fetchmailrc, .fetchids,
+.fetchmail.pid and .netrc from \$HOME_ETC instead of \$HOME (or if HOME
+is also unset, from the passwd file's home directory location).
 
 If HOME_ETC and FETCHMAILHOME are both set, FETCHMAILHOME takes
 precedence and HOME_ETC will be ignored.

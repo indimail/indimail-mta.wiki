@@ -4,7 +4,7 @@ array_fail - switch array to have failed
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_fail**(array\* *x*);
 

@@ -4,7 +4,7 @@ tai_less - compare two struct tai
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 extern int **tai_less**(const struct tai\* *a*, const struct tai\* *b*);
 

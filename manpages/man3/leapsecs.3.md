@@ -4,7 +4,7 @@ leapsecs - handle UTC leap seconds
 
 # SYNTAX
 
-**#include \<leapsecs.h>**
+**\#include \<leapsecs.h\>**
 
 int **leapsecs_sub**(&*t*);  
 void **leapsecs_add**(&*t*,*hit*);

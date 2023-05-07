@@ -22,7 +22,7 @@ Warning to system administrators: Messages do not reach
 user. See **qmail-getpw**(8).
 
 If running as non-root, **fastforward** uses environment set according
-to files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+to files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 
@@ -53,11 +53,11 @@ the message and exits 99, so that further commands are skipped.
 it forwards the message and exits 0. Otherwise it bounces the message.
 
 **-d**  
-Use **$DEFAULT@$HOST** as the recipient address, or **$EXT@$HOST** if
-**$DEFAULT** is not set.
+Use **\$DEFAULT@\$HOST** as the recipient address, or **\$EXT@\$HOST**
+if **\$DEFAULT** is not set.
 
 **-D**  
-(Default.) Use **$RECIPIENT** as the recipient address.
+(Default.) Use **\$RECIPIENT** as the recipient address.
 
 # SEE ALSO
 newaliases(1)

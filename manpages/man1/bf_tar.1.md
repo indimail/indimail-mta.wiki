@@ -49,8 +49,8 @@ if it encountered trouble.
 >
 > **bf_tar \`pwd\`/mydirectory \> outfile.tar**
 >
-> Prepend **$(pwd)/** or **\`pwd\`/** if you want to specify an absolute
-> path instead of a relative path.
+> Prepend **\$(pwd)/** or **\`pwd\`/** if you want to specify an
+> absolute path instead of a relative path.
 
 # NOTES
 

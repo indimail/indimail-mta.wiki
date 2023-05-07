@@ -86,10 +86,10 @@ and process ID to the envelope sender.
 Print the message rather than feeding it to
 
 **qmail-inject** uses environment set according to files in
-$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is not
-set, it additionally uses environment set according to files in
+\$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is
+not set, it additionally uses environment set according to files in
 /etc/indimail/control/defaultqueue directory. If the environment
-variable **FASTQUEUE** is set, $HOME/.defaultqueue is not processed.
+variable **FASTQUEUE** is set, \$HOME/.defaultqueue is not processed.
 
 # OPTIONS
 

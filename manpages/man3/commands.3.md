@@ -1,10 +1,10 @@
 # NAME
 
-commands - read and obey \\n-terminated commands
+commands - read and obey \n-terminated commands
 
 # SYNTAX
 
-**#include \<commands.h>**
+**\#include \<commands.h\>**
 
 int *ctl_maxcmdlen*;  
 int **commands**(&*ss*,*c*);
@@ -22,8 +22,8 @@ setting **errno** appropriately, if it runs out of memory or has trouble
 reading *ss*. It returns -2 if the command length is too long. You can
 set the max command length by setting ctl_maxcmdlen.
 
-Each command is terminated by \\n. Partial final lines are ignored. If a
-command ends with \\r, the \\r is removed.
+Each command is terminated by \n. Partial final lines are ignored. If a
+command ends with \r, the \r is removed.
 
 Each command contains a **verb**, consisting of zero or more non-space
 characters, followed optionally by one or more spaces and an
@@ -33,11 +33,11 @@ Recognized verbs are listed in *c*. *c* is an array of one or more
 **struct commands.** Each **struct** has three components: char
 \***verb**; void \***action**(); and void \***flush**().
 
-**verb** points to a \\0-terminated string, interpreted without regard
-to case. If the command verb matches this string, **commands** calls
+**verb** points to a \0-terminated string, interpreted without regard to
+case. If the command verb matches this string, **commands** calls
 **action**(*arg*), followed by **flush**() if **flush** is not the zero
-pointer. Here *arg* is a pointer to a \\0-terminated string containing
-the argument (with any \\0 inside the argument replaced by \\n), or the
+pointer. Here *arg* is a pointer to a \0-terminated string containing
+the argument (with any \0 inside the argument replaced by \n), or the
 empty string if there is no argument.
 
 Exception: In the last **struct** in *c*, **verb** is the 0 pointer.

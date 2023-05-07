@@ -18,7 +18,7 @@ has been configured. See** **indimail-srs(5)** for information on how to
 do this.
 
 If running as non-root, **forward** uses environment set according to
-files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 

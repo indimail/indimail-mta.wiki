@@ -1,7 +1,7 @@
 # NAME
 
-delcr - removes a CR (\\015) at the end of each line of input, if a CR
-is present.
+delcr - removes a CR (\015) at the end of each line of input, if a CR is
+present.
 
 # SYNOPSIS
 
@@ -9,7 +9,7 @@ is present.
 
 # DESCRIPTION
 
-**delcr** removes a CR (\\015) at the end of each line of input, if a CR
+**delcr** removes a CR (\015) at the end of each line of input, if a CR
 is present. It does not remove a CR at the end of a partial final line.
 
 **delcr** reads input from stdin and writes to stdout.

@@ -35,7 +35,7 @@ number, **setmaillist** takes the entire line as a recipient address.
 Each recipient address must include a fully qualified domain name.
 Recipient addresses longer than 800 bytes are not allowed.
 
-**setmaillist** ignores blank lines and lines beginning with #. It also
+**setmaillist** ignores blank lines and lines beginning with \#. It also
 ignores spaces and tabs at the ends of lines.
 
 For example,

@@ -4,7 +4,7 @@ caldate_mjd - manipulate calendar dates
 
 # SYNTAX
 
-**#include \<caldate.h>**
+**\#include \<caldate.h\>**
 
 void **caldate_frommjd**(&*cd*,*day*,*weekday*,*yearday*);  
 long **caldate_mjd**(&*cd*);  

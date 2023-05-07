@@ -4,7 +4,7 @@ uint32_pack_big - write an unsigned big-endian 32-bit integer
 
 # SYNTAX
 
-**#include \<uint32.h>**
+**\#include \<uint32.h\>**
 
 uint32 *u*;
 

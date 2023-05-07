@@ -4,7 +4,7 @@ substdio_copy - copy an entire input to output
 
 # SYNTAX
 
-**#include \<substdio.h>**
+**\#include \<substdio.h\>**
 
 int **substdio_copy**(&*sout*, &*sin*);
 

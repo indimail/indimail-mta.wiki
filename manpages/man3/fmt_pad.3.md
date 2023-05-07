@@ -4,7 +4,7 @@ fmt_pad - pad a string with spaces.
 
 # SYNTAX
 
-**#include \<fmt.h>**
+**\#include \<fmt.h\>**
 
 unsigned int **fmt_pad**(char \**dest*, const char \**source*, unsigned
 int *srclen*, unsigned int *padlen*, unsigned int *maxlen*);
@@ -17,7 +17,7 @@ the length would exceed *maxlen*.
 
 It returns the number of bytes it wrote.
 
-fmt_pad does not append \\0.
+fmt_pad does not append \0.
 
 If *dest* equals FMT_LEN (i.e. is zero), fmt_pad returns the number of
 bytes it would have written.

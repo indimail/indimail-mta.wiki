@@ -4,7 +4,7 @@ plugin_init() - Template for Dynamic SMTP Plugins
 
 # SYNTAX
 
-**#include smtp_plugin.h**
+**\#include smtp_plugin.h**
 
 char \***from_plug**(char \**rip*, char \**from*, char \*\**mesg*);
 

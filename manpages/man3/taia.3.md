@@ -4,7 +4,7 @@ taia - manipulate times with 1-attosecond precision
 
 # SYNTAX
 
-**#include \<taia.h>**
+**\#include \<taia.h\>**
 
 double **taia_approx**(&*t*);  
 double **taia_frac**(&*t*);  

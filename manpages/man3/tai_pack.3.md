@@ -4,7 +4,7 @@ tai_pack - convert TAI64 labels to external format
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 void **tai_pack**(*buf*,&*t*);  
 void **tai_unpack**(*buf*,&*t*);

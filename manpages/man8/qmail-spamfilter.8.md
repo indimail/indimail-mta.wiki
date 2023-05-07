@@ -109,4 +109,4 @@ sendmail(8)
 AUTHORS
 "Manvendra
 Bhangui"
-\<manvendra@indimail.org>.
+\<manvendra@indimail.org\>.

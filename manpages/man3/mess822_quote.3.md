@@ -4,7 +4,7 @@ mess822_quote - encode mail addresses in an RFC 822 field
 
 # SYNTAX
 
-**#include \<mess822.h>**
+**\#include \<mess822.h\>**
 
 int **mess822_quoteplus**(&*out*,*addr*,*comment*);  
 int **mess822_quote**(&*out*,*addr*,*comment*);  

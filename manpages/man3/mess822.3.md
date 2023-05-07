@@ -4,7 +4,7 @@ mess822 - parse a mail message header in RFC 822 format
 
 # SYNTAX
 
-**#include \<mess822.h>**
+**\#include \<mess822.h\>**
 
 int **mess822_begin**(&*h*,*a*);  
 int **mess822_line**(&*h*,&*line*);  

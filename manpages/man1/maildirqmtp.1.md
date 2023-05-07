@@ -21,7 +21,7 @@ messages more than two weeks old.
 Note that failure to connect to *host* is not temporary rejection. If
 *host* is never reachable, **maildirqmtp** will never remove messages.
 
-**maildirqmtp** needs **tcpclient** in **$PATH**.
+**maildirqmtp** needs **tcpclient** in **\$PATH**.
 
 # SEE ALSO
 [qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/qmtp.5),

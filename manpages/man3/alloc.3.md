@@ -4,7 +4,7 @@ alloc - allocate memory
 
 # SYNTAX
 
-**#include \<alloc.h>**
+**\#include \<alloc.h\>**
 
 char \***alloc**(*new*);
 

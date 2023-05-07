@@ -27,8 +27,8 @@ handling all the files. **maildirserial** will give up if it is not
 making any progress.
 
 **maildirserial** uses environment set according to files in
-$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is not
-set, it additionally uses environment set according to files in
+\$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is
+not set, it additionally uses environment set according to files in
 /etc/indimail/control/defaultqueue directory.
 
 # OPTIONS

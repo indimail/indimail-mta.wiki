@@ -142,7 +142,7 @@ line behaves differently from a line containing a single space.
 
 # COMMENTS
 
-Any line in **/etc/aliases** that begins with # is ignored:
+Any line in **/etc/aliases** that begins with \# is ignored:
 
        # this is a comment
 

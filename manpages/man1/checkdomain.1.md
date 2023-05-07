@@ -11,7 +11,7 @@ checkdomain - match domain in 822addr output
 **checkdomain** reads email addresses from standard input in the form
 output by **822addr**(1), and compares the domain portion with each
 *dom* without regard to case. If no addr appears, **checkdomain** uses
-the domain part of the environment variable $RECIPIENT as *dom*. If it
+the domain part of the environment variable \$RECIPIENT as *dom*. If it
 finds a match, **checkdomain** exits 0. Otherwise, it exits 100.
 
 Each address appears as a null-terminated line with an introductory

@@ -4,7 +4,7 @@ uint16_read - read an unsigned little-endian 16-bit integer
 
 # SYNTAX
 
-**#include \<uint16.h>**
+**\#include \<uint16.h\>**
 
 uint16 **uint16_read**(const char *s*\[4\]);
 

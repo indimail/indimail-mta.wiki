@@ -4,7 +4,7 @@ fmt_asn1derlength - encode unsigned integer like ASN.1 DER length
 
 # SYNTAX
 
-**#include \<fmt.h>**
+**\#include \<fmt.h\>**
 
 size_t **fmt_asn1derlength**(char \**dest*,unsigned long long *source*);
 

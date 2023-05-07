@@ -20,7 +20,7 @@ in case it does not get the required information from the environment
 variables or the headers in the email.
 
 If running as non-root, **qnotify** uses environment set according to
-files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 

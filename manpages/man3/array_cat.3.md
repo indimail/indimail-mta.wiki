@@ -4,7 +4,7 @@ array_cat - append one array to another
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_cat**(array\* *x*,array\* *y*);
 

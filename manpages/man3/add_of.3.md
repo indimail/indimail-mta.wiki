@@ -4,7 +4,7 @@ add_of - add two integers, check for arithmetic overflow
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **add_of**(dest,a,b);
 

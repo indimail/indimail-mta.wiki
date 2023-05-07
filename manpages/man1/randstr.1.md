@@ -18,7 +18,7 @@ displays a random string.
 
 **randstr** might be used, with a database of signatures created with a
 text editor and the **strfile**(8) and **unstr**(8) utilities, to
-randomly change the *$HOME/.signature* file. To do so, create the
+randomly change the *\$HOME/.signature* file. To do so, create the
 necessary database as, for example, *signatures* and *signatures.dat* in
 the home directory, and add the following line to *.profile* or
 *.login*:

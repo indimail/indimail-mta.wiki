@@ -4,7 +4,7 @@ range_str4inbuf - range check for string in buffer
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **range_str4inbuf**(const void\* buf,size_t len,const void\*
 string);

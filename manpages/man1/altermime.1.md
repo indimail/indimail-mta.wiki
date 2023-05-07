@@ -4,23 +4,23 @@ alterMIME - MIME encoded email pack alteration tool
 
 # SYNTAX
 
-altermime --input=\<input mime pack> ( --input=- for stdin )  
-\[--disclaimer=\<disclaimer file>\]  
-\[--disclaimer-html=\<HTML disclaimer file>\]  
-\[--disclaimer-b64=\<BASE64 encoded dislcaimer>\]  
+altermime --input=\<input mime pack\> ( --input=- for stdin )  
+\[--disclaimer=\<disclaimer file\>\]  
+\[--disclaimer-html=\<HTML disclaimer file\>\]  
+\[--disclaimer-b64=\<BASE64 encoded dislcaimer\>\]  
 \[--htmltoo\]  
 \[--force-into-b64\]  
 \[--force-for-bad-html\]  
 \[--multipart-insert\]  
-\[--remove=\<remove file name (regex)>\] (if filename contains a /,
+\[--remove=\<remove file name (regex)\>\] (if filename contains a /,
 matches on mime-type )  
 \[--removeall\]  
-\[--remove-by-regex=\<filename regex>\] (if the regex contains /,
+\[--remove-by-regex=\<filename regex\>\] (if the regex contains /,
 matches on mime-type)  
-\[--replace=\<filename to replace> --with=\<replace with>\]  
+\[--replace=\<filename to replace\> --with=\<replace with\>\]  
 \[--xheader="..."  
 \[--alter-header="..." --alter-with="..."
---alter-mode=\<prefix\|suffix\|replace>\]  
+--alter-mode=\<prefix\|suffix\|replace\>\]  
 \[--altersigned\]  
 \[--no-qmail-bounce\]  
 \[--verbose\]  
@@ -97,9 +97,9 @@ altermime --input=mailpack --disclaimer=/var/qmail/control/disclaimer
 
 Paul L Daniels  
 ripMIME WWW site http://www.pldaniels.com/ripmime  
-ripMIME mailing list \<altermime-general@pldaniels.com>  
+ripMIME mailing list \<altermime-general@pldaniels.com\>  
 For mailpacks which do not appear to decode correctly - please email to
-\<mailpacks-2004@pldaniels.com>
+\<mailpacks-2004@pldaniels.com\>
 
 # SEE ALSO
 [ripmime(1)](https://github.com/mbhangui/indimail-mta/wiki/ripmime.1),

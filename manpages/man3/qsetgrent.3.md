@@ -26,7 +26,7 @@ database, to allow repeated scans.
 The **qendgrent**() function is used to close the group database after
 all processing has been performed.
 
-The *group* structure is defined in *\<grp.h>* as follows:
+The *group* structure is defined in *\<grp.h\>* as follows:
 
     struct group {
         char   *gr_name;        /* group name */

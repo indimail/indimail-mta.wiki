@@ -4,7 +4,7 @@ case - convert ASCII uppercase bytes to lowercase
 
 # SYNTAX
 
-**#include \<case.h>**
+**\#include \<case.h\>**
 
 void **case_lowers**(*s*);  
 void **case_lowerb**(*s*,*len*);

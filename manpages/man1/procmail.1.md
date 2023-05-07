@@ -25,17 +25,18 @@ immediately. When invoked, it first sets some environment variables to
 default values, reads the mail message from stdin until an EOF,
 separates the body from the header, and then, if no command line
 arguments are present, it starts to look for a file named
-**$HOME/.procmailrc**. According to the processing recipes in this file,
-the mail message that just arrived gets distributed into the right
+**\$HOME/.procmailrc**. According to the processing recipes in this
+file, the mail message that just arrived gets distributed into the right
 folder (and more). If no rcfile is found, or processing of the rcfile
 falls off the end, procmail will store the mail in the default system
 mailbox.
 
 If no rcfiles and no **-p** have been specified on the command line,
-procmail will, prior to reading $HOME/.procmailrc, interpret commands
+procmail will, prior to reading \$HOME/.procmailrc, interpret commands
 from **/etc/procmailrc** (if present). Care must be taken when creating
 /etc/procmailrc, because, if circumstances permit, it will be executed
-with root privileges (contrary to the $HOME/.procmailrc file of course).
+with root privileges (contrary to the \$HOME/.procmailrc file of
+course).
 
 If running suid root or with root privileges, procmail will be able to
 perform as a functionally enhanced, backwards compatible mail delivery
@@ -102,11 +103,11 @@ override the fakes.
 **-Y** Assume traditional Berkeley mailbox format, ignore any
 **Content-Length:** fields.  
 
-***-a** argument* This will set $1 to be equal to *argument*. Each
-succeeding ***-a** argument* will set the next number variable ($2, $3,
-etc). It can be used to pass meta information along to procmail. This is
-typically done by passing along the $@x information from the sendmail
-mailer rule.  
+***-a** argument* This will set \$1 to be equal to *argument*. Each
+succeeding ***-a** argument* will set the next number variable (\$2,
+\$3, etc). It can be used to pass meta information along to procmail.
+This is typically done by passing along the \$@x information from the
+sendmail mailer rule.  
 
 ***-d** recipient . . .* This turns on explicit delivery mode, delivery
 will be to the local user *recipient*. This, of course, only is possible
@@ -130,14 +131,14 @@ default values have been assigned and before the first rcfile is opened.
 
 Any other arguments are presumed to be rcfile paths (either absolute, or
 if they start with \`./' relative to the current directory; **any other
-relative** path is relative to $HOME, unless the **-m** option has been
+relative** path is relative to \$HOME, unless the **-m** option has been
 given, in which case all relative paths are relative to the current
 directory); procmail will start with the first one it finds on the
 command line. The following ones will only be parsed if the preceding
 ones have a not matching HOST-directive entry, or in case they should
 not exist.
 
-If no rcfiles are specified, it looks for **$HOME/.procmailrc**. If not
+If no rcfiles are specified, it looks for **\$HOME/.procmailrc**. If not
 even that can be found, processing will continue according to the
 default settings of the environment variables and the ones specified on
 the command line.  
@@ -189,19 +190,19 @@ you could be creating an endless mail loop.
 **/etc/passwd** to set the recipient's LOGNAME, HOME and SHELL variable
 defaults  
 
-**/var/spool/mail/$LOGNAME** system mailbox; both the system mailbox and
-the immediate directory it is in will be created every time procmail
+**/var/spool/mail/\$LOGNAME** system mailbox; both the system mailbox
+and the immediate directory it is in will be created every time procmail
 starts and either one is not present  
 
 **/etc/procmailrc** initial global rcfile  
 
 **/etc/procmailrcs/** special privileges path for rcfiles  
 
-**$HOME/.procmailrc** default rcfile  
+**\$HOME/.procmailrc** default rcfile  
 
-**/var/spool/mail/$LOGNAME.lock** lockfile for the system mailbox (not
-automatically used by procmail, unless $DEFAULT equals
-/var/spool/mail/$LOGNAME and procmail is delivering to $DEFAULT)  
+**/var/spool/mail/\$LOGNAME.lock** lockfile for the system mailbox (not
+automatically used by procmail, unless \$DEFAULT equals
+/var/spool/mail/\$LOGNAME and procmail is delivering to \$DEFAULT)  
 
 **/usr/bin/sendmail** default mail forwarder  
 
@@ -242,7 +243,7 @@ Couldn't create or rename temp file "x" An error occurred in the
 mechanics of delivering to the directory folder "x".  
 
 Couldn't determine implicit lockfile from "x" There were no \`\>\>'
-redirectors to be found, using simply \`$LOCKEXT' as locallockfile.  
+redirectors to be found, using simply \`\$LOCKEXT' as locallockfile.  
 
 Couldn't read "x" Procmail was unable to open an rcfile or it was not a
 regular file, or procmail couldn't open an MH directory to find the
@@ -252,7 +253,7 @@ Couldn't unlock "x" Lockfile was already gone, or write permission to
 the directory where the lockfile is has been denied.  
 
 Deadlock attempted on "x" The locallockfile specified on this recipe is
-equal to a still active $LOCKFILE.  
+equal to a still active \$LOCKFILE.  
 
 Denying special privileges for "x" Procmail will not take on the
 identity that comes with the rcfile because a security violation was
@@ -371,7 +372,7 @@ ignoring it.
 
 Suspicious rcfile "x" The owner of the rcfile was not the recipient or
 root, the file was world writable, or the directory that contained it
-was world writable, or this was the default rcfile ($HOME/.procmailrc)
+was world writable, or this was the default rcfile (\$HOME/.procmailrc)
 and either it was group writable or the directory that contained it was
 group writable (the rcfile was not used).  
 
@@ -441,8 +442,8 @@ condition or as the action of a recipe with the \`W' flag returned nnn
 instead of EXIT_SUCCESS (=0); the usage indicates that this is not an
 entirely unexpected condition.  
 
-Notified comsat: "$LOGNAME@offset:file" Sent comsat/biff a notice that
-mail arrived for user $LOGNAME at \`offset' in \`file'.  
+Notified comsat: "\$LOGNAME@offset:file" Sent comsat/biff a notice that
+mail arrived for user \$LOGNAME at \`offset' in \`file'.  
 
 Opening "x" Opening file "x" for appending.  
 
@@ -490,7 +491,7 @@ message is for, but this is usually not the right thing to do. Perhaps
 you want to investigate if your MTA offers \`virtual user tables', or
 check out the \`multidrop' facility of Fetchmail.  
 
-After removing a lockfile by force, procmail waits $SUSPEND seconds
+After removing a lockfile by force, procmail waits \$SUSPEND seconds
 before creating a new lockfile so that another process that decides to
 remove the stale lockfile will not remove the newly created lock by
 mistake.
@@ -522,7 +523,7 @@ If the destination name used in explicit delivery mode is not in
 /etc/passwd, procmail will proceed as if explicit delivery mode was not
 in effect. If not in explicit delivery mode and should the uid procmail
 is running under, have no corresponding /etc/passwd entry, then HOME
-will default to /, LOGNAME will default to #uid, SHELL will default to
+will default to /, LOGNAME will default to \#uid, SHELL will default to
 /bin/sh, and ORGMAIL will default to /tmp/dead.letter.
 
 When in explicit delivery mode, procmail will generate a leading \`From
@@ -534,19 +535,19 @@ it will generate an additional \`\>From ' line to help distinguish fake
 mails.
 
 For security reasons procmail will only use an absolute or
-$HOME-relative rcfile if it is owned by the recipient or root, not world
-writable, and the directory it is contained in is not world writable.
-The $HOME/.procmailrc file has the additional constraint of not being
-group-writable or in a group-writable directory.
+\$HOME-relative rcfile if it is owned by the recipient or root, not
+world writable, and the directory it is contained in is not world
+writable. The \$HOME/.procmailrc file has the additional constraint of
+not being group-writable or in a group-writable directory.
 
-If /var/spool/mail/$LOGNAME is a bogus mailbox (i.e., does not belong to
-the recipient, is unwritable, is a symbolic link or is a hard link),
+If /var/spool/mail/\$LOGNAME is a bogus mailbox (i.e., does not belong
+to the recipient, is unwritable, is a symbolic link or is a hard link),
 procmail will upon startup try to rename it into a file starting with
-\`BOGUS.$LOGNAME.' and ending in an inode-sequence-code. If this turns
+\`BOGUS.\$LOGNAME.' and ending in an inode-sequence-code. If this turns
 out to be impossible, **ORGMAIL** will have *no* initial value, and
 hence will inhibit delivery without a proper rcfile.
 
-If /var/spool/mail/$LOGNAME already is a valid mailbox, but has got too
+If /var/spool/mail/\$LOGNAME already is a valid mailbox, but has got too
 loose permissions on it, procmail will correct this. To prevent procmail
 from doing this make sure the u+x bit is set.
 
@@ -589,7 +590,7 @@ Calling up procmail with the -h or -? options will cause it to display a
 command-line help and recipe flag quick-reference page.
 
 There exists an excellent newbie FAQ about mailfilters (and procmail in
-particular); it is maintained by Nancy McGough \<nancym@ii.com> and can
+particular); it is maintained by Nancy McGough \<nancym@ii.com\> and can
 be obtained by sending a mail to mail-server@rtfm.mit.edu with the
 following in the body:
 
@@ -597,7 +598,7 @@ following in the body:
 
 Instead of using the system provided invocation of procmail when mail
 arrives, you can control the invocation of procmail yourself. In this
-case your $HOME/.forward (beware, it **has** to be world readable) file
+case your \$HOME/.forward (beware, it **has** to be world readable) file
 should contain the line below. Be sure to include the single and double
 quotes, and unless you know your site to be running smrsh (the SendMail
 Restricted SHell), it must be an *absolute* path.
@@ -606,7 +607,7 @@ Restricted SHell), it must be an *absolute* path.
 
 Procmail can also be invoked to postprocess an already filled system
 mailbox. This can be useful if you don't want to or can't use a
-$HOME/.forward file (in which case the following script could
+\$HOME/.forward file (in which case the following script could
 periodically be called from within **cron**(1), or whenever you start
 reading mail):
 
@@ -649,13 +650,13 @@ Other examples for rcfile recipes can be looked up in the
 **procmailex**(5) man page.
 
 This program is part of the *procmail mail-processing-package* (v v3.22
-2001/09/10\\n Copyright (c) 1990-2001, Stephen R. van den
-Berg\\t\<srb@cuci.nl>\\n Copyright (c) 1997-2001, Philip A.
-Guenther\\t\\t\<guenther@sendmail.com>\\n\\nSubmit questions/answers to
-the procmail-related mailinglist by sending to 'u'
-:\\n\\t\<procmail-users@procmail.org>\\n\\nAnd of course, subscription
-and information requests for this list to 'u'
-:\\n\\t\<procmail-users-request@procmail.org>\\n) available at
+2001/09/10\n Copyright (c) 1990-2001, Stephen R. van den
+Berg\t\<srb@cuci.nl\>\n Copyright (c) 1997-2001, Philip A.
+Guenther\t\t\<guenther@sendmail.com\>\n\nSubmit questions/answers to the
+procmail-related mailinglist by sending to 'u'
+:\n\t\<procmail-users@procmail.org\>\n\nAnd of course, subscription and
+information requests for this list to 'u'
+:\n\t\<procmail-users-request@procmail.org\>\n) available at
 http://www.procmail.org/ or ftp.procmail.org in **pub/procmail/**.
 
 There exists a mailinglist for questions relating to any program in the
@@ -664,7 +665,7 @@ procmail package:
     <procmail-users@procmail.org>
     for submitting questions/answers.
 
-\<procmail-users-request@procmail.org>
+\<procmail-users-request@procmail.org\>
 
     for subscription requests.
 

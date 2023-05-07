@@ -79,10 +79,10 @@ Do not handle more than *n* simultaneous connections from a particular
 host. If there are *n* simultaneous copies of prog running, defer
 acceptance of a new connection until one copy finishes. *n* must be a
 positive integer. Default: 20. This can be also handled by having the
-environment variable $**MAXPERIP** compiled in the *rules* cdb database.
-The $**MAXPERIP** environment variables gives **tcpserver**(1) the
-ability to have different per host concurrency limit for each and every
-host that is defined in the rules database.
+environment variable \$**MAXPERIP** compiled in the *rules* cdb
+database. The \$**MAXPERIP** environment variables gives
+**tcpserver**(1) the ability to have different per host concurrency
+limit for each and every host that is defined in the rules database.
 
 **-x *cdb***  
 Follow the rules compiled into *cdb* by **tcprules**(1). These rules may
@@ -110,14 +110,14 @@ following layout
 
 with this option, **tcpserver**(1) will connect to the **MySQL** server
 specified by parameters in *db.conf* file. The connect timeout can be
-controlled by the environment variable $**MYSQL_TIMEOUT**.
+controlled by the environment variable \$**MYSQL_TIMEOUT**.
 
-To enable the -m option, you have to set $**MYSQL_LIB** variable to
+To enable the -m option, you have to set \$**MYSQL_LIB** variable to
 point to the mysql shared library. e.g.
 
       MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
 
-You can set $**MYSQL_LIB** environment variable in
+You can set \$**MYSQL_LIB** environment variable in
 /service/*name*/variables/MYSQL_LIB (here *name* refers to a service
 under *supervise*(8)). You can also set the value in the control file
 *mysql_lib*. Environment variable takes precedence over the control
@@ -125,8 +125,8 @@ file.
 
 **-B *banner***  
 Write *banner* to the network immediately after each connection is made.
-**tcpserver**(1) writes *banner* before looking up $**TCPREMOTEHOST**,
-before looking up $TCPREMOTEINFO, and before checking *cdb*. This
+**tcpserver**(1) writes *banner* before looking up \$**TCPREMOTEHOST**,
+before looking up \$TCPREMOTEINFO, and before checking *cdb*. This
 feature can be used to reduce latency in protocols where the client
 waits for a greeting from the server.
 
@@ -146,7 +146,7 @@ can be a positive integer or group id from /etc/group. It can also be a
 comma separated list of numerical IDs or groups from /etc/group.
 
 **-U**  
-Same as **-g** *GID* **-u** *UID*. Typically $*GID* and $*UID* are set
+Same as **-g** *GID* **-u** *UID*. Typically \$*GID* and \$*UID* are set
 by **envuidgid**(8).
 
 **-1**  
@@ -163,8 +163,8 @@ dynamically.
 
 **-6**  
 Force IPv6 mode in **UCSPI** environment variables, even for IPv4
-connections. This will set $**PROTO** to **TCP6** and put IPv4-mapped
-IPv6 addresses in $**TCP6LOCALIP** and $**TCP6REMOTEIP**.
+connections. This will set \$**PROTO** to **TCP6** and put IPv4-mapped
+IPv6 addresses in \$**TCP6LOCALIP** and \$**TCP6REMOTEIP**.
 
 **-I*interface***  
 Bind to the network interface *interface* ("eth0" on Linux, for
@@ -196,44 +196,44 @@ Never delay sending data; enable TCP_NODELAY.
 
 **-h**  
 (Default.) Look up the remote host name in DNS to set the environment
-variable $**TCPREMOTEHOST**.
+variable \$**TCPREMOTEHOST**.
 
 **-H**  
 Do not look up the remote host name in DNS; remove the environment
-variable $**TCPREMOTEHOST**. To avoid loops, you must use this option
+variable \$**TCPREMOTEHOST**. To avoid loops, you must use this option
 for servers on TCP port 53.
 
 **-p**  
 Paranoid. After looking up the remote host name in DNS, look up the IP
 addresses in DNS for that host name, and remove the environment variable
-$TCPREMOTEHOST if none of the addresses match the client's IP address.
-The environment variable $**TCPPARANOID** is set if host has a reverse
-dns but IP does not match $**TCPREMOTEIP**
+\$TCPREMOTEHOST if none of the addresses match the client's IP address.
+The environment variable \$**TCPPARANOID** is set if host has a reverse
+dns but IP does not match \$**TCPREMOTEIP**
 
 **-P**  
 (Default.) Not paranoid.
 
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
-environment variable $**TCPLOCALHOST**. A common choice for *localname*
-is 0. To avoid loops, you must use this option for servers on TCP
-port 53.
+environment variable \$**TCPLOCALHOST**. A common choice for *localname*
+is 0. To avoid loops, you must use this option for servers on TCP port
+53.
 
 **-r**  
-(Default.) Attempt to obtain $**TCPREMOTEINFO** from the remote host.
+(Default.) Attempt to obtain \$**TCPREMOTEINFO** from the remote host.
 
 **-R**  
-Do not attempt to obtain $**TCPREMOTEINFO** from the remote host. To
-avoid loops, you must use this option for servers on TCP ports 53
-and 113.
+Do not attempt to obtain \$**TCPREMOTEINFO** from the remote host. To
+avoid loops, you must use this option for servers on TCP ports 53 and
+113.
 
 **-t *n***  
-Give up on the $TCPREMOTEINFO connection attempt after *n* seconds.
+Give up on the \$TCPREMOTEINFO connection attempt after *n* seconds.
 Default: 26.
 
 **-T *n***  
-Terminate connection if no data is received in *n* seconds.
-Default: 300.
+Terminate connection if no data is received in *n* seconds. Default:
+300.
 
 **-S *n***  
 Timeout accept for TLS/SSL connection in *n* seconds. Default: 60.
@@ -241,7 +241,7 @@ Timeout accept for TLS/SSL connection in *n* seconds. Default: 60.
 **-s**  
 Use default cert servercert.pem in /etc/indimail/certs. The location of
 certificate directory can be changed by using -i option or setting
-$**CERTDIR** environment variable.
+\$**CERTDIR** environment variable.
 
 \-**i** *certdir*  
 Directory having certificates. Default is /etc/indimail/certs.
@@ -306,14 +306,14 @@ in common IPv4/IPv6 bindings.
 
 **DNSCACHEIP**, **DNSREWRITEFILE**
 
-Use $**DNSCACHEIP** to set the DNS resolver's IP(s) dynamically
+Use \$**DNSCACHEIP** to set the DNS resolver's IP(s) dynamically
 irrespectively from the settings in /etc/resolv.conf. The individual IPs
 are separated by blanks; IPv6 LLU addresses may be appended with the
 interface name following a '%' sign. If the environment variable
-$**LOCALDOMAIN** is populated, this name will be appended to unqualified
-host names. Additional rewriting of local to public names is facilitated
-in case the file /etc/dnsrewrite exists and is populated, or
-alternatively, the environment variable $**DNSREWRITEFILE** points to a
+\$**LOCALDOMAIN** is populated, this name will be appended to
+unqualified host names. Additional rewriting of local to public names is
+facilitated in case the file /etc/dnsrewrite exists and is populated, or
+alternatively, the environment variable \$**DNSREWRITEFILE** points to a
 different file. See djbdns(7), qualification(5)
 
 # Loading Shared Objects

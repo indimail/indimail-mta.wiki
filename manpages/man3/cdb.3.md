@@ -4,7 +4,7 @@ cdb - read from a constant database
 
 # SYNTAX
 
-**#include \<cdb.h>**
+**\#include \<cdb.h\>**
 
 int **cdb_seek(***fd,key,len,dlen***)**;
 

@@ -4,7 +4,7 @@ byte - The byte library interface
 
 # SYNTAX
 
-**#include \<byte.h>**
+**\#include \<byte.h\>**
 
 # Copying Strings
 

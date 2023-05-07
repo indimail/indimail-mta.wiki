@@ -166,7 +166,7 @@ maintained
 by
 Manvendra
 Bhangui
-\<mbhangui@gmail.com>
+\<mbhangui@gmail.com\>
 and
 is
 part

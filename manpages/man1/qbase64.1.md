@@ -28,4 +28,4 @@ Written by Manvendra Bhangui.
 # REPORTING BUGS
 
 Report qbase64 bugs to indimail-support@lists.sourceforge.net  
-IndiMail home page: \<http://www.indimail.org/>
+IndiMail home page: \<http://www.indimail.org/\>

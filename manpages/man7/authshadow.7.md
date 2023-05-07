@@ -136,22 +136,22 @@ AUTHARGV2, and so on.
 
 After obtaining the authentication information (such as the userid and
 password), LOGIN creates a pipe, and arranges for the output end of the
-pipe to be located on file descriptor #3. The LOGIN process forks; the
+pipe to be located on file descriptor \#3. The LOGIN process forks; the
 original process then executes the first authentication module, in the
 manner described earlier; the child process writes the authentication
 record to the pipe, then terminates.
 
 The authentication record is a chunk of data in the following format:
 
-> *SERVICE*\<NEWLINE>*AUTHTYPE*\<NEWLINE>*AUTHDATA*
+> *SERVICE*\<NEWLINE\>*AUTHTYPE*\<NEWLINE\>*AUTHDATA*
 
-Each occurence of \<NEWLINE> represents an ASCII linefeed character
+Each occurence of \<NEWLINE\> represents an ASCII linefeed character
 (#10). "SERVICE" identifies the service that originates the
 authentication request, such as "imap", or "webmail". Authentication
 module may use this identifier, or ignore it.
 
 "AUTHTYPE" identifies the format of the authentication request.
-Everything after the second \<NEWLINE> is an opaque blob of data, whose
+Everything after the second \<NEWLINE\> is an opaque blob of data, whose
 format is determined by AUTHTYPE.
 
 > **Note:** There's a theoretical upper limit on the maximum size of the
@@ -163,11 +163,11 @@ The following AUTHTYPE formats are currently defined:
 
 **login**  
 A typical userid/password authentication request. AUTHDATA contains the
-following data: *userid*\<NEWLINE>*password*\<NEWLINE>.
+following data: *userid*\<NEWLINE\>*password*\<NEWLINE\>.
 
 **cram-md5**  
 Specifies the CRAM-MD5 authentication request. AUTHDATA contains the
-following data: *challenge*\<NEWLINE>*response*\<NEWLINE>. The
+following data: *challenge*\<NEWLINE\>*response*\<NEWLINE\>. The
 "challenge" and "response" strings are base64-encoded.
 
 **cram-sha1**  
@@ -183,9 +183,9 @@ authentication request, so this module simply runs the next program,
 specified by the first argument to this authentication module.
 
 Otherwise, the authentication module reads the authentication record
-from file descriptor #3, and determines whether it wants to try this
+from file descriptor \#3, and determines whether it wants to try this
 authentication record. If not, the module creates a new pipe, arranges
-the output of the pipe to be on file descriptor #3, forks, the parent
+the output of the pipe to be on file descriptor \#3, forks, the parent
 process runs the next authentication module, and the child process
 writes the authentication record to the pipe, then exits.
 
@@ -212,8 +212,8 @@ default maildir mailbox; MAILDIRQUOTA - the requested maildir quota.
 
 ## THE APPLICATION PROCESS
 
-Eventually, APP runs. The process closes file descriptor #3 (if it's
-open, and ignores the error if file descriptor #3 does not exist). If
+Eventually, APP runs. The process closes file descriptor \#3 (if it's
+open, and ignores the error if file descriptor \#3 does not exist). If
 the AUTHENTICATED environment variable is set, it must mean that an
 authentication module was able to handle this authentication request, so
 APP starts up and runs normally. Otherwise the original command is

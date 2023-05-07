@@ -4,7 +4,7 @@ substdio_in - substdio input routines
 
 # SYNTAX
 
-**#include \<substdio.h>**
+**\#include \<substdio.h\>**
 
 int **substdio_get**(&*s*,*to*,*len*);
 

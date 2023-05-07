@@ -12,8 +12,8 @@ specified account's uid and gid.
 *account* is a single argument. *child* consists of one or more
 arguments.
 
-**envuidgid** sets $UID to *account*'s uid and $GID to *account*'s gid.
-It then runs *child*.
+**envuidgid** sets \$UID to *account*'s uid and \$GID to *account*'s
+gid. It then runs *child*.
 
 # EXIT CODES
 

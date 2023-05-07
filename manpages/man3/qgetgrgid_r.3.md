@@ -27,7 +27,7 @@ The **qgetgrgid**() function returns a pointer to a structure containing
 the broken-out fields of the record in the group database that matches
 the group ID *gid*.
 
-The *group* structure is defined in *\<grp.h>* as follows:
+The *group* structure is defined in *\<grp.h\>* as follows:
 
     struct group {
         char   *gr_name;        /* group name */

@@ -4,7 +4,7 @@ substdio_out - substdio output routines
 
 # SYNTAX
 
-**#include \<substdio.h>**
+**\#include \<substdio.h\>**
 
 int **substdio_put**(&*s*,*from*,*len*);  
 int **substdio_puts**(&*s*,*from*);

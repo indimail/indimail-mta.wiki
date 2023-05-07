@@ -4,7 +4,7 @@ caltime - calendar dates and times
 
 # SYNTAX
 
-**#include \<caltime.h>**
+**\#include \<caltime.h\>**
 
 unsigned int **caltime_fmt**(*s*,&*ct*);  
 unsigned int **caltime_scan**(*s*,&*ct*);

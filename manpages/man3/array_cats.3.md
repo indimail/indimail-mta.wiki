@@ -4,7 +4,7 @@ array_cats - append C string to an array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_cats**(array\* *x*,const char\* *y*);
 

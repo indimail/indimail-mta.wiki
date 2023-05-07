@@ -9,8 +9,8 @@ who@ - prints the list of active users on a remote host.
 # DESCRIPTION
 
 **who@** connects to TCP port 11 (Systat) on *host* and prints any data
-it receives. It removes CR (\\015) and converts unprintable characters
-to a visible format.
+it receives. It removes CR (\015) and converts unprintable characters to
+a visible format.
 
 If *host* is not supplied, **who@** connects to the local host.
 

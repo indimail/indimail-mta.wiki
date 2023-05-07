@@ -176,11 +176,11 @@ database files.
 
 # AUTHOR
 
-Gyepi Sam \<gyepi@praxis-sw.com>.
+Gyepi Sam \<gyepi@praxis-sw.com\>.
 
-Matthias Andree \<matthias.andree@gmx.de>.
+Matthias Andree \<matthias.andree@gmx.de\>.
 
-David Relson \<relson@osagesoftware.com>.
+David Relson \<relson@osagesoftware.com\>.
 
 For updates, see **the bogofilter project page**\[1\].
 

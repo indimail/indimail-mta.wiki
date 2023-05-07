@@ -4,7 +4,7 @@ uint16_read_big - read an unsigned big-endian 16-bit integer
 
 # SYNTAX
 
-**#include \<uint16.h>**
+**\#include \<uint16.h\>**
 
 uint16 **uint16_read_big**(const char *s*\[4\]);
 

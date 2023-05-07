@@ -113,10 +113,11 @@ finds no data coming from either the client or the actual imap/pop3
 server within the time in seconds specified by DATA_TIMEOUT.
 
 vproxy is a generic proxy which passes data from file descriptor 0 to a
-TCP/IP connection and data from the TCP/IP connection to file descriptor
-1. The TCP/IP connection is specified by *host* and *port* parameters.
-login_sequence specifies initial data (if needed), that needs to be
-supplied to the application listening on port port on host host.
+TCP/IP connection and data from the TCP/IP connection to file
+descriptor 1. The TCP/IP connection is specified by *host* and *port*
+parameters. login_sequence specifies initial data (if needed), that
+needs to be supplied to the application listening on port port on host
+host.
 
 # OPTIONS
 

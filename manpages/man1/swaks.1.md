@@ -30,12 +30,12 @@ option has uses when combined with a (yet unwritten) LMTP mode, but to
 be honest at this point I just implemented it because I could.
 
 **-l**, **--input-file**  
-Argument to -l must be a path to a file containing TOKEN- > VALUE pairs.
-The TOKEN and VALUE must be separated by whitespace. These tokens set
-values which would otherwise be set by command line arguments. See the
-description of the corresponding command line argument for details of
-each token. Valid tokens are FROM (-f), TO (-t), SERVER (-s), DATA (-d),
-HELO (-h), PORT (-p), INTERFACE (-li), and TIMEOUT (-to).
+Argument to -l must be a path to a file containing TOKEN- \> VALUE
+pairs. The TOKEN and VALUE must be separated by whitespace. These tokens
+set values which would otherwise be set by command line arguments. See
+the description of the corresponding command line argument for details
+of each token. Valid tokens are FROM (-f), TO (-t), SERVER (-s), DATA
+(-d), HELO (-h), PORT (-p), INTERFACE (-li), and TIMEOUT (-to).
 
 **-t**, **--to**  
 Use argument as " RCPT TO " address, or prompt user if no argument
@@ -73,7 +73,7 @@ swaks uses best guess at DNS hostname of local host.
 **-d**, **--data**  
 Use argument as DATA portion of SMTP transaction, or prompt user if no
 argument specified. Overridden by -l token DATA . This string should be
-on one single line, with a literal \\n representing where line breaks
+on one single line, with a literal \n representing where line breaks
 should be placed. Leading dots will be quoted. Closing dot is not
 required but is allowed. Very basic token parsing is done. %F is
 replaced with the value that will be used for " MAIL FROM ", %T is
@@ -81,7 +81,7 @@ replaced with " RCPT TO " values, %D is replaced with a timestamp, %H is
 replaced with the contents of --add-header, and %B is replaced with the
 message body. See the --body option for the default body text. Default
 value for this option is "Date: %Do: %Trom: %Fubject: test %D-Mailer:
-swaks v$p_version jetmore.org/john/code/#swaksHn%B.
+swaks v\$p_version jetmore.org/john/code/#swaksHn%B.
 
 **--body**  
 Specify the body of the email. The default is "This is a test mailing".
@@ -157,13 +157,13 @@ protocol is ESMTP . This table demonstrates the available arguments to
 | HELO AUTH TLS PORT                                 |     |
 | -------------------------------------------------- |     |
 | SMTP HELO smtp / 25                                |     |
-| SSMTP EHLO->HELO -tlsc smtps / 465                 |     |
-| SSMTPA EHLO->HELO -a -tlsc smtps / 465             |     |
+| SSMTP EHLO-\>HELO -tlsc smtps / 465                |     |
+| SSMTPA EHLO-\>HELO -a -tlsc smtps / 465            |     |
 | SMTPS HELO -tlsc smtps / 465                       |     |
-| ESMTP EHLO->HELO smtp / 25                         |     |
-| ESMTPA EHLO->HELO -a smtp / 25                     |     |
-| ESMTPS EHLO->HELO -tls smtp / 25                   |     |
-| ESMTPSA EHLO->HELO -a -tls smtp / 25               |     |
+| ESMTP EHLO-\>HELO smtp / 25                        |     |
+| ESMTPA EHLO-\>HELO -a smtp / 25                    |     |
+| ESMTPS EHLO-\>HELO -tls smtp / 25                  |     |
+| ESMTPSA EHLO-\>HELO -a -tls smtp / 25              |     |
 | LMTP LHLO lmtp / 24                                |     |
 | LMTPA LHLO -a lmtp / 24                            |     |
 | LMTPS LHLO -tls lmtp / 24                          |     |

@@ -4,7 +4,7 @@ mess822_token - tokenize an RFC 822 field
 
 # SYNTAX
 
-**#include \<mess822.h>**
+**\#include \<mess822.h\>**
 
 int **mess822_token**(&*out*,*in*);
 

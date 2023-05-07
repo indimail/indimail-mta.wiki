@@ -67,14 +67,14 @@ rotate the strings--that operation must be performed separately.
 
 The format of the header is:
 
-#define VERSION 1  
+\#define VERSION 1  
 unsigned long str_version; /\* version number \*/  
-unsigned long str_numstr; /\* # of strings in the file \*/  
+unsigned long str_numstr; /\* \# of strings in the file \*/  
 unsigned long str_longlen; /\* length of longest string \*/  
 unsigned long str_shortlen; /\* shortest string length \*/  
-#define STR_RANDOM 0x1 /\* randomized pointers \*/  
-#define STR_ORDERED 0x2 /\* ordered pointers \*/  
-#define STR_ROTATED 0x4 /\* rot-13'd text \*/  
+\#define STR_RANDOM 0x1 /\* randomized pointers \*/  
+\#define STR_ORDERED 0x2 /\* ordered pointers \*/  
+\#define STR_ROTATED 0x4 /\* rot-13'd text \*/  
 unsigned long str_flags; /\* bit field for flags \*/  
 char str_delim; /\* delimiting character \*/
 

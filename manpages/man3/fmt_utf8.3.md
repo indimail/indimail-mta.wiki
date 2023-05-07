@@ -4,7 +4,7 @@ fmt_utf8 - encode 31-bit unsigned integer using UTF-8 rules
 
 # SYNTAX
 
-**#include \<fmt.h>**
+**\#include \<fmt.h\>**
 
 size_t **fmt_utf8**(char \**dest*,uint32_t *source*);
 

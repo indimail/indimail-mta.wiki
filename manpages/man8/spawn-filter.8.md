@@ -339,4 +339,4 @@ exits 0.
 AUTHORS
 "Manvendra
 Bhangui"
-\<mbhangui@gmail.com>.
+\<mbhangui@gmail.com\>.

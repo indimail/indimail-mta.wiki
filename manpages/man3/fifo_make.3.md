@@ -4,7 +4,7 @@ fifo_make - create a named pipe
 
 # SYNTAX
 
-**#include \<fifo.h>**
+**\#include \<fifo.h\>**
 
 int **fifo_make**(*fn*,*mode*);
 

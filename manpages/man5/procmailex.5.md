@@ -2,7 +2,7 @@
 
 procmailex - procmail rcfile examples  
 
-**$HOME/.procmailrc examples**
+**\$HOME/.procmailrc examples**
 
   
 
@@ -64,7 +64,7 @@ often helps to have a *safety net* of some sort. Inserting the following
 two recipes above all other recipes will make sure that of all arriving
 mail always the last 32 messages will be preserved. In order for it to
 work as intended, you have to create a directory named \`backup' in
-$MAILDIR prior to inserting these two recipes.
+\$MAILDIR prior to inserting these two recipes.
 
     :0 c
     backup
@@ -279,7 +279,7 @@ mail package, e.g., RMAIL or VM) directly, you should use
 emacs-compatible lockfiles. The emacs mailers are a bit braindamaged in
 that respect, they get very upset if someone delivers to mailfolders
 which they already have in their internal buffers. The following recipe
-assumes that $HOME equals /home/john.
+assumes that \$HOME equals /home/john.
 
     MAILDIR=Mail
 
@@ -363,7 +363,7 @@ at account one to account two, and the other way around. The first thing
 that comes to mind is using .forward files at both sites; this won't
 work of course, since you will be creating a mail loop. This mail loop
 can be avoided by inserting the following recipe in front of all other
-recipes in the $HOME/.procmailrc files on both sites. If you make sure
+recipes in the \$HOME/.procmailrc files on both sites. If you make sure
 that you add the same X-Loop: field at both sites, mail can now safely
 be forwarded to the other account from either of them.
 
@@ -440,10 +440,10 @@ program is part of Nathaniel Borenstein's metamail package.
 The following one is rather exotic, but it only serves to demonstrate a
 feature. Suppose you have a file in your HOME directory called
 ".urgent", and the (one) person named in that file is the sender of an
-incoming mail, you'd like that mail to be stored in $MAILDIR/urgent
+incoming mail, you'd like that mail to be stored in \$MAILDIR/urgent
 instead of in any of the normal mailfolders it would have been sorted
 in. Then this is what you could do (beware, the filelength of
-$HOME/.urgent should be well below $LINEBUF, increase LINEBUF if
+\$HOME/.urgent should be well below \$LINEBUF, increase LINEBUF if
 necessary):
 
     URGMATCH=`cat $HOME/.urgent`

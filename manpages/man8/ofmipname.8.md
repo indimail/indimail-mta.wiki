@@ -29,7 +29,7 @@ for a message, it will replace the return path with *address*, eliminate
 any existing **From** field in the message, and insert a new **From**
 field showing *name* and *address*.
 
-**ofmipname** ignores any line beginning with #.
+**ofmipname** ignores any line beginning with \#.
 
 For example:
 

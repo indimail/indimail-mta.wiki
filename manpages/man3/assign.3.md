@@ -4,7 +4,7 @@ assign - assign an integer value, check for truncation
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **assign**(dest,a);
 

@@ -4,7 +4,7 @@ tai_now - get current time, with 1-second precision
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 void **tai_now**(&*t*);
 

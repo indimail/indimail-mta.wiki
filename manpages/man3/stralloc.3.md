@@ -4,7 +4,7 @@ stralloc - dynamically allocated strings
 
 # SYNTAX
 
-**#include \<stralloc.h>**
+**\#include \<stralloc.h\>**
 
 int **stralloc_ready**(&*sa*,*len*);  
 int **stralloc_readyplus**(&*sa*,*len*);
@@ -31,7 +31,7 @@ char \**buf*;
 
 A **stralloc** variable holds a byte string in dynamically allocated
 space. String contents are unrestricted; in particular, strings may
-contain \\0. String length is limited only by memory and by the size of
+contain \0. String length is limited only by memory and by the size of
 an unsigned int.
 
 The **stralloc** structure has three components: *sa**.s*** is a pointer
@@ -48,15 +48,15 @@ Applications are expected to use *sa*.s and *sa*.len directly.
 **stralloc_ready** makes sure that *sa* has enough space allocated to
 hold *len* bytes:
 
--   If *sa* is not allocated, **stralloc_ready** allocates at least
-    *len* bytes of space, and returns 1.
+- If *sa* is not allocated, **stralloc_ready** allocates at least *len*
+  bytes of space, and returns 1.
 
--   If *sa* is already allocated, but not enough to hold *len* bytes,
-    **stralloc_ready** allocates at least *len* bytes of space, copies
-    the old string into the new space, frees the old space, and
-    returns 1. Note that this changes *sa*.s.
+- If *sa* is already allocated, but not enough to hold *len* bytes,
+  **stralloc_ready** allocates at least *len* bytes of space, copies the
+  old string into the new space, frees the old space, and returns 1.
+  Note that this changes *sa*.s.
 
--   If enough space is already allocated, **stralloc_ready** returns 1.
+- If enough space is already allocated, **stralloc_ready** returns 1.
 
 If it runs out of memory, stralloc_ready leaves sa alone and returns 0,
 setting errno appropriately.
@@ -68,8 +68,8 @@ unallocated, **stralloc_readyplus** is the same as **stralloc_ready**.
 **stralloc_copy** copies *sa2* to *sa*, allocating space if necessary.
 Here *sa2* is an allocated **stralloc** variable.
 
-**stralloc_copys** copies a \\0-terminated string, *buf*, to *sa*,
-without the \\0.
+**stralloc_copys** copies a \0-terminated string, *buf*, to *sa*,
+without the \0.
 
 **stralloc_copyb** copies *len* characters from *buf* to *sa*.
 
@@ -83,10 +83,10 @@ If *sa* is unallocated, **stralloc_cat** is the same as
 **stralloc_append** adds a single character, *\*buf*, to *sa*,
 allocating space if necessary.
 
-**stralloc_0** adds a single \\0 character to *sa*.
+**stralloc_0** adds a single \0 character to *sa*.
 
-**stralloc_starts** returns 1 if the \\0-terminated string *buf*,
-without the \\0, is a prefix of *sa*.
+**stralloc_starts** returns 1 if the \0-terminated string *buf*, without
+the \0, is a prefix of *sa*.
 
 # ERROR HANDLING
 

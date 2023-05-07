@@ -4,7 +4,7 @@ caldate - calendar dates
 
 # SYNTAX
 
-**#include \<caldate.h>**
+**\#include \<caldate.h\>**
 
 unsigned int **caldate_fmt**(*s*,&*cd*);  
 unsigned int **caldate_scan**(*s*,&*cd*);

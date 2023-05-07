@@ -4,7 +4,7 @@ grpscan - return array of groups to which the user belongs
 
 # SYNTAX
 
-**#include \<setuserid.h>**
+**\#include \<setuserid.h\>**
 
 gid_t \***grpscan**(char \**user*, int \**ngroups*);
 

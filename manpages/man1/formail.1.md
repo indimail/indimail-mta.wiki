@@ -336,13 +336,13 @@ Calling up formail with the -h or -? options will cause it to display a
 command-line help page.
 
 This program is part of the *procmail mail-processing-package* (v v3.22
-2001/09/10\\n Copyright (c) 1990-2001, Stephen R. van den
-Berg\\t\<srb@cuci.nl>\\n Copyright (c) 1997-2001, Philip A.
-Guenther\\t\\t\<guenther@sendmail.com>\\n\\nSubmit questions/answers to
-the procmail-related mailinglist by sending to 'u'
-:\\n\\t\<procmail-users@procmail.org>\\n\\nAnd of course, subscription
-and information requests for this list to 'u'
-:\\n\\t\<procmail-users-request@procmail.org>\\n) available at
+2001/09/10\n Copyright (c) 1990-2001, Stephen R. van den
+Berg\t\<srb@cuci.nl\>\n Copyright (c) 1997-2001, Philip A.
+Guenther\t\t\<guenther@sendmail.com\>\n\nSubmit questions/answers to the
+procmail-related mailinglist by sending to 'u'
+:\n\t\<procmail-users@procmail.org\>\n\nAnd of course, subscription and
+information requests for this list to 'u'
+:\n\t\<procmail-users-request@procmail.org\>\n) available at
 http://www.procmail.org/ or ftp.procmail.org in **pub/procmail/**.
 
 There exists a mailinglist for questions relating to any program in the
@@ -351,7 +351,7 @@ procmail package:
     <procmail-users@procmail.org>
     for submitting questions/answers.
 
-\<procmail-users-request@procmail.org>
+\<procmail-users-request@procmail.org\>
 
     for subscription requests.
 

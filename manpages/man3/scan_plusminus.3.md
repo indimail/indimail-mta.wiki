@@ -4,7 +4,7 @@ scan_plusminus - parse '+' or '-'
 
 # SYNTAX
 
-**#include \<scan.h>**
+**\#include \<scan.h\>**
 
 unsigned int **scan_plusminus**(const char \**src*,int \**dest*);
 

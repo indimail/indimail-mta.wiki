@@ -4,7 +4,7 @@ maildropfilter - maildrops filtering language
 
 # SYNOPSIS
 
-/etc/maildroprc, $HOME/.mailfilter, $HOME/.mailfilters/\*, and
+/etc/maildroprc, \$HOME/.mailfilter, \$HOME/.mailfilters/\*, and
 friends...
 
 # DESCRIPTION
@@ -40,7 +40,7 @@ assignment statement, such as:
 
 This statement puts the text "IN.junk" (without the quotes) into a
 variable whose name is *FILE*. Later, the contents of a variable are
-accessed by using the $ symbol and the name for the variable. For
+accessed by using the \$ symbol and the name for the variable. For
 example:
 
 >     to $FILE
@@ -92,7 +92,7 @@ made by the filter file, are reflected in the exported environment.
 
 ## Lexical structure
 
-Most whitespace is generally ignored. The # character introduces a
+Most whitespace is generally ignored. The \# character introduces a
 comment running to the end of the line, which is also ignored. Unlike
 other mail filters, **maildrop** parses the filter file before taking
 any action with the message. If there are syntax errors in the file,
@@ -142,7 +142,7 @@ This sets the variable *FOOBAR* to the text "Foobar".
 ## Variable substitution
 
 Variable substitution is performed on text literals thats surrounded by
-double quotation marks. The "$" character, followed by a variable name,
+double quotation marks. The "\$" character, followed by a variable name,
 is replaced by that variables contents.
 
 >     MAILBOX="$HOME/Mailbox"
@@ -152,7 +152,7 @@ This sets the variable *MAILBOX* to the contents of the variable *HOME*
 followed by "/Mailbox". Variable names must begin with an uppercase
 letter, a lowercase letter, or an underscore. Following that, all
 letters, digits, and underscores are taken as a variable name, and its
-contents replace the $ sign, and the variable name. It is possible to
+contents replace the \$ sign, and the variable name. It is possible to
 access variables whose name includes other characters, by using braces
 as follows:
 
@@ -164,9 +164,9 @@ not exist, the empty text literal is used to replace the variable name.
 It is not possible to access variables whose names include the }
 character.
 
-If the $ character is not followed by a left brace, letter, or an
-underscore, the $ character remains unmolested in the text literal. A
-backslash followed by the $ character results in a $ character in the
+If the \$ character is not followed by a left brace, letter, or an
+underscore, the \$ character remains unmolested in the text literal. A
+backslash followed by the \$ character results in a \$ character in the
 text literal, without doing any variable substitution.
 
 Variable substitution is not done in text literals which are surrounded
@@ -174,8 +174,8 @@ by single quotes (apostrophes).
 
 ## Command line arguments
 
-**maildrop** initializes special variables: *$1*, *$2*, and so on, with
-additional parameters specified on the **maildrop** command line. A
+**maildrop** initializes special variables: *\$1*, *\$2*, and so on,
+with additional parameters specified on the **maildrop** command line. A
 filter file may use those variables just like any other variables.
 
 ## Predefined variables
@@ -364,7 +364,7 @@ However, for convenience sake, quotes can be omitted under certain
 circumstances.
 
 Text that includes ONLY letters, digits, and the following characters:
-\_-.:/${}@ may appear without quotes. Note that this does not allow
+\_-.:/\${}@ may appear without quotes. Note that this does not allow
 spaces, or backslashes to be entered, however the text is still
 variable-substituted, and the substituted text may contain other
 characters.
@@ -648,7 +648,7 @@ is converted back into a text literal.
 > >     VARIABLE=expression
 > >     	    
 >
-> Assigns the result of the expression to *VARIABLE* (note no leading $
+> Assigns the result of the expression to *VARIABLE* (note no leading \$
 > in front of variable).
 >
 > >   
@@ -732,7 +732,7 @@ is converted back into a text literal.
 > **maildrop** will print the given text. This is usually used when
 > **maildrop** runs in embedded mode, but can be used for debugging
 > purposes. Normally, a newline is printed after the text. If text is
-> terminated with a \\c, no newline will be printed.
+> terminated with a \c, no newline will be printed.
 
   
 
@@ -1440,7 +1440,7 @@ is converted back into a text literal.
 > directory, which is the home directory of the user when **maildrop**
 > runs in delivery mode, or embedded mode. **maildrop** then reads the
 > file. Blank lines will be ignored, as well as any lines that begin
-> with the # character (comments).
+> with the \# character (comments).
 >
 > Leading whitespace (but not trailing whitespace, take care) is
 > removed, and the remaining contents of each line are interpreted as a
@@ -1489,7 +1489,7 @@ is converted back into a text literal.
 > >     	    
 >
 > The **substr** function extracts characters from *string* beginning
-> with character #*start*. If *count* is specified, at most *count*
+> with character \#*start*. If *count* is specified, at most *count*
 > characters starting at position *start* are kept, any excess is
 > trimmed.
 
@@ -1526,7 +1526,7 @@ is converted back into a text literal.
 
 ## Statements
 
-The filter file is read by **maildrop** ($HOME/.mailfilter or another
+The filter file is read by **maildrop** (\$HOME/.mailfilter or another
 file), and it contains filtering statements, one per line. The filtering
 language used by **maildrop** has a loosely - defined grammatical
 structure.

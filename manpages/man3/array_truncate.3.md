@@ -4,7 +4,7 @@ array_truncate - reduce number of initialized bytes
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_truncate**(array\* *x*, uint64 *membersize*, int64 *len*);
 

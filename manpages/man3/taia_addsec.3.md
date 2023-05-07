@@ -4,7 +4,7 @@ taia_addsec - add n seconds to a struct taia
 
 # SYNTAX
 
-**#include \<taia.h>**
+**\#include \<taia.h\>**
 
 extern int **taia_addsec**(struct taia\* *t*,const struct taia\* *s*,
 int *secs*);

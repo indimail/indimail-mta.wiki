@@ -4,7 +4,7 @@ uint64_unpack - read an unsigned little-endian 64-bit integer
 
 # SYNTAX
 
-**#include \<uint64.h>**
+**\#include \<uint64.h\>**
 
 uint64 *u*;
 

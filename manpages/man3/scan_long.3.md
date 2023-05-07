@@ -4,7 +4,7 @@ scan_long - parse an long integer in decimal ASCII representation
 
 # SYNTAX
 
-**#include \<scan.h>**
+**\#include \<scan.h\>**
 
 unsigned int **scan_long**(const char \**src*,long \**dest*);
 

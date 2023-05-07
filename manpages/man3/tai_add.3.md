@@ -4,7 +4,7 @@ tai_add - add two struct tai
 
 # SYNTAX
 
-**#include \<tai.h>**
+**\#include \<tai.h\>**
 
 extern int **tai_add**(struct tai\* *t*,const struct tai\* *a*, const
 struct tai\* *b*);

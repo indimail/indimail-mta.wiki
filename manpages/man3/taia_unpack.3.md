@@ -4,7 +4,7 @@ taia_unpack - convert to external TAI64NA format
 
 # SYNTAX
 
-**#include \<taia.h>**
+**\#include \<taia.h\>**
 
 extern int **taia_unpack**(const char\* buf,struct taia\* *t*);
 

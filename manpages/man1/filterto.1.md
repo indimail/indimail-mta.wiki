@@ -28,7 +28,7 @@ message in the background.
 make sure to also add a line specifying delivery to your normal mailbox.
 
 If running as non-root, **filterto** uses environment set according to
-files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 

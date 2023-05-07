@@ -17,7 +17,7 @@ scratch). It will also print warnings for any files it finds that should
 not exist.
 
 If running as non-root, **queue-fix** uses environment set according to
-files in $HOME/.defaultqueue directory. If QUEUE_BASE environment
+files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
 variable is not set, it additionally uses environment set according to
 files in @controldir@/defaultqueue directory (for any uid).
 

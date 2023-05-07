@@ -4,14 +4,14 @@ ripMIME - email attachment / decomposition tool.
 
 # SYNTAX
 
-ripMIME -i \<mime file> -d \<directory>  
+ripMIME -i \<mime file\> -d \<directory\>  
 \[-p prefix\]\[-e \[headerfile\]\]  
 \[-v\]\[-q\]\[--verbose-contenttype\]\[--verbose-oldstyle\]\[--verbose-defects\]\[--stdout\]\[--stderr\]\[--syslog\]  
 \[--paranoid\]  
 \[--name-by-type\]\[--no-nameless\]\[--overwrite\]\[--no_nameless\]  
 \[--unique_names\[--prefix\|--postfix\|--infix\]\]\[--mailbox\]  
 \[--no-tnef\]\[--no-quotedprintable\]\[--no-uudecode\]\[--no-ole\]\[--no-doublecr\]\[--no-mht\]  
-\[--disable-qmail-bounce\]\[--recursion-max \<level>\]  
+\[--disable-qmail-bounce\]\[--recursion-max \<level\>\]  
 \[--no-multiple-filenames\]  
 \[--exteded-errors\]\[--debug\]\[--version\|-V\]\[--buildcodes\]\[-h\]  
 
@@ -89,7 +89,7 @@ rename by putting unique code at the end of the filename
 --infix  
 rename by putting unique code in the middle of the filename
 
---recursion-max \<maximum level>  
+--recursion-max \<maximum level\>  
 Set the maximum recursion level into a mailpack. Often emails are
 forwarded copies of an existing email, each time this is done a new
 recursion level is required. Malicious emails can be constructed with
@@ -171,9 +171,9 @@ ripmime -i mailpack -v -d /tmp
 
 Paul L Daniels  
 ripMIME WWW site http://www.pldaniels.com/ripmime  
-ripMIME mailing list \<ripmime-general@pldaniels.com>  
+ripMIME mailing list \<ripmime-general@pldaniels.com\>  
 For mailpacks which do not appear to decode correctly - please email to
-\<mailpacks-2004@pldaniels.com>
+\<mailpacks-2004@pldaniels.com\>
 
 # SEE ALSO
 [altermime(1)](https://github.com/mbhangui/indimail-mta/wiki/altermime.1),

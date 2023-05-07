@@ -4,7 +4,7 @@ error - syscall error codes
 
 # SYNTAX
 
-**#include \<error.h>**
+**\#include \<error.h\>**
 
 extern int **errno**;
 

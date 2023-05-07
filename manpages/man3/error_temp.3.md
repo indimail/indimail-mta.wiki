@@ -4,7 +4,7 @@ error_temp - identify soft syscall error codes
 
 # SYNTAX
 
-**#include \<error.h>**
+**\#include \<error.h\>**
 
 int **error_temp**(*e*);
 

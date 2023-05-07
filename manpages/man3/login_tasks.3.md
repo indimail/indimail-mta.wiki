@@ -4,7 +4,7 @@ login_tasks - perform set of important tasks on login
 
 # SYNTAX
 
-**#include \<indimail.h>**
+**\#include \<indimail.h\>**
 
 int **login_tasks**(*pw*, *user*, *service_type*);
 

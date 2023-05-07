@@ -200,23 +200,22 @@ server.
 
 > 4\.
 >
-> The last command sets the \\Deleted flag on the first message in the
+> The last command sets the \Deleted flag on the first message in the
 > folder. Immediately after entering the last command, "\* 1 FETCH
-> (FLAGS (\\Deleted))" should also appear in all other terminal windows.
+> (FLAGS (\Deleted))" should also appear in all other terminal windows.
 
 > 5\.
 >
 > Verify that all terminal windows reliably receive folder status
 > updates in real time by alternatively entering the commands "a STORE 1
-> -FLAGS (\\Deleted)" and "a STORE 1 +FLAGS (\\Deleted)", to toggle the
+> -FLAGS (\Deleted)" and "a STORE 1 +FLAGS (\Deleted)", to toggle the
 > deleted flag on the first message. Observe that the message is
 > received by all terminal windows quickly, and reliably.
 
 > 6\.
 >
-> With the \\Deleted flag set on the first message, enter the
-> **EXPUNGE** command, which removes the deleted message from the
-> folder:
+> With the \Deleted flag set on the first message, enter the **EXPUNGE**
+> command, which removes the deleted message from the folder:
 >
 > >     C:a EXPUNGE
 > >     S:* 1 EXPUNGE
@@ -242,7 +241,7 @@ server.
 > The numbers in these messages may be different, depending upon the
 > initial contents of the test mail folder. One of the terminal windows
 > should have a different RECENT count, and one of the terminal windows
-> should include a \\Recent flag in the untagged FLAGS message. These
+> should include a \Recent flag in the untagged FLAGS message. These
 > difference are acceptable; the important thing is to make sure that
 > all terminal windows have the same EXISTS message.
 

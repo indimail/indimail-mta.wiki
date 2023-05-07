@@ -83,7 +83,7 @@ Bogofilter uses a database directory, which can be set in the config
 file. If not set there, bogofilter will use the value of
 **BOGOFILTER_DIR**. Both can be overridden by the **-d***dir* option. If
 none of that is available, bogofilter will use directory
-$HOME/.bogofilter.
+\$HOME/.bogofilter.
 
 # BUGS
 

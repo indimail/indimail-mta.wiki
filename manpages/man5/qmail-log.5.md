@@ -150,8 +150,8 @@ preprocessing. It will try again later.
 **unable to start qmail-queue...**  
 **qmail-send** is unable to queue a bounce message, usually because the
 machine is almost out of memory. It will try again later. This can also
-be caused by incorrect settings of **$QMAILQUEUE** or errors in a
-program or script which **$QMAILQUEUE** points to.
+be caused by incorrect settings of **\$QMAILQUEUE** or errors in a
+program or script which **\$QMAILQUEUE** points to.
 
 **unable to stat ...**  
 **qmail-send** is unable to obtain information about a file that should

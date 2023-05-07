@@ -4,7 +4,7 @@ range_validbuf - range check buffer
 
 # SYNTAX
 
-**#include \<rangecheck.h>**
+**\#include \<rangecheck.h\>**
 
 int **range_validbuf**(const void\* buf,size_t len);
 

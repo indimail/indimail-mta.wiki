@@ -11,8 +11,8 @@ qmail-showctl - analyze indimail configuration, services and queues
 **qmail-showctl** explains the current **indimail** configuration.
 
 **qmail-showctl** uses environment set according to files in
-$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is not
-set, it additionally uses environment set according to files in
+\$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is
+not set, it additionally uses environment set according to files in
 /etc/indimail/control/defaultqueue directory.
 
 # ENVIRONMENT VARIABLES
@@ -40,12 +40,12 @@ passwd(5) database.
 CONFSPLIT  
 This variable can be set to override the compile time directory split
 value of 151. Administrators can set this environment variable in
-$HOME/.defaultqueue or /etc/indimail/control/defaultqueue directory.
+\$HOME/.defaultqueue or /etc/indimail/control/defaultqueue directory.
 
 BIGTODO  
 This variable can be set to override the queue default of having *todo*,
 *intd* without subdirectory split. Administrators can set this
-environment variable in $HOME/.defaultqueue,
+environment variable in \$HOME/.defaultqueue,
 /etc/indimail/control/defaultqueue, /etc/indimail/control/global_vars
 directory.
 
@@ -73,7 +73,7 @@ error check mode. Show file in the control directory which shouldn't be
 there
 
 **-e**  
-Show environment variables inherited from $HOME/.defaultqueue
+Show environment variables inherited from \$HOME/.defaultqueue
 
 **-a**  
 all. Do all of the above

@@ -29,12 +29,12 @@ Qmail mail server.
 > does not exist; otherwise the existing maildirs quota gets updated.
 > *quota* may be:
 >
-> *####S*
+> *\####S*
 >
 > > Specifies the quota in the total number of bytes for all messages.
 > > “10000000S” specifies a quota of ten million bytes.
 >
-> *####C*
+> *\####C*
 >
 > > Specifies the quota in the total number of messages in the maildir.
 > > “10000S” specifies a quota of ten thousand messages.
@@ -145,7 +145,7 @@ now know where to find sharable folders:
 
 >     maildirmake --add notices=/usr/local/share/maildirs/notices $HOME/Maildir
 
-$HOME/Maildir is your main maildir. The argument to **-add** is
+\$HOME/Maildir is your main maildir. The argument to **-add** is
 *nick*=*path*. *nick* is a nickname for this collection of sharable
 folders, and *path* is the location of the sharable maildir. All folders
 in the sharable maildir that you have access to -- such as "Weekly", in
@@ -164,7 +164,7 @@ sharable maildirs. Each line in this file takes the following format:
 
 >     nick<tab>path
 
-*nick* is a short nickname for the sharable maildir, \<tab> is a single
+*nick* is a short nickname for the sharable maildir, \<tab\> is a single
 tab character, *path* is the pathname to the sharable maildir.
 
 ## ACCESSING SHARED FOLDERS
@@ -212,15 +212,15 @@ standard.
 
 Mail folders in a maildir are hidden subdirectories. For example: a
 folder name “Mailing list” is a maildir subdirectory named
-$HOME/Maildir/.Mailing list ($HOME/Maildir is the main mailbox).
+\$HOME/Maildir/.Mailing list (\$HOME/Maildir is the main mailbox).
 
 Prior to the unicode update, non-English characters in folder names used
 a convention based on the non-standard “modified-UTF7” encoding used by
 IMAP. A folder named “Résumé” is a maildir subdirectory named
-$HOME/Maildir/.R&AOk-sum&AOk-. The current versions of Courier,
-Courier-IMAP, and SqWebmail, now creates $HOME/Maildir/.Résumé using the
-UTF8 encoding. This appears as plain “.Résumé” (hidden) subdirectory on
-modern UTF8-based systems.
+\$HOME/Maildir/.R&AOk-sum&AOk-. The current versions of Courier,
+Courier-IMAP, and SqWebmail, now creates \$HOME/Maildir/.Résumé using
+the UTF8 encoding. This appears as plain “.Résumé” (hidden) subdirectory
+on modern UTF8-based systems.
 
 Consequently, any existing maildirs with folders that use non-English
 names must be converted as part of updating to the current version of
@@ -235,18 +235,18 @@ Updating from pre-unicode versions involves:
 
 > ·
 >
-> Renaming the actual maildir folders, $HOME/Maildir/.*names* into
+> Renaming the actual maildir folders, \$HOME/Maildir/.*names* into
 > unicode names (using UTF8).
 
 > ·
 >
-> Updating the $HOME/Maildir/courierimapsubscribed file, which is a list
-> of subscribed IMAP folders, if it exists.
+> Updating the \$HOME/Maildir/courierimapsubscribed file, which is a
+> list of subscribed IMAP folders, if it exists.
 
 > ·
 >
-> Updating any maildrop mail filtering recipes, $HOME/.mailfilter, if it
-> exists, to reference the unicode maildir folders; or updating any
+> Updating any maildrop mail filtering recipes, \$HOME/.mailfilter, if
+> it exists, to reference the unicode maildir folders; or updating any
 > custom site mail filtering engine that delivers to maildir folders, to
 > reference the correct subdirectory names.
 

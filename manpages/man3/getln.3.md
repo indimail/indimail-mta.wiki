@@ -4,7 +4,7 @@ getln - read one line of data
 
 # SYNTAX
 
-**#include \<getln.h>**
+**\#include \<getln.h\>**
 
 int **getln**(&*ss*,&*sa*,&*match*,*sep*);
 

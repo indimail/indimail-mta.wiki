@@ -4,7 +4,7 @@ setuserid - set user identity
 
 # SYNTAX
 
-**#include \<setuserid.h>**
+**\#include \<setuserid.h\>**
 
 int **setuserid**(char\* *user*, int *supp*, char \**groups*);
 

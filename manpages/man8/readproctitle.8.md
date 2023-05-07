@@ -32,7 +32,7 @@ then its command-line arguments change to
 readproctitle io errors: ... xyz!warning abc!
 
 with a newline character in place of each !. Process-listing tools
-typically show the newline character as ? or \\n.
+typically show the newline character as ? or \n.
 
 **readproctitle** exits when it reaches the end of input.
 

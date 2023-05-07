@@ -10,9 +10,9 @@ message
 # DESCRIPTION
 
 **iftoccfrom** reads an 822-format message from standard input and exits
-0 if $RECIPIENT is listed in a To, Cc, or From field, and exits 100
+0 if \$RECIPIENT is listed in a To, Cc, or From field, and exits 100
 otherwise. If one or more addr is present, then **iftoccfrom** ignores
-$RECIPIENT, and uses each *addr* instead.
+\$RECIPIENT, and uses each *addr* instead.
 
 If it encounters a temporary error while reading input, **iftoccfrom**
 exits 111.

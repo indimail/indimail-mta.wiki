@@ -4,7 +4,7 @@ imult32 - integer multiplication with overflow checking
 
 # SYNTAX
 
-**#include \<safemult.h>**
+**\#include \<safemult.h\>**
 
 int **imult32**(int32 a,int32 b,int32\* c);
 

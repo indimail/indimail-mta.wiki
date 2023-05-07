@@ -4,7 +4,7 @@ iarray_free - free iarray data structure
 
 # SYNTAX
 
-**#include \<iarray.h>**
+**\#include \<iarray.h\>**
 
 void **iarray_free**(iarray\* *x*);
 

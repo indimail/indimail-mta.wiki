@@ -89,17 +89,17 @@ overriden by the **SCANINTERVAL** environment variable used by
 **supervise**(8) creates the following FIFOs for with O_RDONLY\|O_NDELAY
 mode. See open(2) for description of O_RDONLY, O_NDELAY
 
--   *s*/*supervise*/*control* - for reading commands from clients like
-    **svc**(8).
+- *s*/*supervise*/*control* - for reading commands from clients like
+  **svc**(8).
 
--   *s*/*supervise*/*ok* - clients can open this in write mode
-    (O_WRONLY) to test if **supervise**(8) is running in *s*. If write
-    returns, it means **supervise**(8) is running.
+- *s*/*supervise*/*ok* - clients can open this in write mode (O_WRONLY)
+  to test if **supervise**(8) is running in *s*. If write returns, it
+  means **supervise**(8) is running.
 
--   *s*/*supervise*/*up* - clients can open this in write mode
-    (O_WRONLY) to test if service *s* is up. Any client that opens this
-    fifo will block until the service *s* is up. If write returns, it
-    means service **s**(8) is running.
+- *s*/*supervise*/*up* - clients can open this in write mode (O_WRONLY)
+  to test if service *s* is up. Any client that opens this fifo will
+  block until the service *s* is up. If write returns, it means service
+  **s**(8) is running.
 
 **supervise** logs informational, warning and error messages to
 descriptor 2. Informational messages can be turned on by setting the

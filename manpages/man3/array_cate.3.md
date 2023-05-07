@@ -4,7 +4,7 @@ array_cate - append subset of one array to another array
 
 # SYNTAX
 
-**#include \<array.h>**
+**\#include \<array.h\>**
 
 void **array_cate**(array\* *x*,array\* *y*, int64 *pos*,int64 *stop*);
 

@@ -4,7 +4,7 @@ sgetopt - get option character from command line
 
 # SYNTAX
 
-**#include \<sgetopt.h>**
+**\#include \<sgetopt.h\>**
 
 # DESCRIPTION
 

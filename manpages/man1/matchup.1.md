@@ -36,7 +36,7 @@ host qmail: 901967408.116537 info msg 19287: bytes ...
 To remove the "Aug 1 05:30:08 host qmail:" added by syslogd, feed your
 logs through
 
-awk '{$1="";$2="";$3="";$4="";$5="";print}'
+awk '{\$1="";\$2="";\$3="";\$4="";\$5="";print}'
 
 Note that the syslog mechanism is inherently unreliable: it does not
 guarantee that all messages will be logged. For reliable logs, try the
@@ -89,7 +89,7 @@ future invocation of **matchup**:
 
        cat pending.3 log.3 | matchup >out.3 5>pending.4
 
-Note that the 5> notation does not work with csh.
+Note that the 5\> notation does not work with csh.
 
 # MESSAGE LINES
 

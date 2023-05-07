@@ -4,7 +4,7 @@ now - get current time, in seconds
 
 # SYNTAX
 
-**#include \<now.h>**
+**\#include \<now.h\>**
 
 datetime_sec **now**();
 

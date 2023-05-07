@@ -4,7 +4,7 @@ uint32_read_big - read an unsigned big-endian 32-bit integer
 
 # SYNTAX
 
-**#include \<uint32.h>**
+**\#include \<uint32.h\>**
 
 uint32 **uint32_read_big**(const char *s*\[4\]);
 

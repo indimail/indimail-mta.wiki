@@ -4,7 +4,7 @@ coe - set close-on-exec flag for a descriptor
 
 # SYNTAX
 
-**#include \<coe.h>**
+**\#include \<coe.h\>**
 
 int **coe**(*fd*);
 

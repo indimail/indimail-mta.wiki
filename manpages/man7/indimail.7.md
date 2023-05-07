@@ -6,39 +6,39 @@ IndiMail - A Multi-host distributed Mail Server
 
 IndiMail is an messaging platform built using following packages
 
--   qmail
+- qmail
 
--   serialmail
+- serialmail
 
--   qmailanalog
+- qmailanalog
 
--   dotforward
+- dotforward
 
--   fastforward
+- fastforward
 
--   mess822
+- mess822
 
--   daemontools
+- daemontools
 
--   ucspi-tcp
+- ucspi-tcp
 
--   Courier IMAP/POP3
+- Courier IMAP/POP3
 
--   Bogofilter - A Bayesian Spam Filter
+- Bogofilter - A Bayesian Spam Filter
 
--   Fetchmail
+- Fetchmail
 
 other useful software which are needed on a typical email server
 
--   pack
+- pack
 
--   unpack
+- unpack
 
--   altermime
+- altermime
 
--   ripmime
+- ripmime
 
--   flash
+- flash
 
 Apart from providing ESMTP, IMAP, POP3 service, IndiMail provides
 Management of Virtual domains. IndiMail works on both 32 / 64 bit Unix
@@ -98,14 +98,14 @@ performance.
 When an IMAP or POP3 client logs in through proxyimap/proxypop3, the
 following takes place:
 
--   The proxy analyzes the login sequence
+- The proxy analyzes the login sequence
 
--   Extracts the user name of the user trying to login
+- Extracts the user name of the user trying to login
 
--   Does a lookup query on the local server to find out the server
-    having the mailbox of the user attempting the login. This lookup
-    service (named **inlookup(8)**) runs on all mailbox servers and
-    accepts requests through a well defined FIFO.
+- Does a lookup query on the local server to find out the server having
+  the mailbox of the user attempting the login. This lookup service
+  (named **inlookup(8)**) runs on all mailbox servers and accepts
+  requests through a well defined FIFO.
 
 indimail-mta uses a highly modified qmail and provides all features
 needed in a modern MTA. However, all features have been added by
@@ -383,10 +383,10 @@ then IndiMail delivers the email to the directory defined in the file
 using the uid and gid which is also defined. IndiMail makes use of this
 method to deliver all virtual domain email as the single uid/gid
 indimail/indimail. It also uses it to take delivery instructions from
-/var/indimail/domains/\<virtualdomain>/.qmail-default file. Once
+/var/indimail/domains/\<virtualdomain\>/.qmail-default file. Once
 qmail-local gets the information from the *users/assign* file it
 performs standard .qmail file processing in the directory. Normal
-.qmail-\<user> files can be used for forwarding, aliases or invoking
+.qmail-\<user\> files can be used for forwarding, aliases or invoking
 programs such as ezmlm. If no matches are found qmail-local looks for a
 .qmail-default file. This is the last stage in qmail-local's delivery
 mechanism. qmail-local uses this file to invoke the vdelivermail
@@ -1235,7 +1235,7 @@ table lists these variables and describes their use.
 | BULK_MAILDIR Constitutes part of the bulk mail                               |     |     |     |
 | directory. e.g. for indimail.org the bulk                                    |     |     |     |
 | mail directory will be                                                       |     |     |     |
-| /var/indimail/domains/indimail.org/$BULK_MAILDIR                             |     |     |     |
+| /var/indimail/domains/indimail.org/\$BULK_MAILDIR                            |     |     |     |
 | BULK_HOST Environment variables to be set when the                           |     |     |     |
 | 'bulkmail' table lies on a remote MySQL                                      |     |     |     |
 | host.                                                                        |     |     |     |

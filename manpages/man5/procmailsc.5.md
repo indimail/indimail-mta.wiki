@@ -95,7 +95,7 @@ mails will be favoured. Although x can be varied to fine-tune the
 steepness of the function, typical usage sets x=1.  
 
 You can query the final score of all the conditions on a recipe from the
-environment variable **$=**. This variable is set *every* time just
+environment variable **\$=**. This variable is set *every* time just
 after procmail has parsed all conditions on a recipe (even if the recipe
 is not being executed).  
 

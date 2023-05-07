@@ -29,7 +29,7 @@ address. Furthermore, if the system crashes while you are writing
 
 *list* may contain any number of lines; each line may contain any number
 of addresses or further **:include:** files. See **newaliases**(1) for
-details on the address format. Any line in *file* beginning with # is
+details on the address format. Any line in *file* beginning with \# is
 ignored.
 
 **COMPATIBILITY WARNING:** **newinclude** does not support file or

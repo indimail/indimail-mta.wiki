@@ -34,9 +34,9 @@ namely, following the delivery instructions in *defaultdelivery*. If
 *ext* ends with the string literal "default", then **qmail-local**(8)
 sets the environment variable **DEFAULT** to the string "default". This
 environment variable can be used by **fastforward**(1) in a
-**dot-qmail**(5) file to use the -d flag and use default@$HOST as the
+**dot-qmail**(5) file to use the -d flag and use default@\$HOST as the
 recipient. Without this environment variable set, **fastforward** can
-use $EXT@$HOST as the recipient. Typical use of this would be use
+use \$EXT@\$HOST as the recipient. Typical use of this would be use
 **.qmail-default** in */var/indimail/alias* directory to handle default
 for unknown addresses.
 

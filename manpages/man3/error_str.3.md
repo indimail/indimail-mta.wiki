@@ -4,7 +4,7 @@ error_str - names for syscall error codes
 
 # SYNTAX
 
-**#include \<error.h>**
+**\#include \<error.h\>**
 
 char \***error_str**(*e*);
 

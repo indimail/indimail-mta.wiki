@@ -238,17 +238,17 @@ the user.
 
 # RETURN VALUE
 
--   0 if all steps were successful.
+- 0 if all steps were successful.
 
 <!-- -->
 
--   100 for permanent errors. i.e. if user is over quota or
-    bounce-no-mailbox is set and no matching user is found.
+- 100 for permanent errors. i.e. if user is over quota or
+  bounce-no-mailbox is set and no matching user is found.
 
 <!-- -->
 
--   111 for all temporary error occurs during mail delivery and without
-    the error, the mail would have got delivered
+- 111 for all temporary error occurs during mail delivery and without
+  the error, the mail would have got delivered
 
 # SEE ALSO
 [vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),

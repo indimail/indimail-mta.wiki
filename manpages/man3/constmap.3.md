@@ -4,7 +4,7 @@ constmap - create, search constant search maps
 
 # SYNTAX
 
-**#include \<constmap.h>**
+**\#include \<constmap.h\>**
 
 int **constmap_init**(struct constmap \**cm*, char \**str*, int *size*,
 int *delimiter*);  
