@@ -985,7 +985,7 @@ state by running the command
 
     --config=mysql|ssl_rsa|mysqldb|qmail|users|rmusers
     --config=snmpdconf|clamd|foxhole|bogofilter|cert|add-boot|rm-boot
-    --config=add-alt|remove-alt|qselinux|iselinux|inittab|recontrol
+    --config=add-alt|remove-alt|selinux|qselinux|iselinux|inittab|recontrol
       [--postmaster=user[@domain]]
       [--common_name=CN]
       [--common_name=CN]
@@ -1002,6 +1002,7 @@ state by running the command
       [--sysconfdir=sysconfdir]
       [--databasedir=databasedir]
       [--use-grant]
+      [--module=module]
       [--stdout]
       [--wipe]
 
@@ -1019,6 +1020,7 @@ state by running the command
       rm-boot        - Remove Startup scripts to prevent IndiMail to get started after boot
       add-alt        - Install indiamil as default MTA
       remove-alt     - Remove indimail as the default MTA
+      selinux        - create selinux module from /etc/indimail/module.te
       iselinux       - Enable selinux module for indimail
       qselinux       - Enable selinux module for indimail-mta
       inittab        - Install svscan started by configuration in /etc/inittab
