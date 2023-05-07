@@ -259,7 +259,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [svc (8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8) - controls services monitored by supervise(8).  
 [svok (8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8) - checks whether supervise(8) is running.  
 [svscan (8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8) - starts and monitors a collection of services  
-[svscanboot (8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8) - starts svscan (8) in the service directories, with output and error messages logged through multilog (8).  
+[svscanboot (8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8) - start svscan in service directories, with output/error logged through multilog.  
 [svstat (8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8) - prints the status of services monitored by supervise (8).  
 [tai64n (8)](https://github.com/mbhangui/indimail-mta/wiki/tai64n.8) - puts a precise timestamp on each line.  
 [tai64nlocal (8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nlocal.8) - converts precise TAI64N timestamps to a human-readable format.  
@@ -271,7 +271,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [cdb-database (8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
 [create\_services (8)](https://github.com/mbhangui/indimail-mta/wiki/create_services.8) - IndiMail/indimail-mta Service Creation Tool  
-[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - runs another program with environment modified, according to a match in control file having key value pairs, key being any address  
+[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - fetch environment from a control file using a key match and run a program  
 [dk-filter (8)](https://github.com/mbhangui/indimail-mta/wiki/dk-filter.8) - sign/verify using DK/DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
 [dknewkey (8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [greydaemon (8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
