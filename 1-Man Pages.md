@@ -237,6 +237,26 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 
 [srs (1)](https://github.com/mbhangui/indimail-mta/wiki/srs.1) - command line interface to libsrs2  
   
+### tinydnssec
+16 manuals  
+
+[dnsfilter (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfilter.1) - reverse-resolves IP addresses, converting them to host names.  
+[dnsgetroot (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsgetroot.1) - (unknown subject)  
+[dnsip (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1) - lookup IP addresses  
+[dnsip6 (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip6.1) - lookup IP addresses  
+[dnsip6q (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip6q.1) - dns lookup tool  
+[dnsipq (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsipq.1) - dns lookup tool  
+[dnsmx (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmx.1) - prints the MX records of fqdn  
+[dnsname (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsname.1) - does a reverse lookup for the IP address  
+[dnsnamex (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsnamex.1) - does a reverse lookup for the IP address  
+[dnsq (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsq.1) - sends a non-recursive DNS query to DNS server  
+[dnsqr (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsqr.1) - asks for records of type t under the domain name fqdn  
+[dnstrace (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstrace.1) - dns lookup tool  
+[dnstracesort (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstracesort.1) - dns lookup tool  
+[dnstxt (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstxt.1) - prints the TXT record of fqdn  
+[random-ip (1)](https://github.com/mbhangui/indimail-mta/wiki/random-ip.1) - generate random IP addresses  
+[tinydns-get (1)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-get.1) - is like dnsq(1), but obtains its results from data.cdb in the current directory  
+  
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
@@ -399,6 +419,31 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 
 [dkim (8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8) - exercise the domainkeys library  
   
+### tinydnssec
+21 manuals  
+
+[axfr-get (8)](https://github.com/mbhangui/indimail-mta/wiki/axfr-get.8) - a DNS zone-transfer client.  
+[axfrdns (8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns.8) - a DNS zone-transfer server.  
+[axfrdns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns-conf.8) - sets up a DNS zone-transfer service.  
+[curvedns (8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns.8) - A DNSCurve-capable forwarding DNS server  
+[curvedns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns-conf.8) - sets up a DNSCurve capable forwarding service.  
+[curvedns-keygen (8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns-keygen.8) - Generate private/public key pair for curvedns(8)  
+[dnscache (8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache.8) - a DNS cache.  
+[dnscache-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-conf.8) - sets up a DNS cache service.  
+[pickdns (8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns.8) - A load-balancing DNS server.  
+[pickdns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns-conf.8) - sets up a load-balancing DNS publication service.  
+[pickdns-data (8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns-data.8) - Data tool for pickdns  
+[rbldns (8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns.8) - an IP-address-listing DNS server  
+[rbldns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-conf.8) - sets up an IP-address-listing DNS service.  
+[rbldns-data (8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-data.8) - data tool for rbldns  
+[tinydns (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns.8) - a DNS server.  
+[tinydns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-conf.8) - sets up a DNS publication service.  
+[tinydns-data (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-data.8) - data tool for tinydns  
+[tinydns-edit (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-edit.8) - edit the (source form of the) database served by tinydns/axfrdns  
+[tinydns-sign (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-sign.8) - Signs records in tinydns-data(8) files  
+[walldns (8)](https://github.com/mbhangui/indimail-mta/wiki/walldns.8) - a reverse DNS wall  
+[walldns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/walldns-conf.8) - sets up a DNS wall service.  
+  
 ## Section 5 - File Formats and Conventions
 
 ### indimail-mta
@@ -426,6 +471,12 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [procmailex (5)](https://github.com/mbhangui/indimail-mta/wiki/procmailex.5) - procmail rcfile examples  
 [procmailrc (5)](https://github.com/mbhangui/indimail-mta/wiki/procmailrc.5) - procmail rcfile  
 [procmailsc (5)](https://github.com/mbhangui/indimail-mta/wiki/procmailsc.5) - procmail weighted scoring technique  
+  
+### tinydnssec
+2 manuals  
+
+[dnscache-log (5)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-log.5) - Format of the dnscache log  
+[qualification (5)](https://github.com/mbhangui/indimail-mta/wiki/qualification.5) - User's guide to name qualification  
   
 ## Section 7 - Miscellaneous
 
@@ -455,6 +506,11 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [maildropex (7)](https://github.com/mbhangui/indimail-mta/wiki/maildropex.7) - maildrop filtering language examples  
 [maildropfilter (7)](https://github.com/mbhangui/indimail-mta/wiki/maildropfilter.7) - maildrop's filtering language  
 [maildropgdbm (7)](https://github.com/mbhangui/indimail-mta/wiki/maildropgdbm.7) - GDBM/DB support in maildrop  
+  
+### tinydnssec
+1 manual  
+
+[djbdns (7)](https://github.com/mbhangui/indimail-mta/wiki/djbdns.7) - overview  
   
 ## Section 3 - Library Functions
 
@@ -697,6 +753,7 @@ install_man_pages()
 	cd $base/libqmail
 	make DESTDIR=$base/wikis/man install-man >/dev/null
 
+	echo cd $base/tinydnssec/tinydnssec-x
 	cd $base/tinydnssec/tinydnssec-x
 	make -s
 	./installer $base/wikis/man < MAN > /dev/null
@@ -819,7 +876,7 @@ for i in 1 3 5 7 8
 do
 	/bin/rm -f daemontools.$i.md ucspi-tcp.$i.md indimail-mta.$i.md indimail-virtualdomains.$i.md \
 		indimail-spamfilter.$i.md courier-imap.$i.md libdkim.$i.md libsrs2.$i.md libqmail.$i.md \
-		fetchmail.$i.md unknown.$i.md
+		fetchmail.$i.md tinydnssec.$i.md unknown.$i.md
 done
 for i in 1 3 5 7 8
 do
@@ -850,6 +907,12 @@ do
 			continue
 		elif [ -f $base/indimail-mta/libsrs2-x/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libsrs2.$i.md
+			continue
+		elif [ -f $base/tinydnssec/tinydnssec-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> tinydnssec.$i.md
+			continue
+		elif [ -f $base/tinydnssec/tinydnssec-x/curvedns-0.88/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> tinydnssec.$i.md
 			continue
 		elif [ -f $base/libqmail/base/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libqmail.$i.md
@@ -955,7 +1018,8 @@ do
 	esac
 	echo ""
 	for j in daemontools ucspi-tcp indimail-mta indimail-virtualdomains \
-		indimail-spamfilter courier-imap fetchmail libdkim libsrs2 libqmail
+		indimail-spamfilter courier-imap fetchmail libdkim libsrs2 libqmail \
+		tinydnssec
 	do
 		if [ -s $j.$i.md ] ; then
 			count=$(wc -l $j.$i.md | awk '{print $1}')
