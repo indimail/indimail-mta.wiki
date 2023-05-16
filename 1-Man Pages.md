@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 407 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 444 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -257,6 +257,43 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [random-ip (1)](https://github.com/mbhangui/indimail-mta/wiki/random-ip.1) - generate random IP addresses  
 [tinydns-get (1)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-get.1) - is like dnsq(1), but obtains its results from data.cdb in the current directory  
   
+### ezmlm-idx
+33 manuals  
+
+[ezmlm-accept (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-accept.1) - accept messages in moderation queue  
+[ezmlm-archive (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-archive.1) - create thread and author index for a mailing list archive  
+[ezmlm-cgi (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-cgi.1) - provide WWW access to the list archive  
+[ezmlm-check (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-check.1) - Mails back results of ezmlm list check  
+[ezmlm-checksub (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-checksub.1) - reject senders not subscribed to a mailing list  
+[ezmlm-clean (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-clean.1) - clean moderation directory  
+[ezmlm-confirm (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-confirm.1) - process user actions for message confirm and discard  
+[ezmlm-cron (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-cron.1) - Sets up digest request messages generation via crond  
+[ezmlm-dispatch (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-dispatch.1) - Dispatch an email to other ezmlm programs  
+[ezmlm-gate (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-gate.1) - Gate posts depending on message SENDER  
+[ezmlm-get (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1) - handles mailing list archive retrieval and digests  
+[ezmlm-glconf (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-glconf.1) - create config file for global ezmlm-request address  
+[ezmlm-idx (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-idx.1) - create index for mailing list archive  
+[ezmlm-import (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-import.1) - import messages into an ezmlm archive  
+[ezmlm-issubn (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-issubn.1) - test to see if an address is subscribed to a mailing list  
+[ezmlm-limit (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-limit.1) - Limits traffic to list  
+[ezmlm-list (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-list.1) - show the addresses on a mailing list  
+[ezmlm-make (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1) - create a new mailing list  
+[ezmlm-manage (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1) - automatically manage a mailing list  
+[ezmlm-moderate (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-moderate.1) - process moderator actions for message acceptance and rejection  
+[ezmlm-queue (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-queue.1) - queue messages using qmail-qmqpc, qmail-multi or qmail-queue  
+[ezmlm-reject (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-reject.1) - reject messages unsuitable for distribution  
+[ezmlm-request (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-request.1) - Process subject line and body ezmlm commands  
+[ezmlm-return (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-return.1) - handle mailing list bounces  
+[ezmlm-rmtab (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-rmtab.1) - remove the subscriber tables for a mailing list  
+[ezmlm-send (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1) - distribute a message to a mailing list  
+[ezmlm-split (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-split.1) - distribute (un)subscribe requests to sublists  
+[ezmlm-store (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-store.1) - store messages posted to a moderated lists and send moderation requests to the moderator(s).  
+[ezmlm-sub (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1) - manually add addresses to a mailing list  
+[ezmlm-tstdig (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-tstdig.1) - Tests if a digest should be created  
+[ezmlm-unsub (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1) - manually remove addresses from a mailing list  
+[ezmlm-warn (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-warn.1) - send out bounce warnings  
+[ezmlm-weed (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-weed.1) - weed out useless messages  
+  
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
@@ -478,6 +515,14 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [dnscache-log (5)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-log.5) - Format of the dnscache log  
 [qualification (5)](https://github.com/mbhangui/indimail-mta/wiki/qualification.5) - User's guide to name qualification  
   
+### ezmlm-idx
+4 manuals  
+
+[ezmlm (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5) - format of ezmlm directory  
+[ezmlmglrc (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmglrc.5) - set up the global ezmlm interface  
+[ezmlmrc (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmrc.5) - ezmlm-make configuration file  
+[ezmlmsubrc (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmsubrc.5) - set up a minimal sublist  
+  
 ## Section 7 - Miscellaneous
 
 ### indimail-mta
@@ -528,7 +573,7 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [login\_tasks (3)](https://github.com/mbhangui/indimail-mta/wiki/login_tasks.3) - perform set of important tasks on login  
   
 ### libqmail
-166 manuals  
+165 manuals  
 
 [add\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/add_of.3) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/mbhangui/indimail-mta/wiki/alloc.3) - allocate memory  
@@ -653,7 +698,6 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [str\_start (3)](https://github.com/mbhangui/indimail-mta/wiki/str_start.3) - compare prefixes of strings  
 [str\_str (3)](https://github.com/mbhangui/indimail-mta/wiki/str_str.3) - locate a substring  
 [str\_tok (3)](https://github.com/mbhangui/indimail-mta/wiki/str_tok.3) - extract tokens from strings  
-[stralloc (3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3) - dynamically allocated strings  
 [sub\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/sub_of.3) - subtract two integers, check for arithmetic overflow  
 [subgetopt (3)](https://github.com/mbhangui/indimail-mta/wiki/subgetopt.3) - get option character from command line  
 [subprintf (3)](https://github.com/mbhangui/indimail-mta/wiki/subprintf.3) - formatted output conversion  
@@ -696,6 +740,11 @@ This page documents 407 manuals for indimail, indimail-mta and associated softwa
 [umult32 (3)](https://github.com/mbhangui/indimail-mta/wiki/umult32.3) - integer multiplication with overflow checking  
 [umult64 (3)](https://github.com/mbhangui/indimail-mta/wiki/umult64.3) - integer multiplication with overflow checking  
 [wait (3)](https://github.com/mbhangui/indimail-mta/wiki/wait.3) - check child process status  
+  
+### ezmlm-idx
+1 manual  
+
+[stralloc (3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3) - dynamically allocated strings  
   
 # MISCELLANEOUS
 
@@ -755,10 +804,15 @@ install_man_pages()
 
 	echo cd $base/tinydnssec/tinydnssec-x
 	cd $base/tinydnssec/tinydnssec-x
-	make -s
+	make -s man
 	./installer $base/wikis/man < MAN > /dev/null
 	cd $base/tinydnssec/tinydnssec-x/curvedns-0.88
 	make -s DESTDIR=$base/wikis/man install-man >/dev/null
+
+	echo cd $base/ezmlm-idx/ezmlm-idx-x
+	cd $base/ezmlm-idx/ezmlm-idx-x
+	make -s man
+	./installer $base/wikis/man < MAN > /dev/null
 
 	for i in indimail altermime flash fortune iwebadmin \
 		logalert mpack nssd pam-multi procmail ripmime fetchmail
@@ -876,7 +930,7 @@ for i in 1 3 5 7 8
 do
 	/bin/rm -f daemontools.$i.md ucspi-tcp.$i.md indimail-mta.$i.md indimail-virtualdomains.$i.md \
 		indimail-spamfilter.$i.md courier-imap.$i.md libdkim.$i.md libsrs2.$i.md libqmail.$i.md \
-		fetchmail.$i.md tinydnssec.$i.md unknown.$i.md
+		fetchmail.$i.md tinydnssec.$i.md ezmlm-idx.$i.md unknown.$i.md
 done
 for i in 1 3 5 7 8
 do
@@ -913,6 +967,9 @@ do
 			continue
 		elif [ -f $base/tinydnssec/tinydnssec-x/curvedns-0.88/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> tinydnssec.$i.md
+			continue
+		elif [ -f $base/ezmlm-idx/ezmlm-idx-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> ezmlm-idx.$i.md
 			continue
 		elif [ -f $base/libqmail/base/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libqmail.$i.md
@@ -1019,7 +1076,7 @@ do
 	echo ""
 	for j in daemontools ucspi-tcp indimail-mta indimail-virtualdomains \
 		indimail-spamfilter courier-imap fetchmail libdkim libsrs2 libqmail \
-		tinydnssec
+		tinydnssec ezmlm-idx
 	do
 		if [ -s $j.$i.md ] ; then
 			count=$(wc -l $j.$i.md | awk '{print $1}')
