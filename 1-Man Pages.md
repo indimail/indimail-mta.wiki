@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 367 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 407 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -696,6 +696,13 @@ install_man_pages()
 	echo cd $base/libqmail
 	cd $base/libqmail
 	make DESTDIR=$base/wikis/man install-man >/dev/null
+
+	cd $base/tinydnssec/tinydnssec-x
+	make -s
+	./installer $base/wikis/man < MAN > /dev/null
+	cd $base/tinydnssec/tinydnssec-x/curvedns-0.88
+	make -s DESTDIR=$base/wikis/man install-man >/dev/null
+
 	for i in indimail altermime flash fortune iwebadmin \
 		logalert mpack nssd pam-multi procmail ripmime fetchmail
 	do
