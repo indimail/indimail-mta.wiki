@@ -91,7 +91,7 @@ via stdout.
 To add a disclaimer to the content of mail in mailpack and output it to
 stdout
 
-altermime --input=mailpack --disclaimer=/var/qmail/control/disclaimer
+altermime --input=mailpack --disclaimer=/etc/indimail/disclaimer
 
 # AUTHORS
 

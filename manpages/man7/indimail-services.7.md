@@ -254,7 +254,7 @@ rfc-2645(5)
 [qmail-direct(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-direct.8),
 [multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7),
 [qmail-queue-clients(7)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue-clients.7),
-dnscache(8)
+[dnscache(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache.8),
 [qmail-showctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-showctl.8),
 [imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/imapd.8),
 [pop3d(8)](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8),

@@ -73,11 +73,11 @@ This documentation describes version 3.0.4 of **indimail-mta**.
 [dnsblcheck(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsblcheck.1),
 [dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1),
 [dnsfq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfq.1),
-dnsip(1)
+[dnsip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1),
 [dnsmxip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmxip.1),
 [dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1),
 [dnstlsarr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnstlsarr.1),
-dnstxt(1)
+[dnstxt(1)](https://github.com/mbhangui/indimail-mta/wiki/dnstxt.1),
 [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
 [env(3)](https://github.com/mbhangui/indimail-mta/wiki/env.3),
 [envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8),

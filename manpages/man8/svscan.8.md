@@ -173,7 +173,7 @@ setsid(2)
 [setuidgid(8)](https://github.com/mbhangui/indimail-mta/wiki/setuidgid.8),
 [envuidgid(8)](https://github.com/mbhangui/indimail-mta/wiki/envuidgid.8),
 [envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8),
-dnscache(8)
+[dnscache(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache.8),
 [softlimit(8)](https://github.com/mbhangui/indimail-mta/wiki/softlimit.8),
 [setlock(8)](https://github.com/mbhangui/indimail-mta/wiki/setlock.8),
 [docker-entrypoint(8)](https://github.com/mbhangui/indimail-mta/wiki/docker-entrypoint.8),

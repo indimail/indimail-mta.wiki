@@ -18,7 +18,7 @@ lines.
 
 # SEE ALSO
 [dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1),
-dnsip(1)
+[dnsip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1),
 [dnsfq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfq.1),
 [dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1),
 dnstxt(1).
