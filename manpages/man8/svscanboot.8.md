@@ -40,7 +40,7 @@ SV:345:respawn:/usr/libexec/indimail/svscanboot \<\>/dev/console
 2\<\>/dev/console
 
 The current operating systems use systemd(1) replacement for init(1).
-**svcanboot(8)** should be invoked by your boot scripts (systemd(1),
+**svcanboot(8)** should be invoked by your boot scripts - systemd(1),
 upstart(1), init(1) or boot rc scripts.
 
 # SEE ALSO

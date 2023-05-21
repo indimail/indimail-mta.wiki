@@ -21,6 +21,11 @@ mailbox. For example:
 
        ./Mailbox
 
+If running as non-root, **dot-forward** uses environment set according
+to files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
+variable is not set, it additionally uses environment set according to
+files in /etc/indimail/control/defaultqueue directory (for any uid).
+
 **COMPATIBILITY WARNING:** **dot-forward** does not support
 **:include:** or mbox deliveries. You can use the delivery mechanism
 described in **dot-qmail**(5) instead.
@@ -117,11 +122,6 @@ bar, **dot-forward** takes the rest of the address as a command to run:
 
 **dot-forward** feeds the message to the command, preceded by the
 environment variables **\$UFLINE**, **\$RPLINE**, and **\$DTLINE**.
-
-If running as non-root, **dot-forward** uses environment set according
-to files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
-variable is not set, it additionally uses environment set according to
-files in /etc/indimail/control/defaultqueue directory (for any uid).
 
 **COMPATIBILITY WARNING:** Internet addresses can legitimately start
 with a slash or vertical bar. **dot-forward** treats anything with an
