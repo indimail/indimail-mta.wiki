@@ -988,7 +988,6 @@ state by running the command
     --config=add-alt|remove-alt|selinux|qselinux|iselinux|inittab|recontrol
       [--postmaster=user[@domain]]
       [--common_name=CN]
-      [--common_name=CN]
       [--validity_days=days]
       [--certdir=certdir]
       [--update-certs]

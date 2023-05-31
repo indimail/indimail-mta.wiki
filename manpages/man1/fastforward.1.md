@@ -21,10 +21,12 @@ Warning to system administrators: Messages do not reach
 **\~alias/.qmail-default** unless they are controlled by the **alias**
 user. See **qmail-getpw**(8).
 
-If running as non-root, **fastforward** uses environment set according
-to files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
-variable is not set, it additionally uses environment set according to
-files in /etc/indimail/control/defaultqueue directory (for any uid).
+If running as non-root, **fast-forward** uses environment set according
+to files in \$HOME/.defaultqueue directory. You can skip
+\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
+**QUEUE_BASE** environment variable is not set, it additionally uses
+environment set according to files in /etc/indimail/control/defaultqueue
+directory (for any uid).
 
 **SECURITY WARNING:** If *cdb* includes instructions pointing to a
 mailing list owned by another user, that user gains some amount of

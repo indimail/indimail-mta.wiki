@@ -22,9 +22,11 @@ mailbox. For example:
        ./Mailbox
 
 If running as non-root, **dot-forward** uses environment set according
-to files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
-variable is not set, it additionally uses environment set according to
-files in /etc/indimail/control/defaultqueue directory (for any uid).
+to files in \$HOME/.defaultqueue directory. You can skip
+\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
+**QUEUE_BASE** environment variable is not set, it additionally uses
+environment set according to files in /etc/indimail/control/defaultqueue
+directory (for any uid).
 
 **COMPATIBILITY WARNING:** **dot-forward** does not support
 **:include:** or mbox deliveries. You can use the delivery mechanism

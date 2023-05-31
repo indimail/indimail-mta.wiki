@@ -103,10 +103,12 @@ process queues with or without the *todo*, *intd* having subdirectory
 split. Set the environment variable **BIGTODO** to process a big *todo*,
 *intd* subdirectory.
 
-If running as non-root **qmta-send** uses environment set according to
-files \$HOME/.defaultqueue directory. If running as root and if
-**QUEUE_BASE** environment variable is not set, environment variables
-from /etc/indimail/control/defaultqueue are additionally set.
+If running as non-root, **qmta-send** uses environment set according to
+files in \$HOME/.defaultqueue directory. You can skip
+\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
+**QUEUE_BASE** environment variable is not set, it additionally uses
+environment set according to files in /etc/indimail/control/defaultqueue
+directory (for any uid).
 
 # OPTIONS
 

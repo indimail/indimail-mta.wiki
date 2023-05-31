@@ -17,9 +17,11 @@ scratch). It will also print warnings for any files it finds that should
 not exist.
 
 If running as non-root, **queue-fix** uses environment set according to
-files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
-variable is not set, it additionally uses environment set according to
-files in @controldir@/defaultqueue directory (for any uid).
+files in \$HOME/.defaultqueue directory. You can skip
+\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
+**QUEUE_BASE** environment variable is not set, it additionally uses
+environment set according to files in @controldir@/defaultqueue
+directory (for any uid).
 
 **queue-fix** uses the uids *qmailq*, *qmailr* and *qmails* to set
 permissions for various directories.

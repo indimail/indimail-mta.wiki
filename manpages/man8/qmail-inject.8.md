@@ -229,4 +229,3 @@ rfc-822(5)
 [qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
 [qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8)

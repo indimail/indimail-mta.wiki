@@ -18,9 +18,11 @@ has been configured. See** **indimail-srs(5)** for information on how to
 do this.
 
 If running as non-root, **forward** uses environment set according to
-files in \$HOME/.defaultqueue directory. If QUEUE_BASE environment
-variable is not set, it additionally uses environment set according to
-files in /etc/indimail/control/defaultqueue directory (for any uid).
+files in \$HOME/.defaultqueue directory. You can skip
+\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
+**QUEUE_BASE** environment variable is not set, it additionally uses
+environment set according to files in /etc/indimail/control/defaultqueue
+directory (for any uid).
 
 # SEE ALSO
 [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),

@@ -26,9 +26,10 @@ the path of **rrt** binary.
 **rrt**(1) uses **qmail-queue**(8) to queue the Return Receipt.
 
 If running as non-root, **rrt** uses environment set according to files
-in \$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is
-not set, it additionally uses environment set according to files in
-/etc/indimail/control/defaultqueue directory (for any uid).
+in \$HOME/.defaultqueue directory. You can skip \$HOME/.defaultqueue if
+**SKIP_LOCAL_ENVIRONMENT** is set. If **QUEUE_BASE** environment
+variable is not set, it additionally uses environment set according to
+files in /etc/indimail/control/defaultqueue directory (for any uid).
 
 # OPTIONS
 
