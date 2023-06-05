@@ -72,7 +72,7 @@ privilegs.
 error check mode. Show file in the control directory which shouldn't be
 there
 
-**-e**  
+**-E**  
 Show environment variables inherited from \$HOME/.defaultqueue
 
 **-a**  

@@ -43,6 +43,11 @@ private/public keys
 
 - openssl rsa -in *selector* -out *selector.pub* -pubout -outform PEM
 
+When run as root, **dknewkey** creates the private and public key files
+with root:qcerts permission and 0640 as the mode for the private key.
+This ensures that only the root user or users having qcerts as a
+supplementary group can access this file.
+
 # OPTIONS
 
 \-**p** \| --**print**  

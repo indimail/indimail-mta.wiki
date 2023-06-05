@@ -145,11 +145,19 @@ and starts as PID 1. The entrypoint is enabled using the
 
 **-v**  
 Display informational messages. Normally this is suppressed. You can
-toggle this by sending **svscan** **USR1** signal.
+toggle this by sending **svscan** **USR1** signal. Setting this also
+sets **VERBOSE** environment variable, which gets inherited by all
+processes started by svscan. Informational messages can also be turned
+on by setting **VERBOSE** environment variable. Note that
+**supervise**(8) uses **VERBOSE** environment variable.
 
 **-s**  
 Suppress warning message. Normally this is printed on the standard
 error. You can toggle this by sending **svscan** **USR2** signal.
+Setting this also sets **SILENT** environment variable, which gets
+inherited by all processes started by svscan. Warning messages can also
+be suppressed by setting **SILENT** environment variable. Note that
+**supervise**(8) uses **SILENT** environment variable.
 
 # SEE ALSO
 proc(5)
