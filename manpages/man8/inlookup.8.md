@@ -17,9 +17,9 @@ writing back to the client, the result of the query.
 
 **inlookup**(8) creates a read FIFO determined by the environment
 variable INFIFO. If INFIFO is not defined, the default FIFO used is
-/var/indimail/inquery/infifo. **inlookup**(8) then goes into an infinite
-loop reading this FIFO. If INFIFO is not an absolute path,
-**inlookup**(8) uses FIFODIR to look for INFIFO.
+/run/indimail/inlookup/infifo. **inlookup**(8) then goes into an
+infinite loop reading this FIFO. If INFIFO is not an absolute path,
+**inlookup**(8) uses INFIFODIR to look for INFIFO.
 
 For a non-distributed architecture, you need a local MySQL database. To
 connect to a MySQL database, you need to have a control file

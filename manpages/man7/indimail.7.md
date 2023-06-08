@@ -1369,7 +1369,7 @@ table lists these variables and describes their use.
 | proxyimap IndiMail and MySQL                                                 |     |     |     |
 | proxypop3                                                                    |     |     |     |
 | inquerytest                                                                  |     |     |     |
-| FIFODIR used Directory specifying location of INFIFO                         |     |     |     |
+| INFIFODIR used Directory specifying location of INFIFO                       |     |     |     |
 | \_                                                                           |     |     |     |
 | DEBUG_LOGIN authindi used If set, displays all login parameters              |     |     |     |
 | iauth in logs                                                                |     |     |     |
@@ -1543,7 +1543,7 @@ lists some of these.
 | OPEN_SMTP_CUR_FILE /var/indimail/etc/open-smtp     |     |
 | RELAY_TABLE relay                                  |     |
 | MCDFILE "mcdinfo" or /etc/indimail/control/mcdinfo |     |
-| INFIFO infifo or /var/indimail/inquery/infifo      |     |
+| INFIFO infifo or /run/indimail/inlookup/infifo     |     |
 
 # STARTUP
 

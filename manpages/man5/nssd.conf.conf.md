@@ -1,6 +1,6 @@
 # NAME
 
-/usr/etc/nssd.conf - NSS database configuration for nssd
+/etc/indimail/nssd.conf - NSS database configuration for nssd
 
 # DESCRIPTION
 
@@ -76,7 +76,7 @@ priorities are, in order of decreasing importance:
     LOG_INFO	| informational message
     LOG_DEBUG	| debug-level message
 
-The example below shows a configuration file /usr/etc/nssd.conf
+The example below shows a configuration file /etc/indimail/nssd.conf
 
      getpwnam   SELECT pw_name,'x',555,555,pw_gecos,pw_dir,pw_shell \
                 FROM indimail \
@@ -113,7 +113,7 @@ The example below shows a configuration file /usr/etc/nssd.conf
      password    xxxxxxxx
      socket      /run/mysqld/mysqld.sock
      #port       3306
-     pidfile     /run/indimail/nssd.pid
+     pidfile     /run/indimail/pwdlookup/nssd.pid
      threads     5
      timeout     -1
      facility    daemon

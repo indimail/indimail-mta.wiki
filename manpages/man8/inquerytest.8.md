@@ -35,12 +35,15 @@ checked only on the local MDA..
 **-i** *infifo*  
 Path of the fifo to be used for communication with InLookup. A null
 string (“”) makes inquerytest to use INFIFO environment variable if
-defined, or the default INFIFO file in /var/indimail/inquery if not
-defined. *inquerytest* in these two cases will use an existing running
-InLookup. If a fifo path is given, inquerytest will invoke a new
-InLookup on the given fifo, run the test, terminate InLookup and delete
-the fifo after the test. Hence, do not give a path to a fifo on which an
-existing InLookup is running.
+defined, or the default file named "infifo". INFIFO can be a full path
+in which case the value of INFIFO will be used. If INFIFO is not a full
+path, the file defined by INFIFO env variable will be looked in the
+diretory defined by the INFIFODIR environment variable. If INFIFODIR is
+not defined, /run/indimail/inlookup directory will be used as a default.
+
+*inquerytest* will directly use a fifo path if it exists. Else
+inquerytest will invoke a new InLookup on the given fifo, run the test,
+terminate InLookup and delete the fifo after the test.
 
 *email*  
 Fully qualified email address.

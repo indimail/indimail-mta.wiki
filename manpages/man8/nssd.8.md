@@ -1,6 +1,6 @@
 # NAME
 
-/usr/sbin/nssd - NSS daemon for IndiMail
+/etc/indimail/sbin/nssd - NSS daemon for IndiMail
 
 # SYNOPSIS
 
@@ -31,7 +31,7 @@ functions are implemented as a shared library in
 **nssd** daemon to lookup users and groups in **IndiMail's** MySQL
 database. In fact one can use any MySQL database by modifying the
 relevant SQL query string in the **nssd** configuration file
-**/usr/etc/nssd.conf**.
+**/etc/indimail/etc/nssd.conf**.
 
 To enable the *nssd* library, the following entries should be made in
 /etc/nsswitch.conf
