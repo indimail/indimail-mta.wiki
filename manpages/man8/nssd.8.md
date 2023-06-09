@@ -20,17 +20,24 @@ provided by different sources, including local files (for example:
 /etc/passwd, /etc/shadow, /etc/group, /etc/hosts), LDAP, and other
 sources.
 
-**nssd** provides **IndiMail's** database as an alternate Unix
-configuration database for /etc/passwd, /etc/shadow and /etc/group. The
-actual implementation of nssd is implemented by having **nssd**
-listening on a UNIX domain socket **/tmp/nssd.sock** and a library which
-extends the functions getpwnam(3), getpwuid(3), getpwent(3),
-getspnam(3), getspent(3), getgrnam(3), getgrgid(3), getgrent(3). These
-functions are implemented as a shared library in
-**/usr/lib/libnss_nssd.so**. All of these functions connect to the
-**nssd** daemon to lookup users and groups in **IndiMail's** MySQL
-database. In fact one can use any MySQL database by modifying the
-relevant SQL query string in the **nssd** configuration file
+**nssd**(8) provides caching for accesses of the passwd(5), group(5),
+databases through standard libc interfaces, such as getpwnam(3),
+getpwuid(3), getgrnam(3), getgrgid(3).
+
+**nssd**(8) provides **IndiMail's** MySQL database as an alternate Unix
+configuration database for the passwd(5), shadow(5) and group(5)
+databases through standard libc interfaces, such as getpwnam(3),
+getpwuid(3), getpwent(3), getspnam(3), getspent(3), getgrnam(3),
+getgrgid(3), getgrent(3). These functions are implemented as a shared
+library in *libnss_nssd.so* in your system lib directory (/usr/lib64 or
+/usr/lib). The actual implementation of nssd is implemented by having
+**nssd** listening on a UNIX domain socket
+**/run/indimail/pwdlookup/nssd.sock** and the *libnss_nssd.so* library.
+With some minimal configuration in */etc/nsswitch.conf*, these functions
+mentioned above will connect to the **nssd** daemon to lookup users and
+groups. **nssd** will provide the result back from **IndiMail's** MySQL
+database. One can use any MySQL database by modifying the relevant SQL
+query string in the **nssd** configuration file
 **/etc/indimail/etc/nssd.conf**.
 
 To enable the *nssd* library, the following entries should be made in
@@ -87,4 +94,4 @@ getspnam(3)
 getspent(3)
 getgrnam(3)
 getgrgid(3)
-getgrent(3).
+getgrent(3)
