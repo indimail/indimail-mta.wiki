@@ -911,7 +911,7 @@ find $base/wikis/man -type f -print | while read line
 do
 	fn=$(basename $line | sed -e 's{.[0-9]${{')
 	md_dir=$(dirname $line | sed -e 's/man/manpages/')
-	section=$(echo $line|cut -d. -f2)
+	section=$(basename $md_dir | cut -c4-)
 	printf "\rConverting %-30s" $(basename $line)
 	pandoc --from man --to gfm < $line > tmp.md
 	(
