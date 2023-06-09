@@ -92,7 +92,7 @@ Table of Contents
    * [CHECKRECIPIENT - Check Recipients during SMTP](#checkrecipient---check-recipients-during-smtp)
    * [SMTP Access List](#smtp-access-list)
    * [IndiMail Control Files Formats](#indimail-control-files-formats)
-   * [indimail-mta Authentication Mechanisms](indimail-mta-authentication-mechanisms)
+   * [indimail-mta Authentication Mechanisms](#indimail-mta-authentication-mechanisms)
       * [Inlookup database connection pooling service](#inlookup-database-connection-pooling-service)
       * [Name Service Switch Daemon - nssd](#name-service-switch-daemon---nssd)
       * [PAM Multi Framework](#pam-multi-framework)
