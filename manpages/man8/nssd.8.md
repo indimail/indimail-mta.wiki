@@ -1,6 +1,6 @@
 # NAME
 
-/etc/indimail/sbin/nssd - NSS daemon for IndiMail
+/usr/sbin/nssd - NSS daemon for IndiMail
 
 # SYNOPSIS
 
@@ -24,7 +24,7 @@ sources.
 databases through standard libc interfaces, such as getpwnam(3),
 getpwuid(3), getgrnam(3), getgrgid(3).
 
-**nssd**(8) provides **IndiMail's** MySQL database as an alternate Unix
+**nssd**(8) provides any MySQL database as an alternate Unix
 configuration database for the passwd(5), shadow(5) and group(5)
 databases through standard libc interfaces, such as getpwnam(3),
 getpwuid(3), getpwent(3), getspnam(3), getspent(3), getgrnam(3),
@@ -32,13 +32,13 @@ getgrgid(3), getgrent(3). These functions are implemented as a shared
 library in *libnss_nssd.so* in your system lib directory (/usr/lib64 or
 /usr/lib). The actual implementation of nssd is implemented by having
 **nssd** listening on a UNIX domain socket
-**/run/indimail/pwdlookup/nssd.sock** and the *libnss_nssd.so* library.
+*/run/indimail/pwdlookup/nssd.sock* and the *libnss_nssd.so* library.
 With some minimal configuration in */etc/nsswitch.conf*, these functions
 mentioned above will connect to the **nssd** daemon to lookup users and
-groups. **nssd** will provide the result back from **IndiMail's** MySQL
+groups. **nssd** will provide the result back from the configured MySQL
 database. One can use any MySQL database by modifying the relevant SQL
 query string in the **nssd** configuration file
-**/etc/indimail/etc/nssd.conf**.
+*/etc/indimail/nssd.conf*.
 
 To enable the *nssd* library, the following entries should be made in
 /etc/nsswitch.conf
@@ -54,6 +54,9 @@ files nssd
 
 **nssd** uses **syslog(3)** to log all messages. You can improve the NSS
 performance by starting **nscd(8)** name service cache daemon.
+
+**nssd** uses */run*/indimail/pwdlookup/nssd.sock as a default. This can
+be changed by setting **NSSD_SOCKET** environment variable.
 
 # OPTIONS
 

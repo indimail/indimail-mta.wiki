@@ -92,6 +92,12 @@ defined by environment variable **POSTAUTH**. In that case, the return
 value of **vchkpass**(8) will be the return value of **POSTAUTH**
 program/script.
 
+If the environment variable **QUERY_CACHE** is set, **vchkpass**(8)
+sends requests to **inlookup**(8) daemon. Using **inlookup**(8) aids
+performance as requests are cached and pooled. Without **QUERY_CACHE**
+defined, **vchkpass**(8) directly connects to the MySQL database for
+fulfilling authentication request from clients.
+
 MUAs and AUTH types tested with this software are:
 
 - Netscape Communicator 4.76 - LOGIN & PLAIN

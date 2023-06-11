@@ -4,7 +4,7 @@
 
 # DESCRIPTION
 
-nscd.conf specifies the query to be executed against a MySQL database
+nssd.conf specifies the query to be executed against a MySQL database
 for the functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3),
 getspent(3), getgrnam(3), getgrgid(3), getgrent(3).
 

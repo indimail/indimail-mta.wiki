@@ -26,6 +26,10 @@ Set by **qmail-smtpd**(8) on successful auhentication
 *AUTHINFO*  
 Set by **qmail-smtpd**(8) to the authenticated envelope sender address
 
+*DISABLE_EXTRA_GREET*  
+Used by **qmail-smtpd** to skip additional lines in the *smtpgreeting*
+control file.
+
 *AUTHSELF*  
 If set, **qmail-lspawn**(8) authenticates against local database,
 existence of users before delivery, rather than accepting delivery and
@@ -340,8 +344,16 @@ Used by **condredirect**(1) **dot-forward**(1) **fastforward**(1)
 **filterto**(1) forward maildirserial **new-inject**(8) process_queue
 **qmail-inject**(8) **qmail-qread**(8) **qmail-showctl**(8)
 **qmta-send**(8) **qnotify**(1) **qreceipt**(1) **queue-fix**(8)
-**replier**(1) **rrforward**(1) **rrt**(1) to load envirnment variables
+**replier**(1) **rrforward**(1) **rrt**(1) to load environment variables
 from \$HOME/.defaultqueue directory
+
+*SKIP_LOCAL_ENVIRONMENT*  
+Used by **condredirect**(1) **dot-forward**(1) **fastforward**(1)
+**filterto**(1) forward maildirserial **new-inject**(8) process_queue
+**qmail-inject**(8) **qmail-qread**(8) **qmail-showctl**(8)
+**qmta-send**(8) **qnotify**(1) **qreceipt**(1) **queue-fix**(8)
+**replier**(1) **rrforward**(1) **rrt**(1) to skip \$HOME/.defaultqueue
+directory for environment variables.
 
 *HONOR_BODYLENGTHTAG*  
 If set, **qmail-dkim**(8) honors body length tag.
@@ -1047,6 +1059,9 @@ can overlap with indimail-mta
 | RELAY_TABLE \|authindi \|MySQL table name containing user                          |     |
 | \|inlookup \|authentication timestamps for                                         |     |
 | \|clearopensmtp \|implementing POP/IMAP before SMTP.                               |     |
+| --------------------------\|--------------\|-------------------------------------- |     |
+| AUTHENTICATED \|authindi \|Set by authindi when                                    |     |
+| \| \|authentication is successful                                                  |     |
 | --------------------------\|--------------\|-------------------------------------- |     |
 
 # SEE ALSO
