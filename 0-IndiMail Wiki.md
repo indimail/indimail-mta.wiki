@@ -93,6 +93,7 @@ Table of Contents
    * [SMTP Access List](#smtp-access-list)
    * [IndiMail Control Files Formats](#indimail-control-files-formats)
    * [indimail-mta Authentication Mechanisms](#indimail-mta-authentication-mechanisms)
+      * [Authentication Modules](#authentication-modules)
       * [Inlookup database connection pooling service](#inlookup-database-connection-pooling-service)
       * [Name Service Switch Daemon - nssd](#name-service-switch-daemon---nssd)
       * [PAM Multi Framework](#pam-multi-framework)
@@ -3600,23 +3601,7 @@ indimail-mta provides multiple ways to achieve authentication.
 
 ** Authentication Modules **
 
-There are two categories of these modules. [checkpassword](http://cr.yp.to/checkpwd.html) based authentication modules and non-checkpassword modules.
-
-checkpassword based authentication modules are [vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8), [ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8), [pam-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-checkpwd.8), [sys-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/sys-checkpwd.8). [qmail-smtpd](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8) can use checkpassword authentication modules.
-
-non-checkpassword based modules are [authindi](https://github.com/mbhangui/indimail-mta/wiki/authlib.7), [authpam](https://github.com/mbhangui/indimail-mta/wiki/authlib.7), [authshadow](https://github.com/mbhangui/indimail-mta/wiki/authlib.7) used by [imapd](https://github.com/mbhangui/indimail-mta/wiki/imapd.8) and [pop3d](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8).
-
-Of the above, authvchkpw(8) and authindi(8) help authenticating against IndiMail's MySQL database for virtual domain users. They can directly connnect to the MySQL database or can use a connection caching/pooling daemon [inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8) described in this [chapter](#inlookup-database-connection-pooling-service). For using inlookup daemon, the environment variable <b>QUERY_CACHE</b> needs to be set. Using inlookup can significantly boost performance and reduce time taken to perform authenticate requests.
-
-The ldap-checkpwd module can authenticate against a LDAP server. This module is limited by the options provided by the ldap-checkpwd module.
-
-The sys-checkpwd(8), authshadow(7) modules use libc/glibc functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3), getuserpw(3), getgrnam(3), getgrgid(3), getgrent(3) to fetch records from the passwd(5), shadow(5) and the group(5) databases. Apart from the configuration options provided by the modules itself, one can also exploit nsswitch.conf to redirect these calls to [Name Service Switch Daemon - nssd](#name-service-switch-Daemon---nssd) and use indimail's MySQL database as an alternate database to the local passwd(5), shadow(5) and the group(5) databases. The nssd(8) daemon is quite powerful, allowing any 3rd-party software that uses the standard libc/glibc functions for authentication to authenticate successfully against IndiMail's MySQL database without changing any code. This makes it trivial to replace indimail's IMAP/POP3 server with any IMAP/POP3 server of your choice.
-
-The pam-checkpwd(8), authpam(8) modules are PAM modules. PAM, or Pluggable Authentication Modules, is a modular approach to authentication. It allows (third party) services to provide an authentication module for their service which can then be used on PAM enabled systems. Services that use PAM for authentication can immediately use these modules without the need for a rebuild. pam-checkpwd(8) is highly configurable and can use any PAM(8) service like the linux /etc/pam.d/login and authenticate against system users configured by you or your system administrator. authpam(8) can authenticate using the pam service file /etc/pam.d/imap or /etc/pam.d/pop3. authpam(8) can be used by indimail's own imapd/pop3d to authenticate local users.
-
-To configure SMTP service to use these modules you need to setup <b>AUTHMODULE</b> environment variable. To configure IMAP/POP3 service to use these authentication modules you need to configure <b>IMAPMODULE</b> environment variable.
-
-See this [example](#using-checkpassword) to see how you can configure dovecot to use vchkpass(8) checkpassword module for authentication.
+There are two categories of these modules. [checkpassword](http://cr.yp.to/checkpwd.html) based authentication modules and non-checkpassword modules. All of these modules are chain modules, where you can configure multiple modules to be called in a chain. The application which uses these modules (qmail-smtpd, imapd, pop3d) call these modules in an order configured by the user. If a modules fails, it calls the next module in the chain. Authentication is successful when at lease one of the modules in the chain succeeds. This is discussed in detail [here](#authentication-modules).
 
 ** Name Service Switch **
 
@@ -3634,6 +3619,73 @@ indimail-mta provides a configurable PAM service implmented using [pam-multi(8)]
 
 See this [example](#using-pam-multi) to see how you can configure dovecot to use pam-multi(8) service for authentication.
 
+# Authentication Modules
+
+indimail-mta provides two categories of authentcation modules - checkpassword and non-checkpassword based modules. checkpassword based authentication modules are [vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8), [ldap-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8), [pam-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-checkpwd.8), [sys-checkpwd(8)](https://github.com/mbhangui/indimail-mta/wiki/sys-checkpwd.8). [qmail-smtpd](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8) can use checkpassword authentication modules.
+
+non-checkpassword based modules are [authindi](https://github.com/mbhangui/indimail-mta/wiki/authlib.7), [authpam](https://github.com/mbhangui/indimail-mta/wiki/authlib.7), [authshadow](https://github.com/mbhangui/indimail-mta/wiki/authlib.7) used by [imapd](https://github.com/mbhangui/indimail-mta/wiki/imapd.8) and [pop3d](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8).
+
+Of the above, authvchkpw(8) and authindi(8) help authenticating against IndiMail's MySQL database for virtual domain users. They can directly connnect to the MySQL database or can use a connection caching/pooling daemon [inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8) described in this [chapter](#inlookup-database-connection-pooling-service). For using inlookup daemon, the environment variable <b>QUERY_CACHE</b> needs to be set. Using inlookup can significantly boost performance and reduce time taken to perform authenticate requests.
+
+The ldap-checkpwd module can authenticate against a LDAP server. This module is limited by the options provided by the ldap-checkpwd module.
+
+The sys-checkpwd(8), authshadow(7) modules use libc/glibc functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3), getuserpw(3), getgrnam(3), getgrgid(3), getgrent(3) to fetch records from the passwd(5), shadow(5) and the group(5) databases. Apart from the configuration options provided by the modules itself, one can also exploit nsswitch.conf to redirect these calls to [Name Service Switch Daemon - nssd](#name-service-switch-Daemon---nssd) and use indimail's MySQL database as an alternate database to the local passwd(5), shadow(5) and the group(5) databases. The nssd(8) daemon is quite powerful, allowing any 3rd-party software that uses the standard libc/glibc functions for authentication to authenticate successfully against IndiMail's MySQL database without changing any code. This makes it trivial to replace indimail's IMAP/POP3 server with any IMAP/POP3 server of your choice.
+
+The pam-checkpwd(8), authpam(8) modules are PAM modules. PAM, or Pluggable Authentication Modules, is a modular approach to authentication. It allows (third party) services to provide an authentication module for their service which can then be used on PAM enabled systems. Services that use PAM for authentication can immediately use these modules without the need for a rebuild. pam-checkpwd(8) is highly configurable and can use any PAM(8) service like the linux /etc/pam.d/login and authenticate against system users configured by you or your system administrator. authpam(8) can authenticate using the pam service file /etc/pam.d/imap or /etc/pam.d/pop3. authpam(8) can be used by indimail's own imapd/pop3d to authenticate local users.
+
+These authentication modules can be called as a chain of modules belonging to a particular category. For checkpassword based modules, you can have a chain consisting of vchkpass, ldap-checkpwd, sys-checkpwd to authenticate against indimail's MySQL database, ldap database and the system passwd(5) database. Similary, for non-checkpassword based modules you can have a chain consisting of authindi, authshadow, authpam to authenticate against indimail's MySQL database, /etc/shadow and PAM. The way the chain gets executed is different for checkpassword based module and non-checkpassword based module.
+
+For using the checkpassword based modules, the application just needs to call the first module. The module which gets called is responsible for calling the next authentication module if authentication fails. If authentication succeeds, it simply needs to exit with non-zero status.  For non-checkpassword based module each module calles the next module in succession, regardless of the authentication result (success or failure). When a module succeeds, it sets the environment variable AUTHENTICATED before calling the next module. When a module sees this environment variable, it simply calls the next module in the chain without performing any authentication task. The last module always needs to be [imapd](https://github.com/mbhangui/indimail-mta/wiki/imapd.8) for IMAP and [pop3d](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8) for POP3. This is how the courier-imap authentication module works and is implemented by two programs [imaplogin](https://github.com/mbhangui/indimail-mta/wiki/imaplogin.8) and [pop3login](https://github.com/mbhangui/indimail-mta/wiki/pop3login.8). So the major difference is that the checkpassword based modules return when the first successful authentication happens, whereas all modules in the chain get called for non-checkpassword based modules used for courier-imap.
+
+To configure SMTP service to use these modules you need to setup <b>AUTHMODULE</b> environment variable. To configure IMAP/POP3 service to use these authentication modules you need to configure <b>IMAPMODULE</b> environment variable. This is how IndiMail uses these modules for authentication for qmail-smtpd on port 465, 587 and courier-imap on ports 110, 143, 993, 995, 4143, 9143, 4110, 9110. For both types of modules, the module gets called by the invocation scripts. Below are examples for SMTP on port 587 and IMAP on port 143.
+
+** qmail-smtpd **
+
+```
+# qmail-smtpd.587 run script snippet
+
+$ tail -7 /service/qmail-smtpd.587/run
+exec /usr/bin/envdir -c variables sh -c "
+exec /usr/bin/softlimit -m \$SOFT_MEM -o 1024 \
+/usr/bin/tcpserver -v -H -R -l $HOSTNAME \
+-x /etc/indimail/tcp/tcp.smtp.cdb \
+-c variables/MAXDAEMONS -o -b \$MAXDAEMONS \
+-u qmaild -g qmail,indimail \$LOCALIP \$PORT \$RBLCOMMAND \
+/usr/lib/indimail/plugins/qmail_smtpd.so $HOSTNAME \$AUTHMODULES /bin/false"
+
+# qmail-smtpd.587 AUTHMODULE environment variable
+
+$ sudo cat /service/qmail-smtpd.587/variables/AUTHMODULE
+/usr/sbin/sys-checkpwd /usr/sbin/vchkpass
+```
+The environment variable `AUTHMODULE=/usr/sbin/sys-checkpwd /usr/sbin/vchkpass` essential is a chain consisting of sys-checkpwd and vchkpass. This essentically causes qmail-smtpd to call the first module in the chain - sys-checkpwd. If sys-checkpwd fails to authenticate, it calls vchkpass. Effectively this means that qmail-smtpd first tries the system /etc/passwd, /etc/shadow for authentication. If this doesn't succeed, authentication is done against indimail's MySQL database.
+
+** imapd/pop3d **
+
+```
+# qmail-imapd.143 run script snippet
+
+$ tail -11 /service/qmail-imapd.143/run
+exec /usr/bin/envdir -c variables sh -c "
+IMAPAUTHMODULES=\"\"
+for f in \`echo \$IMAPMODULES\`
+do
+	IMAPAUTHMODULES=\"\$IMAPAUTHMODULES /usr/libexec/indimail/imapmodules/\$f\"
+done
+exec /usr/bin/softlimit -m \$SOFT_MEM -o 1024 \
+/usr/bin/tcpserver -v -c variables/MAXDAEMONS -C \$MAXPERIP \
+-x /etc/indimail/tcp/tcp.imap.cdb -X \
+-o -b \$MAXDAEMONS -H -l $HOSTNAME -R -u indimail -g indimail,qmail \$LOCALIP \$PORT \
+/usr/sbin/imaplogin \$IMAPAUTHMODULES /usr/bin/imapd Maildir"
+
+# qmail-imapd.147 AUTHMODULE environment variable
+
+$ sudo cat /service/qmail-imapd.143/variables/IMAPMODULES
+authindi authpwd authshadow authpam
+```
+
+Since indimail-mta makes good use of environment variables and authentication methods can be easily adapted to work for any SMTP, IMAP/POP3 service. See this [example](#using-checkpassword) to see how you can configure dovecot to use vchkpass(8) checkpassword module for authentication.
+
 # Inlookup database connection pooling service
 
 IndiMail uses MySQL for storing information of virtual domain users. The table 'indimail' stores important user information like password, access permissions, quota and the mailbox path. Most of user related queries have to lookup the 'indimail' table in MySQL.
@@ -3644,8 +3696,8 @@ Rather than making individual connections to MySQL for extracting information fr
 * It also maintains the query result in a double link list.
 * It uses binary tree algorithm to search the cache before actually sending the query to the database.
 * IndiMail clients send requests for MySQL(1) queries to inlookup through the function inquery() using a fifo.
-* The inquery() API uses the InLookup service only if the environment variable QUERY_CACHE is set. If this environment variable is not set, the inquery() function makes a direct connecton to MySQL.
-* Clients which are currently using inquery are <b>qmail-smtpd</b>(1), proxyimap(8), proxypop3(8), vchkpass(8) and authindi(8).
+* The inquery() API uses the InLookup service only if the environment variable <b>QUERY\_CACHE</b> is set. If this environment variable is not set, the inquery() function makes a direct connecton to MySQL.
+* Clients which are currently using inquery are <b>qmail-smtpd</b>(1), proxyimap(8), proxypop3(8) and the authentication modules vchkpass(8) and authindi(8). To use inlookup you just need to set the <b>QUERY\_CACHE</b> environment variable.
 * inlookup(8) service is one of the reasons why IndiMail is able to serve million+ users using commodity hardware.
 
 The program inquerytest simulates all the queries which inlookup supports and can be used as a test/diagnostic tool for submitting queries to inlookup. e.g
@@ -4474,9 +4526,9 @@ $ sudo /bin/bash
 # Configuring dovecot as the IMAP/POP3 server
 
 IndiMail stores it's virtual user information in MySQL. However, IndiMail can work with virtually any IMAP/POP3 server which has a mechanism to authenticate using [checkpassword](https://cr.yp.to/checkpwd/interface.html) interface or has PAM, which can use the system's password database for user's home directory. This is because IndiMail provides checkpassword, PAM module and a NSS service, all independent of each other. The beauty of providing checkpassword, PAM module and NSS mechansism, is that you do not have to modify a single line of code anywhere. In this respect, IndiMail is probably the most flexible messaging server available at the moment.
- * checkpassword module is vchkpass
- * PAM module is [pam-multi - PAM modules for flexible, configurable authentication methods](https://github.com/mbhangui/indimail-virtualdomains/tree/master/pam-multi-x "pam-multi")
- * NSS is through [nssd - providing Name Service Switch](https://github.com/mbhangui/indimail-virtualdomains/tree/master/nssd-xi "nssd")
+ * checkpassword module is [vchkpass](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8) which is a checkpassword based authentication module. Authentication modules are discussed [here](#authentication-modules).
+ * PAM module is [pam-multi - PAM modules for flexible, configurable authentication methods](https://github.com/mbhangui/indimail-virtualdomains/tree/master/pam-multi-x "pam-multi"). This is discussed in detail [here](#pam-multi-framework).
+ * NSS is through [nssd - providing Name Service Switch](https://github.com/mbhangui/indimail-virtualdomains/tree/master/nssd-xi "nssd"). This is discussed in detail [here](#name-service-switch-daemon---nssd).
 
 
 [Dovecot](https://www.dovecot.org/) is an open source IMAP and POP3 server for Linux/UNIX-like systems, written with security primarily in mind. Dovecot is an excellent choice for both small and large installations. It's fast, simple to set up, requires no special administration and it uses very little memory. Though I do not use dovecot, I have heard excellent reviews from users about dovecot. It took me less than 20 minutes to download dovecot today and have it working with IndiMail with all existing mails intact and accessible. So at the moment, my IndiMail installation is working with both courier-imap and dovecot simultaneously (with different IMAP/POP3 ports assigned to courier-imap and dovecot). dovecot isn't as modular and pluggable as courier-imap. Also it isn'textremely supervise friendly like courier-imap and you will need to install and configure it outside supervise.
@@ -4716,7 +4768,13 @@ Create the file /etc/dovecot/conf.d/auth-indimail-conf.ext
 # PAM authentication. Preferred nowadays by most systems.
 # PAM is typically used with either userdb passwd or userdb static.
 # REMEMBER: You'll need /etc/pam.d/dovecot file created for PAM
-# authentication to actually work. <doc/wiki/PasswordDatabase.PAM.txt>
+# authentication to actually work. See doc/wiki/PasswordDatabase.PAM.txt
+# using pam-multi below causes dovecot to use PAM configuration in
+# /etc/pam.d/pam-multi, which consist of
+#
+# auth     required  pam-multi.so pam-multi -s /usr/lib/indimail/modules/iauth.so
+# account  required  pam-multi.so pam-multi -s /usr/lib/indimail/modules/iauth.so
+#
 passdb {
   driver = pam
   # [session=yes] [setcred=yes] [failure_show_msg=yes] [max_requests=<n>]
