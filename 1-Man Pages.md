@@ -44,7 +44,7 @@ This page documents 444 manuals for indimail, indimail-mta and associated softwa
 [tcpclient (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1) - creates an outgoing TLS/non-TLS TCP IPv4/IPv6 connection.  
 [tcprules (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1) - compiles rules for tcpserver (1).  
 [tcprulescheck (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprulescheck.1) - checks tcprules  
-[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accepts incoming TLS/non-TLS TCP IPv4/IPv6 connections  
+[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accept incoming TCP IPv4/IPv6, UNIX and TLS/non-TLS connections  
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
@@ -157,7 +157,7 @@ This page documents 444 manuals for indimail, indimail-mta and associated softwa
 [incrmesg (1)](https://github.com/mbhangui/indimail-mta/wiki/incrmesg.1) - Display incremental messages in log files  
 [incrypt (1)](https://github.com/mbhangui/indimail-mta/wiki/incrypt.1) - command line implementation of crypt(3)  
 [initsvc (1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1) - Enable / Disable IndiMail services  
-[ischema (1)](https://github.com/mbhangui/indimail-mta/wiki/ischema.1) - indimail schema updater  
+[ischema (1)](https://github.com/mbhangui/indimail-mta/wiki/ischema.1) - indimail database schema updater  
 [ismaildup (1)](https://github.com/mbhangui/indimail-mta/wiki/ismaildup.1) - Duplicate Email eliminator  
 [iwebadmin (1)](https://github.com/mbhangui/indimail-mta/wiki/iwebadmin.1) - CGI program for indimail administration frontend  
 [lockfile (1)](https://github.com/mbhangui/indimail-mta/wiki/lockfile.1) - conditional semaphore-file creator  
