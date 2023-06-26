@@ -4,23 +4,27 @@ tcpclient - creates an outgoing TLS/non-TLS TCP IPv4/IPv6 connection.
 
 # SYNOPSIS
 
-**tcpclient** \[*opts*\] *host* *port* \[*prog*\]
+**tcpclient** \[*opts*\] *host*/*socket* \[*port*\] \[*prog*\]
 
 # DESCRIPTION
 
-*opts* is a series of getopt-style options. *host* is one argument.
-*port* is one argument. *prog* consists of one or more arguments. If
-*prog* is omitted, tcpclient enters client mode where it passes data
-from descriptor 0 to the network and data from the network to
-descriptor 1. client mode is similar to how you would use programs like
-telnet(1), ssh(1), etc.
+*opts* is a series of getopt-style options. *host*/*socket* is one
+argument. If *socket* is provided as a path, **tcpclient** uses UNIX
+domain socket to connect (See unix(7)). In this case *port* is not
+provided. If *host* is not a filesystem path, *host* is used as a TCP/IP
+address and TCP port is used where *port* is one argument. *prog*
+consists of one or more arguments. If *prog* is omitted, tcpclient
+enters client mode where it passes data from descriptor 0 to the network
+and data from the network to descriptor 1. client mode is similar to how
+you would use programs like telnet(1), ssh(1), etc.
 
-**tcpclient** attempts to connect to a TCP server. If it is successful,
-it runs *prog*, with descriptor 6 reading from the network and
-descriptor 7 writing to the network. It also sets up several environment
-variables (see **tcp-environ**(5) ). In client mode, when *prog* is not
-run, **tcpclient** will pass data from descriptor 0 to the network and
-from the network to descriptor 1.
+**tcpclient** attempts to connect to a TCP server or a UNIX socket. If
+it is successful, it runs *prog*, with descriptor 6 reading from the
+network/socket and descriptor 7 writing to the network/socket. It also
+sets up several environment variables (see .BR tcp-environ (5)). In
+client mode, when *prog* is not run, **tcpclient** will pass data from
+descriptor 0 to the network/socket and from the network/socket to
+descriptor 1.
 
 **tcpclient** can also initiate a SSL/TLS session with a remote host (-n
 option). This requires a *clientcert* to be provided. One can also do
@@ -32,17 +36,18 @@ For TLS/SSL sessions, **tcpclient** sets the environment variable
 **TLS_PROVIDER** with details of the TLS connnection if passed the -z
 option.
 
-The server's address is given by *host* and *port*. *port* may be a name
-from /etc/services or a number. *host* may be 0, referring to the local
-machine, or a dotted-decimal IP address or IPv6 address, or a host name;
-it is fed through qualification using dns_ip4_qualify.
+The server's address is given by a *socket* path or *host* and *port*.
+*port* may be a name from /etc/services or a number. *host* may be 0,
+referring to the local machine, or a dotted-decimal IP address or IPv6
+address, or a host name; it is fed through qualification using
+dns_ip4_qualify.
 
 If the server has several IP addresses, **tcpclient** tries each address
 in turn.
 
 # OPTIONS
 
-**General options:**
+**General options**:
 
 **-q**  
 Quiet. Do not print error messages.
@@ -62,25 +67,30 @@ the first IP address, waits *x* seconds, tries to connect to the second
 IP address, waits *x* seconds, etc.; then it retries each address that
 timed out, waiting *y* seconds per address. You may omit +*y* to skip
 the second try. Before version 0.88, **tcpserver**(1) will use only *x*
-(default: 60).
+(default: 60). For a UNIX domain socket, there is just one connection
+attempt.
 
 **-i *localip***  
 Use *localip* as the IP address for the local side of the connection;
 quit if *localip* is not available. Normally **tcpclient** lets the
-operating system choose an address.
+operating system choose an address. This option is not used for UNIX
+domain sockets.
 
 **-p *localport***  
 Use *localport* as the TCP port for the local side of the connection;
 quit if *localport* is not available. Normally **tcpclient** lets the
-operating system choose a port.
+operating system choose a port. This option is not used for UNIX domain
+sockets.
 
 **-d**  
 Delay sending data for a fraction of a second whenever the remote host
 is responding slowly. This is currently the default, but it may not be
-in the future; if you want it, set it explicitly.
+in the future; if you want it, set it explicitly. This option is not
+used for UNIX domain sockets.
 
 **-D**  
-Never delay sending data; enable TCP_NODELAY.
+Never delay sending data; enable TCP_NODELAY. This option is not used
+for UNIX domain sockets.
 
 **-C *certdir***  
 Directory having certificates. Default is /etc/indimail/certs.
@@ -137,7 +147,7 @@ and automatically add **STARTTLS** capability for clients. It will
 initiate a TLS session only when it receives **STARTTLS** command from
 client.
 
-**-m**  
+**-m *host***  
 Match *host* with common name in certificate (CN)
 
 **-a *timeoutdata***  
@@ -147,25 +157,30 @@ Timeout if read or write to/from *host* exceeds *timeoutdata* seconds.
 
 **-h**  
 (Default.) Look up the remote host name in DNS to set the environment
-variable \$TCPREMOTEHOST.
+variable \$TCPREMOTEHOST. This option is not used for UNIX domain
+sockets.
 
 **-H**  
 Do not look up the remote host name in DNS; remove the environment
-variable \$TCPREMOTEHOST.
+variable \$TCPREMOTEHOST. This option is not used for UNIX domain
+sockets.
 
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
 environment variable \$TCPLOCALHOST. A common choice for localname is 0.
+This option is not used for UNIX domain sockets.
 
 **-r**  
-(Default.) Attempt to obtain \$TCPREMOTEINFO from the remote host.
+(Default.) Attempt to obtain \$TCPREMOTEINFO from the remote host. This
+option is not used for UNIX domain sockets.
 
 **-R**  
-Do not attempt to obtain \$TCPREMOTEINFO from the remote host.
+Do not attempt to obtain \$TCPREMOTEINFO from the remote host. This
+option is not used for UNIX domain sockets.
 
 **-t *n***  
 Timeout on the \$TCPREMOTEINFO connection attempt after *n* seconds.
-Default: 26.
+Default: 26. This option is not used for UNIX domain sockets.
 
 # ENVIRONMENT
 
@@ -216,64 +231,14 @@ is /etc/indimail/certs.
        to network. Certificate used is the value of TLS_CERTFILE env variable.
        tcpclient -n "" 0 5555 /usr/bin/my_script
 
-# NOTES
-
-This NOTE is valid only when **tcpclient**(1) is acting as a server.
-
-A script *update_tmprsadh* in cron uses the following openssl commands
-to pre-generate 2048 bites RSA and DH parameters. You can pass --maxbits
-argument to *update_tmprsadh* to generate these with higher bits. You
-can set the environment variable **SSL_BITS** to make tcpclient choose
-specific bits for the RSA/DH parameters. These files are generated in
-/etc/indimail/certs. *update_rmprsadh* is installed to be run by cron if
-you have installed indimail from Open Build Service.
-
-    cd /etc/indimail/certs
-    /usr/bin/openssl genrsa  -out    rsa2048.pem 2048
-    /usr/bin/openssl dhparam -out -2  dh2048.pem 2048
-
-Some ciphersuites may use ephemeral Diffie-Hellman (DH) key exchange. In
-these cases, the session data is negotiated using the
-ephemeral/temporary DH key and the key supplied and certified by the
-certificate chain is only used for signing. Anonymous ciphers (without a
-permanent server key) also use ephemeral DH keys.
-
-Using ephemeral DH key exchange yields forward secrecy as the connection
-can only be decrypted when the DH key is known. By generating a
-temporary DH key inside the server application that is lost when the
-application is left, it becomes impossible for an attacker to decrypt
-past sessions, even if they get hold of the normal (certified) key, as
-this key was only used for signing.
-
-In order to perform a DH key exchange the server must use a DH group (DH
-parameters) and generate a DH key. The server will always generate a new
-DH key during the negotiation.
-
-As generating DH parameters is extremely time consuming, an application
-should not generate the parameters on the fly. DH parameters can be
-reused, as the actual key is newly generated during the negotiation.
-
-Typically applications should use well known DH parameters that have
-built-in support in OpenSSL. The macro SSL_set_dh_auto(3ossl) configures
-OpenSSL to use the default built-in DH parameters for the SSL object.
-Passing a value of 1 in the onoff parameter switches the feature on, and
-passing a value of 0 switches it off. The default setting is off.
-
-If "auto" DH parameters are switched on then the parameters will be
-selected to be consistent with the size of the key associated with the
-server's certificate. If there is no certificate (e.g. for PSK
-ciphersuites), then it it will be consistent with the size of the
-negotiated symmetric cipher key.
-
-Applications may supply their own DH parameters instead of using the
-built-in values. This approach is discouraged and applications should in
-preference use the built-in parameter support described above.
-Applications wishing to supply their own DH parameters should call
-SSL_set0_tmp_dh_pkey(3ossl) to supply the parameters for SSL. The
-parameters should be supplied in the dhpkey argument as an EVP_PKEY
-containg DH parameters. Ownership of the dhpkey value is passed to the
-SSL_CTX or SSL object as a result of this call, and so the caller should
-not free it if the function call is succesful..
+    6. Connect to qmail-smtpd on UNIX socket /run/indimail/smtpd like telnet
+       read from descriptor 0 & write to socket, read from socket & write to
+       descriptor 1.
+       a) run tcpserver
+       tcpserver -vn /etc/indimail/certs/servercert.pem \
+         /run/indimail/smtpd /usr/sbin/qmail-smtpd
+       b) run tcpclient
+       tcpclient -n /etc/indimail/certs/servercert.pem /run/indimail/smtpd
 
 # SEE ALSO
 [tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),

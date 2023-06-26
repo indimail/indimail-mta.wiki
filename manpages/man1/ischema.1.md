@@ -1,6 +1,6 @@
 # NAME
 
-ischema - indimail schema updater
+ischema - indimail database schema updater
 
 # SYNOPSYS
 
@@ -8,23 +8,26 @@ ischema - indimail schema updater
 
 # DESCRIPTION
 
-**ischema** updates indimail schema definitions from
-/etc/indimail/indimail.schema. Without the -u option it displays the
-current schema id.
+**ischema**(1) updates indimail schema definitions from
+*/etc/indimail/indimail.schema*. Without the -u option it displays the
+current **schema ID**.
 
-The file indimail.schema has 5 fields separated by the colon character.
+The file */etc/indimail/indimail.schema* has 5 fields separated by the
+colon character.
 
     field1 - ID
     field2 - sql statement (sql) or command (cmd)
-    field3 - Ignore errors when executing the sql statement or command
+    field3 - Ignore or Not Ignore errors when executing the sql statement or
+             command. This has to be either YES or NO.
     field4 - Comment
     field4 - Sql statement or shell command to be executed
 
-The IndiMail database has a schema ID which is the value of the ID
-column of therow having the largest id in the MySQL(1) table *ischema*.
-Lines in the file indimail.schema, which have an ID greater than the
-schema ID gets updated. **ischema** is run on every indimail upgrades.
-If there are updates, the schema gets along with the *ischema* table.
+IndiMail database has a **schema ID** which is the value of the ID
+column of the row having the largest id in the MySQL(1) table *ischema*.
+Lines in the file */etc/indimail/indimail.schema*, which have an ID
+greater than the **schema ID** gets updated. **ischema**(1) is run on
+every indimail upgrade. If there are updates, the database schema gets
+updated along with the *ischema* table.
 
 # RETURN VALUE
 

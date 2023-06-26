@@ -64,15 +64,15 @@ crackable passwords during the selection process is recommended.
 # OPTIONS
 
 **-h** *hash*  
-Specifiy hash which is one of DES, MD5, SHA-256, SHA-512,
+Specifiy hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
+the id in */etc/shadow*. See **incrypt**(1).
 
-    HASH        	Value	Description
-    DES	0	DES encryption (shouldn't be used)
-    MD5	1	MD5 encryption (shouldn't be used)
-    SHA-256	2	SHA256 encryption
-    SHA-512	3	SHA512 encryption
-
-<!-- -->
+| HASH ID Description                      |     |
+|:-----------------------------------------|:----|
+| DES - DES encryption (shouldn't be used) |     |
+| MD5 1 MD5 encryption (shouldn't be used) |     |
+| SHA-256 5 SHA256 encryption              |     |
+| SHA-512 6 SHA512 encryption              |     |
 
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.

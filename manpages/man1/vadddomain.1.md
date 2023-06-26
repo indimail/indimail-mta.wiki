@@ -141,15 +141,28 @@ Generates Random Password of length *len*. Need not give password on
 command line.
 
 **-h** *hash*  
-Specifiy hash which is one of DES, MD5, SHA-256, SHA-512,
+Specifiy hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
+the id in */etc/shadow*. See **incrypt**(1).
 
-    HASH        	Value	Description
-    DES	0	DES encryption (shouldn't be used)
-    MD5	1	MD5 encryption (shouldn't be used)
-    SHA-256	2	SHA256 encryption
-    SHA-512	3	SHA512 encryption
+| HASH ID Description                      |     |
+|:-----------------------------------------|:----|
+| DES - DES encryption (shouldn't be used) |     |
+| MD5 1 MD5 encryption (shouldn't be used) |     |
+| SHA-256 5 SHA256 encryption              |     |
+| SHA-512 6 SHA512 encryption              |     |
 
-<!-- -->
+You can also set the environment variable **PASSWORD_HASH** to set the
+encryption method. The -h argument overrides the environment variable
+**PASSWORD_HASH**. The value of **PASSWORD_HASH** environment variable
+identifies the encryption method used and this then determines how the
+rest of the password string is interpreted. The following values of
+**PASSWORD_HASH** are supported:
+
+    PASSWORD_HASH Value	Description
+    0	DES encryption (shouldn't be used)
+    1	MD5 encryption (shouldn't be used)
+    2	SHA256 encryption
+    3	SHA512 encryption
 
 **-m** *scram*  
 Specifiy scram method which is one of SCRAM-SHA-1, SCRAM-SHA-256

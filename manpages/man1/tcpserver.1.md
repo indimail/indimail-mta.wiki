@@ -1,10 +1,11 @@
 # NAME
 
-tcpserver - accepts incoming TLS/non-TLS TCP IPv4/IPv6 connections
+tcpserver - accept incoming TCP IPv4/IPv6, UNIX and TLS/non-TLS
+connections
 
 # SYNOPSIS
 
-**tcpserver** \[ *opts* \] *host* *port* *prog\[.so\]*
+**tcpserver** \[ *opts* \] *host* / *socket* \[ *port* \] *prog\[.so\]*
 
 # DESCRIPTION
 
@@ -12,26 +13,38 @@ tcpserver - accepts incoming TLS/non-TLS TCP IPv4/IPv6 connections
 *port* is one argument. *prog* \[.*so*\] consists of one or more
 arguments.
 
-**tcpserver**(1) waits for connections from TCP clients. For each
-connection, it runs *prog*, with descriptor 0 reading from the network
-and descriptor 1 writing to the network. It also sets up several
-environment variables. if *prog.so* is specified, it is expected that
-prog.so points to a shared object, which gets loaded using dlopen(3)
-call. Specifying a shared object can significantly improve performance
-by loading the object only once.
+**tcpserver**(1) waits for connections from TCP clients (using AF_INET
+address family sockets) or UNIX domain socket clients (AF_UNIX address
+family sockets). If *socket* starts with '/', **tcpserver** uses UNIX
+domain sockets and ignores *port* argument. For each connection, it runs
+*prog*, with descriptor 0 reading from the network and descriptor 1
+writing to the network. It also sets up several environment variables.
+if *prog.so* is specified, it is expected that prog.so points to a
+shared object, which gets loaded using dlopen(3) call. Specifying a
+shared object can significantly improve performance by loading the
+object only once.
 
-The server's address is given by *host* and *port*. *port* may be a name
-from /etc/services or a number; if it is 0, **tcpserver**(1) will choose
-a free TCP port. *host* may be 0, allowing connections to any local IP
-address; or a dotted-decimal IP address, allowing connections only to
-that address; or a host name, allowing connections to the first IP
-address for that host. Host names are fed through qualification using
-dns_ip4_qualify (dns_ip6_qualify for ipv6).
+For TCP sockets, the server's address is given by *host* and *port*.
+*port* may be a name from /etc/services or a number; if it is 0,
+**tcpserver**(1) will choose a free TCP port. *host* may be 0, allowing
+connections to any local IP address; or a dotted-decimal IP address,
+allowing connections only to that address; or a host name, allowing
+connections to the first IP address for that host. Host names are fed
+through qualification using dns_ip4_qualify (dns_ip6_qualify for ipv6).
+
+For UNIX sockets, the address is given by the path referred by *socket*
+argument. tcpserver removes the socket on \_exit(2). In case tcpserver
+is killed or exits abnormally, the socket will be left on the
+filesystem. Next invocation of tcpserver will result in the 'address
+already in use' for *socket*. One can use the **-e** *pidfile* option to
+have a pid file in which case, tcpserver will remove the stale socket if
+it finds the pid in *pidfile* is not running.
 
 **tcpserver** can also do SSL/TLS encryption with remote clients. This
 requires a SSL certificate to be provided using the -n option. For
 TLS/SSL sessions, **tcpserver** -z option sets the environment variable
-**TLS_PROVIDER** with details of the TLS connnection.
+**TLS_PROVIDER** with details of the TLS connnection. SSL/TLS encryption
+works for both TCP and UNIX sockets.
 
 **tcpserver(1)** works differently on Linux and FreeBSD. By default,
 FreeBSD does not route IPv4 traffic to AF_INET6 sockets. The default
@@ -62,6 +75,12 @@ Verbose. Print error messages and status messages.
 **-V**  
 Verbose. Print error messages, status messages and IP connection table.
 
+**-e *pidfile***  
+Write pid to *pidfile* and prevent multiple invocation of **tcpserver**.
+This is useful when using UNIX sockets where there is possibility of
+stale sockets being left on the filesystem. This option also removes
+stale sockets if tcpserver is not found to be running.
+
 **Connection options:**
 
 **-c *n***  
@@ -76,7 +95,7 @@ containing an integer specifying *n*. This file will be reread when
 
 **-C *n***  
 Do not handle more than *n* simultaneous connections from a particular
-host. If there are *n* simultaneous copies of prog running, defer
+host/socket. If there are *n* simultaneous copies of prog running, defer
 acceptance of a new connection until one copy finishes. *n* must be a
 positive integer. Default: 20. This can be also handled by having the
 environment variable \$**MAXPERIP** compiled in the *rules* cdb
@@ -88,12 +107,12 @@ limit for each and every host that is defined in the rules database.
 Follow the rules compiled into *cdb* by **tcprules**(1). These rules may
 specify setting environment variables or rejecting connections from bad
 sources. You can rerun **tcprules**(1) to change the rules while
-**tcpserver**(1) is running.
+**tcpserver**(1) is running. This option is ignored for UNIX sockets.
 
 **-X**  
 With **-x *cdb,*** allow connections even if *cdb* does not exist.
 Normally **tcpserver**(1) will drop the connection if *cdb* does not
-exist.
+exist. This option is ignored for UNIX sockets.
 
 **-m *db.conf***  
 Follow rules specified in the MySQL table tcprules. This table has 4
@@ -121,7 +140,7 @@ You can set \$**MYSQL_LIB** environment variable in
 /service/*name*/variables/MYSQL_LIB (here *name* refers to a service
 under *supervise*(8)). You can also set the value in the control file
 *mysql_lib*. Environment variable takes precedence over the control
-file.
+file. This option is ignored for UNIX sockets.
 
 **-B *banner***  
 Write *banner* to the network immediately after each connection is made.
@@ -151,7 +170,7 @@ by **envuidgid**(8).
 
 **-1**  
 After preparing to receive connections, print the local port number to
-standard output.
+standard output. This option is ignored for UNIX sockets.
 
 **-4**  
 Fall back to IPv4 sockets. This is necessary for terminally broken
@@ -159,16 +178,18 @@ systems like OpenBSD which will not let IPv6 sockets connect to
 V4-mapped IPv6 addresses. Please note that this also applies to DNS
 lookups, so you will have to use an DNS resolver with an IPv6 address to
 accept IPv6 connections. Use **DNSCACHEIP** to set the DNS resolver IP
-dynamically.
+dynamically. This option is ignored for UNIX sockets.
 
 **-6**  
 Force IPv6 mode in **UCSPI** environment variables, even for IPv4
 connections. This will set \$**PROTO** to **TCP6** and put IPv4-mapped
-IPv6 addresses in \$**TCP6LOCALIP** and \$**TCP6REMOTEIP**.
+IPv6 addresses in \$**TCP6LOCALIP** and \$**TCP6REMOTEIP**. This option
+is ignored for UNIX sockets.
 
 **-I*interface***  
 Bind to the network interface *interface* ("eth0" on Linux, for
 example). This is only defined and needed for IPv6 link-local addresses.
+This option is ignored for UNIX sockets.
 
 **-b *n***  
 Allow a backlog of approximately *n* TCP SYNs. On some systems, *n* is
@@ -177,38 +198,42 @@ irrelevant.
 
 **-o**  
 Leave IP options alone. If the client is sending packets along an IP
-source route, send packets back along the same route.
+source route, send packets back along the same route. This option is
+ignored for UNIX sockets.
 
 **-O**  
 (Default.) Kill IP options. A client can still use source routing to
 connect and to send data, but packets will be sent back along the
-default route.
+default route. This option is ignored for UNIX sockets.
 
 **-d**  
 Delay sending data for a fraction of a second whenever the remote host
 is responding slowly. This is currently the default, but it may not be
-in the future; if you want it, set it explicitly.
+in the future; if you want it, set it explicitly. This option is ignored
+for UNIX sockets.
 
 **-D**  
-Never delay sending data; enable TCP_NODELAY.
+Never delay sending data; enable TCP_NODELAY. This option is ignored for
+UNIX sockets.
 
 **Data-gathering options:**
 
 **-h**  
 (Default.) Look up the remote host name in DNS to set the environment
-variable \$**TCPREMOTEHOST**.
+variable \$**TCPREMOTEHOST**. This option is ignored for UNIX sockets.
 
 **-H**  
 Do not look up the remote host name in DNS; remove the environment
 variable \$**TCPREMOTEHOST**. To avoid loops, you must use this option
-for servers on TCP port 53.
+for servers on TCP port 53. This option is ignored for UNIX sockets.
 
 **-p**  
 Paranoid. After looking up the remote host name in DNS, look up the IP
 addresses in DNS for that host name, and remove the environment variable
 \$TCPREMOTEHOST if none of the addresses match the client's IP address.
 The environment variable \$**TCPPARANOID** is set if host has a reverse
-dns but IP does not match \$**TCPREMOTEIP**
+dns but IP does not match \$**TCPREMOTEIP**. This option is ignored for
+UNIX sockets.
 
 **-P**  
 (Default.) Not paranoid.
@@ -216,20 +241,21 @@ dns but IP does not match \$**TCPREMOTEIP**
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
 environment variable \$**TCPLOCALHOST**. A common choice for *localname*
-is 0. To avoid loops, you must use this option for servers on TCP port
-53.
+is 0. To avoid loops, you must use this option for servers on TCP
+port 53. This option is ignored for UNIX sockets.
 
 **-r**  
 (Default.) Attempt to obtain \$**TCPREMOTEINFO** from the remote host.
+(Ignored for UNIX)
 
 **-R**  
 Do not attempt to obtain \$**TCPREMOTEINFO** from the remote host. To
-avoid loops, you must use this option for servers on TCP ports 53 and
-113.
+avoid loops, you must use this option for servers on TCP ports 53
+and 113. (Ignored for UNIX)
 
 **-t *n***  
 Give up on the \$TCPREMOTEINFO connection attempt after *n* seconds.
-Default: 26.
+Default: 26. (Ignored for UNIX)
 
 **-T *n***  
 Terminate connection if no data is received in *n* seconds. Default:
@@ -281,7 +307,7 @@ used to avoid version-specific methods since they are now deprecated.
 
 \-**N**  
 Client-initiated renegotiation is disabled by default. This option
-enables it.
+enables it. This option is ignored for UNIX sockets.
 
 \-**z**  
 Set **TLS_PROVIDER** environment variables with details of the TLS/SSL
@@ -393,7 +419,7 @@ Directory having servercert.pem. Default is /etc/indimail/certs.
 A script *update_tmprsadh* in cron uses the following openssl commands
 to pre-generate 2048 bites RSA and DH parameters. You can pass --maxbits
 argument to *update_tmprsadh* to generate these with higher bits. You
-can set the environment variable **SSL_BITS** to make tcpclient choose
+can set the environment variable **SSL_BITS** to make tcpserver choose
 specific bits for the RSA/DH parameters. These files are generated in
 /etc/indimail/certs. *update_rmprsadh* is installed to be run by cron if
 you have installed indimail from Open Build Service.
@@ -446,6 +472,7 @@ SSL_CTX or SSL object as a result of this call, and so the caller should
 not free it if the function call is succesful..
 
 # SEE ALSO
+unix(7)
 [tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1),
 [tcprulescheck(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprulescheck.1),
 [argv0(1)](https://github.com/mbhangui/indimail-mta/wiki/argv0.1),
@@ -465,6 +492,9 @@ dlopen(3)
 [svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
 [tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
 socket(2)
+bind(2)
+listen(2)
+connect(2)
 select(2)
 accept(2)
 http://cr.yp.to/ucspi-tcp.html
