@@ -20,7 +20,7 @@ want to call something pass it as in the command line arguments to
 **qmail-dkim** or set the **DKIMQUEUE** environment variable. Command
 line arguments takes precedence over environment variable.
 
-    DKIMQUEUE=PREFIX/sbin/qmail-queue
+    DKIMQUEUE=/usr/sbin/qmail-queue
 
 Will make qmail-dkim call qmail-queue instead of qmail-multi.
 

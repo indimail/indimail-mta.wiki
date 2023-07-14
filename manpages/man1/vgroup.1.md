@@ -4,11 +4,9 @@ vgroup - create distribution groups for set of users in a virtual domain
 
 # SYNOPSYS
 
-**vgroup** **-a** \[**-n**\] \[**-c**\]\[**q**\] \[**-v**\]
-*groupAddress* \[*password*\]
-
-**vgroup** \[**-i** *aliasLine*\] \[**-d** *aliasLine*\] \[**-u**
-*newaliasLine* **-o** *oldaliasLine*\] \[**-v**\] *groupAddress*
+    vgroup -a [-n] [-c][q] [-v] groupAddress [password]
+    vgroup [-i aliasLine] [-d aliasLine]
+      [-u newaliasLine -o oldaliasLine] [-v] groupAddress
 
 # DESCRIPTION
 
@@ -59,7 +57,7 @@ Generates Random Password of length *len*. Need not give password on
 command line.
 
 **-h** *hash*  
-Specifiy hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
+Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
 the id in */etc/shadow*. See **incrypt**(1).
 
 | HASH ID Description                      |     |
@@ -69,13 +67,32 @@ the id in */etc/shadow*. See **incrypt**(1).
 | SHA-256 5 SHA256 encryption              |     |
 | SHA-512 6 SHA512 encryption              |     |
 
-**-m** *scram* Specifiy scram method which is one of SCRAM-SHA-1,
-SCRAM-SHA-256
+You can also set the environment variable **PASSWORD_HASH** to set the
+encryption method. The -h argument overrides the environment variable
+**PASSWORD_HASH**. The value of **PASSWORD_HASH** environment variable
+identifies the encryption method used and this then determines how the
+rest of the password string is interpreted. The following values of
+**PASSWORD_HASH** are supported:
 
->     SCRAM method	Description
->     -------------	-----------
->     SCRAM-SHA-1	SHA1 encryption suitable for SCRAM-SHA-1.
->     SCRAM-SHA-256	SHA256 encryption suitable for SCRAM-SHA-256.
+    PASSWORD_HASH Value	Description
+    0	DES encryption (shouldn't be used)
+    1	MD5 encryption (shouldn't be used)
+    2	SHA256 encryption
+    3	SHA512 encryption
+
+**-m** *scram*  
+Sets the CRAM or SCRAM method for encryption. This will set SCRAM
+password in the *scram* field in indimail/indibak tables. For CRAM
+method, it will set clear text password when -C option is specified.
+
+    CRAM/SCRAM method	Description
+    -----------------	-----------
+    CRAM	Sets clear text password suitable for any
+    	CRAM method (CRAM-MD5, CRAM-SHA1, ...)
+    SCRAM-SHA-1	SHA1 encryption suitable for SCRAM-SHA-1.
+    SCRAM-SHA-256	SHA256 encryption suitable for SCRAM-SHA-256.
+
+<!-- -->
 
 **-C**  
 Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,

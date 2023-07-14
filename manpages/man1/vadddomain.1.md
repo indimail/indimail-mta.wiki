@@ -141,7 +141,7 @@ Generates Random Password of length *len*. Need not give password on
 command line.
 
 **-h** *hash*  
-Specifiy hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
+Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
 the id in */etc/shadow*. See **incrypt**(1).
 
 | HASH ID Description                      |     |
@@ -165,10 +165,14 @@ rest of the password string is interpreted. The following values of
     3	SHA512 encryption
 
 **-m** *scram*  
-Specifiy scram method which is one of SCRAM-SHA-1, SCRAM-SHA-256
+Sets the CRAM or SCRAM method for encryption. This will set SCRAM
+password in the *scram* field in indimail/indibak tables. For CRAM
+method, it will set clear text password when -C option is specified.
 
-    SCRAM method	Description
-    -------------	-----------
+    CRAM/SCRAM method	Description
+    -----------------	-----------
+    CRAM	Sets clear text password suitable for any
+    	CRAM method (CRAM-MD5, CRAM-SHA1, ...)
     SCRAM-SHA-1	SHA1 encryption suitable for SCRAM-SHA-1.
     SCRAM-SHA-256	SHA256 encryption suitable for SCRAM-SHA-256.
 
