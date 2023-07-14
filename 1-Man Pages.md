@@ -451,7 +451,7 @@ This page documents 444 manuals for indimail, indimail-mta and associated softwa
 [pop3d (8)](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8) - The Courier POP3 server  
 [pop3login (8)](https://github.com/mbhangui/indimail-mta/wiki/pop3login.8) - The Courier POP3 server  
   
-### libdkim
+### libdkim2
 1 manual  
 
 [dkim (8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8) - exercise the domainkeys library  
@@ -792,7 +792,7 @@ install_man_pages()
 		make MAN
 		./installer $base/wikis/man < MAN > /dev/null
 	done
-	for i in libdkim libsrs2
+	for i in libdkim2 libsrs2
 	do
 		echo cd $base/indimail-mta/$i-x
 		cd $base/indimail-mta/$i-x
@@ -929,7 +929,7 @@ echo "Creating Home.md"
 for i in 1 3 5 7 8
 do
 	/bin/rm -f daemontools.$i.md ucspi-tcp.$i.md indimail-mta.$i.md indimail-virtualdomains.$i.md \
-		indimail-spamfilter.$i.md courier-imap.$i.md libdkim.$i.md libsrs2.$i.md libqmail.$i.md \
+		indimail-spamfilter.$i.md courier-imap.$i.md libdkim2.$i.md libsrs2.$i.md libqmail.$i.md \
 		fetchmail.$i.md tinydnssec.$i.md ezmlm-idx.$i.md unknown.$i.md
 done
 for i in 1 3 5 7 8
@@ -956,8 +956,8 @@ do
 		elif [ -f $base/indimail-mta/indimail-mta-x/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> indimail-mta.$i.md
 			continue
-		elif [ -f $base/indimail-mta/libdkim-x/$topic1.$i ] ; then
-			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libdkim.$i.md
+		elif [ -f $base/indimail-mta/libdkim2-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libdkim2.$i.md
 			continue
 		elif [ -f $base/indimail-mta/libsrs2-x/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libsrs2.$i.md
@@ -1075,7 +1075,7 @@ do
 	esac
 	echo ""
 	for j in daemontools ucspi-tcp indimail-mta indimail-virtualdomains \
-		indimail-spamfilter courier-imap fetchmail libdkim libsrs2 libqmail \
+		indimail-spamfilter courier-imap fetchmail libdkim2 libsrs2 libqmail \
 		tinydnssec ezmlm-idx
 	do
 		if [ -s $j.$i.md ] ; then
