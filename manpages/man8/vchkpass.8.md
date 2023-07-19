@@ -26,11 +26,11 @@ authentication work for LOGIN, PLAIN and the CRAM methods, one can store
 the passwords encrypted, set the environment variable **ENABLE_CRAM**
 and have clients supply encrypted passwords as the password. If you set
 the passwords for SCRAM authentication, then one can store both
-encrypted and un-encrypted passwords in the database (-m and -C option
-when using **vadduser**(1), **vmoduser**(1), **vpasswd**(1)). In such a
-case all authentication methods will work. Additionally, if you set the
-passwords for SCRAM, then you need not set **ENABLE_CRAM** environment
-variable.
+encrypted and un-encrypted passwords in the database (-C, -m option when
+using **vadduser**(1), **vmoduser**(1), **vpasswd**(1)). In such a case
+all authentication methods will work. Additionally, if you set the
+passwords for CRAM, SCRAM, then you need not set **ENABLE_CRAM**
+environment variable.
 
 As reflected in the **qmail-smtpd**(8) man page, **qmail-smtpd**(8) must
 be invoked with three arguments: hostname, path of the checkpassword

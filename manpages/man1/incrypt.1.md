@@ -4,7 +4,7 @@ incrypt - command line implementation of crypt(3)
 
 # SYNOPSYS
 
-**incrypt** \[ -h hash \] \[ -s salt \] passphrase *salt*
+**incrypt** \[ -h hash \] \[ -S salt \] passphrase *salt*
 
 # DESCRIPTION
 
