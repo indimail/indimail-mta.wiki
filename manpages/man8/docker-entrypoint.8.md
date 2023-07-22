@@ -11,10 +11,10 @@ docker-entrypoint - entry point for indimail docker/podman images
 docker-entrypoint(8) is the entrypoint for indimail, indimail-mta
 runtime docker(1) / podman(1) images. It gets automatically invoked when
 you start a docker/podman image. Depending on the image (indimail-mta,
-indimail or indimail image with Roundcube Mail), it is passed specific
-options on the command line. Normally, it is not meant to be executed by
-the user, but you can pass options and other arguments as part of the
-*command* argument to podman(1) / docker(1) command.
+indimail or indimail-web image with Roundcubemail), it is passed
+specific options on the command line. Normally, it is not meant to be
+executed by the user, but you can pass options and other arguments as
+part of the *command* argument to podman(1) / docker(1) command.
 
 By default the entrypoint will execute **svscan**(8). You can bypass
 this behaviour by passing a program of your choice. This may be required
