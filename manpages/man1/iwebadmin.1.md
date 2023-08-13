@@ -43,6 +43,10 @@ count. Defaults to 4096.
 *salt=xxxxxxxxxxxxxxxx*  
 Sets a fixed 16bytes base64 encoded salt for SCRAM password generation
 
+*mrtg-url*  
+Sets the link for IndiMail MRTG Graphs. It can be a fully specified link
+or a relatve path to the document root.
+
 # FILES
 
 /usr/share/doc/iwebadmin/AUTHORS /usr/share/doc/iwebadmin/COPYING

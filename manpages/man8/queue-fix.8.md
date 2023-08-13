@@ -4,8 +4,8 @@ queue-fix - Create or Repair a qmail queue structure
 
 # SYNOPSIS
 
-**queue-fix** \[-**i** -**N** -**r** -**b** -**v**\] \[-s *split*\]
-*queue_dir*
+**queue-fix** \[-**i** -**N** -**r** -**b ***big* -**v**\] \[-s
+*split*\] *queue_dir*
 
 # DESCRIPTION
 
@@ -35,8 +35,9 @@ Interactive mode
 Test mode. This option will report inconsistencies in the queue and not
 make any changes.
 
-**-b**  
-Create *todo* and *intd* directory with queue subdirectory split.
+**-b** *big*  
+Create *todo* and *intd* directory with queue subdirectory split if
+*big* is specified as non-zero.
 
 **-s** *split*  
 specify the queue subdirectory split (default 151). You can also set

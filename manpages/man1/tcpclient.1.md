@@ -122,8 +122,8 @@ connection. This environment variable will be available for *prog* when
 using TLS/SSL.
 
 \-**f** *cipher_list*  
-Use ciphers listed in *cipher_list*. Without this **tcpclient** uses
-TLS_CIPHER_LIST environment variable if set or system configured
+Use ciphers listed in *cipher_list* file. Without this **tcpclient**
+uses TLS_CIPHER_LIST environment variable if set or system configured
 PROFILE=SYSTEM ciphers.
 
 \-**M** *tls_method*  

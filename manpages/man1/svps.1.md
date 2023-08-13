@@ -105,6 +105,9 @@ Send TERM signal to svscan
 **--logs or -l**  
 Print status for log processes
 
+**--days or -d**  
+Print uptime/downtime in days, hours, minutes and seconds.
+
 **--no-pager or -n**  
 Do not use print output through a pager
 
