@@ -163,12 +163,14 @@ directory for this service is */var/log/svc/indisrvr.4000*.
 
 **inlookup.infifo** Connection Pooling Service for Name Lookups  
 This service runs **inlookup** service which provides FIFOs in
-*/var/indimail/inquery* directory with write/read access to *indimail*
-user and **qmail** group. The FIFOs have write/read access to *qmaild*
-user and *indimail* group. The service uses **setuidgid**(8) to run
-inlookup daemon with uid, gid for *qmaild* user (*qmaild*:*nofiles*) and
-additional gids *indimail*, *qmail*. The log directory for this service
-is */var/log/svc/inlookup.infifo*.
+*run/indimaildir/inlookup* directory with write/read access to
+*indimail* user and **qmail** group. The FIFOs have write/read accesss
+to *qmaild* user and *indimail* group. The service uses **setuidgid**(8)
+to run inlookup daemon with uid, gid for *qmaild* user
+(*qmaild*:*nofiles*) and additional gids *indimail*, *qmail*. The log
+directory for this service is */var/log/svc/inlookup.infifo*. Note that
+*run* in *run/indimaildir/inlookup* directory refers to */run* or
+*/var/run* depending on the operating system.
 
 **mrtg** Create MRTG graphs for indimail  
 This service runs **mrtg**(1) program to create graphs for SMTP, IMAP,
