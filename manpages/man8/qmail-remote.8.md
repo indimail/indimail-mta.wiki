@@ -76,10 +76,11 @@ connection if the environment variable **SMTPS** is set. If **SMTPS** is
 not set, **qmail-remote** will issue the STARTTLS command if it finds
 the remote server supports STARTTLS and it finds a valid certificate in
 */etc/indimail/certs/clientcert.pem*. **qmail-remote** will revert to
-non-encrypted session if the TLS connection fails. If the environment
-variable SMPTS is set or an artificial SMTP route has a *port* value of
-465 (deprecated smtps port), **qmail-remote** will start a TLS session
-and exit if the TLS session cannot be initiated.
+non-encrypted session if the TLS connection fails for TLS negotiation
+fails. If the environment variable SMPTS is set or an artificial SMTP
+route has a *port* value of 465 (deprecated smtps port),
+**qmail-remote** will start a TLS session and exit if the TLS session
+cannot be initiated.
 
 **qmail-remote** can use authenticated SMTP for remote deliveries if
 username and secret is provided in the
@@ -655,11 +656,24 @@ the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2
 and TLSv1.3. The default location of /etc/indimail/control can be
 overriden by environment variable **CONTROLDIR**.
 
-*tlsclientciphers*  
-A set of OpenSSL client cipher strings. Multiple ciphers contained in a
-string should be separated by a colon. The default location of
+*clientcipherlist* \| *clientciphersuite*  
+A set of OpenSSL cipher strings. Multiple ciphers contained in a string
+should be separated by a colon. The default location of
 /etc/indimail/control can be overriden by environment variable
-**CONTROLDIR**
+**CONTROLDIR**. The control file can be overriden by setting the cipher
+strings in the environment variable **TLS_CIPHER_LIST** for TLSv1.2 and
+below and **TLS_CIPHER_SUITE** for TLSv1.3 and above. *servercipherlist*
+is used for TLSv1.2 and below. *serverciphersuite* is used for TLSv1.3
+and above. TLSv1.3 changed the way ciphersuites work quite
+significantly. As a result ciphersuites defined for TLSv1.2 and below do
+not work in TLSv1.3 and vice versa. For this reason OpenSSL handles them
+separately internally as well and they are configured in different
+ways - even though "on the wire" the list of TLSv1.2 and TLSv1.3
+ciphersuites get merged. The openssl ciphers command reports the merged
+list of TLSv1.2 and TLSv1.3 ciphersuites. Earlier verions of
+qmail-remote used *tlsclientciphers*. The changes for TLSv1.3 has
+necessitated having *clientciphersuite* for TLSv1.3 and
+*clientcipherlist* for TLSv1.2 and below.
 
 *notlhosts*  
 domains for which **qmail-remote** will not initiate TLS sesson. This

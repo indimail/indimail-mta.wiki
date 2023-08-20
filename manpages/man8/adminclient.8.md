@@ -18,17 +18,21 @@ specified IndiMail administration program on the remote host by
 connecting to **indisrvr(8)**. For security reasons, the list of these
 administration programs are hard-coded in the **adminclient** and
 **indisrvr** executable. **adminclientFr uses environment variable
-ADMIN_TIMEOUT** to timeout connections to **indisrvr**.
+ADMIN_TIMEOUT** to timeout connections to **indisrvr**. **adminclient**
+needs to supply credentials of users with administration privileges.
+These users can be created using the **mgmtpass(8)** program. You can
+furhter use **vpriv(8)** to control/restrict access of these admin users
+to certain programs (and even command line arguments.
 
-**adminclient** needs to supply credentials of users with administration
-privileges. These users can be created using the **mgmtpass(8)**
-program. You can furhter use **vpriv(8)** to control/restrict access of
-these admin users to certain programs (and even command line arguments)
+**adminclient** encrypts the communication channel using TLS if **-n**
+option specifing a certificate is used. One can use **TLS_CIPHER_LIST**
+environment variable to set a ':' separated list of ciphers. See
+openssl-ciphers(1ossl).
 
-     e.g. The following command runs the command vadduser with arguments 
-     test@example.com password.
+e.g. The following command runs the command vadduser with arguments
+test@example.com password.
 
-     adminclient -h phoenix2 -p  4000 -u admin -P adminpass -c "vadduser test@example.com password"
+    adminclient -h phoenix2 -p  4000 -u admin -P adminpass -c "vadduser test@example.com password"
 
 # OPTIONS
 
@@ -123,3 +127,4 @@ executing the **telnet**(1) client on port 4000.
 [mgmtpass(8)](https://github.com/mbhangui/indimail-mta/wiki/mgmtpass.8),
 [vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/vpriv.8),
 IndiMail(7)
+openssl-ciphers(1ossl)

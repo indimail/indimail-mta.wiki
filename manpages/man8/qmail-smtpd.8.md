@@ -536,10 +536,24 @@ actual protocol version used will be negotiated to the highest version
 mutually supported by the client and the server. The supported protocols
 are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3
 
-*tlsserverciphers*  
+*servercipherlist* \| *serverciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
-should be separated by a colon. If the environment variable
-**TLS_CIPHER_LIST** is set to such a string, it takes precedence.
+should be separated by a colon. The default location of SYSCONF/control
+can be overriden by environment variable **CONTROLDIR**. The control
+file can be overriden by setting the cipher strings in the environment
+variable **TLS_CIPHER_LIST** for TLSv1.2 and below and
+**TLS_CIPHER_SUITE** for TLSv1.3 and abvove. *servercipherlist* is used
+for TLSv1.2 and below. *serverciphersuite* is used for TLSv1.3 and
+above. TLSv1.3 changed the way ciphersuites work quite significantly. As
+a result ciphersuites defined for TLSv1.2 and below do not work in
+TLSv1.3 and vice versa. For this reason OpenSSL handles them separately
+internally as well and they are configured in different ways - even
+though "on the wire" the list of TLSv1.2 and TLSv1.3 ciphersuites get
+merged. The openssl ciphers command reports the merged list of TLSv1.2
+and TLSv1.3 ciphersuites. Earlier verions of qmail-smtpd used
+*tlsserverciphers*. The changes for TLSv1.3 has necessitated having
+*serverciphersuite* for TLSv1.3 and *servercipherlist* for TLSv1.2 and
+below.
 
 *tlsclients*  
 A list of email addresses. When relay rules would reject an incoming
@@ -1310,8 +1324,8 @@ envrules *QREGEX*, *ENFORCE_FQDN_HELO*, *DATABYTES*, *TCPPARANOID*,
 *VIRUSCHECK*, *VIRUSFORWARD*, *REMOVEHEADERS*, *ENVHEADERS*,
 *LOGHEADERS*, *LOGHEADERFD*, *SIGNATURES*, *BODYCHECK*, *BADMAILFROM*,
 *BADMAILFROMPATTERNS*, *BADRCPTTO*, *BADRCPTPATTERNS*, *GOODRCPTTO*,
-*GOODRCPTPATTERNS*, *CLIENTCA*, *TLS_CIPHER_LIST*, *SERVERCERT*,
-*BLACKHOLEDSENDER*, *BLACKHOLEDPATTERNS*, *BLACKHOLERCPT*,
+*GOODRCPTPATTERNS*, *CLIENTCA*, *TLS_CIPHER_LIST*, *TLS_CIPHER_SUITE*,
+*SERVERCERT*, *BLACKHOLEDSENDER*, *BLACKHOLEDPATTERNS*, *BLACKHOLERCPT*,
 *BLACKHOLERCPTPATTERNS*, *BATVKEY*, *BATVKEYSTALE*, *SPFBEHAVIOR*,
 *USE_SPFIPV6,* *TMPDIR*, *TARPITCOUNT*, *TARPITDELAY*, *MAXRECIPIENTS*,
 *AUTH_ALL*, *CHECKRELAY*, *CONTROLDIR*, *CHECKRECIPIENT*, *LOGFILTER*,

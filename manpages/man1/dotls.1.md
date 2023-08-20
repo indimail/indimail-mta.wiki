@@ -85,8 +85,10 @@ checked for revocation. If this is not provided, the file
 
 \-**f** *cipher_list*  
 Use ciphers listed in *cipher_list*. Without this **dotls** uses
-TLS_CIPHER_LIST environment variable if set or system configured
-PROFILE=SYSTEM ciphers.
+TLS_CIPHER_LIST environment variable if set (or system configured
+PROFILE=SYSTEM ciphers for TLSv1.2 and below). For TLSv1.3 the
+environment variable TLS_CIPHER_SUITE is used instead. See
+openssl-ciphers(1ossl).
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -249,3 +251,4 @@ not free it if the function call is succesful..
 [tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 qmail-pop3d(8)
+openssl-ciphers(1ossl).

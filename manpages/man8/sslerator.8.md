@@ -4,7 +4,7 @@ sslerator - TLS/SSL protocol wrapper
 
 # SYNOPSIS
 
-**sslerator** \[ *option ...* \] *prog* *arg ...*
+**sslerator** \[ *options* \] *prog* *arg* ...
 
 # DESCRIPTION
 
@@ -42,7 +42,8 @@ close any gap in the certificate chain.
 **-c** *cipherfile*  
 Use ciphers listed in *cipherfile*. Without this **dotls** uses
 TLS_CIPHER_LIST environment variable if set or system configured
-PROFILE=SYSTEM ciphers.
+PROFILE=SYSTEM ciphers for TLSv1.2 and below. For TLSv1.3 and above,
+**TLS_CIPHER_SUITE** is used instead.
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be

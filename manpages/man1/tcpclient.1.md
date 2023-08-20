@@ -122,9 +122,11 @@ connection. This environment variable will be available for *prog* when
 using TLS/SSL.
 
 \-**f** *cipher_list*  
-Use ciphers listed in *cipher_list* file. Without this **tcpclient**
-uses TLS_CIPHER_LIST environment variable if set or system configured
-PROFILE=SYSTEM ciphers.
+Use ciphers listed in *cipher_list*. Without this **tcpclient** uses
+TLS_CIPHER_LIST environment variable if set (or system configured
+PROFILE=SYSTEM ciphers for TLSv1.2 and below). For TLSv1.3 the
+environment variable TLS_CIPHER_SUITE is used instead. See
+openssl-ciphers(1ossl).
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -257,4 +259,5 @@ openssl(1)
 [tcpcat(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpcat.1),
 [mconnect(1)](https://github.com/mbhangui/indimail-mta/wiki/mconnect.1),
 [tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
+openssl-ciphers(1ossl).
 http://cr.yp.to/ucspi-tcp.html

@@ -32,8 +32,15 @@ will be on the central database. For a non-clustered domain, the table
 vpriv will be on the local MySQL database. The table vpriv can be
 maintained using the **vpriv(8)** program.
 
-    The following command runs the command vadduser with arguments test@indi.com password.
-     adminclient -h phoenix2 -p  4000 -u admin -P adminpass -c ''vadduser test@indi.com password''
+indisrvr encrypts the communication channel using TLS if **-n** option
+specifing a certificate is used. One can use **TLS_CIPHER_LIST**
+environment variable to set a ':' separated list of ciphers. See
+openssl-ciphers(1ossl)
+
+The following command runs the command vadduser with arguments
+test@indi.com password.
+
+    adminclient -h phoenix2 -p  4000 -u admin -P adminpass -c ''vadduser test@indi.com password''
 
 # OPTIONS
 
@@ -89,3 +96,4 @@ status=0.
 [adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
 [mgmtpass(8)](https://github.com/mbhangui/indimail-mta/wiki/mgmtpass.8),
 [vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/vpriv.8),
+openssl-ciphers(1ossl)

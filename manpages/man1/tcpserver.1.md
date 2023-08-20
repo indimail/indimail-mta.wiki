@@ -294,8 +294,10 @@ checked for revocation. If this is not provided, the file
 
 \-**f** *cipher_list*  
 Use ciphers listed in *cipher_list*. Without this **tcpserver** uses
-TLS_CIPHER_LIST environment variable if set or system configured
-PROFILE=SYSTEM ciphers.
+TLS_CIPHER_LIST environment variable if set (or system configured
+PROFILE=SYSTEM ciphers for TLSv1.2 and below). For TLSv1.3 the
+environment variable TLS_CIPHER_SUITE is used instead. See
+openssl-ciphers(1ossl).
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -497,4 +499,5 @@ listen(2)
 connect(2)
 select(2)
 accept(2)
+openssl-ciphers(1ossl).
 http://cr.yp.to/ucspi-tcp.html
