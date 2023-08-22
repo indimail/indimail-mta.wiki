@@ -32,10 +32,12 @@ will be on the central database. For a non-clustered domain, the table
 vpriv will be on the local MySQL database. The table vpriv can be
 maintained using the **vpriv(8)** program.
 
-indisrvr encrypts the communication channel using TLS if **-n** option
-specifing a certificate is used. One can use **TLS_CIPHER_LIST**
-environment variable to set a ':' separated list of ciphers. See
-openssl-ciphers(1ossl)
+**indisrvr** encrypts the communication channel using TLS if **-n**
+option specifing a certificate is used. One can use use ciphers by
+setting **TLS_CIPHER_LIST** environment variable for TLS protocol
+TLSv1.2 and below and **TLS_CIPHER_SUITE** environment variable for TLS
+protocol TLSv1.3 and above. For multiple ciphers, use ':' separated list
+of ciphers. See openssl-ciphers(1ossl).
 
 The following command runs the command vadduser with arguments
 test@indi.com password.

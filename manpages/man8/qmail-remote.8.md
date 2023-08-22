@@ -654,7 +654,9 @@ TLS_client_method(3ossl) where the actual protocol version used will be
 negotiated to the highest version mutually supported by the client and
 the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2
 and TLSv1.3. The default location of /etc/indimail/control can be
-overriden by environment variable **CONTROLDIR**.
+overriden by environment variable **CONTROLDIR**. You can specify the
+minimum and maximum protocol by using min:max format. e.g.
+TLSv1_2:TLSv1_3
 
 *clientcipherlist* \| *clientciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string

@@ -534,7 +534,9 @@ TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1.2 for OpenSSL Version \<
 1.0.1. OpenSSL Version \>= 1.0.1 uses TLS_server_method() where the
 actual protocol version used will be negotiated to the highest version
 mutually supported by the client and the server. The supported protocols
-are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3
+are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. You can specify the
+minimum and maximum protocol by using min:max format. e.g.
+TLSv1_2:TLSv1_3
 
 *servercipherlist* \| *serverciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string

@@ -25,9 +25,11 @@ furhter use **vpriv(8)** to control/restrict access of these admin users
 to certain programs (and even command line arguments.
 
 **adminclient** encrypts the communication channel using TLS if **-n**
-option specifing a certificate is used. One can use **TLS_CIPHER_LIST**
-environment variable to set a ':' separated list of ciphers. See
-openssl-ciphers(1ossl).
+option specifing a certificate is used. One can use use ciphers by
+setting **TLS_CIPHER_LIST** environment variable for TLS protocol
+TLSv1.2 and below and **TLS_CIPHER_SUITE** environment variable for TLS
+protocol TLSv1.3 and above. For multiple ciphers, use ':' separated list
+of ciphers. See openssl-ciphers(1ossl).
 
 e.g. The following command runs the command vadduser with arguments
 test@example.com password.
