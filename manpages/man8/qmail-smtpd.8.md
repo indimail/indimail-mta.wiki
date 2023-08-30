@@ -529,14 +529,14 @@ variable. You can set regex patterns in *badmailfrom* itself if
 **QREGEX** environment variable is enabled.
 
 *tlsservermethod*  
-The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1,
-TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1.2 for OpenSSL Version \<
-1.0.1. OpenSSL Version \>= 1.0.1 uses TLS_server_method() where the
-actual protocol version used will be negotiated to the highest version
-mutually supported by the client and the server. The supported protocols
-are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. You can specify the
-minimum and maximum protocol by using min:max format. e.g.
-TLSv1_2:TLSv1_3
+The TLS protocol list. Accepted values are TLSv1_2, TLSv1_3. The default
+is TLSv1.2 for OpenSSL Version \< 1.0.1. OpenSSL Version \>= 1.0.1 uses
+TLS_server_method() where the actual protocol version used will be
+negotiated to the highest version mutually supported by the client and
+the server. The supported protocols are TLSv1.2 and TLSv1.3. You can
+specify the minimum and maximum protocol by using min:max format. e.g.
+TLSv1_2:TLSv1_3. It is best not to have this control file to let
+**qmail-smtpd** chose the highest supported protocol.
 
 *servercipherlist* \| *serverciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
@@ -544,16 +544,16 @@ should be separated by a colon. The default location of SYSCONF/control
 can be overriden by environment variable **CONTROLDIR**. The control
 file can be overriden by setting the cipher strings in the environment
 variable **TLS_CIPHER_LIST** for TLSv1.2 and below and
-**TLS_CIPHER_SUITE** for TLSv1.3 and abvove. *servercipherlist* is used
+**TLS_CIPHER_SUITE** for TLSv1.3 and above. *servercipherlist* is used
 for TLSv1.2 and below. *serverciphersuite* is used for TLSv1.3 and
 above. TLSv1.3 changed the way ciphersuites work quite significantly. As
-a result ciphersuites defined for TLSv1.2 and below do not work in
-TLSv1.3 and vice versa. For this reason OpenSSL handles them separately
-internally as well and they are configured in different ways - even
-though "on the wire" the list of TLSv1.2 and TLSv1.3 ciphersuites get
-merged. The openssl ciphers command reports the merged list of TLSv1.2
-and TLSv1.3 ciphersuites. Earlier verions of qmail-smtpd used
-*tlsserverciphers*. The changes for TLSv1.3 has necessitated having
+a result ciphersuites defined for TLSv1.3 and above do not work in
+TLSv1.2 and below and vice versa. For this reason OpenSSL handles them
+separately internally as well and they are configured in different
+ways - even though "on the wire" the list of TLSv1.2 and TLSv1.3
+ciphersuites get merged. The openssl ciphers command reports the merged
+list of TLSv1.2 and TLSv1.3 ciphersuites. Earlier verions of qmail-smtpd
+used *tlsserverciphers*. The changes for TLSv1.3 has necessitated having
 *serverciphersuite* for TLSv1.3 and *servercipherlist* for TLSv1.2 and
 below.
 

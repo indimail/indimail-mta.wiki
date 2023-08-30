@@ -1519,8 +1519,8 @@ table lists these variables and describes their use.
 | SSL_MODE_REQUIRED, SSL_MODE_VERIFY_CA,                                 |     |
 | SSL_MODE_VERIFY_IDENTITY.                                              |     |
 | MYSQL_OPT_SSL_KEY client private key file                              |     |
-| MYSQL_OPT_TLS_VERSION for opessl TLSv1, TLSv1.1, TLSv1.2               |     |
-| for yaSSL TLSv1, TLSv1.1 protocols                                     |     |
+| MYSQL_OPT_TLS_VERSION TLSv1.2, TLSv1.3. Older versions                 |     |
+| have been removed                                                      |     |
 
 Some of these environment variables have default values. The table below
 lists some of these.

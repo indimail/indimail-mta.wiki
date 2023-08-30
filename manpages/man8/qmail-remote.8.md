@@ -647,16 +647,16 @@ The filename can be overriden by the environment variable
 **BATVNOSIGNLOCALS**.
 
 *tlsclientmethod*  
-The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1,
-TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1_2 for OpenSSL Version \<
-1.0.1. Without this control file OpenSSL Version \>= 1.0.1 uses
-TLS_client_method(3ossl) where the actual protocol version used will be
-negotiated to the highest version mutually supported by the client and
-the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2
-and TLSv1.3. The default location of /etc/indimail/control can be
-overriden by environment variable **CONTROLDIR**. You can specify the
+The TLS protocol list. Accepted values are TLSv1_2, TLSv1_3. The default
+is TLSv1_2 for OpenSSL Version \< 1.0.1. Without this control file
+OpenSSL Version \>= 1.0.1 uses TLS_client_method(3ossl) where the actual
+protocol version used will be negotiated to the highest version mutually
+supported by the client and the server. The supported protocols are
+TLSv1.2 and TLSv1.3. The default location of /etc/indimail/control can
+be overriden by environment variable **CONTROLDIR**. You can specify the
 minimum and maximum protocol by using min:max format. e.g.
-TLSv1_2:TLSv1_3
+TLSv1_2:TLSv1_3. It is best not to have this control file to let
+**qmail-remote** chose the highest supported protocol.
 
 *clientcipherlist* \| *clientciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
@@ -664,15 +664,15 @@ should be separated by a colon. The default location of
 /etc/indimail/control can be overriden by environment variable
 **CONTROLDIR**. The control file can be overriden by setting the cipher
 strings in the environment variable **TLS_CIPHER_LIST** for TLSv1.2 and
-below and **TLS_CIPHER_SUITE** for TLSv1.3 and above. *servercipherlist*
-is used for TLSv1.2 and below. *serverciphersuite* is used for TLSv1.3
+below and **TLS_CIPHER_SUITE** for TLSv1.3 and above. *clientcipherlist*
+is used for TLSv1.2 and below. *clientciphersuite* is used for TLSv1.3
 and above. TLSv1.3 changed the way ciphersuites work quite
-significantly. As a result ciphersuites defined for TLSv1.2 and below do
-not work in TLSv1.3 and vice versa. For this reason OpenSSL handles them
-separately internally as well and they are configured in different
-ways - even though "on the wire" the list of TLSv1.2 and TLSv1.3
-ciphersuites get merged. The openssl ciphers command reports the merged
-list of TLSv1.2 and TLSv1.3 ciphersuites. Earlier verions of
+significantly. As a result ciphersuites defined for TLSv1.3 and above do
+not work in TLSv1.2 and below and vice versa. For this reason OpenSSL
+handles them separately internally as well and they are configured in
+different ways - even though "on the wire" the list of TLSv1.2 and
+TLSv1.3 ciphersuites get merged. The openssl ciphers command reports the
+merged list of TLSv1.2 and TLSv1.3 ciphersuites. Earlier verions of
 qmail-remote used *tlsclientciphers*. The changes for TLSv1.3 has
 necessitated having *clientciphersuite* for TLSv1.3 and
 *clientcipherlist* for TLSv1.2 and below.
