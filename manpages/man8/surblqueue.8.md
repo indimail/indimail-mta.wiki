@@ -18,17 +18,18 @@ filter to help identify 80% to 90% of unsolicited messages. SURBLs can
 help find about 75% of the otherwise difficult, remaining unsolicited
 messages in a second stage filter. Used together with sender lists,
 SURBLs have proven to be a highly-effective way to detect 95% of
-unsolicited messages.
+unsolicited messages. **surblfilter** reads an rfc822 email on stdin,
+extracts URL and checks them against SURBL.
 
-**surblfilter** reads an rfc822 email on stdin, extracts URL and checks
-them against SURBL. **surblfilter** can be used as a filter using
-**qmail-qfilter(1)**, or as a **qmail-multi(8)** filter by setting
-**FILTERARGS** environment variable to the path of **surblfilter**
-executable (with arguments if any). **surblfilter** can also be used as
-a qmail-queue(8) frontend by setting QMAILQUEUE environment variable to
-a wrapper /usr/sbin/surblqueue. You can define **SURBLQUEUE**
-environment variable to make **surblqueue** execute something other than
-**qmail-multi**(8).
+**surblfilter** can be used as a filter using **qmail-qfilter(1)**, or
+as a **qmail-multi(8)** filter by setting **FILTERARGS** environment
+variable to the path of **surblfilter** executable (with arguments if
+any). **surblfilter** can also be used as a qmail-queue(8) frontend by
+setting QMAILQUEUE environment variable to a wrapper
+/usr/sbin/surblqueue. You can define **SURBLQUEUE** environment variable
+to make **surblqueue** execute something other than **qmail-multi**(8).
+You can set **SURBLOPTS** environment variable to pass options to
+**surblfilter**.
 
 **surblfilter** uses **QMAILRCPTS** environment variable to get the
 recipient list. You can whitelist recipients by having the email
@@ -58,14 +59,15 @@ check, it uses the control files **level3-tlds** and **level2-tlds**.
 For any domain found in **level3-tlds**, it checks the domain at level4.
 For any domain found in **level2-tlds**, it checks the domain at level3.
 For all domains not found in these two control files, it checks the
-domain at level2. Please look at http://www.surbl.org/guidelines
-
-for more details.
+domain at level2. Please look at http://www.surbl.org/guidelines for
+more details.
 
 # OPTIONS
 
 **-v**  
-Use debug mode
+Use debug mode to make **surbfilter** write debug information on
+descriptor 5. If **SURBL_DEBUG_FN** is set, **surblqueue** will redirect
+descriptor 5 to the filename set by **SURBL_DEBUG_FN**.
 
 **-c**  
 Do not cache results
@@ -80,7 +82,7 @@ the domain gives you the reason for the block
 **surbfilter** returns 88 if the domain is blocked and prints the reason
 on standard error. This allows for qmail-smtpd(8) to print a permanent
 error during a SMTP session. It returns 111 for all temporary errors. It
-returns 0 if the message does not contain any domain blocked by SURBL
+returns 0 if the message does not contain any domain blocked by SURBL.
 
 # SEE ALSO
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),

@@ -58,12 +58,12 @@ e.g.
     If a private key file does not exist and does not have a % character, the
     message will be rejected with error 35.
 
-    In the absense of DKSIGN and DKVERIFY environment variable, qmail-dkim will
-    sign the message if RELAYCLIENT or AUTHINFO environment variable is set. It
-    will verify the message if RELAYCLIENT or AUTHINFO environment variable is
-    not set. Even if DKVERIFY is set, you can disable dkim verification, if
-    RELAYCLIENT or AUTHINFO is set, by setting RELAYCLIENT_NODKVERIFY
-    environment variable.
+    In the absense of DKIMSIGN and DKIMVERIFY environment variable, qmail-dkim
+    will sign the message if RELAYCLIENT or AUTHINFO environment variable is
+    set. It will verify the message if RELAYCLIENT or AUTHINFO environment
+    variable is not set. Even if DKIMVERIFY is set, you can disable dkim
+    verification, if RELAYCLIENT or AUTHINFO is set, by setting
+    RELAYCLIENT_NODKIMVERIFY environment variable.
 
     You can set various DKIM options in getopt style, by setting the
     environment variable DKIMSIGNOPTIONS
@@ -179,7 +179,8 @@ signature. You can use the control files **signaturedomains** and
 taken when a mail arrives with no DKIM signature. Note that
 **qmail-dkim** always inserts the **DKIM-Status** header, so that
 messages can be rejected later at delivery time, or in the mail reader.
-In that case you may set **DKIMVERIFY** to an empty string. If you want
+In that case you may set **DKIMVERIFY** to an empty string or "p" to
+issue temporary error for temporary DNS resolution failure. If you want
 to check all message's From header in signature set the
 **UNSIGNED_FROM** environment variable to an empty string. If you want
 to check messages without signed subject header, set

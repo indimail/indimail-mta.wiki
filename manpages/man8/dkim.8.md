@@ -177,11 +177,12 @@ environment variable. A conservative set of letters is
 SIGNATURE_BAD, SIGNATURE_EXPIRED, SELECTOR_INVALID,
 GRANULARITY_MISMATCH, SELECTOR_KEY_REVOKED, DOMAIN_NAME_TOO_LONG,
 SELECTOR_PUBLIC_KEY_INVALID, NO_VALID_SIGNATURES and BODY_HASH_MISMATCH
-errors, and temporarily SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE .
+errors, and temporarily SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE.
 Add in **S** if you want to reject messages that do not have a DKIM
 signature. Note that **dkim** always inserts the **DKIM-Status** header,
 so that messages can be rejected later at delivery time, or in the mail
-reader. In that case you need not set **DKIMVERIFY**.
+reader. In that case you need not set **DKIMVERIFY** or set it as "p" as
+the maximum.
 
 # SEE ALSO
 dktest(8)

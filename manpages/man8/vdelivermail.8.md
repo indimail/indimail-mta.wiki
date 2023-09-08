@@ -23,12 +23,13 @@ authentication database. If there are any system problems due to which
 gets deferred. **vdelivermail** will exit 100 in case the user is not
 found, locked/overquota, address is looping, or if vdelivermail is not
 called correctly. Bounces can be discarded if you set the environment
-variable **DISCARD_BOUNCE**. If the domain is a clustered domain,
-**vdelivermail** attempts to find the mailstore for the user. If the
-mailstore is local, it delivers the mail locally. If the mailstore is a
-remote server, it invokes **qmail-remote(8)** to deliver the mail. If
-the environment variable QMAIL_EXT is defined, **vdelivermail** attempts
-to locate the username based on qmail Extensions.
+variable **DISCARD_BOUNCE**. If **BOUNCE_MAIL** is set, vdelivermail
+bounces the mail. If the domain is a clustered domain, **vdelivermail**
+attempts to find the mailstore for the user. If the mailstore is local,
+it delivers the mail locally. If the mailstore is a remote server, it
+invokes **qmail-remote(8)** to deliver the mail. If the environment
+variable QMAIL_EXT is defined, **vdelivermail** attempts to locate the
+username based on qmail Extensions.
 
 If the user is not found or user is found but is inactive, action taken
 is as per delivery instruction (third argument to **vdelivermail**). If
@@ -101,7 +102,7 @@ current quota usage updated. Else the mail is bounced back with Over
 Quota message. Also if /usr/libexec/indimail/overquota.sh exists, the
 command is executed with the following arguments
 
-maildir_path Message_size Current_disk_usage Current_mailcount quota
+     maildir_path Message_size Current_disk_usage Current_mailcount quota
 
 The command overquota.sh can be changed by setting the environment
 variable **OVERQUOTA_CMD**. The default behaviour of bouncing mails on
@@ -151,8 +152,7 @@ Every virtualdomain get's it's own directory under
 domain that points qmail-local deliveries into this directory.
 Therefore, all normal .qmail file processing works in each virtual
 domain. .qmail files just need the user name extension to work, i.e.
-.qmail-joe for user joe. ezmlm uses .qmail files for processing, so it
-will work under IndiMail.
+.qmail-joe for user joe. ezmlm uses
 
 If no user matches a .qmail file then the .*qmail-default* file is
 processed. This file contains invokation of **vdelivermail** program
@@ -224,7 +224,7 @@ SMTP to deliver the mail. e.g.
 where indimail.org is the local domain, 192.168.1.1 is the IP address of
 an SMTP server for indimail.org and 25 is the SMTP port.
 
-If IndiMail is configured for hard quotas (default is yes with 5 Meg
+If IndiMail is configured for hard quotas (default is yes with 5 Mb
 quota), then the size of the user's current usage Maildir/new and
 Maildir/cur directories and other folders (excluding Trash) are counted
 and added to *maildirsize*. **vdelivermail** recalculates once

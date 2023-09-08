@@ -88,7 +88,6 @@ e.g.
     DKIMSIGN environment variable is ignored. You can disable
     dkimkeys by setting NODKIMKEYS environment variable.
 
-
     To verify a message, set the DKIMVERIFY or DKVERIFY environment
     variables. dk-filter always inserts the DKIM-Status or
     DomainKey-Status header, so that messages can be rejected later at
@@ -104,8 +103,8 @@ e.g.
     If neither of these environment variables (DKIMSIGN, DKSIGN, DKIMVERIFY,
     DKVERIFY) are defined, dk-filter will do signing by default.
 
-    You can set environment variable NODK to disable domainkeys and set NODKIM
-    environment variable to disable DKIM.
+    You can set environment variable NODKIM environment variable to disable
+    DKIM signing and verification, but why would you do that?
 
     dk-filter can insert an additional DKIM-signature if
     DKIMSIGNEXTRA is set. This is useful for inserting both RSA and

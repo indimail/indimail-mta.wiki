@@ -43,8 +43,17 @@ update filter
 **-t** *filter_name*  
 Textual name for the filter
 
+**-c**  
+Comparison with the headers to make. This could be one of the following
+textual name or number.
+
+0 - Equals 1 - Contains 2 - Does not contain 3 - Starts with 4 - Ends
+with 5 - Sender not in address book 6 - My ID not in To, Cc, Bcc 7 -
+Numerical or Logical Expression %p in keyword is replaced with value of
+data of the Header Field 8 - RegExp
+
 **-h**  
-header value. A number denoting the following
+header value. textual name or number denoting the following
 
 -1 - If comparision (-c option) is 5 or 6 0 - Return-Path 1 - From 2 -
 Subject 3 - To 4 - Cc 5 - Bcc 6 - Reply-To 7 - Date 8 - Sender 9 -
@@ -62,16 +71,6 @@ X-Forwarded-For 42 - Return-Receipt-To 43 - Dispostion-Notification-To
 You can add your own headers by appending headers to
 /etc/indimail/headerlist.
 
-**-c**  
-Comparison with the headers to make. This could be one of the following
-number.
-
-0 - Equals 1 - Contains 2 - Does not contain 3 - Starts with 4 - Ends
-with 5 - Sender not in address book 6 - My ID not in To, Cc, Bcc 7 -
-Numerical or Logical Expression 8 - RegExp
-
-Note: Mailing List can be specified for Comparison 5 or 6
-
 **-k** *keyword*  
 A keyword or string which will be used in comparison with the header
 value (depending on -c option). The string should be a NULL "" string if
@@ -88,11 +87,11 @@ discarded completely.
 **-b** *bounce_action*  
 bounce_action can be one of the four numbers 0 - Do not bounce 1 -
 Bounce mail to sender with the following custom message "Hi. This is the
-IndiMail MDA for \<domain_name\>. I'm afraid I cannot accept your
-message as my SPAM filter has decided to reject this email. Please
-refrain from sending such mail in future." 2 - Forward mail to address
-following the number. An ampersand '&' sign must separate the number and
-the address. i.e. 2&editor@indimail.org will forward all emails to the
+IndiMail MDA for \<domain_name\>. "I'm afraid I cannot accept your
+message as it violates a system policy" "set by the administrator. Sorry
+that I cannot accept your email" 2 - Forward mail to address following
+the number. An ampersand '&' sign must separate the number and the
+address. i.e. 2&editor@indimail.org will forward all emails to the
 mailbox editor@indimail.org (replace '&' with '\|' to feed the message
 through a program) 3 - Same as above but bounce as well.
 
