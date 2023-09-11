@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 446 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 449 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -48,7 +48,7 @@ This page documents 446 manuals for indimail, indimail-mta and associated softwa
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
-94 manuals  
+96 manuals  
 
 [822addr (1)](https://github.com/mbhangui/indimail-mta/wiki/822addr.1) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/mbhangui/indimail-mta/wiki/822body.1) - print the body of a mail message  
@@ -68,6 +68,8 @@ This page documents 446 manuals for indimail, indimail-mta and associated softwa
 [cdbget (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbget.1) - search for records in cdb  
 [cdbgetm (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbgetm.1) - search for multiple records matching a key in cdb  
 [cdbmake (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1) - write cdb by reading series of encoded records on input  
+[cdbmake-12 (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-12.1) - write cdb by reading key value pair records on input  
+[cdbmake-sv (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-sv.1) - write cdb by reading /etc/services records on input  
 [cdbstats (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbstats.1) - read cdb on stdin and print statistics  
 [cdbtest (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbtest.1) - read cdb on stdin and test it.  
 [checkaddr (1)](https://github.com/mbhangui/indimail-mta/wiki/checkaddr.1) - match address in 822addr output  
@@ -211,10 +213,11 @@ This page documents 446 manuals for indimail, indimail-mta and associated softwa
 [bogoutil (1)](https://github.com/mbhangui/indimail-mta/wiki/bogoutil.1) - Dumps, loads, and maintains bogofilter database files  
   
 ### courier-imap
-14 manuals  
+15 manuals  
 
 [authenumerate (1)](https://github.com/mbhangui/indimail-mta/wiki/authenumerate.1) - enumerate courier-imap accounts  
 [authtest (1)](https://github.com/mbhangui/indimail-mta/wiki/authtest.1) - Test courier-imap authentication modules  
+[courierlogins (1)](https://github.com/mbhangui/indimail-mta/wiki/courierlogins.1) - Display stats for POP3/IMAP logins from log files  
 [couriertcpd (1)](https://github.com/mbhangui/indimail-mta/wiki/couriertcpd.1) - the Courier mail server TCP server daemon  
 [couriertls (1)](https://github.com/mbhangui/indimail-mta/wiki/couriertls.1) - the Courier mail server TLS/SSL protocol wrapper  
 [mailbot (1)](https://github.com/mbhangui/indimail-mta/wiki/mailbot.1) - A MIME-aware autoresponder utility  
