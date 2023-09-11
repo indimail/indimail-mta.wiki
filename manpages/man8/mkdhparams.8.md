@@ -4,7 +4,7 @@ mkdhparams - create DH parameter file
 
 # SYNOPSIS
 
-**/usr/sbin/mkdhparams**
+**/usr/libexec/indimail/mkdhparams**
 
 # DESCRIPTION
 

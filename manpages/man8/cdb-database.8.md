@@ -12,7 +12,10 @@ cdb-database - prepare cdb assignments for ctrlenv
 */etc/indimail/control/filename* and writes them into
 */etc/indimail/control/filename.cdb* in a binary format suited for quick
 access by **ctrlenv**. Extra arguments provided after *filename* are
-silently ignored.
+silently ignored. **cdb-database** can be used for creating
+*/etc/indimail/control/remote_auth.cdb* from
+*/etc/indimail/control/remote_auth*, for use by user/password lookup by
+**qmail-remote**, when using authenticated SMTP.
 
 If there is a problem with */etc/indimail/control/filename*,
 **cdb-database** complains and leaves
@@ -29,10 +32,11 @@ across machines.
 
 **/etc/indimail/control/filename** is a series of assignments, one per
 line. It ends with a line containing a single dot. Lines must not
-contain NUL.
+contain NUL. You can have comments by having '#' as the first charactor
+in any line.
 
-Lines in */etc/indimail/control/filename* consists of *address*
-separated by *value*
+Lines in */etc/indimail/control/filename* consists of *address* and
+*value* separated by the ':' character.
 
     =joe.shmoe@indimail.org:DKIMSIGN=/etc/indimail/control/domainkeys/joe:
 

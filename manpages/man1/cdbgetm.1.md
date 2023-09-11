@@ -23,3 +23,5 @@ error, it complains and exits 111.
 [cdbget(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbget.1),
 [cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1),
 [cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbdump.1),
+[cdbmake-12(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-12.1),
+[cdbmake-sv(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-sv.1),

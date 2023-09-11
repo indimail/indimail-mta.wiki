@@ -4,7 +4,7 @@ mkpop3dcert - create a test SSL certificate for POP3 over SSL
 
 # SYNOPSIS
 
-**/usr/sbin/mkpop3dcert**
+**/usr/libexec/indimail/mkpop3dcert**
 
 # DESCRIPTION
 

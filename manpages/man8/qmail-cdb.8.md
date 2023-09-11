@@ -4,28 +4,34 @@ qmail-cdb - prepare data in cdb format for **qmail**.
 
 # SYNOPSIS
 
-**qmail-cdb** \[ **-r** **-m** \] *filename*
+**qmail-cdb** **-r** \[ **-m** \] \[ *filename* \]
+
+or
+
+**qmail-cdb** \[ **-m** \] *filename*
 
 # DESCRIPTION
 
-With the -*r* option **qmail-cdb** does a chdir to */etc/indimail*
-directory. Without the -*r* option **qmail-cdb** does a chdir to
-*/etc/indimail/control* directory. */etc/indimail* directory can be
-overriden by setting **SYSCONFDIR** environment variable.
-*/etc/indimail/control* directory can be overriden by setting
-**CONTROLDIR** environment variable. for -*r* option *filename* can be
-omitted to use a default of *recipients* for the filename.
+**qmail-cdb** does a chdir to */etc/indimail* directory with the -*r*
+option and proceeds to read *users/filename*. You can override
+*/etc/indimail* directory by setting **SYSCONFDIR** environment
+variable.
 
-**qmail-cdb** then reads the addresses provided in *filename*, converts
-them into lowercase, and writes them into *filename.cdb* in a binary
-format suited for quick access by **qmail-smtpd**. Each line in
-*filename* should be a local email address. *filename.cdb* is compatible
-with **setforward**(1)'s generated 'fastforward' cdbs and it's format is
-portable across machines.
+**qmail-cdb** does a chdir to */etc/indimail/control* directory without
+the -*r* option and proceeds to read *filename*. You can override
+*/etc/indimail/control* directory by setting **CONTROLDIR** environment
+variable. *filename* can be omitted to use a default of
+*user/recipients* for the -*r* option.
 
-The cdb binary format suited for quick access by **qmail-smtpd**,
-**spawn-filter** and many other programs. If there is a problem with
+**qmail-cdb** then reads the addresses provided in *filename* (or
+*users/filename* for -r option), converts them into lowercase, and
+writes them into *filename.cdb* in a binary format suited for quick
+access by **qmail-smtpd**, **spawn-filter** and many other programs.
+Each line in *filename* should be a local email address. *filename.cdb*
+is compatible with **setforward**(1)'s generated 'fastforward' cdbs and
+it's format is portable across machines. If there is a problem with
 *filename*, **qmail-cdb** complains and leaves *filename.cdb* alone.
+*filename.cdb* is created in the same directory as *filename*.
 
 **qmail-cdb** ensures that *filename.cdb* is updated atomically, so
 **qmail-smtpd** or **spawn-filter** never has to wait for **qmail-cdb**

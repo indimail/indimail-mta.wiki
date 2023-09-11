@@ -4,7 +4,7 @@ mkimapdcert - create a test SSL certificate for IMAP over SSL
 
 # SYNOPSIS
 
-**/usr/sbin/mkimapdcert**
+**/usr/libexec/indimail/mkimapdcert**
 
 # DESCRIPTION
 

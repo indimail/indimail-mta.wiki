@@ -32,10 +32,12 @@ a null character to the key.
 
     # Get authentication api token for entry 'gmail' in
     # the cdb file /etc/indmail/control/remote_auth.cdb
-    $ cdbget -n '!gmail' < /etc/indimail/control/remote_auth.cdb  |cat -e;echo
+    $ cdbget -n '!gmail' < /etc/indimail/control/remote_auth.cdb |cat -e;echo
     mbhangui@gmail.com wwwwxxxxyyyyzzzz AUTH_SMTP=PLAIN
 
 # SEE ALSO
 [cdbgetm(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbgetm.1),
 [cdbmake(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1),
 [cdbdump(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbdump.1),
+[cdbmake-12(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-12.1),
+[cdbmake-sv(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-sv.1),

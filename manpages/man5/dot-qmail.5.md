@@ -5,8 +5,9 @@ dot-qmail - control the delivery of mail messages
 # DESCRIPTION
 
 Normally the **qmail-local** program delivers each incoming message to
-your system mailbox, *homedir**/Mailbox***, where *homedir* is your home
-directory.
+your system Maildir, *homedir***/Maildir/**, where *homedir* is your
+Maildir directory. If you omit the slash, e.g. *homedir***/Mailbox**, it
+delivers it to your system mailbox file instead of Maildir.
 
 It can instead write the mail to a different file or directory, forward
 it to another address, distribute it to a mailing list, or even execute

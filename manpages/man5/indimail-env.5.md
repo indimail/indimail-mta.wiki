@@ -26,6 +26,10 @@ Set by **qmail-smtpd**(8) on successful auhentication
 *AUTHINFO*  
 Set by **qmail-smtpd**(8) to the authenticated envelope sender address
 
+*DISABLE_CNAME_LOOKUP*  
+Used by **qmail-remote** to disable cname lookups when it fails to find
+MX record for a host.
+
 *DISABLE_EXTRA_GREET*  
 Used by **qmail-smtpd** to skip additional lines in the *smtpgreeting*
 control file.
@@ -58,6 +62,13 @@ matching entries in badhost control file. Used by **qmail-smtpd**(8)
 *BADIPCHECK*  
 Enforce badip check which rejects connections with TCPREMOTEIP matching
 entries in badip control file. Used by **qmail-smtpd**(8)
+
+*BIGTODO*  
+This is a boolean which enables (1) or disables (0) bigtodo. Used by
+qmail-clean, qmail-qread, qmail-queue, qmail-send, qmta-send,
+qscheduler, queue-fix, slowq-send, todo-proc. If BIGTODO is non-zero,
+these programs will use *CONFSPLIT* directories in the todo directory of
+each queue.
 
 *BODYCHECK*  
 Override /etc/indimail/control/bodycheck control file. Used by
@@ -296,7 +307,7 @@ message to STDERR and exit 88 in order to use the custom message. Used
 by all programs that use **qmail-queue**(8) to queue messages. Setting
 ERROR_FD to -1 disables custom error message.
 
-*EXT* *EXT2*  
+*EXT* *EXT2* *EXT3* *EXT4*  
 Set by **qmail-local**(8), **serialcmd**(1)
 
 *EXTRA*  
@@ -427,6 +438,15 @@ Override /etc/indimail/control/mailarchive control file used by
 *MAILDIR*  
 Used by maildir2mbox, mbox2maildir and maildirwatch programs
 
+*MAILDIRSIZE_MAX_AGE*  
+Used by vdelivermail to recalculate quota if the age for maildirsize
+exceeds this value
+
+*MAILDIRSIZE_MAX_SIZE*  
+Used by vdelivermail to recalcuate quota if the size for maildirsize
+exceeds this value. Multiple quota lines in maildirsize is collapsed to
+a single line containing the totals
+
 *MAILHOST*  
 *NAME* Used by **new-inject**(8), **qmail-inject**(8) and unset by
 **sendmail**(8)
@@ -463,9 +483,16 @@ transaction.
 *MIN_FREE* *MIN_PENALTY* Used by **qmail-remote**(8) when delivery to
 remote host result in temporary errors.
 
+*MESSID*  
+Set by qmail-lspawn, qmail-rspawn to the message file path in the queue
+
 *MORESMTPROUTESCDB*  
 Override /etc/indimail/control/moresmtproutes.cdb used by
 **qmail-remote**(8)
+
+*MSGQSIZE*  
+Set in services variables to decide POSIX message queue size limit for
+qscheduler.
 
 *MYSQL_LIB*  
 Override /etc/indimail/control/mysql_lib control file used by
@@ -511,6 +538,9 @@ The password command to execute by the qmail-poppass daemon
 *SMTP_PLUGIN* *SMTP_PLUGIN_SYMB*  
 used by **qmail-smtpd**(8) to load smtp plugins
 
+*SOFT_MEM*  
+Set in services variables to decide soft limit for various services
+
 *PLUGINDIR*  
 Directory to look for plugins by **qhpsi**(8) and **qmail-smtpd**(8)
 
@@ -528,6 +558,11 @@ Set by **tcpclient**(1), **tcpserver**(1), **sendmail**(8),
 
 *PWD*  
 Used by svscan to get the current working directory
+
+*QIDENT*  
+queue identifier set by qscheduler. Each invocation of qmail-send uses a
+queue with a unique identifier. e.g. QIDENT is 1 for queue1, 2 for
+queue2 and so on.
 
 *QHPSI* *QHPSIMAXSIZE* *QHPSIMINSIZE* *QHPSIRC* *QHPSIRN*  
 Used by **qhpsi**(8)
@@ -799,8 +834,8 @@ Override /etc/indimail/control/tlsadomains used by **qmail-remote**(8)
 *TLS_CERTFILE*  
 Used by sslerator
 
-*TLS_CIPHER_LIST*  
-Used by sslerator, **qmail-smtpd**(8)
+*TLS_CIPHER_LIST* *TLS_CIPHER_SUITE*  
+Used by sslerator, **qmail-smtpd**(8), qmail-remote
 
 *TMPDIR*  
 Used as path for creating temporary files by **autoresponder**(1), qarf,
