@@ -132,6 +132,10 @@ ns-esf: the ESF for nonspam. These ESF values default to 1.0, which is
 the same as not using ESF in the calculation. Values suitable to a users
 email population can be determined with the aid of the bogotune program.
 
+if **LOGFIFO** is defined and points to a named pipe, bogofilter writes
+the X-Bogosity header to the pipe. If **SPAMFD** is defined, bogofilter
+write sthe X-Bogosity header to descriptor *SPAMFD*.
+
 # OPTIONS
 
 HELP OPTIONS

@@ -37,7 +37,7 @@ Internet mail messages, see **addresses**(5), **envelopes**(5),
 Miscellaneous documentation includes **qmail-limits**(7) and
 **qmail-pop3d**(8).
 
-This documentation describes version 3.0.4 of **indimail-mta**.
+This documentation describes version 3.0.5 of **indimail-mta**.
 
 # SEE ALSO
 [addcr(1)](https://github.com/mbhangui/indimail-mta/wiki/addcr.1),

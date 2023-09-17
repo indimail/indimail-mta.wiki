@@ -14,20 +14,18 @@ stores it in a maildir, *dir*.
 **maildirdeliver** exits 0 on a successful delivery. On a temporary
 failure, it exits 111. On a permanent failure, it exits 100.
 
-Unlike a maildir line in **.qmail** files, **maildirdeliver** does *not*
+Unlike a maildir line in **.qmail** files, **maildirdeliver** does not
 prepend a **Return-Path** line nor a **Delivered-To** line to the
-incoming message. **maildirdeliver** will use **RPLINE** if set, to
-prepend a **Return-Path** line to the incoming message.
-**maildirdeliver** will use **DTLINE** if set, to prepend a
-**Delivered-To** line to the incoming message. If **RPLINE** or
-**DTLINE** are not defined and if you use **maildirdeliver** in a
-program line in a **.qmail** file, you may want to invoke it under
-**preline**. For example:
+incoming message. Instead, **maildirdeliver** will use **RPLINE**,
+**DTLINE** if set, to prepend a **Return-Path**, Delivered-To lines to
+the incoming message. If **RPLINE** or **DTLINE** are not defined and if
+you use **maildirdeliver** in a program line in a script, you may want
+to invoke it under **preline**. For example:
 
          |preline -f maildirdeliver Maildir
 
 **maildirdeliver** is heavily based on **qmail-local.c** from D. J.
-Bernstein's **qmail** package.
+Bernstein's qmail package.
 
 # SEE ALSO
 [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),

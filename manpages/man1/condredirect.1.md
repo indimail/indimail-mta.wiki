@@ -46,14 +46,6 @@ to files in \$HOME/.defaultqueue directory. You can skip
 environment set according to files in /etc/indimail/control/defaultqueue
 directory (for any uid).
 
-If **condredirect** encounters a permanent error in handling a message,
-**condredirect** exits 100. If it encounters a temporary error in
-handling a message, **condredirect** exits 111.
-
-If **condredirect** encounters a permanent error attempting to run prog,
-it exits 100. If **condredirect** encounters a temporary error in
-attempting to run prog, it exits 111.
-
 **WARNING:** If you create a **.qmail** file to enable **condredirect**,
 make sure to also add a line specifying delivery to your normal mailbox.
 

@@ -28,7 +28,7 @@ A comment line begins with a number sign:
 
 <!-- -->
 
-         # this is a comment
+      # this is a comment
 
 **qmail-local** ignores the line.
 
@@ -37,10 +37,19 @@ A program line begins with a vertical bar:
 
 <!-- -->
 
-         |preline /usr/ucb/vacation djb
+      |preline /usr/ucb/vacation djb
 
 **qmail-local** takes the rest of the line as a command to supply to
-**sh**. See **qmail-command(8)** for further information.
+**sh**. See **qmail-command**(8) for further information. If the program
+line has filterit without the path, **qmail-local** will use it's
+internal **filterit** filter.
+
+      |filterit ...
+
+If program line has filterit with the path, **qmail-local** will execute
+filterit as an external command like any other program line.
+
+      | /bin/filterit ...
 
 \(3\)  
 A forward line begins with an ampersand:
@@ -54,24 +63,24 @@ A forward line begins with an ampersand:
 contain a fully qualified domain name; it must not contain extra spaces,
 angle brackets, or comments:
 
-         # the following examples are WRONG
+      # the following examples are WRONG
 
 
-         &me@new
+      &me@new
 
 
-         &<me@new.job.com>
+      &<me@new.job.com>
 
 
-         & me@new.job.com
+      & me@new.job.com
 
 
-         &me@new.job.com (New Address)
+      &me@new.job.com (New Address)
 
 If the address begins with a letter or number, you may leave out the
 ampersand:
 
-         me@new.job.com
+      me@new.job.com
 
 Note that **qmail-local** omits its new **Return-Path** line when
 forwarding messages.
@@ -82,12 +91,12 @@ slash:
 
 <!-- -->
 
-         /home/djb/Mailbox.sos
+      /home/djb/Mailbox.sos
 
 **qmail-local** takes the entire line as a filename. It appends the mail
-message to that file, using **flock**-style file locking if possible.
+message to that file, using **flock -style** file locking if possible.
 **qmail-local** stores the mail message in *mbox* format, as described
-in **mbox(5)**.
+in **mbox**(5) .
 
 **WARNING:** On many systems, anyone who can read a file can **flock**
 it, and thus hold up **qmail-local**'s delivery forever. Do not deliver
@@ -103,11 +112,11 @@ A *maildir* line begins with a slash or dot, and ends with a slash:
 
 <!-- -->
 
-         /home/djb/Maildir/
+      /home/djb/Maildir/
 
 **qmail-local** takes the entire line as the name of a directory in
 *maildir* format. It reliably stores the incoming message in that
-directory. See **maildir(5)** for more details.
+directory. See **maildir**(5) for more details.
 
 \(6\)  
 A *branch* line begins with a question mark, and ends with a label
@@ -179,39 +188,41 @@ and indicates a temporary failure.
 Incoming messages can arrive at any moment. If you want to safely edit
 your **.qmail** file, first set the sticky bit on your home directory:
 
-         chmod +t $HOME
+      chmod +t $HOME
 
 **qmail-local** will temporarily defer delivery of any message to you if
 your home directory is sticky (or group-writable or other-writable,
 which should never happen). Make sure to
 
-         chmod -t $HOME
+      chmod -t $HOME
 
 when you are done! It's a good idea to test your new **.qmail** file as
 follows:
 
-         qmail-local -n $USER ~ $USER '' '' '' '' ./Mailbox
+      qmail-local -n $USER ~ $USER '' '' '' '' ./Mailbox
 
 # EXTENSION ADDRESSES
 
-In the **qmail** system, you control all local addresses of the form
-*user**-***anything**, as well as the address *user* itself, where
-*user* is your account name. Delivery to *user**-***anything** is
-controlled by the file *homedir/**.qmail-***anything**. (These rules may
-be changed by the system administrator; see **qmail-users**(5).)
+In the **qmail** system, you control all local addresses of the form .IR
+user**-***anything*, as well as the address *user* itself, where *user*
+is your account name. Delivery to *user***-***anything is controlled by
+the file* *homedir*/**.qmail**-*anything*.
+
+(These rules may be changed by the system administrator; see
+**qmail-users**(5).)
 
 The **alias** user controls all other addresses. Delivery to *local* is
-controlled by the file *homedir/**.qmail-***local**, where *homedir* is
+controlled by the file *homedir*/**.qmail**-*local*, where *homedir* is
 **alias**'s home directory.
 
 In the following description, **qmail-local** is handling a message
 addressed to *local@domain*, where *local* is controlled by
-**.qmail-*ext***. Here is what it does.
+**.qmail**-*ext*. Here is what it does.
 
-If **.qmail-*ext*** is completely empty, **qmail-local** follows the
+If **.qmail**-*ext* is completely empty, **qmail-local** follows the
 *defaultdelivery* instructions set by your system administrator.
 
-If **.qmail-*ext*** doesn't exist, **qmail-local** will try some default
+If **.qmail**-*ext* doesn't exist, **qmail-local** will try some default
 **.qmail** files. For example, if *ext* is **foo-bar**, **qmail-local**
 will try first **.qmail-foo-bar**, then **.qmail-foo-default**, and
 finally **.qmail-default**. If any of these default **.qmail** files
@@ -222,24 +233,25 @@ bounce the message. (Exception: for the basic *user* address,
 **.qmail**.)
 
 **WARNING:** For security, **qmail-local** replaces any dots in *ext*
-with colons before checking **.qmail-*ext***. For convenience,
+with colons before checking **.qmail**-*ext* . For convenience,
 **qmail-local** converts any uppercase letters in *ext* to lowercase.
 
 When **qmail-local** forwards a message as instructed in
-**.qmail-*ext*** (or **.qmail-default**), it checks whether
-**.qmail-*ext***-owner**** exists. If so, it uses
-*local**-owner@***domain** as the envelope sender for the forwarded
+**.qmail**-*ext* (or **.qmail-default ), it checks whether**
+**.qmail**-*ext***-owner** exists. If so, it uses
+*local***-owner@***domain as the envelope sender for the forwarded*
 message. Otherwise it retains the envelope sender of the original
 message. Exception: **qmail-local** always retains the original envelope
 sender if it is the empty address or **\#@\[\]**, i.e., if this is a
-bounce message.
+bounce message. **qmail-local** sets the environment variable
+**NEWSENDER** to the envelope sender for the forwarded message.
 
-**qmail-local** also supports **variable envelope return paths**
-(VERPs): if **.qmail-*ext***-owner**** and
-**.qmail-*ext***-owner-default**** both exist, it uses
-*local**-owner-@***domain***-@\[\]*** as the envelope sender. This will
-cause a recipient *recip**@***reciphost** to see an envelope sender of
-*local**-owner-***recip***=***reciphost***@***domain**.
+**qmail-local also supports variable envelope return paths** (VERPs): if
+**.qmail**-*ext***-owner** and **.qmail**-*ext***-owner-default** both
+exist, it uses *local***-owner-**@*domain***-@\[\]** as the envelope
+sender. This will cause a recipient *recip***@***reciphost* to see an
+envelope sender of
+*local***-owner-***recip***=***reciphost***@***domain*.
 
 # ERROR HANDLING
 
@@ -254,8 +266,8 @@ forward lines.
 
 To set up independent instructions, where a temporary or permanent
 failure in one instruction does not affect the others, move each
-instruction into a separate **.qmail-*ext*** file, and set up a central
-**.qmail** file that forwards to all of the **.qmail-*ext***s. Note that
+instruction into a separate **.qmail**-*ext* file, and set up a central
+**.qmail** file that forwards to all of the **.qmail**-*ext*s. Note that
 **qmail-local** can handle any number of forward lines simultaneously.
 
 # SEE ALSO

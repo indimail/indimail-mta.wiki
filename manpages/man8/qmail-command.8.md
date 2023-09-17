@@ -11,11 +11,11 @@ in **.qmail*ext***: **\|*command***
 **qmail-local** will, upon your request, feed each incoming mail message
 through a program of your choice.
 
-When a mail message arrives, **qmail-local** runs **sh -c *command*** in
-your home directory. It makes the message available on *command*'s
-standard input.
+When a mail message arrives, **qmail-local** runs **sh -c** *command* in
+your home directory. It makes the message available on command* 's
+standard input.*
 
-**WARNING:** The mail message does not begin with **qmail-local**'s
+**WARNING:** The mail message does not begin with **qmail-local** 's
 usual **Return-Path** and **Delivered-To** lines.
 
 Note that **qmail-local** uses the same file descriptor for every
@@ -25,7 +25,7 @@ exits.
 
 # EXIT CODES
 
-*command*'s exit codes are interpreted as follows: 0 means that the
+*command* 's exit codes are interpreted as follows: 0 means that the
 delivery was successful; 99 means that the delivery was successful, but
 that **qmail-local** should ignore all further delivery instructions;
 100 means that the delivery failed permanently (hard error); 111 means
@@ -39,13 +39,15 @@ avoid relying on this.
 # ENVIRONMENT VARIABLES
 
 **qmail-local** supplies several useful environment variables to
-*command*. **WARNING:** These environment variables are not quoted. They
-may contain special characters. They are under the control of a possibly
+command.
+
+**WARNING:** These environment variables are not quoted. They may
+contain special characters. They are under the control of a possibly
 malicious remote user.
 
 **SENDER** is the envelope sender address. **NEWSENDER** is the
 forwarding envelope sender address, as described in **dot-qmail(5)**.
-**RECIPIENT** is the envelope recipient address, *local@domain*.
+**RECIPIENT is the envelope recipient address, ***local@domain*.
 **USER** is *user*. **HOME** is your home directory, *homedir*. **HOST**
 is the *domain* part of the recipient address. **LOCAL** is the *local*
 part. **EXT** is the address extension, *ext*.
@@ -57,12 +59,13 @@ is the portion of **HOST** preceding the third-to-last dot.
 **EXT2** is the portion of **EXT** following the first dash; **EXT3** is
 the portion following the second dash; **EXT4** is the portion following
 the third dash. **DEFAULT** is the portion corresponding to the
-**default** part of the **.qmail-**... file name; **DEFAULT** is not set
-if the file name does not end with **default**.
+**default** part of the **.qmail**- ... file name; **DEFAULT** is not
+set if the file name does not end with **default**.
 
-**DTLINE** and **RPLINE** are the usual **Delivered-To** and
-**Return-Path** lines, including newlines. **UFLINE** is the UUCP-style
-**From\_** line that **qmail-local** adds to *mbox*-format files.
+**DTLINE** and **RPLINE** are the usual **Delivered-To and**
+**Return-Path lines, including newlines. UFLINE is the UUCP-style**
+**From\_** line that **qmail-local** adds to *mbox* -format files.
+
 **QQEH** is the same QQEH that was set when **qmail-queue** was invoked
 for this email.
 
@@ -87,4 +90,5 @@ for this email.
 [qnotify(1)](https://github.com/mbhangui/indimail-mta/wiki/qnotify.1),
 [qreceipt(1)](https://github.com/mbhangui/indimail-mta/wiki/qreceipt.1),
 [replier(1)](https://github.com/mbhangui/indimail-mta/wiki/replier.1),
+[filterit(1)](https://github.com/mbhangui/indimail-mta/wiki/filterit.1),
 [rrforward(1)](https://github.com/mbhangui/indimail-mta/wiki/rrforward.1),
