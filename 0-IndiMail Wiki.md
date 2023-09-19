@@ -1445,9 +1445,9 @@ The .qmail files allows you to control local message deliveries. See the man pag
 
 The program line `| maildirdeliver /home/mannny/Maildir/.Important` can also be written as `/home/manny/Maildir/.Important/` in which case <b>qmail-local</b> will user it's internal maildir delivery function which will be faster.
 
-One can use `| /bin/filterit <options> ...` to use a configurable filter to do some real easy filtering. The program line `|/bin/filterit <options> ...` can replaced with `|filterit <options> ...` to use <b>qmail-local</b> internal filter function, which has the same options as the external <b>filterit</b> program.
+One can use `| /bin/filterit <args> ...` to use a configurable filter to do some real easy filtering. The program line `|/bin/filterit <args> ...` can replaced with `|filterit <arguments> ...` to make <b>qmail-local</b> use it's internal filter function, which has the same arguments as the external <b>filterit</b> program, but will be slightly faster due to elimination of the exec(2) system call.
 
-The filterit program accepts many options. Along with -h <header> options, the filterit program can perform a match on any header in your email and take action like deliver, bounce, drop or forward the mail to any address. The match criteria is based on -k <keyword> and -c <comparision> arguments. The -k species a keyword to be used against the header specified by -h <header> argument. The option -c <comparision> specifies what type of match you want to perform. It is one of "Equals", "Starts with", "Ends with", "Contains". The -a <type> and -A <action> specifies what action to take when a match occurs. e.g. -a Maildir -A "./Maildir/.Spam/" says that when a match occurs, deliver the mail to the Maildir `./Maildir/.Spam` folder. Apart from -a, -A option, one needs to specify -d <type> -D <action> which specify the default action to take when a match doesn't occur. The match criteria can be reversed by using -r option. If -r is used -c "Equals" becomes the opposite of -c "Equals". By default, filterit exits with the value 99 when a match occurs. So if, filterit is used in dot-qmail, a match will stop further processing of the dot-qmail file. You can use -x option to insert X-FilterIT header having the original invocation arguments as the header value. You can also test filterit on the command line by feeding it a RFC822 email on descriptor 0. You can pass the -n option to make filterit display the action it would take without actually taking any action. Here are examples (which are also in the man page of filterit).
+The <b>filterit</b> program accepts many arguments, with -h <u>header</u> argument being the defining argument. The <b>filterit</b> program can perform a match on any header in your email and take action like deliver to a Maildir, bounce or drop the mail, or forward the mail to any address. The match criteria is based on -k <u>keyword</u> and -c <u>comparision</u> arguments. The -k specifies a keyword to be used against the header specified by -h argument. The argument -c <u>comparision</u> specifies what type of match you want to perform. It is one of "Equals", "Starts with", "Ends with", "Contains". The -a <u>type</u> and -A <u>action</u> specifies what action to take when a match occurs. Here <u>type</u> can be one of "Exit", "Maildir" or "Forward". e.g. `-a Maildir -A "./Maildir/.Spam/"` says that when a match occurs, deliver the mail to the Maildir `./Maildir/.Spam` folder. Apart from -a, -A argument, one needs to specify -d <u>type</u> -D <u>action</u> which specify the default action to take when a match doesn't occur. The match criteria can be reversed by using -r argument. If -r is used -c "Equals" becomes the opposite of -c "Equals". By default, <b>filterit</b> exits with the value 99 when a match occurs. So if, <b>filterit</b> is used in dot-qmail, a match will stop further processing of the dot-qmail file. You can use -x argument to insert <b>X-FilterIT</b> header having the original invocation arguments as the header value. You can also test <b>filterit</b> on the command line by feeding it a RFC822 email on descriptor 0. You can pass the -n argument to make <b>filterit</b> display the action it would take without actually taking any action. Here are examples (which are also in the man page of [filterit(1)](https://github.com/mbhangui/indimail-mta/wiki/filterit.1)).
 
 ```
 # Move mail to Quarantine folder and exit 99, else exit 0
@@ -1457,6 +1457,7 @@ The filterit program accepts many options. Along with -h <header> options, the f
 # does not have "clean" as the header value
 # this filter will exit 99 on match, causing qmail-local to
 # stop at this line
+
 | filterit -xr -h X-QHPSI -k "clean" -c "Equals" -a Maildir -A ./Maildir/.Quarantine/ -d exit -D 0
 
 # Move mail to Spam folder and exit 99, else exit 0
@@ -1467,15 +1468,18 @@ The filterit program accepts many options. Along with -h <header> options, the f
 # additionally -e 0 is passed which makes the filter exit 0 on a
 # match. This allows qmail-local to go to the next filter even
 # though the filter has a match
+
 | filterit -x -h X-Bogosity -k "Yes" -c "Starts with" -a Maildir -A ./Maildir/.Spam/ -d exit -D 0 -e 0
 
 # match criteria same as above, but this filter forwards spam mails
 # to spam_collection@yourdomain.org instead of putting it in Maildir
 # this filter will exit 99 on match, causing qmail-local to
 # stop at this line
+
 | filterit -x -h X-Bogosity -k "Yes" -c "Starts with" -a forward -A spam_collection@yourdomain.org -d exit -D 0
 
 # If the mail passes through the above filters, deliver it to Maildir
+
 ./Maildir/
 ```
 
