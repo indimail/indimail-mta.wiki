@@ -1429,7 +1429,7 @@ NOTE: You can exit with value 0 instead of calling <b>qmail-local</b> / <b>qmail
 
 ## Using dot-qmail(5) and filterit(1)
 
-The .qmail files allows you to control local message deliveries. See the man pages for dot-qmail(5), qmail-command(8) for more details. You can have the following in a .qmail file.
+The .qmail (known as dot-qmail) files allows you to control local message deliveries. See the man pages for [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5), [qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8) for more details. You can have the following in a .qmail file.
 
 1. A comment line begins with the '#' sign:
    >  #This is a comment
@@ -1441,7 +1441,7 @@ The .qmail files allows you to control local message deliveries. See the man pag
    >  /home/manny/Mailbox
 5. A maildir line begins with a slash or dot, and ends with a slash:
    >  /home/manny/Maildir/
-6. A branch line begins with a question mark, and ends with a label
+6. A branch line begins with a question mark, and ends with a label. Read the [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5) man page for details.
 
 The program line `| maildirdeliver /home/mannny/Maildir/.Important` can also be written as `/home/manny/Maildir/.Important/` in which case <b>qmail-local</b> will use it's internal maildir delivery function which will be faster as it eliminates a call to exec(2).
 
