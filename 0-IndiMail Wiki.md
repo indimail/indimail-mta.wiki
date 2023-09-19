@@ -1432,18 +1432,18 @@ NOTE: You can exit with value 0 instead of calling <b>qmail-local</b> / <b>qmail
 The .qmail files allows you to control local message deliveries. See the man pages for dot-qmail(5), qmail-command(8) for more details. You can have the following in a .qmail file.
 
 1. A comment line begins with the '#' sign:
->  #This is a comment
+   >  #This is a comment
 2. A program line begins with a veritical bar:
->  | maildirdeliver /home/manny/Maildir/.Important/
+   >  | maildirdeliver /home/manny/Maildir/.Important/
 3. A forward line begins with an ampersand:
->  &user@domain
+   >  &user@domain
 4. An mbox line begins with a slash or dot, and does not end with a slash:
->  /home/manny/Mailbox
+   >  /home/manny/Mailbox
 5. A maildir line begins with a slash or dot, and ends with a slash:
->  /home/manny/Maildir/
+   >  /home/manny/Maildir/
 6. A branch line begins with a question mark, and ends with a label
 
-The program line `| maildirdeliver /home/mannny/Maildir/.Important` can also be written as `/home/manny/Maildir/.Important/` in which case <b>qmail-local</b> will user it's internal maildir delivery function which will be faster.
+The program line `| maildirdeliver /home/mannny/Maildir/.Important` can also be written as `/home/manny/Maildir/.Important/` in which case <b>qmail-local</b> will use it's internal maildir delivery function which will be faster as it eliminates a call to exec(2).
 
 One can use `| /bin/filterit <args> ...` to use a configurable filter to do some real easy filtering. The program line `|/bin/filterit <args> ...` can replaced with `|filterit <arguments> ...` to make <b>qmail-local</b> use it's internal filter function, which has the same arguments as the external <b>filterit</b> program, but will be slightly faster due to elimination of the exec(2) system call.
 
