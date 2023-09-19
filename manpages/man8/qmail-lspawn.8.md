@@ -15,17 +15,19 @@ prints the results to descriptor 1. It passes *defaultdelivery* to
 
 **qmail-lspawn** invokes **qmail-local** asynchronously, so the results
 may not be in the same order as the commands. If the environment
-variable QMAILLOCAL is defined the executable defined by QMAILLOCAL is
-invoked instead.
+variable **QMAILLOCAL** is defined the executable defined by
+**QMAILLOCAL** is invoked instead.
 
-**qmail-lspawn** sets the environment variable MESSID pointing message
-file in the queue.
+**qmail-lspawn** sets the environment variable **MESSID** pointing
+message file in the queue.
 
 For each recipient address, **qmail-lspawn** finds out which local user
 controls that address. It first checks the **qmail-users** mechanism; if
 the address is not listed there, it invokes **qmail-getpw**.
 **qmail-lspawn** then runs **qmail-local** under the user's uid and gid.
-It does not set up any supplementary groups.
+If the environment variable **SETUSER_PRIVILEGES** is set, it sets up
+supplementary groups for the user. **qmail-lspawn** does not perform
+deliveries as root.
 
 If the environment variable **AUTHSELF** is set, **qmail-lspawn**
 connects to MySQL and fetches user records for virtual domains in
@@ -69,7 +71,7 @@ correct destination host which has the user account, using
 **qmail-remote**.
 
 **qmail-lspawn** goes ahead without attempting to load external library
-if AUTHSELF was not set.
+if **AUTHSELF** was not set.
 
 **qmail-lspawn** runs with uid 0.
 

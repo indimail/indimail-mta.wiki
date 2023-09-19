@@ -889,6 +889,11 @@ Used by **qmail-start**(8), **slowq-start**(8) to add supplementary
 groups for daemons **todo-proc**(8), **qmail-send**(8),
 **qmail-lspawn**(8), **qmail-rspawn**(8) and **qmail-clean**(8)
 
+*SETUSER_PRIVILEGES*  
+Used by **qmail-lspawn** to run **qmail-local** with user's
+supplementary groups. Without this, **qmail-local** is run with the
+primary uid, primary gid of the user.
+
 *VIRTUAL_PKG_LIB*  
 Used by **qmail-smtpd**(8), **qmail-lspawn**(8), **qmail-rspawn**(8),
 **maildirsize**(1), **qmail-showctl**(8) to load indimail-virtualdomains

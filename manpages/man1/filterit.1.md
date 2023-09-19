@@ -53,7 +53,9 @@ variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 When forwarding, **filterit** rewrites the sender using Sender Rewriting
 Scheme if *SRS*** has been configured. See** **indimail-srs**(5) for
-information on how to do this. ilterit uses **qmail-queue**(8) to put an
+information on how to do this.**filterit** inserts **X-Forwarded-To**
+header as the forwarding address and **X-Forwarded-For** header as the
+**NEWSENDER** address. **filterit** uses **qmail-queue**(8) to put an
 email to be forwarded in the queue.
 
 When bouncing a message (-a bounce -A 100 or -d bounce -D 100), message
