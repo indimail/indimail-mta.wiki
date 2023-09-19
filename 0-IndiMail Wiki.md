@@ -34,7 +34,8 @@ Table of Contents
          * [Using FILTERARGS environment variable](#using-filterargs-environment-variable-1)
          * [Using control file filterargs](#using-control-file-filterargs)
          * [Using QMAILLOCAL or QMAILREMOTE environment variables](#using-qmaillocal-or-qmailremote-environment-variables)
-      * [Using dot-qmail(5) or valias(1)](#using-dot-qmail5-or-valias1)
+      * [Using dot-qmail(5) and filterit(1)](#using-dot-qmail5-and-filterit1)
+      * [Using valias(1)](#using-valias1)
       * [Using IndiMail rule based filter - vfilter](#using-indimail-rule-based-filter---vfilter)
       * [Examples Filters](#examples-filters)
          * [FILTERARGS script](#filterargs-script)
@@ -1318,9 +1319,21 @@ You can replace maildirdeliver in the last line with <b>vdelivermail</b>(8)
 
 IndiMail provides multiple methods by which you can intercept an email in transit and modify the email headers or the email body. A filter is a simple program that expects the raw email on standard input and outputs the message text back on standard output. The program /bin/cat can be used as a filter which simply copies the standard input to standard output without modifying anything. Some methods can be used before the mail gets queued and some methods can be used before the execution of local / remote delivery.
 
-It is not necessary for a filter to modify the email. You can have a filter just to extract the headers or body and use that information for some purpose. IndiMail also provides the following programs - 822addr(1), 822headerfilter(1), 822bodyfilter(1), 822field(1), 822fields(1), 822header(1), 822body(1), 822headerok(1), 822received(1), 822date(1), 822fields(1) to help in processing emails.
+It is not necessary for a filter to modify the email. You can have a filter just to extract the headers or body and use that information for some purpose. IndiMail also provides the following programs - 822addr(1), 822headerfilter(1), 822bodyfilter(1), 822field(1), 822fields(1), 822header(1), 822body(1), 822headerok(1), 822received(1), 822date(1) to help in processing emails.
 
-Let us say that we have written a script /usr/local/bin/myfilter. The myfilter program expects the raw email on stdin and outputs the email back (maybe modiying it) on stdout.
+Let us say that we have written a script /usr/local/bin/myfilter. The myfilter program expects the raw email on stdin and outputs the email back (maybe modiying it) on stdout. A simple filter which simply passes the mail without modifying would be like this
+
+```
+#!/bin/sh
+exec /bin/cat
+```
+
+Another example of a filter that simply removes the header X-SomeHeader would be like this
+
+```
+#!/bin/sh
+sed '0,/^X-SomeHeader:/{/X-SomeHeader:/d;}'
+```
 
 ## Filtering during SMTP (before mail gets queued)
 
@@ -1414,10 +1427,65 @@ exec qmail-remote "$@"     #(for remote deliveries)
 
 NOTE: You can exit with value 0 instead of calling <b>qmail-local</b> / <b>qmail-remote</b> to discard the mail completely (blackhole)
 
-## Using dot-qmail(5) or valias(1)
+## Using dot-qmail(5) and filterit(1)
 
-Both .qmail files and valias mechanism allows you to execute your own programs for local deliveries. See the man pages for dot-qmail(5) and valias(1) for more details. After manipulating the original raw email on stdin, you can pipe the out to the program maildirdeliver(1) for the final delivery.
-Assuming you write the program myscript to call maildirdeliver program, you can use the valias command to add the following alias
+The .qmail files allows you to control local message deliveries. See the man pages for dot-qmail(5), qmail-command(8) for more details. You can have the following in a .qmail file.
+
+1. A comment line begins with the '#' sign:
+>  #This is a comment
+2. A program line begins with a veritical bar:
+>  | maildirdeliver /home/manny/Maildir/.Important/
+3. A forward line begins with an ampersand:
+>  &user@domain
+4. An mbox line begins with a slash or dot, and does not end with a slash:
+>  /home/manny/Mailbox
+5. A maildir line begins with a slash or dot, and ends with a slash:
+>  /home/manny/Maildir/
+6. A branch line begins with a question mark, and ends with a label
+
+The program line `| maildirdeliver /home/mannny/Maildir/.Important` can also be written as `/home/manny/Maildir/.Important/` in which case <b>qmail-local</b> will user it's internal maildir delivery function which will be faster.
+
+One can use `| /bin/filterit <options> ...` to use a configurable filter to do some real easy filtering. The program line `|/bin/filterit <options> ...` can replaced with `|filterit <options> ...` to use <b>qmail-local</b> internal filter function, which has the same options as the external <b>filterit</b> program.
+
+The filterit program accepts many options. Along with -h <header> options, the filterit program can perform a match on any header in your email and take action like deliver, bounce, drop or forward the mail to any address. The match criteria is based on -k <keyword> and -c <comparision> arguments. The -k species a keyword to be used against the header specified by -h <header> argument. The option -c <comparision> specifies what type of match you want to perform. It is one of "Equals", "Starts with", "Ends with", "Contains". The -a <type> and -A <action> specifies what action to take when a match occurs. e.g. -a Maildir -A "./Maildir/.Spam/" says that when a match occurs, deliver the mail to the Maildir `./Maildir/.Spam` folder. Apart from -a, -A option, one needs to specify -d <type> -D <action> which specify the default action to take when a match doesn't occur. The match criteria can be reversed by using -r option. If -r is used -c "Equals" becomes the opposite of -c "Equals". By default, filterit exits with the value 99 when a match occurs. So if, filterit is used in dot-qmail, a match will stop further processing of the dot-qmail file. You can use -x option to insert X-FilterIT header having the original invocation arguments as the header value. You can also test filterit on the command line by feeding it a RFC822 email on descriptor 0. You can pass the -n option to make filterit display the action it would take without actually taking any action. Here are examples (which are also in the man page of filterit).
+
+```
+# Move mail to Quarantine folder and exit 99, else exit 0
+# when used with clamav, qmail-queue qhspi puts the header
+#   X-QHPSI: clean.
+# passing -r option to filterit makes the filter match when the header
+# does not have "clean" as the header value
+# this filter will exit 99 on match, causing qmail-local to
+# stop at this line
+| filterit -xr -h X-QHPSI -k "clean" -c "Equals" -a Maildir -A ./Maildir/.Quarantine/ -d exit -D 0
+
+# Move mail to Spam folder and exit 99, else exit 0
+# bogofilter inserts the X-bogosity header like below
+#   X-Bogosity: No, spamicity=0.520000, cutoff=9.90e-01, ...
+# The filter below will move the mail to Spam folder if X-Bogosity
+# value starts with "Yes".
+# additionally -e 0 is passed which makes the filter exit 0 on a
+# match. This allows qmail-local to go to the next filter even
+# though the filter has a match
+| filterit -x -h X-Bogosity -k "Yes" -c "Starts with" -a Maildir -A ./Maildir/.Spam/ -d exit -D 0 -e 0
+
+# match criteria same as above, but this filter forwards spam mails
+# to spam_collection@yourdomain.org instead of putting it in Maildir
+# this filter will exit 99 on match, causing qmail-local to
+# stop at this line
+| filterit -x -h X-Bogosity -k "Yes" -c "Starts with" -a forward -A spam_collection@yourdomain.org -d exit -D 0
+
+# If the mail passes through the above filters, deliver it to Maildir
+./Maildir/
+```
+
+If you want to manipulate the original mail, read it on descriptor 0 and pipe the output to maildirdeliver(1) for the final delivery to a Maildir folder.
+
+## Using valias(1)
+
+The <b>valias</b> mechanism allows you to execute your own programs for local deliveries to your virtual domain. See the man pages for [valias(1)](https://github.com/mbhangui/indimail-mta/wiki/valias.1) for more details. After manipulating the original raw email on stdin, you can pipe the out to the program [maildirdeliver(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirdeliver.1) for the final delivery to any Maildir of any virtual user. You can use the vuserinfo command to get the Maildir for any virtual user.
+
+Assuming you write the program myscript to call <b>maildirdeliver</b> program, you can use the <b>valias</b> command to add the following alias
 
 `$ valias -i "|/usr/local/bin/myfilter" testuser01@example.com`
 
