@@ -1442,6 +1442,8 @@ The .qmail (known as dot-qmail) files allows you to control local message delive
 5. A maildir line begins with a slash or dot, and ends with a slash:
    >  /home/manny/Maildir/
 6. A branch line begins with a question mark, and ends with a label. Read the [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5) man page for details.
+7. A envdir line begins with the '%' sign:
+   >  %/home/manny/envdir. If you define envdir variables, <b>qmail-local</b> will run programs defined in program line with these environment variables in addition to existing environment variables. You can clear existing environment variables (set for qmail-start when it was invoked) by setting the <b>SANITIZE_ENV</b>. You can decide which environment variables to preserve from the existing list by define <b>SANITIZE_ENV<b> as a list of colon separated list of variables that you want to retain.
 
 The program line `| maildirdeliver /home/mannny/Maildir/.Important` can also be written as `/home/manny/Maildir/.Important/` in which case <b>qmail-local</b> will use it's internal maildir delivery function which will be faster as it eliminates a call to exec(2).
 
