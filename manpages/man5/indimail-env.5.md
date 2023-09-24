@@ -715,6 +715,12 @@ Used by condtomaildir, **dot-forward**(1), maildirdeliver, preline,
 **qnotify**(1) to get the Return-Path. Set by **qmail-local**(8) and
 **serialcmd**(1), **vacation**(8)
 
+*SANITIZE_ENV*  
+Used by **qmail-local**(8) to clear all environment variables other than
+USE_FSYNC, USE_FDATASYNC, USE_SYNCDIR. You can set additional
+environment variables to preserve by setting SANITIZE_ENV as a colon ':'
+separated list of environment variables to preserve.
+
 *SCANCMD* *SCANDIR*  
 Used by **qscanq-stdin**(8), **qhpsi**(8)
 

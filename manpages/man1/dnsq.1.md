@@ -12,6 +12,9 @@ dnsq - sends a non-recursive DNS query to DNS server
 of type *t* under the domain name *fqdn*. It prints the results in a
 human-readable format.
 
+**dnsqr** exits 111 if it is unable to parse, runs out of memory or
+unable to write results to descriptor 1.
+
 # SEE ALSO
 [dnsip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1),
 [dnsipq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsipq.1),

@@ -126,6 +126,8 @@ state by running the command
       [--masquerade] [--antispoof]
       [--routes=smtp|qmtp|static]
       [--cname-lookup]
+      [--setuser-priv]
+      [--sanitize-env=env_list]
       [--min-free=M --skipsend --deliverylimit-count=D --deliverylimit-size=S]
       [--rbl=list]
       [--content-filter=c]
@@ -216,6 +218,9 @@ state by running the command
       remotefilter   - enable filtering of mails to qmail-remote
       routes         - Perform SMTPROUTE / QMTPROUTE / static routing
       cname-lookup   - Perform CNAME lookup for recipient host in qmail-remote
+      setuser-priv   - Set supplementary groups when run qmail-local
+      env_list       - List of env variables to preserve when --sanitize-env
+                       is given
       masquerade     - Allow user to change Mail From when using authenticated smtp
       rbl            - Deploy RBL lookups
       skipsend       - Skip creation of send script
@@ -266,6 +271,8 @@ state by running the command
       [--domainlimits]
       [--routes=smtp|qmtp|static]
       [--cname-lookup]
+      [--setuser-priv]
+      [--sanitize-env=env_list]
       [--min-free=M --deliverylimit-count=D --deliverylimit-size=S]
       [--logfilter=logfifo]
       [--localfilter --remotefilter]
@@ -312,6 +319,9 @@ state by running the command
       remotefilter   - enable filtering of mails to qmail-remote
       routes         - Perform SMTPROUTE / QMTPROUTE / static routing
       cname-lookup   - Perform CNAME lookup for recipient host in qmail-remote
+      setuser-priv   - Set supplementary groups when run qmail-local
+      env_list       - List of env variables to preserve when --sanitize-env
+                       is given
       fsync          - Sync files and directories when writing files
       syncdir        - Use BSD style sync semantics for flushing directories
       paranoid       - Paranoid hostaccess check
@@ -342,6 +352,8 @@ state by running the command
       [--domainlimits]
       [--routes=smtp|qmtp|static]
       [--cname-lookup]
+      [--setuser-priv]
+      [--sanitize-env=env_list]
       [--min-free=M --deliverylimit-count=D --deliverylimit-size=S]
       [--localfilter --remotefilter]
       [--dkverify=dkim|none]
@@ -372,6 +384,9 @@ state by running the command
       remotefilter   - enable filtering of mails to qmail-remote
       routes         - Perform SMTPROUTE / QMTPROUTE / static routing
       cname-lookup   - Perform CNAME lookup for recipient host in qmail-remote
+      setuser-priv   - Set supplementary groups when run qmail-local
+      env_list       - List of env variables to preserve when --sanitize-env
+                       is given
       fsync          - Sync files and directories when writing files
       syncdir        - Use BSD style sync semantics for flushing directories
       paranoid       - Paranoid hostaccess check

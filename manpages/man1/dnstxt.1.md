@@ -13,7 +13,8 @@ no TXT record, **dnstxt** prints a blank line.
 
 Normally **dnstxt** exits 0. If **dnstxt** encounters a temporary
 problem that prevents it from determining the TXT record, it prints an
-error message and exits 111.
+error message and exits 111. It also exits 111 if it is not able to
+write the ip address to descriptor 1.
 
 # SEE ALSO
 [dnsip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1),

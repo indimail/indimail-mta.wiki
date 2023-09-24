@@ -75,6 +75,15 @@ If the environment variable **USE_SYNCDIR** is enabled,
 The environment variable **USE_FSYNC**, **USE_FDATASYNC**,
 **USE_SYNCDIR** is controlled by **qmail-send**(8) / **todo-proc**(8).
 
+If the environment variable **SANITIZE_ENV** is enabled **qmail-local**
+will first clear all environment variables other than **MESSID**,
+**USE_FSYNC**, **USE_FDATASYNC**, **USE_SYNCDIR**. You can set
+additional environment variables to preserve by setting SANITIZE_ENV as
+a colon ':' separated list of environment variables to retain. The
+purpose of **SANITIZE_ENV** is to ensure programs run using
+**dot-qmail**(5) will run without any environment variable inherited
+from the startup scripts.
+
 # OPTIONS
 
 **-n**  

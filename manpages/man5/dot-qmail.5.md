@@ -167,6 +167,27 @@ functionality is already available with \|command lines, but then you
 need multiple **.qmail** files, which exposes extra addresses to outside
 senders, so it gets a little more complicated.
 
+\(7\)  
+A envdir line begins with a percent sign:
+
+<!-- -->
+
+         % envdir_path
+
+**qmail-local** takes the rest of the line as a directory with
+environment variables and sets/unsets environment variables like the
+**envdir**(8) command. An command executed using a command line in
+**dot-qmail**(5) will inherit these environment variables. You can also
+ensure that the commands run just with the environment variables from
+*envdir_path* by setting **SANITIZE_ENV** environment variable for
+**qmail-local**. If **SANITIZE_ENV** is enabled **qmail-local** will
+first clear all environment variables other than USE_FSYNC,
+USE_FDATASYNC, USE_SYNCDIR. You can set additional environment variables
+to preserve by setting SANITIZE_ENV as a colon ':' separated list of
+environment variables to preserve. The purpose of **SANITIZE_ENV** is to
+ensure programs run using **dot-qmail**(5) will run without any
+environment variable inherited from the startup scripts.
+
 If **.qmail** has the execute bit set, it must not contain any program
 lines, *mbox* lines, or *maildir* lines. If **qmail-local** sees any
 such lines, it will stop and indicate a temporary failure.

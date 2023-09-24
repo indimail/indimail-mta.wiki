@@ -15,9 +15,11 @@ prints the results in a human-readable format, more compact than the
 *t* may be a name or number. Currently recognized names: *any*, *a*,
 *ns*, *mx*, *ptr*, *txt*, *cname*, *soa*, *hinfo*, *rp*, *sig*, *key*,
 *aaaa*, *axfr*. Note that, if you want to perform a zone transfer, you
-should use **axfr-get**(8), not **dnsqr axfr.**
+should use **axfr-get**(8), not **dnsqr**(1), **axfrdns**(8).
 
-**dnsqr** is available in djbdns 1.01 and above.
+**dnsqr** is available in djbdns 1.01 and above. **dnsqr** exits 111 if
+it is unable to parse, runs out of memory or unable to write results to
+descriptor 1.
 
 # SEE ALSO
 [dnsip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1),
