@@ -126,32 +126,21 @@ relay privileges. You can have as long chain of checkprogram subprogram1
 subpgoram2 ... as long as the number of authentication mehods/databases
 you want to support.
 
-Once a user has authenticated or authentication is enforced MASQUERADE
-env variable can be used to enforce a certain behaviour.
-
-If the environment variable **MASQUERADE** is set,
-
-  
-after successful authentication, relaying to outside domains will be
-allowed with any sender address (if **MASQUERADE** is set but empty).
-
-\[step\]  
-after successful authentication, relaying to outside domains will be
-allowed with the sender address equal to the value of **MASQUERADE**
-environment variable
-
-\[step\]  
-mails to local domain will be allowed without authentication
-
-If the variable is not set,
+Once a user has authenticated or authentication is enforced,
+**MASQUERADE** environment variable can be set to enforce a certain
+behaviour.
 
   
+relaying to outside domains will be allowed with any sender address, if
+**MASQUERADE** is set but empty.
+
+\[step\]  
+relaying to outside domains will be allowed with the sender address
+equal to the value of **MASQUERADE** environment variable
+
+\[step\]  
 relaying will be allowed only if the IMAP/POP3 authenticated userid
-matches the "MAIL from:" sender address.
-
-\[step\]  
-mails to local domains will be allowed only via authenticated SMTP or if
-user has authenticated via IMAP/POP3
+matches the "MAIL from:" sender address, if **MASQUERADE** is not set
 
 **qmail-smtpd** will reject the authentication attempt if it receives a
 nonzero return value from *checkprogram* or *subprogram*. There can be
@@ -178,25 +167,27 @@ a IMAP or POP3 access. This mechanism 'pop before smtp' allows
 authentication.
 
 NOTE: Only domains not listed in *rcpthosts* are checked. Users can send
-emails domains in *rcpthosts* without authentication. Authentication can
-be forced for everyone by having the **AUTH_ALL** environment variable.
-If you desire forced authentication for certain domains, you can do it
-so by having the domain listed in the control file *authdomains*. In
-such cases of enforced authentication, an email transaction will succeed
-only if the sender has authenticated using SMTP AUTH, IMAP or POP3. If
-the environment variable **REQUIREAUTH** is set, qmail-smtpd will not
-accept any **MAIL FROM** commands until and unless the client has
-authenticated using the **AUTH** command. If the environment variable
-**ANTISPOOFING** set set, qmail-smtpd will force local users to
-authenticate (using AUTH, IMAP or POP3) before accepting mails.
+emails for domains in *rcpthosts* without authentication. Authentication
+can be forced for everyone by having the **AUTH_ALL** environment
+variable. If you desire forced authentication for certain domains, you
+can do it so by having the domain listed in the control file
+*authdomains*. In such cases of enforced authentication, an email
+transaction will succeed only if the sender has authenticated using SMTP
+AUTH, IMAP or POP3. If the environment variable **REQUIREAUTH** is set,
+qmail-smtpd will not accept any **MAIL FROM** commands until and unless
+the client has authenticated using the SMTP **AUTH** command.
 
 \[step\]  
-**Check Recipient Status** by looking up in **MySQL**, status of
-recipients is determined before accepting the mails. This option is
-turned on by defining the environment variable **CHECKRECIPIENT** to one
-of the following values 1. Reject if recipient not in MySQL 2. Reject if
-recipient not in both MySQL and recipients extension (See below) 3.
-Reject if recipient not found through recipients extension (See below)
+**Check Recipient Status** by looking up in **MySQL** or recipients
+extension, status of recipients is determined before accepting the
+mails. This option is turned on by defining the environment variable
+**CHECKRECIPIENT** to one of the following values
+
+1\. Reject if recipient not in MySQL 2. Reject if recipient not in both
+MySQL and recipients extension (See below) 3. Reject if recipient not
+found through recipients extension (See below)
+
+The following status for the user is checked
 
 - *Inactive Recipients* Recipients who have not logged on to the mailing
   system for more than 60 days (works only if CHECKRECIPIENT is set to
@@ -224,12 +215,37 @@ recipient status check equals/exceeds the value defined by
 **MAX_RCPT_ERRCOUNT**.
 
 \[step\]  
-**Check Sender Status** by looking up in the **MySQL**, status of the
-sender is determined before accepting the mails. For local senders, mail
-is accepted only if the recipient is an active user and does not have
-the NO_SMTP flag set for the user. If the CUGMAIL environment variable
-is defined, mails will be accepted only from local domains (defined in
-rcpthosts).
+**Check Sender Status** This enforces local user to authenticate via
+authenticated SMTP, IMAP/POP3 before accepting mail from the user. This
+option is turned on by setting **CHECKSENDER** environment variable. The
+following status for the user is checked
+
+- *Inactive Senders* Senders who have not logged on to the mailing
+  system for more than 60 days (works only virtual users)
+
+- *Invalid Senders* Senders who do not have any accounts in MySQL or
+  /etc/passwd
+
+- *NO_SMTP flag* Senders who have NO_SMTP flag set by **vmoduser**(1).
+  This is applicable only for virtual users.
+
+If the status of the sender fall into any of the above category, the
+mail is rejected with a permanent error. If the sender doesn't fall into
+the above category, mail will be accepted.
+
+Setting **CHECKSENDER** environment variable also turns on anti-spoofing
+feature for the domain where the user cannot forge the MAIL FROM
+address. If the MASQUERADE option is set, the user will be able to use
+any MAIL FROM, but since **qmail-smtpd** logs all transactions, the
+actual user id used for authentication will be logged.
+
+**NOTE**: To turn on sender status check for selected domains, include
+the domains in the *chksenderdomains* control file. Check the **CONTROL
+FILES** section below for the syntax for *chksenderdomains* control
+file.
+
+If the CUGMAIL environment variable is defined qmail-smtpd accepts mail
+only from/to local domains (domains listed in rcpthosts).
 
 qmail-smtpd can greet clients "421 service unavailable" if you set
 environment variable **SHUTDOWN**.
@@ -317,8 +333,8 @@ a distributed architecture). The information of all databases that
 Without this file, **inlookup** will use the *host.mysql* control file.
 
 The information of all the databases that **qmail-smtpd** can connect to
-connect to can be maintained in the file **mcdinfo**. You can use
-**dbinfo(1)** program to edit **mcdinfo**. For each database that
+connect to can be maintained in the file *mcdinfo*. You can use
+**dbinfo**(1) program to edit *mcdinfo*. For each database that
 **qmail-smtpd** needs to connect to, the following lines need to be
 maintained
 
@@ -342,7 +358,7 @@ users information.
 **user** specifies the database user having privilege to connect and
 carry out various activity in the mail database.
 
-**pass** specifies the password of the database user
+**pass** specifies the password of the database user.
 
 # ETRN, AUTOTURN, ODMR
 
@@ -355,13 +371,13 @@ problems.
 For AUTOTURN, no client support is required. A connect to port 25 will
 cause **qmail-smtpd** to connect back to \$TCPREMOTEIP on port 25. For
 enabling AUTOTURN, the following entry should be present in
-**virtualdomains.**
+**virtualdomains**.
 
-virt.dom:autoturn-202.144.44.3
+    virt.dom:autoturn-202.144.44.3
 
 and the following entry in the assign file
 
-+autoturn-:indimail:508:508:/var/qmail/autoturn:-::
+    +autoturn-:indimail:508:508:/var/qmail/autoturn:-::
 
 The above specifies that AUTOTURN be enabled for domain virt.dom.
 Clients only from the IP Address 202.144.44.3 can then issue the
@@ -381,11 +397,12 @@ ESMTP\], provides a secure, extensible, easy to implement approach to
 the problem. For ODMR, access is granted to domains for a user
 (specified by an email address). This is done through the **vatrn**
 command. The client has to use CRAM-MD5 authentication. To setup ODMR,
-setup **qmail-smtpd** on port 366 without any delivery queue. ODMR uses
-**maildirserial(1)** and **serialsmtp(1)** to act as an SMTP client.
+setup **qmail-smtpd** to on port 366 without any delivery queue. ODMR
+uses **maildirserial**(1) and **serialsmtp**(1) to act as an SMTP
+client.
 
 ETRN/AUTOTURN/ODMR command is enabled only for domains listed in the
-control file **etrnhosts**
+control file **etrnhosts**.
 
 **NOTE:** User Status Check does not work on ETRN/AUTOTURN/ODMR domains.
 Hence to turn on User Status Check for selected domains, include non
@@ -417,23 +434,21 @@ can be in MySQL if they have the *.sql* extension. If you desire that
 the control file to be in MySQL, the file (with *.sql* extension) should
 have an entry in the following format.
 
-**dbase_server_ip:dbase_user:dbase_password:dbase_name:table_name**. See
-indimail-control(5) to see the full list of control files which support
+**dbase_server_ip:dbase_user:dbase_password:dbase_name:table_name**
+
+See indimail-control(5) to see the full list of control files which
+support .cdb and .sql extensions.
 
 *authdomains*  
 Any sender domain listed in this file will require authentication to be
-able to send mails to any domain (local or remote). Having a domain in
-this control file turns on anti-spoofing feature for the domain where
-the user cannot forge the MAIL FROM address. If the MASQUERADE option is
-set, the user will be able to use any MAIL FROM, but since
-**qmail-smtpd** logs all transactions, the actual user id used for
-authentication will be logged. A line in *authdomains* may be of the
-form **@*host***, meaning every address at *host*. *authdomains* can
-also be in cdb format. if *authdomains*.*cdb* file is present, it will
-be searched first. *authdomains*.*cdb* can be built using
-**qmail**-**cdb**(8). The filename can be overriden by the environment
-variable **BADHOST**. You can set QREGEX environment variable if you
-want to use regex patterns for addresses in *authdomains*.
+able to send mails to any domain (local or remote). A line in
+*authdomains* may be of the form **@***host*, meaning every address at
+*host*. *authdomains* can also be in cdb format. if *authdomains*.*cdb*
+file is present, it will be searched first. *authdomains*.*cdb* can be
+built using **qmail**-**cdb**(8). The filename can be overriden by the
+environment variable **BADHOST**. You can set QREGEX environment
+variable if you want to use regex patterns for addresses in
+*authdomains*.
 
 *badhelo*  
 Unacceptable HELO/EHLO greeting strings. **qmail-smtpd** will reject
@@ -445,9 +460,9 @@ greetings strings. When badhelocheck is enabled, **qmail-smtpd** will
 reject email sent using HELO hostname equal to your IP address, your
 hostname or any hostname without dots. if ENFORCE_FQDN_HELO is set
 **qmail-smtpd** will reject emails from hosts which pass HELO hostname
-without dots. A line in *badhelo* may be of the form **@*host***,
+without dots. A line in *badhelo* may be of the form **@***host*,
 meaning every address at *host*. *badhelo* can also be in cdb format. if
-*badhelo*.*cdb* file is present, it will be searched first.
+*badhelo*.*cdb* file is present, it will be searched first,
 *badhelo*.*cdb* can be built using **qmail**-**cdb**(8). The filename
 can be overriden by the environment variable **BADHELO**. You can set
 QREGEX environment variable if you want to use regex patterns for
@@ -478,7 +493,9 @@ remote hosts.
 **qmail-smtpd** will apply access list to allow email transaction
 between sender and recipient. A line in *accesslist* is of the form
 
-type:sender:recipient
+<!-- -->
+
+     type:sender:recipient
 
 where type is either the word 'from' or 'rcpt' and *sender* and
 *recipient* can be the actual sender, recipient or a wildcard. The
@@ -502,7 +519,7 @@ using regular expressions.
 Unacceptable envelope sender addresses. **qmail-smtpd** will reject
 every recipient address for a message if the envelope sender address is
 listed in *badmailfrom*. A line in *badmailfrom* may be of the form
-**@*host***, meaning every address at *host*. *badmailfrom* can also be
+**@***host*, meaning every address at *host*. *badmailfrom* can also be
 in cdb format. if *badmailfrom*.*cdb* file is present, it will be
 searched first. *badmailfrom*.*cdb* can be built using
 **qmail**-**cdb**(8). The filename can be overriden by the environment
@@ -510,12 +527,18 @@ variable **BADMAILFROM**. You can set QREGEX environment variable if you
 want to use regex patterns for envelope sender addresses.
 
 *badmailpatterns*  
-Gives **qmail-smtpd** the ability to filter E-Mails by comparing the
-sender address with a REGEX pattern in *badmailpatterns*. Example:
+gives **qmail-smtpd ** the ability to filter E-Mails by comparing the
+sender address with a REGEX pattern in *badmailpatterns*.
 
-\*@earthlink.net !fred@earthlink.net
-\[0-9\]\[0-9\]\[0-9\]\[0-9\]\[0-9\]@\[0-9\]\[0-9\]\[0-9\].com
-answerme@save\* \*%\*
+<!-- -->
+
+    Example:
+
+      *@earthlink.net
+      !fred@earthlink.net
+      [0-9][0-9][0-9][0-9][0-9]@[0-9][0-9][0-9].com
+      answerme@save*
+      *%*
 
 *badmailpatterns* file with this contents stops all mail from Earthlink
 except from fred@earthlink.net. It also stops all mail with addresses
@@ -597,20 +620,22 @@ very timeconsuming). The default location of /etc/indimail/certs can be
 overriden by environment variable CERTDIR.
 
 *dh512.pem*  
-512 bit counterpart for **dh1024.pem.** The default location of
+512 bit counterpart for **dh1024.pem**. The default location of
 /etc/indimail/certs can be overriden by environment variable CERTDIR.
 
 *signatures*  
 Unacceptable base64 encoded MIME types in message. **qmail-smtpd** will
 reject every message if the first 9 significant characters (eg.
 **TVqQAAMAA**) of any of it's embedded MIME types is identical with one
-present in *signatures.* The control file *signatures* is evaluated if
+present in *signatures*. The control file *signatures* is evaluated if
 the environment variable VIRUSCHECK is set but empty. All matches will
 be logged. Additionally a description for the pattern can be set by
 appending it just after the pattern, with a colon **:** as a separator.
 i.e.
 
-TvqQAAMAA:An Executable from a Dirty OS
+<!-- -->
+
+    TvqQAAMAA:An Executable from a Dirty OS
 
 By default the pattern is matched in both the headers and the body The
 word -header or -body can be appended to the comment (with **:** as a
@@ -619,7 +644,7 @@ respectively. The word -headerblackhole or -bodyblackhole can be
 appended to the comment to run the check only on the mail header or mail
 body respectively and also blackhole the mail. i.e.
 
-TvqQAAMAA:An Executable from a Dirty OS:-body
+    TvqQAAMAA:An Executable from a Dirty OS:-body
 
 The filename can be overriden by the environment variable
 **SIGNATURES**.
@@ -630,8 +655,10 @@ regex pattern in this file will be matched againt all lines entered in
 the SMTP data session. e.g. To block files with an extension created by
 a widely used brain-dead word processor used by some modern cave men
 
-^Content-Disposition:.\*filename=".\*.doc":Prehistoric documents from
-M\$ ^X-QHPSI:.\*Virus found: Virus email from M\$
+<!-- -->
+
+     ^Content-Disposition:.*filename=".*.doc":Prehistoric documents from M$
+     ^X-QHPSI:.*Virus found: Virus email from M$
 
 By default the pattern is matched in both the headers and the body The
 word -header or -body can be appended (with colon **:** as a separator)
@@ -648,10 +675,10 @@ non-empty. e.g. BODYCHECK=bodycheck.paranoid
 Unacceptable envelope recipient addresses. **qmail-smtpd** will reject
 every incoming message if the envelope recipient address is listed in
 *badrcptto*. This control file is complementary to *badmailfrom*. A line
-in *badrcptto* may be of the form **@*host***, meaning every address at
-*host*. *badrcptto* can also be in cdb format. if *badrcptto*.*cdb* file
-is present, it will be searched first. *badrcptto*.*cdb* can be built
-using **qmail**-**cdb**(8). The filename can be overriden by the
+in *badrcptto* may be of the form **@***host*, meaning every address at
+*host*. **badrcptto** can also be in cdb format. if *badrcptto*.*cdb*
+file is present, it will be searched first. *badrcptto*.*cdb* can be
+built using **qmail**-**cdb**(8). The filename can be overriden by the
 environment variable **BADRCPTTO**. You can set QREGEX environment
 variable if you want to use regex patterns for addresses in *BADRCPTTO*.
 
@@ -676,8 +703,8 @@ itself if **QREGEX** is enabled.
 If CHECKRECIPIENT environment variable is defined, user status check
 will not be carried out for addresses listed in this file. Addresses
 listed in this file will additionally bypass *badrcptto*,
-*badrcptpatterns*, *blackholedrcpt* and *blackholedrcptpatterns*. A line
-in *goodrcptto* may be of the form **@*host***, meaning every address at
+*badrcptpatterns*, *blackholedrcp* and *blackholedrcptpatterns*. A line
+in *goodrcptto* may be of the form **@***host*, meaning every address at
 *host*. *goodrcptto* can also be in cdb format. If *goodrcptto.cdb* is
 present, it will be searched first. The filename can be overriden by the
 environment variable **GOODRCPTTO**. You can set QREGEX environment
@@ -699,20 +726,26 @@ Envelope sender address causing delivery of mail to a blackhole.
 mail to the queue after recognizing an envelope sender address listed in
 *blackholedsender*. The peer (Client) is notified of success. This is
 called blackholing where the mail is forever lost. A line in
-*blackholedsender* may be of the form ***@host***, meaning every address
-at *host*. *blackholedsender* can also be in cdb format. If
+*blackholedsender* may be of the form *@host*, meaning every address at
+*host*. *blackholedsender* can also be in cdb format. If
 *blackholedsender.cdb* is present, it will be searched first. The
 filename can be overriden by the environment variable
-*BLACKHOLEDSENDER*. You can set QREGEX environment variable if you want
+**BLACKHOLEDSENDER** You can set QREGEX environment variable if you want
 to use regex patterns for blackholed envelope sender addresses.
 
 *blackholedpatterns*  
 Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
-sender address with a REGEX pattern in *blackholedpatterns*. Example:
+sender address with a REGEX pattern in *blackholedpatterns*.
 
-\*@earthlink.net !fred@earthlink.net
-\[0-9\]\[0-9\]\[0-9\]\[0-9\]\[0-9\]@\[0-9\]\[0-9\]\[0-9\].com
-answerme@save\* \*%\*
+<!-- -->
+
+    Example:
+
+      *@earthlink.net
+      !fred@earthlink.net
+      [0-9][0-9][0-9][0-9][0-9]@[0-9][0-9][0-9].com
+      answerme@save*
+      *%*
 
 *blackholedpatterns* file with this contents stops all mail from
 Earthlink except from fred@earthlink.net. It also stops all mail with
@@ -729,7 +762,7 @@ shell-style pattern matching unlike regular expressions used by setting
 Envelope recipient address causing delivery of mail to a blackhole.
 **qmail-smtpd** will cause the mail not to be written to the queue.
 However the client will be notified of success. A line in
-*blackholedrcpt* may be of the form **@*host***, meaning every address
+*blackholedrcpt* may be of the form **@***host*, meaning every address
 at *host*. *blackholedrcpt* can also be in cdb format. If
 *blackholedrcpt.cdb* is present, it will be searched first. The filename
 can be overriden by the environment variable **BLACKHOLERCPT**. You can
@@ -740,7 +773,7 @@ blackholed envelope recipient addresses.
 Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
 recipient address with a REGEX pattern in *blackholedrcptpatterns*. The
 filename can be overriden by the environment variable
-**BLACKHOLERCPTPATTERNS**. *blackholedrcptpatterns* gets disabled of you
+**BLACKHOLERCPTPATTERN**. *blackholedrcptpatterns* gets disabled of you
 set **QREGEX** environment variable. *blackholedrcptpatterns* uses
 simple shell-style pattern matching unlike regular expressions used by
 setting **QREGEX** environment variable. You can use regex patterns in
@@ -782,9 +815,9 @@ than the client gets tarpitted and the connection is closed.
 envelope sender addresses which should bypass spam filter (whitelisted).
 **qmail-smtpd** will unset SPAMFILTER environment variable for a message
 if the envelope sender address is listed in *spamignore*. A line in
-*spamignore* may be of the form **@*host***, meaning every address at
+*spamignore* may be of the form **@***host*, meaning every address at
 *host*. If SPAMFILTER is not defined, **qmail-multi** does not apply
-spam filter on the message See **qmail-multi(8)** for more details.
+spam filter on the message See **qmail-multi**(8) for more details.
 *spamignore* can also be in cdb format. If *spamignore.cdb* is present,
 it will be searched first. The filename can be overriden by the
 environment variable **SPAMIGNORE**. You can set QREGEX environment
@@ -802,12 +835,12 @@ shell-style pattern matching unlike regular expressions used by setting
 
 *QREGEX*  
 The files badhelo, badmailfrom, badrcptto, blackholedsender, spamignore,
-relaymailfrom, authdomains, chkrcptdomains, goodrcptto, blackholedrcpt
-can be used with regular expressions if the environment variable QREGEX
-is defined (in which case, the control files badhelopatterns,
-badmailfrompatterns, badrcpttopatterns, blackholedpatterns,
-blackholedrcptpatterns, goodrcptpatterns etc are not required and get
-disabled).
+relaymailfrom, authdomains, chkrcptdomains, chksenderdomains,
+goodrcptto, blackholedrcpt can be used with regular expressions if the
+environment variable QREGEX is defined (in which case, the control files
+badhelopatterns, badmailfrompatterns, badrcpttopatterns,
+blackholedpatterns, blackholedrcptpatterns, goodrcptpatterns etc are not
+required and get disabled).
 
 \# drop everything containing the word spam
 
@@ -1014,15 +1047,16 @@ Addresses in *relayclients* may be wildcarded:
 
        192.168.0.1:
        192.168.1.:
+    EE
 
-*relaydomains*  
-Host and domain names allowed to relay mail through this host. Each
-address should be followed by a colon and an (optional) string that
-should be appended to each incoming recipient address, just as with the
-**RELAYCLIENT** environment variable. Nearly always, the optional string
-should be null.
+    relaydomains
+    Host and domain names allowed to relay mail through this host.
+    Each address should be followed by a colon and an (optional) string
+    that should be appended to each incoming recipient address, just as
+    with the RELAYCLIENT environment variable. Nearly always, the
+    optional string should be null.
 
-Addresses in *relaydomains* may be wildcarded:
+    Addresses in relaydomains may be wildcarded:
 
        heaven.af.mil:
        .heaven.af.mil:
@@ -1285,10 +1319,15 @@ will set 10 as the remote concurrency for all emails sent to yahoo.com
 
 *from.envrules*  
 Specific environment variables can be set for specific senders. The
-format of this file is of the form pat:envar1=val,envar2=val,...\] where
-*pat* is a regular expression which matches a sender. envar1, envar2 are
-list of environment variables to be set. If *val* is omitted, the
-environment variable is unset.
+format of this file is of the form
+
+<!-- -->
+
+    pat:envar1=val,envar2=val,...]
+
+where *pat* is a regular expression which matches a sender. envar1,
+envar2 are list of environment variables to be set. If *val* is omitted,
+the environment variable is unset.
 
 The name of the control file can be overriden by the environment
 variable **FROMRULES**.

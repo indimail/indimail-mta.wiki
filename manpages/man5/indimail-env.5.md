@@ -7,11 +7,6 @@ indimail-environ - indimail-mta environment variables
 *ACCESSLIST*  
 Override /etc/indimail/control/accesslist. Used by **qmail-smtpd**(8)
 
-*ANTISPOOFING*  
-If the mailfrom is local and rcptto is local, do not accept mail without
-authentication. This allows you to prevent users from forging envelope
-sender address (unless MASQUERADE is set).
-
 *ASSIGNDIR*  
 Override /etc/indimail/users/assign. Used by **qmail-lspawn**(8),
 qmail-newu, **qmail-smtpd**
@@ -103,6 +98,13 @@ passwd(5), recipients.cdb or indimail-virtualdomain's MySQL database.
 If set, **qmail-smtpd**(8) will check if the user from indimail-virtual
 domains is successfully authenticated in the last 30 minutes and allows
 the user to relay mails.
+
+*CHECKSENDER*  
+If set, **qmail-smtpd**(8) enforces user to authenticate when MAIL FROM
+domain is in *rcpthosts* control file. It also prevents user from
+forging the envelope sender address (MAIL FROM) by ensuring that the
+MAIL FROM is the same as the authenticated user unless the environment
+variable **MASQUERADE** is set.
 
 *RELAY_CLEAR_MINUTES*  
 Override the default of 30 minutes within which time an indimail-virtual

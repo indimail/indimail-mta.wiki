@@ -17,9 +17,9 @@ Comments are allowed in *accesslist*, *authdomains*, *badext*,
 *badextpatterns*, *badhelo*, *badmailfrom*, *badmailpatterns*,
 *bindroutes*, *blackholedrcpt*, *blackholedrcptpatterns*,
 *blackholedsender*, *blackholedpatterns*, *badrcptto*,
-*badrcptpatterns*, *bodycheck*, *chkrcptdomains*, *dkimkeys*,
-*domainbindings,* *earlytalkerdroptime*, *etrnhosts*, *filterargs*,
-*goodrcptto*, *goodrcptpatterns*, *hostaccess*, *locals*,
+*badrcptpatterns*, *bodycheck*, *chkrcptdomains*, *chksenderdomains*,
+*dkimkeys*, *domainbindings,* *earlytalkerdroptime*, *etrnhosts*,
+*filterargs*, *goodrcptto*, *goodrcptpatterns*, *hostaccess*, *locals*,
 *localdomains*, *nodnscheck*, *percenthack*, *qmqpservers*,
 *relaymailfrom*, *relayclients*, *relaydomains*, *removeheaders*,
 *recipients*, *rejectspam*, *rcpthosts*, *signatures*, *smtproutes*,
@@ -34,9 +34,10 @@ The following control files can also be specified in cdb format or be in
 MySQL.
 
 *authdomains*, *badhelo*, *badext*, *badmailfrom*, *badrcptto*,
-*blackholedsender*, *blackholedrcpt*, *chkrcptdomains*, *goodrcptto*,
-*relaymailfrom*, *spamignore*, *greylist.white*, *tlsa.white*,
-*tlsadomains*, *morercpthosts*, and *badip*.
+*blackholedsender*, *blackholedrcpt*, *chkrcptdomains*,
+*chksenderdomains*, *goodrcptto*, *relaymailfrom*, *spamignore*,
+*greylist.white*, *tlsa.white*, *tlsadomains*, *morercpthosts*, and
+*badip*.
 
 To use the cdb format, the control files should be converted to cdb
 using **qmail-cdb** and have a .cdb extension. To have the control files
@@ -80,6 +81,7 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     authdomains,
     badrcptto,
     chkrcptdomains,
+    chksenderdomains,
     badext,
     goodrcptto,
     and
@@ -157,6 +159,7 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     plusdomain me qmail-inject
     qmqpservers (none) qmail-qmqpc
     chkrcptdomains (none) qmail-smtpd
+    chksenderdomains (none) qmail-smtpd
     queuelifetime 604800 qmail-send
     relayclients $RELAYCLIENT qmail-smtpd
     relaydomains $RELAYCLIENT qmail-smtpd
