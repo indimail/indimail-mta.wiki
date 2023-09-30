@@ -42,6 +42,10 @@ responder, the address will be determined by the *bouncefrom* and
 will be null to prevent brain damaged MTA like M\$Exchange to send
 bounces/reply to autoresponder.
 
+If Sender Rewriting Schme (*SRS*) has been configured, sender address
+rewritten using *SRS*, **autoresponder** replies to the original sender
+using **SRS**. See **indimail-srs**(5) to know how to do this.
+
 **autoresponder** replaces occurrences of the following special
 characters in the *messagefile*.
 
@@ -96,3 +100,5 @@ inserted in the *messagefile*. - RFC 3834 compliant
 [vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
 [vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
 [dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
+[srsfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/srsfilter.1),
