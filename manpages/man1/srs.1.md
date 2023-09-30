@@ -67,14 +67,16 @@ This program and library are documented fully at
 
 # EXAMPLES
 
-    Rewrite postmaster@argos.indimail.org
+Rewrite postmaster@argos.indimail.org
 
-    $ srs -k 'kdjf93oupoxlpNlR[cUyXEY(YuYH' -i srs.argos.indimail.org postmaster@argos.indimail.org
+    $ srs -k 'kdjf93oupoxlpNlR[cUyXEY(YuYH' -i srs.argos.indimail.org \
+    		postmaster@argos.indimail.org
     SRS0=B3Wp=2M=argos.indimail.org=postmaster@srs.argos.indimail.org
 
     Translate SRS0=B3Wp=2M=argos.indimail.org=postmaster@srs.argos.indimail.org
 
-    $ srs -k 'kdjf93oupoxlpNlR[cUyXEY(YuYH' -i srs.argos.indimail.org -v SRS0=B3Wp=2M=argos.indimail.org=postmaster@srs.argos.indimail.org
+    $ srs -k 'kdjf93oupoxlpNlR[cUyXEY(YuYH' -i srs.argos.indimail.org \
+    	-v SRS0=B3Wp=2M=argos.indimail.org=postmaster@srs.argos.indimail.org
     postmaster@argos.indimail.org
 
 # SEE ALSO

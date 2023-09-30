@@ -899,8 +899,9 @@ groups for daemons **todo-proc**(8), **qmail-send**(8),
 
 *SETUSER_PRIVILEGES*  
 Used by **qmail-lspawn** to run **qmail-local** with user's
-supplementary groups. Without this, **qmail-local** is run with the
-primary uid, primary gid of the user.
+supplementary groups for local user in the passwd database. Without
+this, **qmail-local** is run with the primary uid, primary gid of the
+user.
 
 *VIRTUAL_PKG_LIB*  
 Used by **qmail-smtpd**(8), **qmail-lspawn**(8), **qmail-rspawn**(8),

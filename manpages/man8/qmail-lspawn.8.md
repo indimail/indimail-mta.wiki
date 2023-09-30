@@ -25,9 +25,9 @@ For each recipient address, **qmail-lspawn** finds out which local user
 controls that address. It first checks the **qmail-users** mechanism; if
 the address is not listed there, it invokes **qmail-getpw**.
 **qmail-lspawn** then runs **qmail-local** under the user's uid and gid.
-If the environment variable **SETUSER_PRIVILEGES** is set, it sets up
-supplementary groups for the user. **qmail-lspawn** does not perform
-deliveries as root.
+For address fetched using **qmail-getpw**, it sets up supplementary
+groups for the user if the environment variable **SETUSER_PRIVILEGES**
+is set. **qmail-lspawn** does not perform deliveries as root.
 
 If the environment variable **AUTHSELF** is set, **qmail-lspawn**
 connects to MySQL and fetches user records for virtual domains in
