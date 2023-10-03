@@ -23,22 +23,26 @@ variable **SPAMFILTER**. If **spawn-filter** is invoked as
 unsets **QMAILREMOTE** when it runs as **qmail-local**. Similarly, it
 unsets **QMAILLOCAL** when it runs as **qmail-remote**. This is useful
 in scripts to figure out whether **spawn-filter** is running as
-**qmail-local** or **qmail-remote**.
+**qmail-local** or **qmail-remote**. You can set **QLOCAL**, **QREMOTE**
+environment variable to make spawn-filter run an alternate
+**qmail-local**, **qmail-remote** programs. The alternate programs are
+expected to support the same interface as the original **qmail-local**
+and **qmail-remote**.
 
 Filters can be run by defining the environment variable **FILTERARGS**
-or by using the control file **filterargs** (see below).
-**spawn-filter** uses /bin/sh to run the filter (with arguments)
-specified by the **FILTERARGS** environment variable (or the control
-defined in the control file **filterargs** ). The environment variable
-**FILTERARGS** apply to both local and remote mails. For individual
-domain level control, it is best to set using the control file
-**filterargs** (see below the section on control files). The environment
-variable **FILTERARGS** takes precedence over the control file.
+or by using the control file *filterargs* (see below). **spawn-filter**
+uses /bin/sh to run the filter (with arguments) specified by the
+**FILTERARGS** environment variable (or the control defined in the
+control file *filterargs*). The environment variable **FILTERARGS**
+apply to both local and remote mails. For individual domain level
+control, it is best to set using the control file **filterargs** (see
+below the section on control files). The environment variable
+**FILTERARGS** takes precedence over the control file.
 
 **spawn-filter** sets multiple environment variables which can be
 conveniently used in programs/scripts which get invoked by setting
-**FILTERARGS** environment variable or by rules in the control file
-**filterargs**. See the section on **Environment Variables** below.
+**FILTERARGS** environment variable or by rules in the **filterargs**
+control file. See the section on **Environment Variables** below.
 
 **spawn-filter** unsets FILTERARGS, SPAMFILTER, QMAILLOCAL, QMAILREMOTE
 before running **qmail-local** or **qmail-remote**. **spawn-filter**
@@ -198,7 +202,7 @@ be accepted unless REJECTSPAM is set. See description below. anything
 else Mail will be rejected with a temporary error
 
 A typical application of this would be to run spam filtering software
-like spamassasin, bogofilter, etc
+like spamassasin, bogofilter, etc=
 
 When the exit code of the filter program matches SPAMEXITCODE, the mail
 is considered to be spam.
@@ -220,9 +224,17 @@ The other control files that control spam filtering are
 
 *rejectspam*  
 The value of environment variable REJECTSPAM overrides this control
-file. The format of this file is **domain:value** without any extra
-spaces. The format also can be specified as **domain:remote:value** and
-**domain:local:value**
+file. The format of this file is
+
+<!-- -->
+
+      domain:value
+
+without any extra spaces. The format also can be specified as
+
+      domain:remote:value
+        and
+      domain:local:value
 
 where domain is a valid (recipient) domain for which mails are being
 processed and value should be 0 if SPAM mails should be delivered 1 for
@@ -230,9 +242,17 @@ rejecting and greater than 1 for blackholing.
 
 *spamredirect*  
 The value of environment variable SPAMREDIRECT overrides this control
-file. The format of this file is **domain:value** without any extra
-spaces. The format also can be specified as **domain:remote:recipient**
-and **domain:local:recipient**
+file. The format of this file is
+
+<!-- -->
+
+      domain:value
+
+without any extra spaces. The format also can be specified as
+
+      domain:remote:recipient
+      and
+      domain:local:recipient
 
 where domain is a valid (recipient) domain for which mails are being
 processed and address should be valid recipient where the spam mails
@@ -241,15 +261,17 @@ should be redirected.
 *spamfilter*  
 The format of this file is of the form
 
-**domain:args**
+<!-- -->
+
+      domain:args
 
 for both local and remote mails.
 
-    domain:remote:args
+      domain:remote:args
 
 for remote mails and
 
-    domain:local:args
+      domain:local:args
 
 for local mails
 
@@ -267,11 +289,11 @@ wildmat)
 *spamignore*  
 envelope sender addresses which should bypass spam filter.
 **spawn-filter** will bypass the filter defined by SPAMFILTER and
-directly exec qmail-local/qmail-remote, if the envelope sender address
-is listed in *spamignore*. A line in *spamignore* may be of the form
-**@*host***, meaning every address at *host*. *spamignore* can be
+directly exec **qmail-local** / **qmail-remote**, if the envelope sender
+address is listed in *spamignore*. A line in *spamignore* may be of the
+form **@***host*, meaning every address at *host*. *spamignore* can be
 overriden by the environment variable **SPAMIGNORE**. You can also
-create *spamignore.cdb* using **qmail-cdb**, in which case
+create *spamignore.cdb* using **qmail-cdb**(8), in which case
 **spawn-filter** will use cdb function for fast lookup. You should
 create the cdb file in case you have large number of entries.
 

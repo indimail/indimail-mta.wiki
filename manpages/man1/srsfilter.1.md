@@ -20,6 +20,12 @@ SRS decoded address. It only accepts messages from null-sender,
 Return-Path:\<\>. **srsfilter** discards double and triple bounces. It
 also rejects messages without body.
 
+**srsfilter** is not needed when the MTA can decode SRS addresses. This
+is the case in a MTA like the indimail-mta, which have programs that can
+fully rewrite SRS address back to the original sender address like the
+following programs **autoresponder**(1), **qmail-send**(8),
+**qmta-send**(8), **slowq-send**(8), **qmail-smtpd**(8).
+
 # SEE ALSO
 [srs(1)](https://github.com/mbhangui/indimail-mta/wiki/srs.1),
 [qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),

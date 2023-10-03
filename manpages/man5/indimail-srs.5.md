@@ -21,7 +21,26 @@ set the environment variable **CONTROLDIR** to make indimail-mta look
 for control files in a different directory. The control files
 *srs_domain* and *srs_secrets* are mandatory.
 
-You can also configure SRS by setting environment variables.
+You can also configure SRS by setting environment variables
+**SRS_DOMAIN**, **SRS_SECRETS**, **SRS_MAXAGE**, **SRS_HASHLENGTH**,
+**SRS_HASHMIN**, **SRS_SEPARATOR**, **SRS_ALWAYSREWRITE**.
+
+The table below lists programs that use SRS and the SRS operation they
+do.
+
+| Program SRS operation                                             |     |     |     |
+|:------------------------------------------------------------------|:----|:----|:----|
+| condredirect Rewrites sender address using SRS                    |     |     |     |
+| filterit Rewrites sender address using SRS                        |     |     |     |
+| forward Rewrites sender address using SRS                         |     |     |     |
+| qmail-inject Rewrites sender address using SRS                    |     |     |     |
+| qmail-local Rewrites sender address using SRS                     |     |     |     |
+| autoresponder Converts SRS address to the original sender address |     |     |     |
+| qmail-send Converts SRS address to the original sender address    |     |     |     |
+| qmta-send Converts SRS address to the original sender address     |     |     |     |
+| slowq-send Converts SRS address to the original sender address    |     |     |     |
+| qmail-smtpd Converts SRS address to the original sender address   |     |     |     |
+| srsfilter Converts SRS address to the original sender address     |     |     |     |
 
 # CONTROL FILES
 

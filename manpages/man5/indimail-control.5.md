@@ -217,13 +217,27 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     batvkeystale 7 qmail-smtpd
     nosignremote (none) qmail-remote, qmail-smtpd
     nosignlocals (none) qmail-remote
-    srs_domains (none) qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
-    srs_secrets (none) qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
-    srs_maxage 7 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
-    srs_hashlength 4 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
-    srs_hashmin 4 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
-    srs_separator = qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
-    srs_alwaysrewrite 0 qmail-smtpd, qmail-local, qmail-send, qmail-inject, condredirect, forward
+    srs_domains (none) qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
+    srs_secrets (none) qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
+    srs_maxage 7 qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
+    srs_hashlength 4 qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
+    srs_hashmin 4 qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
+    srs_separator = qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
+    srs_alwaysrewrite 0 qmail-smtpd, qmail-local, qmail-send, slowq-send,
+    		qmta-send, qmail-inject, condredirect, forward,
+    		autoresponder, filterit, srsfilter
     servicedir.conf /service svctool
 
     Defaultvalues
