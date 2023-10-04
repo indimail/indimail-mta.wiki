@@ -49,7 +49,7 @@ The value *0.0.0.0* is equivalent to the system default. The IP address
 can also be configured by setting the environment variable
 **OUTGOINGIP**. **OUTGOINGIP** overrides the control file *outgoingip*.
 You can have multiple IP addresses one per line, one per line for each
-IP. **qmail-remote** will use the modulus operator with the current time
+IP. **qmail-qmqpc** will use the modulus operator with the current time
 to pick a single IP address.
 
 # SEE ALSO
