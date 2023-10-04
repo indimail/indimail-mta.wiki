@@ -569,9 +569,16 @@ queue2 and so on.
 *QHPSI* *QHPSIMAXSIZE* *QHPSIMINSIZE* *QHPSIRC* *QHPSIRN*  
 Used by **qhpsi**(8)
 
+*QLOCAL*, *QREMOTE*  
+Used by spawn-filter to execute alternet **qmail-local**(8),
+**qmail-remote**(8) binaries.
+
 *QMAILDEFAULTDOMAIN*  
 *QMAILDEFAULTHOST* Used by ofmipd, **new-inject**(8)
 **qmail-inject**(8), newinclude
+
+*QMAILGETPW*  
+Used by **qmail-spawn**(8) to execute an alternate **qmail-getpw**(8).
 
 *QMAILHOST*  
 Used by **autoresponder**(1), **qmail-qfilter**(1). Set by
@@ -593,9 +600,13 @@ Used by **new-inject**(8), **qmail-inject**(8). Unset by
 *QMAILPLUSDOMAIN*  
 Used by ofmipd, **new-inject**(8), **qmail-inject**(8), newinclude
 
-*QMAILLOCAL* *QMAILREMOTE*  
-Used by **spawn-filter**(8) to execute **qmail-local**(8),
-**qmail-remote**(8) binaries
+*QMAILLOCAL*  
+Used by **qmail-lspawn**(8) to execute an alternate **qmail-local**(8)
+binary.
+
+*QMAILREMOTE*  
+Used by **qmail-rspawn**(8) to execute an alternate **qmail-remote**(8)
+binary.
 
 *QMAILQUEUE*  
 Used by all **qmail-queue**(8) clients **condredirect**(1),
@@ -623,8 +634,12 @@ Used by **qmail-remote**(8), **rrt**(1)
 Used by **qmail-remote**(8)
 
 *QQEH*  
-Used by **condredirect**(1), forward, maildirdeliver, preline,
-**qmail-queue**(8). Set by **qmail-local**(8), **spawn-filter**(8).
+This can be set before calling **qmail-queue**(8) to insert extra
+headers. Used by **condredirect(1)**, **condtomaildir(1)**,
+**filterit(1)**, **forward(1)**, **maildirdeliver(1)**, **preline(1)**,
+**qmail-local(8)**, **qmail-queue(8)**. If set, qmail-queue passed the
+value across the queue. Set by **qmail-local**(8), **filterit**(1) to
+set the X-Filterit header.
 
 *QREGEX*  
 Used by **qmail-smtpd**(8), **qmail-inject**(8), **spawn-filter**(8),
