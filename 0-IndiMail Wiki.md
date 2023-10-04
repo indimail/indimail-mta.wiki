@@ -3115,13 +3115,22 @@ sudo /usr/sbin/svctool --qmtp="209" --servicedir="/service" \
   --maxperip="25" --memory="104857600" --min-free="52428800"
 ```
 
-The above command will create a QMTP service with TCP access control rules file in <u>/etc/indimail/tcp/tcp.qmtp</u>. You need to edit this file to provide access to each client that needs access to the QMTP service. After editint the file you need to run the command
+The above command will create a QMTP service with TCP access control rules file in <u>/etc/indimail/tcp/tcp.qmtp</u>. You need to edit this file to provide access to each client that needs access to the QMTP service. If this file is missing, first create <u>/etc/indimail/tcp/tcp.qmtp</u> in tcprules format to allow qccess from the authorized hosts. Make sure to deny connections from unauthorized hosts. for example, if access is allowed from 1.2.3.\*:
+
+```
+1.2.3.:allow
+:deny
+```
+
+Then create /etc/indimail/tcp/tcp.qmtp.cdb:
 
 ```
 $ sudo qmailctl cdb
+building /etc/indimail/tcp/tcp.qmtp.cdb:                   [  OK  ]
 ```
 
-Once you have setup the QMTP service you can create the file <u>/etc/indimail/control/qmtproutes</u> on each client as below.
+You can change /etc/indimail/tcp/tcp.qmtp and run tcprules again at any time. Once you have setup the QMTP service you can create the file <u>/etc/indimail/control/qmtproutes</u> on each client as below.
+
 Here w.x.y.z is the IP of the server running qmail-qmtpd and example.com is the domain for which you want to deliver mails using QMTP.
 
 `example.com:w.x.y.z:209`
