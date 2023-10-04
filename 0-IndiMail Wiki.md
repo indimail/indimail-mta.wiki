@@ -78,10 +78,11 @@ Table of Contents
       * [using control file mailarchive](#using-control-file-mailarchive)
    * [Envrules](#envrules)
    * [Domain Specific Queues](#domain-specific-queues)
-   * [indimail-mini / qmta Installation](#indimail-mini--qmta-installation)
+   * [indimail-mini / qmail-qmtpd / qmta Installation](#indimail-mini---qmail-qmtpd---qmta-installation)
       * [indimail-mini - Using QMQP protocol provided by qmail-qmqpc / qmail-qmqpd](#indimail-mini---using-qmqp-protocol-provided-by-qmail-qmqpc--qmail-qmqpd)
          * [How do I set up a QMQP service?](#how-do-i-set-up-a-qmqp-service)
          * [Client Setup - How do I install indimail-mini to use qmail-qmqpc](#client-setup---how-do-i-install-indimail-mini-to-use-qmail-qmqpc)
+      * [qmail-qmtpd - Provide QMTP service](#qmail-qmtpd---provide-qmtp-service)
       * [qmta - Using a minimal standalone qmta-send MTA](#qmta---using-a-minimal-standalone-qmta-send-mta)
          * [How do I set up a standalone MTA using qmta-send](#how-do-i-set-up-a-standalone-mta-using-qmta-send)
    * [Using /usr/sbin/alternatives](#using-usrsbinalternatives)
@@ -2982,9 +2983,9 @@ When the domain for an email being injected into the queue by <b>qmail-smtpd</b>
 
 This feature becomes useful when setting domain specific delivery rate controls as mentioned in the chapter [Controlling Delivery Rates](#controlling-delivery-rates)
 
-# indimail-mini / qmta Installation
+# indimail-mini / qmail-qmtpd / qmta Installation
 
-indimail-mta has multiple daemons qscheduler/qmail-start, qmail-send, qmail-lspawn, qmail-rspawn and qmail-clean for processing a queue. The standard indimail-mta installation is meant for servers that can withstand high loads resulting from high inbound/outbound mail traffic. For small servers which have minimal or sporadic traffic, the full indimail-mta installation isn't required or necessary. In such cases you can either install indimail-mini to use QMQP protocol or qmta to use standard delivery mechanisms. indimail-mini comprises of just 10 binaries, whereas qmta comprises of 25 binaries. For most cases, you just require one binary <b>qmail-qmqpc</b> if you use indimail-mini. If you use qmta, for most cases you just require <b>qmta-send</b> and <b>qmail-queue</b> to process and send mails.
+indimail-mta has multiple daemons qscheduler/qmail-start, qmail-send, qmail-lspawn, qmail-rspawn and qmail-clean for processing a queue. The standard indimail-mta installation is meant for servers that can withstand high loads resulting from high inbound/outbound mail traffic. For small servers which have minimal or sporadic traffic, the full indimail-mta installation isn't required or necessary. In such cases you can either install indimail-mini to use QMQP protocol, configure qmail-qmtpd to provide QMTP protocol.  You can configure qmail-qmtpd service to provide QMTP protocol. QMTP is the "Quick Mail Transport Protocol", developed by Daniel J. Bernstein. It is an alternative to SMTP, with a simpler and vastly more efficient client/server connection dialogue. Bernstein describes QMTP in this [short document](http://cr.yp.to/proto/qmtp.txt). You can also use qmta to use standard delivery mechanisms. indimail-mini comprises of just 10 binaries, whereas qmta comprises of 25 binaries. For most cases, you just require one binary <b>qmail-qmqpc</b> if you use indimail-mini. For using QMTP you just need to setup qmail-qmtpd service and setup <u>qmtproutes</u>. If you use qmta, for most cases you just require <b>qmta-send</b> and <b>qmail-queue</b> to process and send mails.
 
 ## indimail-mini - Using QMQP protocol provided by qmail-qmqpc / qmail-qmqpd
 
@@ -3096,12 +3097,36 @@ Note that users can still use all the <b>qmail-inject</b> environment variables 
 If you want to setup a SMTP service, you can setup mini-smtpd service. In case you setup SMTP service, you may want to handle tasks is dkim, virus and spam filtering. You can use QHPSI along with a virus scanner like clamav. You can also choose not to have these tasks done at the client end, but rather have it carried out by the QMQP service. For virus scanning refer to chapter [Virus Scanning using QHPSI](#virus-scanning-using-qhpsi). You can set QMAILQUEUE to qmail-multi, qmail-dkim, etc. However, you must remember to have qmail-qmqpc called at the end in case you change QMAILQUEUE to something other than qmail-qmqpc. If you need to setup mini-smtpd, here can be an option
 
 ```
-sudo ./svctool --smtp=25 --servicedir=/service --skipsend --no-multi \
+sudo /usr/sbin/svctool --smtp=25 --servicedir=/service --skipsend --no-multi \
     --qmailqueue=/usr/sbin/qmail-qmqpc --qmailsmtpd=/usr/sbin/mini-smtpd \
     --cntrldir=control --localip=0 --maxdaemons=20 --maxperip=5 \
     --memory=104857600 --min-free=52428800 \
     --rbl=-rzen.spamhaus.org --rbl=-rdnsbl-1.uceprotect.net
 ```
+
+## qmail-qmtpd - Provide QMTP service
+
+QMTP protocol is provided by [qmail-qmtpd](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmtpd.8). You can create a QMTP service by running svctool as below.
+
+```
+sudo /usr/sbin/svctool --qmtp="209" --servicedir="/service" \
+  --qbase="/var/indimail/queue" --qcount="5" --qstart="1" \
+  --cntrldir="control" --localip="0" --maxdaemons="75" \
+  --maxperip="25" --memory="104857600" --min-free="52428800"
+```
+
+The above command will create a QMTP service with TCP access control rules file in <u>/etc/indimail/tcp/tcp.qmtp</u>. You need to edit this file to provide access to each client that needs access to the QMTP service. After editint the file you need to run the command
+
+```
+$ sudo qmailctl cdb
+```
+
+Once you have setup the QMTP service you can create the file <u>/etc/indimail/control/qmtproutes</u> on each client as below.
+Here w.x.y.z is the IP of the server running qmail-qmtpd and example.com is the domain for which you want to deliver mails using QMTP.
+
+`example.com:w.x.y.z:209`
+
+Once you create the above file, <b>qmail-remote</b> will use QMTP to deliver mails using QMTP to w.x.y.z using QMTP. If you have both <u>qmtproutes</u> and <u>smtproutes</u> files, <u>qmtproutes</u> takes precedence.
 
 ## qmta - Using a minimal standalone qmta-send MTA
 
@@ -3203,7 +3228,7 @@ As you can see above that qmta-send is very easy to setup and consumes very litt
 Just like for indimail-mini installation, If you want to setup a SMTP service, you can setup mini-smtpd service. In case you setup SMTP service, you may want to handle tasks is dkim, virus and spam filtering. You can use QHPSI along with a virus scanner like clamav. You can also choose not to have these tasks done at the client end, but rather have it carried out by the QMQP service. For virus scanning refer to chapter [Virus Scanning using QHPSI](#virus-scanning-using-qhpsi). You can set QMAILQUEUE to qmail-multi, qmail-dkim, etc. However, you must remember to have qmail-qmqpc called at the end in case you change QMAILQUEUE to something other than qmail-qmqpc. If you need to setup mini-smtpd, here can be an option
 
 ```
-sudo ./svctool --smtp=25 --servicedir=/service --skipsend --no-multi \
+sudo /usr/sbin/svctool --smtp=25 --servicedir=/service --skipsend --no-multi \
     --qmailqueue=/usr/sbin/qmail-qmqpc --qmailsmtpd=/usr/sbin/mini-smtpd \
     --cntrldir=control --localip=0 --maxdaemons=20 --maxperip=5 \
     --memory=104857600 --min-free=52428800 \
@@ -4647,7 +4672,7 @@ IndiMail 1.6 onwards implements greylisting using <b>qmail-greyd</b> daemon. You
 ## Enabling qmail-greyd greylisting server
 
 ```
-$ sudo /ur/sbin/svctool --greylist=1999 --servicedir=/service --min-resend-min=2 \
+$ sudo /usr/sbin/svctool --greylist=1999 --servicedir=/service --min-resend-min=2 \
    --resend-win-hr=24 --timeout-days=30 --context-file=greylist.context \
    --save-interval=5 --whitelist=greylist.whitelist
 ```
