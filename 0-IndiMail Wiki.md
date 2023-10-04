@@ -78,7 +78,7 @@ Table of Contents
       * [using control file mailarchive](#using-control-file-mailarchive)
    * [Envrules](#envrules)
    * [Domain Specific Queues](#domain-specific-queues)
-   * [indimail-mini / qmail-qmtpd / qmta Installation](#indimail-mini---qmail-qmtpd---qmta-installation)
+   * [indimail-mini / qmail-qmtpd / qmta Installation](#indimail-mini--qmail-qmtpd--qmta-installation)
       * [indimail-mini - Using QMQP protocol provided by qmail-qmqpc / qmail-qmqpd](#indimail-mini---using-qmqp-protocol-provided-by-qmail-qmqpc--qmail-qmqpd)
          * [How do I set up a QMQP service?](#how-do-i-set-up-a-qmqp-service)
          * [Client Setup - How do I install indimail-mini to use qmail-qmqpc](#client-setup---how-do-i-install-indimail-mini-to-use-qmail-qmqpc)
