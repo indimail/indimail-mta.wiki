@@ -109,6 +109,7 @@ Table of Contents
       * [Inlookup database connection pooling service](#inlookup-database-connection-pooling-service)
       * [Name Service Switch Daemon - nssd](#name-service-switch-daemon---nssd)
       * [PAM Multi Framework](#pam-multi-framework)
+   * [Maildir Quotas](#maildir-quotas)
    * [Setting limits for your domain](#setting-limits-for-your-domain)
    * [SPF implementation in IndiMail](#spf-implementation-in-indimail)
       * [SPF Macro Support](#spf-macro-support)
@@ -2827,6 +2828,7 @@ disables bounces system-wide. Though disabling bounces may not be the right thin
 # Setting Disclaimers in your emails
 
 In my earlier article, I showed how to set up automatic rule based archival. I had discussed email archival as one of the many compliance requirements you might have. Sometimes you may also require to configure disclaimers in your messaging system. e.g for UK Companies Act 2006, IRS Circular 230.
+
 IndiMail provides a utility called altermime(1) to add your own disclaimers on each and every mail that goes out through your IndiMail messaging server. You can use any of the two options below to configure disclaimers
 
 ## Option 1 - using /etc/indimail/control/filterargs
@@ -2856,7 +2858,15 @@ $ sudo /bin/bash
 # svc -r /service/qmail-smtpd.587
 ```
 
-Read **altermime**(1) man page for more details
+Read **altermime**(1) man page for more details. Here are other use cases for altermime
+
+```
+/bin/altermime --multipart-insert --input=- --replace=disclaimer.txt --with /etc/indimail/control/disclaimer.txt"
+
+/bin/altermime --input=- --disclaimer=/etc/indimail/control/disclaimer.txt \
+	--disclaimer-html=/etc/indimail/control/disclaimer.txt \
+	--xheader=\"X-Copyrighted-Material: Please visit http://www.indimail.org/privacy.htm\""
+```
 
 # Email Archiving
 
@@ -3842,10 +3852,8 @@ NOTE: Remember that you are exposed to unrestricted relaying from any of the IP 
 IP addresses of clients allowed to relay mail through this host. Each address should be followed by a colon and an (optional) string that should be appended to each incoming recipient address, just as with the RELAYCLIENT environment variable. Nearly always, the optional string should be null. The filename can be overriden by the environment variable RELAYCLIENTS.
 Addresses in relayclients may be wildcarded (2nd line in the example below):
 
-```
-192.168.0.1:
-192.168.1.:
-```
+    192.168.0.1:
+    192.168.1.:
 
 ## Using MySQL relay table
 
@@ -4429,6 +4437,12 @@ session    optional     pam_keyinit.so force revoke
 session    include      postlogin
 -session   optional     pam_ck_connector.so
 ```
+
+# Maildir Quotas
+
+When mail is delivered to a virtual domain, vdelivermail delivers it to the users home directory. vdelivermail will enter the users Maildir and add up the sizes of all the files in these directories. If the size is greater than the quota set by the vadduser command, the email is bounced back to the sender. The quota for a user can be changed by using the [vmoduser](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1) command.
+
+For new users when they are created by the vadduser command, the default quota set is determinted by the compile HARD_QUOTA defition set by `./configure --enable-hardquota` option. You can override the the value set at configuration time by setting the environment variable HARD_QUOTA when running the vadduser command. IndiMail uses maildir++ format which uses [maildirquotas](https://github.com/mbhangui/indimail-mta/wiki/maildirquota.7).
 
 # Setting limits for your domain
 
