@@ -50,11 +50,11 @@ starts a TLS session (to support the deprecated SMTPS protocol, normally
 on port 465). Otherwise, if you set the **STARTTLS** environment
 variable, **qmail-smtpd** offers the STARTTLS extension to ESMTP. If you
 set **FORCE_TLS** environment variable, **qmail-smtpd** does not accept
-MAIL FROM, RCPT TO commands unless the client issues a STARTTLS command.
-One can set the environment variable **SSL_BITS** to set the pem file
-that **qmail-smtpd** will use. By default this is set to 2048. This
-makes **qmail-smtpd** to use rsa2048.pem for the RSA private key and
-dh2048.pem for the DH parameters. If the environment variable
+MAIL FROM, RCPT TO commands unless the client issues a **STARTTLS**
+command. One can set the environment variable **SSL_BITS** to set the
+pem file that **qmail-smtpd** will use. By default this is set to 2048.
+This makes **qmail-smtpd** to use rsa2048.pem for the RSA private key
+and dh2048.pem for the DH parameters. If the environment variable
 **CLIENT_RENEGOTIATION** is set, client-initiated TLS renegotiation will
 be enabled
 
@@ -75,7 +75,7 @@ PIPELINING, SIZE, VRFY, ETRN, ODMR and AUTH options. You can disable
 VRFY by setting environment variable **DISABLE_VRFY**.
 
 **qmail-smtpd** supports basic help usage when you use the HELP command.
-You can disable HELP by setteing environment variable **DISABLE_HELP**
+You can disable HELP by setteing environment variable **DISABLE_HELP**.
 
 **qmail-smtpd** includes a 'MAIL FROM:' parameter parser and obeys
 'AUTH' and 'SIZE' advertisements.
@@ -312,6 +312,9 @@ connection regarding ESMTP, UTF, TLS, date and time.
       (tls provider dotls, TLS Server=TLSv1.3, Client=TLSv1.3,
       Ciphers=TLS_AES_256_GCM_SHA384);
       Mon, 26 Dec 2022 21:02:07 +0530
+
+If the environment variable **HIDE_HOST** is set, **qmail-smtpd** does
+not write hostnames and IP addresses in the received header.
 
 # Database Connections
 

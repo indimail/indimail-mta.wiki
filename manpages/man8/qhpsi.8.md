@@ -169,10 +169,13 @@ Every envelope recipient address should contain a username, an @ sign,
 and a fully qualified domain name.
 
 **qmail-queue** always adds a **Received** line to the top of the
-message. **qmail-queue** keeps a copy of the **QQEH** environment
-variable (if set), and passes it into the queue. **qmail-local** and
-**qmail-remote** will prepend it to the headers of the email when it is
-delivered.
+message. If the environment variable **HIDE_HOST** is set,
+**qmail-queue** does not write hostnames and IP addresses in the
+received headers.
+
+**qmail-queue** keeps a copy of the **QQEH** environment variable (if
+set), and passes it into the queue. **qmail-local** and **qmail-remote**
+will prepend it to the headers of the email when it is delivered.
 
 **mailarchive**  
 if this control file exists, its content can be used for rule based

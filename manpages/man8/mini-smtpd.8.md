@@ -19,6 +19,11 @@ with 100 or more **Received** or **Delivered-To** header fields.
 **mini-smtpd supports ESMTP, including the 8BITMIME and PIPELINING
 options.**
 
+**mini-smtpd** writes *Received:* header with details of the SMTP
+connection regarding ESMTP, date and time. If the environment variable
+**HIDE_HOST** is set, **mini-smtpd** does not write hostnames and IP
+addresses in the received header.
+
 # TRANSPARENCY
 
 **mini-smtpd** converts the SMTP newline convention into the UNIX
