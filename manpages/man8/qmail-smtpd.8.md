@@ -126,22 +126,6 @@ relay privileges. You can have as long chain of checkprogram subprogram1
 subpgoram2 ... as long as the number of authentication mehods/databases
 you want to support.
 
-Once a user has authenticated or authentication is enforced,
-**MASQUERADE** environment variable can be set to enforce a certain
-behaviour.
-
-  
-relaying to outside domains will be allowed with any sender address, if
-**MASQUERADE** is set but empty.
-
-\[step\]  
-relaying to outside domains will be allowed with the sender address
-equal to the value of **MASQUERADE** environment variable
-
-\[step\]  
-relaying will be allowed only if the IMAP/POP3 authenticated userid
-matches the "MAIL from:" sender address, if **MASQUERADE** is not set
-
 **qmail-smtpd** will reject the authentication attempt if it receives a
 nonzero return value from *checkprogram* or *subprogram*. There can be
 multiple *subprograms* for a particular type of authentication. The last
@@ -235,9 +219,26 @@ the above category, mail will be accepted.
 
 Setting **CHECKSENDER** environment variable also turns on anti-spoofing
 feature for the domain where the user cannot forge the MAIL FROM
-address. If the MASQUERADE option is set, the user will be able to use
-any MAIL FROM, but since **qmail-smtpd** logs all transactions, the
-actual user id used for authentication will be logged.
+address. If the **MASQUERADE** environment variable is set, the user
+will be able to use any MAIL FROM, but since **qmail-smtpd** logs all
+transactions, the actual user id used for authentication will be logged.
+
+Once a user has authenticated or authentication is enforced, you can use
+**MASQUERADE** environment variable to enforce a certain behaviour.
+
+  
+If **MASQUERADE** is set to an empty string, mail will be accepted with
+any sender address
+
+\[step\]  
+If **MASQUERADE** environment variable set to an address, mail will be
+accepted only when the sender address matches the value of the
+environment variable
+
+\[step\]  
+If **MASQUERADE** is not set, mail will be accpeted only if the
+IMAP/POP3/SMTP authenticated userid matches the "MAIL FROM" sender
+address.
 
 **NOTE**: To turn on sender status check for selected domains, include
 the domains in the *chksenderdomains* control file. Check the **CONTROL
