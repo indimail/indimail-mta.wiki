@@ -102,9 +102,9 @@ DISABLE_SCRAM_SHA1, DISABLE_SCRAM_SHA1_PLUS, DISABLE_SCRAM_SHA256,
 DISABLE_SCRAM_SHA256_PLUS, environment variable. If you set the
 environment variable **SECURE_AUTH**, AUTH LOGIN and AUTH PLAIN gets
 disabled unless STARTTLS is issued or you run qmail-smtpd under SSL
-(port 465). You may set **FORCE_TLS** environment variable to deny
+(e.g. port 465). You may set **FORCE_TLS** environment variable to deny
 authentication, if the client does not provide the STARTTLS command. The
-*falsepgm* argument is the name a program that fails, such as
+*falsepgm* argument is the name of a program that always fails, such as
 **/bin/false**.
 
 qmail-smtpd supports SASL - Simple Authentication and Security Layer
