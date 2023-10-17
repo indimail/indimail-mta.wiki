@@ -16,21 +16,27 @@ daemon running continuously or as and when mail is generated. qmta-send
 doesn't require todo-proc, qmail-lspawn, qmail-rspawn, qmail-clean to
 process a queue.
 
-    1. run qmta-send as a daemon
+    1. run qmta-send as a daemon.
+
        # qmta-send -d ./Maildir/
-    2. run qmta-send to delivery mails in the queue and exit after delivery
-       $ qmta-send ./Maildir/
-    3. run qmta-send and use qmail-lspawn to handle local deliveries,
-       qmail-rspawn to handle remoe delivies, qmail-clean to do cleanups and
-       run it as a daemon
+
+    2. jun qmta-send to deliver mails currently in the queue and exit after
+       delivery.
+
+       # qmta-send ./Maildir/
+
+    3. run qmta-send as a daemon and use /usr/sbin/qmail-lspawn to handle
+       local deliveries, /usr/sbin/qmail-rspawn to handle remote deliveries,
+       /usr/sbin/qmail-clean to do cleanups.
+
        # qmta-send -dlrc ./Maildir/
 
 **qmta-send** can also invoke **qmail-lspawn**, **qmail-rspawn**,
 **qmail-clean** under the proper uids and gids for a queue defined by
 the environment variable **QUEUEDIR**. These four daemons cooperate to
 deliver messages from the queue. **qmta-send** by default uses
-/var/indimail/queue/qmta as it's queue for messages. This path can be
-changed by defining the QUEUEDIR environment variable.
+*/var/indimail/queue/qmta* as the queue directory for messages. This
+path can be changed by defining the **QUEUEDIR** environment variable.
 
 **qmta-send** borrows most of it's code from **qmail-send**. The todo
 run can be adjusted by setting the environment variable
@@ -39,7 +45,7 @@ seconds. It remembers the last complete queue run and will just return
 if we get triggered before last queue run plus **TODO_INTERVAL**
 seconds. If we get triggered before **TODO_INTERVAL** seconds it will
 schedule a forced queue run at last complete queue run plus
-TODO_INTERVAL seconds to not miss the new additions to the queue.
+**TODO_INTERVAL** seconds to not miss the new additions to the queue.
 **TODO_INTERVAL** can also be set in the control file *todointerval*.
 The control file takes precedence over the environment variable. If
 TODO_INTERVAL=0, TODO_INTERVAL="" or a value less than zero,
@@ -73,8 +79,8 @@ finish.
 If **qmta-send** receives an ALRM signal, it will reschedule every
 message in the queue for immediate delivery.
 
-If the environment variable USE_FSYNC is set, then **qmta-send** writes
-all data to disk ("flushes") all modified in-core data of (i.e.,
+If the environment variable **USE_FSYNC** is set, then **qmta-send**
+writes all data to disk ("flushes") all modified in-core data of (i.e.,
 modified buffer cache pages for) the new message to the disk device (or
 other permanent storage device) so that all changed information can be
 retrieved even if the system crashes or is rebooted. This includes
@@ -91,17 +97,17 @@ If the environment variable **USE_SYNCDIR** is enabled, **qmta-send**
 forces BSD style directory syncing. This can also be set by using
 *conf-syncdir* control file.
 
-if the value of the environment variables USE_FSYNC, USE_FDATASYNC,
-USE_SYNCDIR is zero, the corresponding variables is unset. This allows
-setting of these variables for **qmail-local**(8).
+if the value of the environment variables **USE_FSYNC**,
+**USE_FDATASYNC**, **USE_SYNCDIR** is zero, the corresponding variables
+is unset. This allows setting of these variables for **qmail-local**(8).
 
 **qmta-send** can process messages queued by clients with differing
-split directory value. The only required is that **qmta-send** should be
-running with a higher split dir value than that of the client. You can
-use the **-s** option to run with any split dir value. **qmta-send** can
-process queues with or without the *todo*, *intd* having subdirectory
-split. Set the environment variable **BIGTODO** to process a big *todo*,
-*intd* subdirectory.
+split directory value. In such cases **qmta-send** should be running
+with a higher split dir value than that of the client. You can use the
+**-s** option to run with any split dir value. **qmta-send** can process
+queues with or without the *todo*, *intd* having subdirectory split. Set
+the environment variable **BIGTODO** to process a big *todo*, *intd*
+subdirectory.
 
 If running as non-root, **qmta-send** uses environment set according to
 files in \$HOME/.defaultqueue directory. You can skip
@@ -109,6 +115,41 @@ files in \$HOME/.defaultqueue directory. You can skip
 **QUEUE_BASE** environment variable is not set, it additionally uses
 environment set according to files in /etc/indimail/control/defaultqueue
 directory (for any uid).
+
+On Linux distributions, **qmta-send** can be started by **systemd**(1),
+using the unit file */usr/share/indimail/boot/qmta-send.service*. You
+need to copy this file to /usr/lib/systemd/system and then use the
+**systemctl**(1) command to enable it to be started automatically at
+boot. The qmta-send systemd unit file uses **splogger**(8) to log
+messages to system journal logs using **syslog**(3) function. This
+facilitates viewing, searching entries for **qmta-send** in the journal
+logs using the **journalctl**(1) command.
+
+Few Examples for using qmta-send on Linux are given below
+
+1\. Enable qmta-send to be started at boot by **systemd**(1)
+
+       systemctl enable qmta-send
+
+2\. Disable qmta-send to be started at boot by **systemd**(1)
+
+       systemctl disable qmta-send
+
+3\. Start qmta-send using **systemctl**(1)
+
+       systemctl start qmta-send
+
+4\. Stop qmta-send using **systemctl**(1)
+
+       systemctl stop qmta-send
+
+5\. View journal log entries for qmta-send using **journalctl**(1)
+
+       journalctl -u qmta-send
+
+6\. Continuously watch the journal log for **qmta-send**
+
+       journalctl -u qmta-send -fl
 
 # OPTIONS
 
@@ -140,16 +181,18 @@ than 151 is silently ignored.
 
 # CONTROL FILES
 
-**WARNING:** **qmta-send** reads its control files only when it starts.
+**WARNING**: **qmta-send** reads its control files only when it starts.
 If you change the control files, you must stop and restart
-**qmta-send**. Exception: If **qmta-send** receives a HUP signal, it
-will reread *concurrencylocal*, *concurrencyl.qmta*,
-*concurrencyremote*, *concurrencyr.qmta*, *locals*, *virtualdomains*,
-*todointerval*, *holdlocal*, *holdremote*, *envnoathost*,
-*conf-syncdir*, and *conf-fsync*.
+**qmta-send**.
 
-**qmta-send** by default looks at /etc/indimail/control for all control
-files. This path can be changed by defining the **CONTROLDIR**
+Exception: If **qmta-send** receives a HUP signal, it will reread
+*concurrencylocal*, *concurrencyl.qmta*, *concurrencyremote*,
+*concurrencyr.qmta*, *locals*, *virtualdomains*, *todointerval*,
+*holdlocal*, *holdremote*, *envnoathost*, *conf-syncdir*, and
+*conf-fsync*.
+
+**qmta-send** by default looks at */etc/indimail/control* for all
+control files. This path can be changed by defining the **CONTROLDIR**
 environment variable.
 
 *bouncefrom*  
@@ -160,7 +203,7 @@ Bounce host. Default: *me*, if that is supplied; otherwise the literal
 name **bouncehost**, which is probably not what you want. If a message
 is permanently undeliverable, **qmta-send** sends a **single-bounce**
 notice back to the message's envelope sender. The notice is **From:
-*bouncefrom***@***bouncehost*,** although its envelope sender is empty.
+***bouncefrom***@***bouncehost*, although its envelope sender is empty.
 
 *bouncemaxbyte*  
 Limit the size of bounces. Default: 50000 bytes.
@@ -172,13 +215,13 @@ Configures the bounce message subject
 Text for bounce message. Remember that this may break QSBMF
 
 *doublebouncehost*  
-Double-bounce host. Default: *me*, if that is supplied; otherwise the
+Double-bounce host. Default: *me*,if that is supplied; otherwise the
 literal name **doublebouncehost**, which is probably not what you want.
 
 *doublebounceto*  
 User to receive double-bounces. Default: **postmaster**. If a
 single-bounce notice is permanently undeliverable, **qmta-send** sends a
-**double-bounce** notice to *doublebounceto**@***doublebouncehost**. (If
+**double-bounce** notice to *doublebounceto***@***doublebouncehost*. (If
 that bounces, **qmta-send** gives up.) As a special case, if the first
 line of *doublebounceto* contains a '@' or is blank (contains a single
 linefeed), qmta-send will not queue the double-bounce at all.
@@ -217,7 +260,7 @@ put on hold. *concurrencyr.qmta* is limited at compile time to 500.
 Presumed domain name for addresses without @ signs. Default: *me*, if
 that is supplied; otherwise the literal name **envnoathost**, which is
 probably not what you want. If **qmta-send** sees an envelope recipient
-address without an @ sign, it appends **@*envnoathost*.**
+address without an @ sign, it appends **@***envnoathost*.
 
 *locals*  
 List of domain names that the current host receives mail for, one per
@@ -227,13 +270,10 @@ is listed in *locals*.
 
 *percenthack*  
 List of domain names where the percent hack is applied. If *domain* is
-listed in *percenthack*, any address of the form
-
-*user%fqdn@domain*
-
-is rewritten as *user@fqdn*. *user* may contain %, so the percent hack
-may be applied repeatedly. **qmta-send** handles *percenthack* before
-*locals*.
+listed in *percenthack*, any address of the form *user%fqdn@domain* is
+rewritten as *user@fqdn*. *user* may contain %, so the percent hack may
+be applied repeatedly. **qmta-send** handles *percenthack* before
+*locals* .
 
 *queuelifetime*  
 Number of seconds a message can stay in the queue. Default: 604800 (one
@@ -249,48 +289,49 @@ permanent failures.
 
 *bounce.envrules*  
 Specific environment variables can be set for bounce recipients. The
-format of this file is of the form pat:envar1=val,envar2=val,...\] where
+format of this file is of the form pat:envar1=val,envar2=val,... where
 pat is a regular expression which matches a bounce recipient. envar1,
 envar2 are list of environment variables to be set. If var is omitted,
 the environment variable is unset.
 
 The name of the control file can be overriden by the environment
-variable BOUNCERULES
+variable **BOUNCERULES**. An example for *bounce.envrules*:
 
-Example: answerme@save\*:CONTROLDIR=control2,QMAILQUEUE=
+      answerme@save*:CONTROLDIR=control2,QMAILQUEUE=
 
-sets CONTROLDIR to control2 for the sender answerme@saveme.com and
-unsets QMAILQUEUE environment variable. If there are multiple lines for
-a pattern, all lines are applied. However if an environment variable is
-being set in multiple lines, the last rule takes precedence. The
-environment variable QREGEX can be set to use regular expressions for
-matching pat instead of the internal wildmat function.
+sets **CONTROLDIR** to control2 for the sender answerme@saveme.com and
+unsets **QMAILQUEUE** environment variable. If there are multiple lines
+for a pattern, all lines are applied. However if an environment variable
+is being set in multiple lines, the last rule takes precedence. The
+environment variable i**QREGEX** can be set to use regular expressions
+for matching pat instead of the internal wildmat function. Another
+example:
 
-Example: answerme@save\*:DATABYTES=2000000,MAXRECIPIENT=2,QMAILQUEUE=
-answerme@save\*:DATABYTES=4000000
+      answerme@save*:DATABYTES=2000000,MAXRECIPIENT=2,QMAILQUEUE=
+      answerme@save*:DATABYTES=4000000
 
-DATABYTES gets set to 4 MB in for any email matching answerme@save\*
+**DATABYTES** gets set to 4 MB in for any email matching answerme@save\*
 
 *virtualdomains*  
 List of virtual users or domains, one per line. A virtual user has the
-form *user**@***domain***:***prepend**, without any extra spaces. When
-**qmta-send** sees the recipient address *user**@***domain**, it
-converts it to *prepend**-***user***@***domain** and treats it as local.
+form *user***@***domain***:***prepend*, without any extra spaces. When
+**qmta-send** sees the recipient address *user***@***domain*, it
+converts it to *prepend***-***user***@***domain* and treats it as local.
 
-A virtual domain has the form *domain**:***prepend**. It applies to any
+A virtual domain has the form *domain***:***prepend*. It applies to any
 recipient address at *domain*. For example, if
 
-         nowhere.mil:joe-foo
+      nowhere.mil:joe-foo
 
-is in *virtualdomains*, and a message arrives for **info@nowhere.mil**,
+is in *virtualdomains*, and a message arrives for *info@nowhere.mil*,
 **qmta-send** will rewrite the recipient address as
-**joe-foo-info@nowhere.mil** and deliver the message locally.
+*joe-foo-info@nowhere.mil* and deliver the message locally.
 
 *virtualdomains* may contain wildcards:
 
-         .fax:uucp-fax
-         :alias-catchall
-         .nowhere.mil:joe-foo-host
+     .fax:uucp-fax
+     :alias-catchall
+     .nowhere.mil:joe-foo-host
 
 *virtualdomains* may also contain exceptions: an empty *prepend* means
 that *domain* is not a virtual domain.
@@ -542,3 +583,6 @@ nice(1)
 [qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
 fsync(2)
 fdatasync(2)
+systemd(1)
+systemctl(1)
+journalctl(1)
