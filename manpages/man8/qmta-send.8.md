@@ -31,12 +31,13 @@ process a queue.
 
        # qmta-send -dlrc ./Maildir/
 
-**qmta-send** can also invoke **qmail-lspawn**, **qmail-rspawn**,
-**qmail-clean** under the proper uids and gids for a queue defined by
-the environment variable **QUEUEDIR**. These four daemons cooperate to
-deliver messages from the queue. **qmta-send** by default uses
-*/var/indimail/queue/qmta* as the queue directory for messages. This
-path can be changed by defining the **QUEUEDIR** environment variable.
+Though not necessary, **qmta-send** can invoke **qmail-lspawn** (-l
+option), **qmail-rspawn** (-r option), **qmail-clean** (-c option) under
+the proper uids and gids for a queue defined by the environment variable
+**QUEUEDIR**. These four daemons cooperate to deliver messages from the
+queue. **qmta-send** by default uses */var/indimail/queue/qmta* as the
+queue directory for messages. This path can be changed by defining the
+**QUEUEDIR** environment variable.
 
 **qmta-send** borrows most of it's code from **qmail-send**. The todo
 run can be adjusted by setting the environment variable
