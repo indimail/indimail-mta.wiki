@@ -969,16 +969,25 @@ Port for the 'bulkmail' MySQL
 *BULK_SOCKET*  
 Socket for the 'bulkmail' MySQL
 
-*DUPLICATE_INTERVAL*  
+*EDITOR*  
+Used by **dbinfo**(8) for editing mcdinfo (when passed the -e option)
+
+*ELIMINATE_DUPS*  
+used by vdelivermail, ismaildup to discard duplicate emails.
+
+*ELIMINATE_DUPS_ARGS*  
+used by vdelivermail, ismaildup to run a program with the mail as input
+on stdin. The output of this command is used for md5sum calcuation to
+decide if an email is to be discarded or not. If this is not defined,
+822header program is used.
+
+*ELIMINATE_DUPS_INT*  
 used by vdelivermail, ismaildup as the interval within which same email
 will be discarded as duplicate
 
 *HARD_QUOTA*  
 Used by **vadduser**(1) as the default quota to set for a user when
 adding users
-
-*EDITOR*  
-Used by **dbinfo**(8) for editing mcdinfo (when passed the -e option)
 
 *HOLDOVERQUOTA*  
 If set, **vdelivermail**(8) will defer mails when user runs out of

@@ -184,10 +184,33 @@ port_num where port_num is an integer.
 
 # Discarding Duplicate Emails
 
-You can discard duplicate emails received within 15 minutes, by setting
-**ELIMINATE_DUPS** environment variable. You can change the default time
-interval of 900 seconds by setting the **DUPLICATE_INTERVAL**
-environment variable in seconds.
+You can discard duplicate emails by setting **ELIMINATE_DUPS**
+environment variable. You can change the default time interval of 900
+seconds by setting the **ELIMINATE_DUPS_INT** environment variable in
+seconds. You need to have the environment variable **MAKESEEKABLE** set
+for duplicate elimination to work. The duplicate elimination works
+exactly like **ismaildup**(1) and uses the same code.
+
+**vdelivermail** uses **822header**(1) to get the headers and calculate
+32 character md5sum of the headers. It excludes the **Received** and
+**Delivered-To** headers from the md5sum calculation. The result is
+written to the file *dir/dupmd5* in the following format.
+
+    unix_time md5sum
+
+**vdelivermail** automatically updates the *dupmd5* file with the latest
+timestamps, expired records are automatically removed. Hence there is no
+maintenance required for this file. **ismaildup** uses uses the
+following command to get the headers for md5sum calculation.
+
+      /usr/bin/822header -X Received -X Delivered-To -X X-Delivered-To
+
+You can set **ELIMINATE_DUPS_ARGS** environment variable to set your own
+program and arguments for md5sum computation. The below command will use
+822header program and use just the Subject and Date headers to decide if
+the mail is a duplicate.
+
+      /usr/bin/822header -I Subject -I Date
 
 # OPTIONS
 
