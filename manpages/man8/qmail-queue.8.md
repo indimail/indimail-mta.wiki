@@ -51,7 +51,7 @@ MIN_FREE is present. It uses **statfs(2)** (**statvfs** on solaris) to
 get the free space on the filesystem.
 
 **qmail-queue** uses 151 as the directory split. It can be overriden by
-environment variable **CONFSPLIT** upto a max of 151
+environment variable **CONFSPLIT** upto a max of **151**.
 
 The envelope information is an envelope sender address followed by a
 list of envelope recipient addresses. The sender address is preceded by
@@ -180,31 +180,36 @@ will prepend it to the headers of the email when it is delivered.
 **mailarchive**  
 if this control file exists, its content can be used for rule based
 archival. The environment variable **MAILARCHIVE** overrides the name of
-the *mailarchive* control file. if **MAILARCHIVE** is set but empty, the
+the *mailarchive* control file. If **MAILARCHIVE** is set but empty, the
 control file will not be read. A line in this control file can be of the
 form
 
 <!-- -->
 
-     type:regexp:dest_mailbox
+      type:regexp:dest_mailbox
 
 where *type* is **F** or **T**. If *type* is **F**, rule is appled on
 the sender. If *type* is **T**, the rule is applied on the recipient.
-*type* can be omitted to match all recipients. *regexp* is an expression
-to match the address (sender or recipient as specfied by *type*) and
-*dest_mailbox* is a valid email address. *regexp* can be omitted to
-match any address. A **%** in *dest_mailbox* followed by u, d or e gets
-replaced as below
+*type* can be omitted to match all recipients (but not senders).
+*regexp* is an expression to match the address (sender or recipient as
+specfied by *type*) and *dest_mailbox* is a valid email address.
+*regexp* can be omitted to match any address. Remember that *regexp* is
+a real regular expression and not filename glob pattern as used by
+functions like **fnmatch**(3). Typically **.\*@yourdomain** (and not
+**\*@yourdomain**) is what you intend when you want to use it to match
+all addresses from *yourdomain*. *regexp* can be preceded by a **!**
+sign to negate the expression. A **%** in *dest_mailbox* followed by
+**u**, **d** or **e** gets replaced as below
 
-     %u - user component in address without the '@' sign
-     %d - domain component in address
-     %e - email address
+      %u - user component in address without the '@' sign
+      %d - domain component in address
+      %e - email address
 
 As stated above, the address used for matching *regexp* is the sender in
-case type is **F**. For bounces, you can use \<\> to match a null
+case type is **F**. For bounces, you can use **\<\>** to match a null
 sender. e.g.
 
-     F:<>:bounce_archive@example.com
+      F:<>:bounce_archive@example.com
 
 When a rule matches a sender or any one of the recipients, the
 *dest_mailbox* address after expansion will be added to the existing
@@ -212,9 +217,20 @@ recipient list. When a rule matches multiple recipients, only one email
 address will be added to recipient list to avoid duplicates.
 
 The below will make a copy all mails for domain *yourdomain* to
-*archyourdomain*
+*archyourdomain* (for all senders - practically each and every mail).
 
-    ::%u@arch%d
+      ::%u@arch%d
+
+The below will make a copy of all mails sent by anyone from your
+*yourdomain* address.
+
+      F:.*@yourdomain:outgoing@yourdomain
+
+The below will make a copy of all mails sent by anyone not from your
+*yourdomain* address. Here we have used **!** to negate the result of
+*regexp* match.
+
+      F:!.*@yourdomain:incoming@yourdomain
 
 **originipfield**  
 If this control file is set or if the environment variable
@@ -224,11 +240,11 @@ the control file **originipfield**.
 
 **qmail-queue** does not inspect the message and does not enforce any
 restrictions on its contents. However, the recipients probably expect to
-see a proper header, as described in **qmail-header(5)**.
+see a proper header, as described in **qmail-header**(5) .
 
-Programs included with qmail which invoke **qmail-queue** will invoke
-the contents of **\$QMAILQUEUE** instead, if that environment variable
-is set.
+If **QMAILQUEUE** environment variable is set, programs included with
+qmail which invoke **qmail-queue** will invoke the the program set by
+**QMAILQUEUE** instead.
 
 # FILESYSTEM RESTRICTIONS
 
@@ -245,8 +261,8 @@ already in the DATA phase of the SMTP conversation and to reject them.
 
 Typically, this is facilitated my means of **AMaViS**,
 **qmail-scanner**, or **qscanq** which facilitate as "wrapper" of the
-original qmail-queue program invoked by means of QMAILQUEUE environment
-variable.
+original qmail-queue program invoked by means of **QMAILQUEUE**
+environment variable.
 
 However -- in case of virus attacks -- those umbrella programs become
 part of the problem itself due to their resource requirements.
@@ -297,7 +313,7 @@ call-interface for an external virus scanner:
 
 <!-- -->
 
-     QHPSI="clamdscan %s --quiet --no-summary"
+      QHPSI="clamdscan %s --quiet --no-summary"
 
 Any **'%s'** in the **QHPSI** gets replaced with the message filename in
 the queue's '*mess*' directory.
@@ -307,7 +323,7 @@ is set to list of plugins starting with a keyword 'plugin:'.
 
 <!-- -->
 
-     QHPSI="plugin: clamd.so fsecure.so symantec.so"
+      QHPSI="plugin: clamd.so fsecure.so symantec.so"
 
 Sets **qmail-queue** to load three plugins clamd, fsecure and symantec
 from /usr/lib/indimail/plugins directory.
@@ -315,8 +331,8 @@ from /usr/lib/indimail/plugins directory.
 You can also use the plugin generic.so. generic.so plugin can use any
 scanner defined by the **SCANCMD** environment variable.
 
-     QHPSI="plugin: generic.so"
-     SCANCMD="clamdscan %s --quiet --no-summary"
+      QHPSI="plugin: generic.so"
+      SCANCMD="clamdscan %s --quiet --no-summary"
 
 Any **'%s'** in the **SCANCMD** gets replaced with the message filename
 in the queue's '*mess*' directory.
@@ -459,33 +475,37 @@ Samples with clamd/clamdscan:
 Here is a typical sample how to customize QHPSI together with Clam AV
 (clamd/clamdscan) for a tcpserver tcp.smtpd file:
 
-:allow,QHPSI='/usr/bin/clamdscan %s --quiet --no-summary'
+     :allow,QHPSI='/usr/bin/clamdscan %s --quiet --no-summary'
 
-Comments:
+    Comments:
 
-\- The path of 'clamdscan' can be omitted, because it is in the standard
-path (/usr/bin). - In the configuration file clamav.conf, the option
-'ScanMail' has to be enabled; clamd has to run as 'root'. - The argument
-QHPSI='/usr/bin/clamdscan %s --quiet --no-summary' tells Clam AV to just
-provide the return status and print nothing on the stdout. - The
-argument QHPSIRC is not necessary, because 'clamdscan' return with
-'RC=1' (the default) in case a virus infection is recognized.
+     - The path of 'clamdscan' can be omitted, because it is in 
+       the standard path (/usr/bin).
+     - In the configuration file clamav.conf, the option
+      'ScanMail' has to be enabled; clamd has to run as 'root'.
+     - The argument QHPSI='/usr/bin/clamdscan %s --quiet --no-summary'
+       tells Clam AV to just provide the return status and print nothing
+       on the stdout.
+     - The argument QHPSIRC is not necessary, because
+       'clamdscan' return with 'RC=1' (the default) in 
+       case a virus infection is recognized.
 
-Sample with McAfee's uvscan:
+    Sample with McAfee's uvscan:
 
-:allow,QHPSI='/usr/bin/uvscan
---secure',QHPSIMAXSIZE='9000000',QHPSIRC='13'
+     :allow,QHPSI='/usr/bin/uvscan --secure',QHPSIMAXSIZE='9000000',QHPSIRC='13'
 
-Comments:
+    Comments:
 
-\- The path of 'uvscan' is '/usr/local/bin' and can be ommitted. -
-'uvscan' returns with RC=13 in case a virus is found, therefore, QHPSIRC
-has to provide this value. - The virus scanning is omitted, if the size
-of the message exceeds 9.000.000 byte, \~ 8.5MB.
+     - The path of 'uvscan' is '/usr/local/bin' and can be ommitted.
+     - 'uvscan' returns with RC=13 in case a virus is found,
+       therefore, QHPSIRC has to provide this value.
+     - The virus scanning is omitted, if the size of the message
+       exceeds 9.000.000 byte, ~ 8.5MB.
 
-You can also set these variables outside tcp.smtp. e.g. \# echo
-/usr/bin/clamdscan %s --quiet --no-summary \\ \>
-/service/qmail.smtpd.25/variables/QHPSI
+    You can also set these variables outside tcp.smtp. e.g.
+
+      # echo /usr/bin/clamdscan %s --quiet --no-summary \
+         > /service/qmail.smtpd.25/variables/QHPSI
 
 # SEE ALSO
 [addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
