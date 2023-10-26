@@ -101,7 +101,7 @@ If the environment variable **ORIGINIPFIELD** is set, a
 "X-Originating-IP" header will be added to every relayed mail.
 
 If the environment variable **FASTQUEUE** is set, qmail-queue will
-bypass QHPSI, ORIGINIPFIELD, extraqueue, removehaders, envheaders,
+bypass QHPSI, ORIGINIPFIELD, extraqueue, removeheaders, envheaders,
 logheaders, mailarchive control files
 
 # CONTROL FILES

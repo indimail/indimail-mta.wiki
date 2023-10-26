@@ -637,7 +637,7 @@ Used by **qmail-remote**(8)
 This can be set before calling **qmail-queue**(8) to insert extra
 headers. Used by **condredirect(1)**, **condtomaildir(1)**,
 **filterit(1)**, **forward(1)**, **maildirdeliver(1)**, **preline(1)**,
-**qmail-local(8)**, **qmail-queue(8)**. If set, qmail-queue passed the
+**qmail-local(8)**, **qmail-queue(8)**. If set, qmail-queue passes the
 value across the queue. Set by **qmail-local**(8), **filterit**(1) to
 set the X-Filterit header.
 
