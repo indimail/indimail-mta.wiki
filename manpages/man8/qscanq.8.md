@@ -8,23 +8,29 @@ qscanq - qmail virus scanner
 
 # DESCRIPTION
 
-**qscanq** replaces **qmail-multi** / **qmail-queue**. It initiates a
-scan on an incoming email, and returns the exit status of the scanner or
-of **qmail-multi** / **qmail-queue** to the caller.
+**qscanq**(8) allows indimail to initiate a scan on an incoming mail. It
+gets invoked by indimail programs using qmail-queue frontend when the
+**QMAILQUEUE** environment is set to **qscanq** or when passed as a
+command line argument having **qscanq** like below (which will have the
+message pass through **qmail-dkim** and **qmail-qfilter**).
+
+    QMAILQUEUE="/usr/sbin/qmail-dkim /usr/sbin/qscanq"
+
+**qscanq**(8) initiates a scan on an incoming email, and returns the
+exit status of the scanner or of **qmail-queue** to the caller.
 
 **qscanq** needs no arguments. It may be called with optional arguments,
 which will then be treated as a program to be called instead of
-**qmail-multi**. The arguments will be passed on to **qscanq-stdin**,
-which actually calls **qmail-multi** or **qmail-queue**, if no arguments
-are given.
+**qmail-queue**. The arguments will be passed on to **qscanq-stdin**,
+which actually calls **qmail-queue**, if no arguments are given.
 
 **qscanq** runs setuid to the *qscand* user. When invoked, it changes to
 the spool directory and creates a working directory based on a
 timestamp, the PID, and a counter, with the sticky bit set. It then
-changes to that directory and invokes **qscanq-stdin.** The spool
+changes to that directory and invokes **qscanq-stdin**. The spool
 directory is defined during compile time by the file **conf-scandir**.
 This can be overriden at run time by the environment variable
-**SCANDIR.**
+**SCANDIR**.
 
 After **qscanq-stdin** returns, **qscanq** unsets the sticky bit on its
 working directory, invokes **run-cleanq** and then returns the exit
@@ -35,7 +41,7 @@ caller, which in turn generates any user output.
 # Environment Variables
 
 **qscanq** sets no environment variables. It does pass its environment
-to **qscanq-stdin**, which in turn passes them to **qmail-multi** (or
+to **qscanq-stdin**, which in turn passes them to **qmail-queue** (or
 *prog*, if supplied instead). This means that any qmail-queue wrapper
 called by **qscanq** must be able to handle its environment safely.
 
@@ -66,9 +72,9 @@ appropriate places:
 FixStaleSocket
 
 The FixStaleSocket setting is intended to address a problem with
-**clamdscan**:
+**clamdscan** :
 
-if the daemon crashes, it can leave a stale communications socket lying
+if the daemon crashes,it can leave a stale communications socket lying
 around. When launched, it detects this socket and refuses to start. When
 this happens, email will be deferred because scanning will fail; if it
 is not corrected in time, messages will start to bounce. The startup
@@ -77,11 +83,11 @@ script supplied below also checks for this condition.
 Make sure you are running **freshclam** in order to get the latest virus
 definitions in a timely way.
 
-It is recommended that **clamd** be run as a daemontools service. If
-clamav was installed in the default manner, there should be a *qscand*
-user. You should not proceed until that user exists. Stop right now and
-install qscanq, or at least create the necessary users, and then come
-back to this step.
+It is recommended that **clamd** be run as a **supervise**(8) service.
+If clamav was installed in the default manner, there should be a
+*qscand* user. You should not proceed until that user exists. Stop right
+now and install qscanq, or at least create the necessary users, and then
+come back to this step.
 
 That should be it. This daemon will be running as qscand, and will be
 logging to /var/log/svc/clamd.

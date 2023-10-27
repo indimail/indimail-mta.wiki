@@ -10,14 +10,20 @@ qmail-inject - preprocess and send a mail message
 # DESCRIPTION
 
 **qmail-inject** reads a mail message from its standard input, adds
-appropriate information to the message header, and invokes
-**qmail-queue** to send the message to one or more recipients.
+appropriate information to the message header, and by default invokes
+**qmail-queue**(8) to send the message to one or more recipients. You
+can set **QMAILQUEUE** environment variable to call any other program
+that has the same interface as **qmail-queue**. **QMAILQUEUE** can be
+list of multiple programs separated by a white space. e.g. you can set
+QMAILQUEUE to insert DKIM header as well as filter spam as below.
+
+      QMAILQUEUE="/usr/sbin/qmail-dkim /usr/sbin/qmail-spamfilter"
 
 **qmail-inject** rewrites the sender using Sender Rewriting Scheme if
-*SRS*** has been configured. See** **indimail-srs(5)** for information
-on how to do this
+*SRS*** has been configured. See indimail-srs**(5) for information on
+how to do this.
 
-See **qmail-header(5)** for information on how **qmail-inject** rewrites
+See **qmail-header**(5) for information on how **qmail-inject** rewrites
 header fields.
 
 **qmail-inject** normally exits 0. It exits 100 if it was invoked
@@ -86,10 +92,11 @@ and process ID to the envelope sender.
 Print the message rather than feeding it to
 
 **qmail-inject** uses environment set according to files in
-\$HOME/.defaultqueue directory. If QUEUE_BASE environment variable is
-not set, it additionally uses environment set according to files in
-/etc/indimail/control/defaultqueue directory. If the environment
-variable **FASTQUEUE** is set, \$HOME/.defaultqueue is not processed.
+\$/var/indimail/.defaultqueue directory. If QUEUE_BASE environment
+variable is not set, it additionally uses environment set according to
+files in /etc/indimail/control/defaultqueue directory. If the
+environment variable **FASTQUEUE** is set, \$/var/indimail/.defaultqueue
+is not processed.
 
 # OPTIONS
 
@@ -173,7 +180,9 @@ Default: 0 which means no restriction. The environment variable
 Specific queue can be assigned to recipient domains. The format of this
 file is of the form
 
-domain:QUEUEDIR=queue_dir
+<!-- -->
+
+      domain:QUEUEDIR=queue_dir
 
 where domain is the recipient domain and queue_dir is any queue which is
 part of indimail's queue collection. You could also specify a set of
@@ -187,10 +196,13 @@ queue mails for certain domains into specific domains and specify
 individual concurrencies for these queues (see qmail-send(8)). e.g.
 having
 
-yahoo.com:QUEUEDIR=/var/indimail/queue/queue6 in
-/etc/indimail/control/domainqueue and
+      yahoo.com:QUEUEDIR=/var/indimail/queue/queue6
 
-10 in /etc/indimail/control/concurrencyr.queue6
+in /etc/indimail/control/domainqueue and
+
+      10
+
+in /etc/indimail/control/concurrencyr.queue6
 
 will set 10 as the remote concurrency for all emails sent to yahoo.com
 
@@ -198,7 +210,9 @@ will set 10 as the remote concurrency for all emails sent to yahoo.com
 Specific environment variables can be set for specific senders. The
 format of this file is of the form
 
-pat:envar1=val,envar2=val,...\]
+<!-- -->
+
+      pat:envar1=val,envar2=val,...]
 
 where pat is a regular expression which matches a sender. envar1, envar2
 are list of environment variables to be set.

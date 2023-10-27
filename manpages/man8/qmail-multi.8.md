@@ -17,13 +17,13 @@ programs use **qmail-multi** to deposit the mail to the queue -
 
 **qmail-multi** invokes **qmail-queue** to deposit the mail. One can
 call any other program by passing command line arguments. If passed
-arguments, **qmail-queue** will call *qqf* and any arguments after *qqf*
+arguments, **qmail-multi** will call *qqf* and any arguments after *qqf*
 will be passed as arguments to *qqf*. Without any command line arguments
 you can change the program that **qmail-multi** calls, by setting the
 environment variable **QUEUEPROG**, to the path of any qmail-queue
 frontend. **QUEUEPROG** is typically used when you want to use write
 your own queue frontend, with the queue path available in **QUEUEDIR**
-environment variable. if **QUEUEDIR is set** **qmail-multi** execs
+environment variable. if **QUEUEDIR** is set **qmail-multi** execs
 **qmail-queue** (or program defined by **QUEUEPROG** without any
 processing or setting up any environment variables.
 
@@ -139,7 +139,7 @@ able to exec **qmail-queue**
     it exits 71 and a temporary error is issued.
     It exits 88 when the filter program exits with return value of 88 and also
     passes the error message printed by the filter program on fd2 to
-    qmail-queueR
+    qmail-queue
     It exits 123 if the filter program crashes.
     For all other cases where no errors occur, it exits 0.
 

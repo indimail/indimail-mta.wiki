@@ -21,20 +21,21 @@ controlled by the following environment variables.
 
 **QUEUE_BASE** The base directory having all the indimail queues. If this  
 is not defined, the control file *queue_base* is used. This is typically
-QMAILHOME/queue.
+/var/indimail/queue.
 
 **QUEUE_START** This is a number which defines the first queue that  
 should be used.
 
-e.g. QUEUE_START=1 implies the first queue to be QMAILHOME/queue/queue1
+e.g. QUEUE_START=1 implies the first queue to be
+/var/indimail/queue/queue1
 
 **QUEUE_COUNT** This defines the number of queues that should be used for  
 load balancing. **qmail-queue** used a random number to select a queue
 in a multi-queue setup.
 
 e.g. QUEUE_START=1, QUEUE_COUNT=5 implies 5 queues
-QMAILHOME/queue/queue1, QMAILHOME/queue/queue2, ...,
-QMAILHOME/queue/queue5
+/var/indimail/queue/queue1, /var/indimail/queue/queue2, ...,
+/var/indimail/queue/queue5
 
 **MIN_FREE**  
 This is the minimum free disk space that should be available in the
@@ -274,7 +275,7 @@ no necessity to call additional programs (like reformime or ripmime)
 except for the virus scanner itself.
 
 The QHPSI extension for qmail-queue allows to call an arbitary virus
-scanner directly, scanning the incoming data-stream on STDIN or it
+scanner directly to scan the message file in *mess* subdirectory or it
 allows plugins to be loaded from the /usr/lib/indimail/plugins
 directory. This directory can be changed by defining **PLUGINDIR**
 environment variable. QHPSI can be advised to pass multiple arguments to
@@ -354,8 +355,8 @@ defined. Setting to a value \> 2 will bounce infected mails to sender
 **VIRUSFORWARD**  
 Infected mails will be quarantined to the email defined by VIRUSFORWARD.
 This will work only if **REJECTVIRUS** is not equal to 1. Setting
-VIRUSFORWARD sets the **X-Quarantine-ID** containing the list of
-original recipient list is added.
+VIRUSFORWARD sets the **X-Quarantine-ID** containing the list of all
+recipients.
 
 **QHPSIMINSIZE**  
 The minimal size of the message to invoke the virus scanner; default
@@ -496,7 +497,7 @@ Here is a typical sample how to customize QHPSI together with Clam AV
 
     Comments:
 
-     - The path of 'uvscan' is '/usr/local/bin' and can be ommitted.
+     - The path of 'uvscan' is '/usr/bin' and can be ommitted.
      - 'uvscan' returns with RC=13 in case a virus is found,
        therefore, QHPSIRC has to provide this value.
      - The virus scanning is omitted, if the size of the message

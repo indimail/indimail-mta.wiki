@@ -12,9 +12,9 @@ qscanq-stdin - qmail virus scanner
 on stdin is seekable, extracts its MIME components to the current
 directory, and runs the virus / bad attachment scanner on them.
 
-Like **qscanq** and ** qmail-multi** **qscanq-stdin** needs no
+Like **qscanq** and ** qmail-queue**, **qscanq-stdin** needs no
 arguments. If arguments are supplied, they are used as the command to
-run instead of **qmail-multi**. In this way, further qmail-multi
+run instead of **qmail-queue**. In this way, further qmail-queue
 wrappers--such as spam filters--can be chained with **qscanq**.
 
 **qscanq-stdin** expects an email message on file descriptor 1, its
@@ -56,17 +56,20 @@ permanently rejecting the message
 
 If the virus scanning or bad attachment scanning passes all tests,
 **qscanq-stdin** will run the command supplied on its command line, or
-if none is supplied will run **qmail-multi**. It also requests cleanup
-of its working directory by calling **run-cleanq**
+if none is supplied will run **qmail-queue**. It also requests cleanup
+of its working directory by calling **run-cleanq**.
 
 Upon startup, **qscanq-stdin** sets an alarm for the time specified in
 conf-ageout (default: 1 hour). When the alarm fires, **qscanq-stdin**
 sends SIGKILL to **RipMIME** or to the virus scanner, whichever may be
 running, and exits with code 71 (or code 54 if **ripmime** is killed).
-Once **qmail-queue** has started (invoked by **qmail-multi**), it sets
+Once **qmail-queue** has started (invoked by **qmail-queue**), it sets
 its own alarm, independent of qscanq's alarm (default: 1 day).
 **qscanq** will wait forever if need be, so its longest runtime is equal
 to conf-ageout plus the timeout used by **qmail-queue**
+
+You can set **QUEUEPROG** environment variable to call something else
+instead of **qmail-queue**.
 
 # CONTROL FILES
 
@@ -92,12 +95,12 @@ Example:
 attachment with extension .doc except for document.doc. It also rejects
 all mail with extensions like 12345@123.doc. Further, any E-Mail with a
 sender address containing a percent sign (%) is rejected. The filename
-can be overriden by the environment variable BADEXTPATTERNS.
+can be overriden by the environment variable **BADEXTPATTERNS**.
 
 # Environment Variables
 
 **qscanq-stdin** sets no environment variables. It does pass its
-environment to **qmail-queue** (or PROG, if supplied instead). This
+environment to **qmail-queue** (or *prog*, if supplied instead). This
 means that any qmail-queue wrapper must be able to handle its
 environment safely.
 
@@ -115,7 +118,7 @@ don't want debug messages, don't set DEBUG at all.
 
 The default scanner to be called is set during compilation in
 conf-scancmd. This can be overriden at run time by the environment
-variable SCANCMD.
+variable **SCANCMD**.
 
 You can run **qscanq** with virus checkers other than **clamdscan**.
 Just edit conf-scancmd with the command-line you want **qscanq** to use.

@@ -8,12 +8,14 @@ qmail-spamfilter - spam filter for indimail
 
 # DESCRIPTION
 
-**qmail-spamfilter(8)** allows indimail to execute antispam filter. It
+**qmail-spamfilter**(1) allows indimail to execute antispam filter. It
 gets invoked by indimail programs using qmail-queue frontend when the
-**QMAILQUEUE** environment is defined or when passed as a command line
-argument to the qmail-queue frontend.
+**QMAILQUEUE** environment is set to **qmail-spamfilter** or when passed
+as a command line argument having **qmail-spamfilter** like below (which
+will have the message pass through **qmail-dkim** and
+**qmail-spamfilter**).
 
-    QMAILQUEUE=/usr/sbin/qmail-spamfilter
+    QMAILQUEUE="@prefix@/sbin/qmail-dkim @prefix@/sbin/qmail-spamfilter"
 
 **qmail-spamfilter** also calls **qscanq**(8) to perform virus scanning
 or bad attachment scan by setting **VIRUSCHECK** environment variable
@@ -37,43 +39,48 @@ filter program
 This gives the ability for the SPAMFILTER program to read the mail message  
 from descriptor 0 before passing it to **qmail-queue** through the pipe.
 
-**qmail-spamfilter** will attempt to make the descriptor 0 seekable if
-the environment variable **MAKE_SEEKABLE** is defined. This may be
-necessary for certain filter programs like bogofilter which allocate
-memory for the mail message when lseek(2) fails.
+**qmail-spamfilter** will attempt to make the descriptor 0 seekable.
+This may be necessary for certain filter programs like bogofilter which
+allocate memory for the mail message when lseek(2) fails..
 
-In this case following interpretations on the exit status will be made
+**qmail-spamfilter** by default, interprets the exit status of spam
+filter program as below
 
 Exit Status Interpretation ----------- -------------- 0,1,2 Program ran
 successfully. Interpretation depends on filter implementation. Mail will
-be accepted unless REJECTSPAM is set. See description below. anything
-else Mail will be rejected with a temporary error
+be accepted unless REJECTSPAM is set. See description below. 100 Mail
+will be bounced anything else Mail will be rejected with a temporary
+error
 
 A typical application of this would be to run spam filtering software
 like spamassasin, bogofilter, etc
 
-When the exit code of the filter program matches SPAMEXITCODE, the mail
-is considered to be spam.
+When the exit code of the filter program matches the value of
+**SPAMEXITCODE**, the mail is considered to be spam. When the exit code
+of the filter program matches the value of **HAMEXITCODE**, the mail is
+not consided to be spam. If the exit code of the filter program matches
+the value of **UNSUREEXITCODE**, the classication of mail as spam or ham
+couldn't be determined accurately. All other errors should be consided
+as temporary errors except for 100, which should be interpreted as a
+permanent error.
 
 If **REJECTSPAM** is set to 1, the mail will be bounced back to the
-sender. If **NOTIFYSPAM** is set, mails will be redirected to the
-recipient specified by the **NOTIFYSPAM** environment variable. If
-**NOTIFYSPAM** is not set, the recipient can be specified by the
+sender. mail can be redirected to the recipient specified in the
 *globalspamredirect* control file. The email id in *globalspamdirect*
 can be overriden by the environment variable **GLOBALSPAMREDIRECT**. If
-both **REJECTSPAM** and **NOTIFYSPAM** are set, spam mails will be
-bounced back to the sender with a copy redirected to the recipient
-specified in by the NOTIFYSPAM environment variable as well (or the
-**globalspamredirect** control file). you may decide not to generate a
-bounce to the sender by setting the environment variable **REJECTSPAM**
-to a value greater than 1 (i.e. black hole SPAM mails).
+**REJECTSPAM** is set and *globalspamdirect* control file exists, spam
+mails will be bounced back to the sender as wll a copy redirected to the
+recipient specified in by *globalspamredirect* control file. You may
+decide not to generate a bounce to the sender by setting the environment
+variable **REJECTSPAM** to a value greater than 1 (i.e. black hole SPAM
+mails).
 
-**qmail-spamfilter** invokes **qmail-multi** to deposit the mail. This
-can be changed by setting environment variable **SPAMQUEUE** to the path
-of any qmail-queue frontend. It can also be changed by passing the path
-of any qmail-queue frontend (along with arguments to the qmail-queue
-frontend) on the command line. Passing command line arguments takes
-precedence over environment variable.
+**qmail-spamfilter** invokes **qmail-queue** to deposit the mail. This
+can be changed by setting environment variable **SPAMQUEUE** or
+**QUEUEPROG** to the path of any qmail-queue frontend. It can also be
+changed by passing the path of any qmail-queue frontend (along with
+arguments to the qmail-queue frontend) on the command line. Passing
+command line arguments takes precedence over environment variable.
 
 # EXIT CODES
 

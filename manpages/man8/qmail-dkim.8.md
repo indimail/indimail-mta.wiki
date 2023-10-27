@@ -9,20 +9,29 @@ mail message for delivery
 
 # DESCRIPTION
 
+**qmail-dkim**(1) allows indimail to add DKIM signature in the message.
+It gets invoked by indimail programs using qmail-queue frontend when the
+**QMAILQUEUE** environment is set to **qmail-dkim** or when passed as a
+command line argument having **qmail-dkim** like below (which will have
+the message pass through **qmail-dkim** and **qmail-spamfilter**).
+
+    QMAILQUEUE="@prefix@/sbin/qmail-dkim @prefix@/sbin/qmail-spamfilter"
+
 **qmail-dkim** has the same interface as **qmail-queue** except that it
 inserts an appropriate DKIM header (rfc4871, rfc6376) before it queues
 the message. To invoke **qmail-dkim**, set QMAILQUEUE to full path of
 qmail-dkim in the environment, when you send or receive email.
 
 After inserting the DKIM header, **qmail-dkim** will call
-**qmail-multi** as a default, to deposit message in the queue. If you
+**qmail-queue** as a default, to deposit message in the queue. If you
 want to call something pass it as in the command line arguments to
-**qmail-dkim** or set the **DKIMQUEUE** environment variable. Command
-line arguments takes precedence over environment variable.
+**qmail-dkim** or set the **DKIMQUEUE** or **QUEUEPROG** environment
+variable. Command line arguments takes precedence over environment
+variable.
 
-    DKIMQUEUE=/usr/sbin/qmail-queue
+    DKIMQUEUE=/usr/sbin/qmail-spamfilter
 
-Will make qmail-dkim call qmail-queue instead of qmail-multi.
+Will make qmail-dkim call qmail-spamfilter instead of qmail-queue.
 
 **qmail-dkim** supports RSA-SHA1, RSA-SHA256 and ED25519-SHA256
 (rfc8463) encryption methods for signing and verification. By default
