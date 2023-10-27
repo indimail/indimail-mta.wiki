@@ -120,7 +120,7 @@ This page documents 450 manuals for indimail, indimail-mta and associated softwa
 [qdane (1)](https://github.com/mbhangui/indimail-mta/wiki/qdane.1) - qmail DANE/TLSA RR verification daemon  
 [qfrontend (1)](https://github.com/mbhangui/indimail-mta/wiki/qfrontend.1) - frontend for executing qmail-qfilter filters  
 [qmail-cat (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cat.1) - concatenate files and print on the standard output  
-[qmail-qfilter (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1) - front end for qmail-multi that does filtering  
+[qmail-qfilter (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1) - front end for qmail-queue that does filtering  
 [qmail-rm (1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rm.1) - Remove mails from Queue  
 [qmaildirmake (1)](https://github.com/mbhangui/indimail-mta/wiki/qmaildirmake.1) - create a maildir for incoming mail  
 [qmaildirwatch (1)](https://github.com/mbhangui/indimail-mta/wiki/qmaildirwatch.1) - look for new mail in a maildir  
