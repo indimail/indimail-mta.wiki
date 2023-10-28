@@ -370,6 +370,35 @@ When QHPSI is enabled **qmail-queue** adds the header X-QHPSI, the value
 of which is either 'infected' or 'clean' (depending on whether the mail
 as identifed as infected or not).
 
+# PROGRAMS USING **QMAILQUEUE**
+
+All of the below programs use the setting of **QMAILQUEUE** environment
+variables to execute **qmail-queue**. They all can either take
+**QMAILQUEUE** set to the path of a single **qmail-queue** frontend or
+as command line chain of **qmail-queue** frontend programs. If you
+specify **qmail-queue** as one of the programs in **QMAILQUEUE**, the
+chain will stop at **qmail-queue**. Any programs listed after
+**qmail-queue** will not get executed. So it is important not to have
+**qmail-queue** in the list.
+
+**condredirect**(1), **dot-forward**(1), **fastforward**(1),
+**filterto**(1), **forward**(1), **maildirserial**(1),
+**mini-smtpd**(8), **new-inject**(1), **ofmipd**(8),
+**qmail-inject**(8), **sendmail**(8), **qmail-local**(8),
+**qmail-qmqpd**(8), **qmail-qmtpd**(8), **qmail-send**(8),
+**qmta-send**(8), **qnotify**(1), **qreceipt**(1), **replier**(1),
+**rrforward**(1), **rrt**(1), **slowq-send**(8), **qmail-smtpd**(8),
+**srsfilter**(1), **qmail-spamfilter**(8), **qmail-multi**(8),
+**qmail-nullqueue**(8), **qmail-qfilter**(1), **qmail-dkim**(8),
+**qscanq-stdin**(8)
+
+The below programs also act as a **qmail-queue** frontend. They can be
+set in **QMAILQUEUE** environment variable and will ultimately execute
+**qmail-queue** in the end as a default.
+
+**qmail-spamfilter**(8), **qmail-multi**(8), **qmail-nullqueue**(8),
+**qmail-qfilter**(1), **qmail-dkim**(8), **qscanq-stdin**(8)
+
 # EXIT CODES
 
 **qmail-queue** does not print diagnostics. It exits 0 if it has
