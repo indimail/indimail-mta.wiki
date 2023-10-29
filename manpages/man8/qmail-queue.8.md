@@ -193,21 +193,19 @@ where *type* is **F** or **T**. If *type* is **F**, rule is appled on
 the sender. If *type* is **T**, the rule is applied on the recipient.
 *type* can be omitted to match all recipients (but not senders).
 *regexp* is an expression to match the address (sender or recipient as
-specfied by *type*) and *dest_mailbox* is a valid email address.
-*regexp* can be omitted to match any address. Remember that *regexp* is
-a real regular expression and not filename glob pattern as used by
-functions like **fnmatch**(3). Typically **.\*@yourdomain** (and not
-**\*@yourdomain**) is what you intend when you want to use it to match
-all addresses from *yourdomain*. *regexp* can be preceded by a **!**
-sign to negate the expression. A **%** in *dest_mailbox* followed by
-**u**, **d** or **e** gets replaced as below
+specfied by *type*). *dest_mailbox* is a valid email address. *regexp*
+can be omitted to match any address. You can set QREGEX environment
+variable if you want to use actual regex patterns. If **QREGEX** is not
+set, filename global pattern will be used for match. *regexp* can be
+preceded by a **!** sign to negate the expression. A **%** in
+*dest_mailbox* followed by **u**, **d** or **e** gets replaced as below
 
       %u - user component in address without the '@' sign
       %d - domain component in address
       %e - email address
 
-As stated above, the address used for matching *regexp* is the sender in
-case type is **F**. For bounces, you can use **\<\>** to match a null
+As stated above, the address used for matching *regexp* is the sender
+when type is **F**. For bounces, you can use **\<\>** to match a null
 sender. e.g.
 
       F:<>:bounce_archive@example.com
@@ -217,8 +215,8 @@ When a rule matches a sender or any one of the recipients, the
 recipient list. When a rule matches multiple recipients, only one email
 address will be added to recipient list to avoid duplicates.
 
-The below will make a copy all mails for domain *yourdomain* to
-*archyourdomain* (for all senders - practically each and every mail).
+The below will make a copy all mails for domain *domain* to arch*domain*
+(for all recipients - practically each and every mail).
 
       ::%u@arch%d
 
@@ -232,6 +230,8 @@ The below will make a copy of all mails sent by anyone not from your
 *regexp* match.
 
       F:!.*@yourdomain:incoming@yourdomain
+
+NOTE: Invalid *regexp* are silently discarded.
 
 **originipfield**  
 If this control file is set or if the environment variable
