@@ -126,6 +126,9 @@ messages to system journal logs using **syslog**(3) function. This
 facilitates viewing, searching entries for **qmta-send** in the journal
 logs using the **journalctl**(1) command.
 
+If the control file **qregex** is present, **qmta-send** will set
+**QREGEX** environment variable with the content of the control file.
+
 Few Examples for using qmta-send on Linux are given below
 
 1\. Enable qmta-send to be started at boot by **systemd**(1)

@@ -209,7 +209,7 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     hostaccess (none) qmail-smtpd
     signatures (none) qmail-smtpd
     bodycheck (none) qmail-smtpd
-    qregex (none) qmail-smtpd
+    qregex (none) qmail-smtpd, qmail-send, slowq-send, qmta-send, uacl
     earlytalkerdroptime (none) qmail-smtpd
     signaturedomains (none) qmail-dkim
     nosignaturedomains (none) qmail-dkim

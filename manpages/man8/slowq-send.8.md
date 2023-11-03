@@ -136,6 +136,9 @@ instead of without any split. This can be done by setting the
 supplementary groups defined for *qmails* user if the environment
 variable **USE_SETGROUPS** is set for **qmail-start**(8).
 
+If the control file **qregex** is present, **slowq-send** will set
+**QREGEX** environment variable with the content of the control file.
+
 # CONTROL FILES
 
 **WARNING**: **slowq-send** reads its control files only when it starts.

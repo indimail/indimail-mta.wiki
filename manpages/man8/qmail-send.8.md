@@ -180,6 +180,9 @@ If **qmail-send** receives a INT signal, it will toggle log lock
 synchronization. If log locking is set, it will get turned off and vice
 versa.
 
+If the control file **qregex** is present, **qmail-send** will set
+**QREGEX** environment variable with the content of the control file.
+
 **qmail-send** by default looks at /etc/indimail/control for all control
 files. This path can be changed by defining the **CONTROLDIR**
 environment variable.

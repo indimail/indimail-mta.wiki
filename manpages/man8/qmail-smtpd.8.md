@@ -449,8 +449,7 @@ able to send mails to any domain (local or remote). A line in
 *authdomains* may be of the form **@***host*, meaning every address at
 *host*. *authdomains* can also be in cdb format. if *authdomains*.*cdb*
 file is present, it will be searched first. *authdomains*.*cdb* can be
-built using **qmail**-**cdb**(8). The filename can be overriden by the
-environment variable **BADHOST**. You can set QREGEX environment
+built using **qmail**-**cdb**(8). You can set QREGEX environment
 variable if you want to use regex patterns for addresses in
 *authdomains*.
 
@@ -458,18 +457,19 @@ variable if you want to use regex patterns for addresses in
 Unacceptable HELO/EHLO greeting strings. **qmail-smtpd** will reject
 every connection attempt if the client MTA's HELO/EHLO greeting compares
 with a REGEX pattern provided in *badhelo*. To enable badhelo check,
-define the environment variable BADHELOCHECK or set the environment
-variable BADHELO to a control file containing unacceptable HELO/EHLO
+define the environment variable **BADHELOCHECK** or set the environment
+variable **BADHELO** to a control file containing unacceptable HELO/EHLO
 greetings strings. When badhelocheck is enabled, **qmail-smtpd** will
-reject email sent using HELO hostname equal to your IP address, your
-hostname or any hostname without dots. if ENFORCE_FQDN_HELO is set
+reject email sent using HELO hostname equal to your IP address, or
+hostname without dns records. You can put an entry in **nodnscheck**
+control file to bypass dnscheck. If **ENFORCE_FQDN_HELO** is set
 **qmail-smtpd** will reject emails from hosts which pass HELO hostname
 without dots. A line in *badhelo* may be of the form **@***host*,
 meaning every address at *host*. *badhelo* can also be in cdb format. if
 *badhelo*.*cdb* file is present, it will be searched first,
 *badhelo*.*cdb* can be built using **qmail**-**cdb**(8). The filename
 can be overriden by the environment variable **BADHELO**. You can set
-QREGEX environment variable if you want to use regex patterns for
+**QREGEX** environment variable if you want to use regex patterns for
 addresses in *badhelo*.
 
 *badip*  
@@ -489,9 +489,10 @@ environment variable if you want to use regex patterns for addresses in
 Unacceptable remote host in environment variable **TCPREMOTEHOST**.
 **qmail-smtpd** will reject every host listed in *badhost*. A line in
 *badhost* may be a case insensitive regular expression. To enable
-badhost check, define the environment variable BADHOSTCHECK or set the
-environment variable BADHOST to a control file containing unacceptable
-remote hosts.
+badhost check, define the environment variable **BADHOSTCHECK** or set
+the environment variable **BADHOST** to a control file containing
+unacceptable remote hosts. The environment variable **QREGEX** can be
+set to match *host*, *recipient* using regular expressions.
 
 *accesslist*  
 **qmail-smtpd** will apply access list to allow email transaction
@@ -501,19 +502,21 @@ between sender and recipient. A line in *accesslist* is of the form
 
      type:sender:recipient
 
-where type is either the word 'from' or 'rcpt' and *sender* and
-*recipient* can be the actual sender, recipient or a wildcard. The
-environment variable QREGEX can be set to match *sender*, *recipient*
-using regular expressions.
+where type is either the word 'from' for access control on sender. It
+can be 'rcpt' for access control on recipient. *sender* and *recipient*
+can be the actual sender, recipient or a wildcard/regexp. The
+environment variable **QREGEX** can be set to match *sender*,
+*recipient* using regular expressions. If **QREGEX** environment
+variable is set to 0 or not set, simple wildcard matching will be used.
 
+     from:recruiter@yahoo.com:hr@indimail.org 
      rcpt:ceo@indimail.org:country_distribution_list@indimail.org
      rcpt:md@indimail.org:country_distribution_list@indimail.org
-     from:recruiter@yahoo.com:hr@indimail.org 
 
-     - only ceo@indimail.org and md@indimail.org
-       are permitted to send mails to country_distribution_list@indimail.org
-     - recruiter@yahoo.com is permitted to send mails to
-       hr@indimail.org only
+     - recruiter@yahoo.com is permitted to send mails only to
+       hr@indimail.org and no one else.
+     - only ceo@indimail.org and md@indimail.org are permitted to send mails to
+       country_distribution_list@indimail.org
 
     These restrictions do not apply when the from is "" or the recipient is
     postmaster or abuse. This is to prevent violating RFCs. A utility
