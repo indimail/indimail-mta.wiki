@@ -79,13 +79,13 @@ Place an invocation of **ezmlm-request** in *dir**/manager*** anywhere
 before the **ezmlm-manage(1)** line.
 
 Alternatively, set up *dir**/request*** with an invocation of
-**ezmlm-request**. Make a link from *\~/.qmail-list-request* to this
+**ezmlm-request**. Make a link from *~/.qmail-list-request* to this
 file.
 
 For the global interface, place **/path/ezmlm-request -f *config* dir**
-into a file. Link *\~/.qmail-ezmlm* and *\~/.qmail-ezmlm-default* to
-this file. The latter allows **ezmlm-request** to handle its own bounces
-as well as to reply to messages to e.g. \`\`user-ezmlm-lists@listhost''.
+into a file. Link *~/.qmail-ezmlm* and *~/.qmail-ezmlm-default* to this
+file. The latter allows **ezmlm-request** to handle its own bounces as
+well as to reply to messages to e.g. \`\`user-ezmlm-lists@listhost''.
 Create *dir**/outlocal*** with \`\`user-ezmlm'', *dir**/outhost*** with
 \`\`listhost'', *dir**/headerkeep*** with headers to keep or
 *dir**/headerremove*** with headers to be stripped (copy from a list),

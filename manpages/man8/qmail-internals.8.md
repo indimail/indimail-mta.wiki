@@ -8,7 +8,7 @@ qmail-internals - Overview of qmail internals
 
 Here's the data flow in the qmail suite: - \_ qmail-smtpd \\ todo-proc /
 qmail-rspawn --- qmail-remote \\ \| / qmail-queue --- qmail-send / / \|
-\\ qmail-inject \_/ qmail-clean \\\_ qmail-lspawn --- qmail-local
+\\ qmail-inject \_/ qmail-clean \\ qmail-lspawn --- qmail-local
 
 Every message is added to a central queue directory defined by the
 environment variable **QUEUEDIR** by qmail-queue. qmail-queue is invoked

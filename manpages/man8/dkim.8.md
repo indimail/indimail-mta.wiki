@@ -101,6 +101,12 @@ the expire time in seconds since epoch ( DEFAULT = current time +
 Bypass DNS and use *selectorRecord* instead of fetching the record using
 DNS.
 
+-X *exclude_headers*  
+*exclude_headers* is a colon separated list of headers to be excluded
+from DKIM signing. You can also set list of headers to be excluded by
+setting **EXCLUDE_DKIMSIGN** environment variable. The -X option takes
+precedence.
+
 -V  
 Sets verbose output
 
@@ -185,7 +191,6 @@ reader. In that case you need not set **DKIMVERIFY** or set it as "p" as
 the maximum.
 
 # SEE ALSO
-dktest(8)
 qmail-dk(8)
 [qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
 [dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),

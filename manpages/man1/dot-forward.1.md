@@ -4,7 +4,7 @@ dot-forward - read a dot-forward file under qmail
 
 # SYNOPSIS
 
-in **\~/.qmail**: **\| dot-forward** \[ **-nN** \] *file ...*
+in **~/.qmail**: **\| dot-forward** \[ **-nN** \] *file ...*
 
 # OVERVIEW
 

@@ -18,7 +18,7 @@ You can override **.qmail-default** with a specific
 **.qmail-*recipient***; see **dot-qmail**(5).
 
 Warning to system administrators: Messages do not reach
-**\~alias/.qmail-default** unless they are controlled by the **alias**
+**~alias/.qmail-default** unless they are controlled by the **alias**
 user. See **qmail-getpw**(8).
 
 If running as non-root, **fast-forward** uses environment set according

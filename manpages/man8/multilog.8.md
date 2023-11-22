@@ -136,7 +136,7 @@ If *dir* starts with a dot or slash then the action
 appends each selected line to a log named *dir*. If *dir* does not
 exist, **multilog** creates it with the permission 0755. The permission
 of *dir* is modified by the process's umask in the usual way (0755 &
-\~umask).
+~umask).
 
 Do not attempt to write to one log from two simultaneous **multilog**
 processes, or two actions in one process.

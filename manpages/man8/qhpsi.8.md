@@ -360,11 +360,11 @@ recipients.
 
 **QHPSIMINSIZE**  
 The minimal size of the message to invoke the virus scanner; default
-is 0. A typical choice would be QHPSIMISIZE=10000 (\~10k).
+is 0. A typical choice would be QHPSIMISIZE=10000 (~10k).
 
 **QHPSIMAXSIZE**  
 The maximal size of the message to invoke the virus scanner; default is
-unrestricted. A typical choice would be QHPPIMAXSIZE=1000000 (\~1M).
+unrestricted. A typical choice would be QHPPIMAXSIZE=1000000 (~1M).
 
 When QHPSI is enabled **qmail-queue** adds the header X-QHPSI, the value
 of which is either 'infected' or 'clean' (depending on whether the mail

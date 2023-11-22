@@ -71,7 +71,7 @@ digests:
 
        ezmlm-make -d ~joe/SOS ~joe/.qmail-sos joe-sos isp.net
 
-Typical use of **ezmlm-make** to change an existing list in \~joe/SOS to
+Typical use of **ezmlm-make** to change an existing list in ~joe/SOS to
 a message moderated list with remote administration, and enabling the
 remote administrator(s) to retrieve a subscriber list and to edit
 *dir**/text*** files (digest are still enabled):

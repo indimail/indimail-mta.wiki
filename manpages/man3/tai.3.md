@@ -25,7 +25,7 @@ operations; applications should not look inside **struct tai.**
 A **struct tai** variable is commonly used to store a TAI64 label. Each
 TAI64 label refers to one second of real time. TAI64 labels span a
 period of hundreds of billions of years. See
-**http://pobox.com/\~djb/proto/tai64.txt** for more information.
+**http://pobox.com/~djb/proto/tai64.txt** for more information.
 
 A **struct tai** variable may also be used to store the numerical
 difference between two TAI64 labels.

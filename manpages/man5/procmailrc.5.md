@@ -219,7 +219,7 @@ during the processing of an /etc/procmailrc file, when it will be set to
 
   
 
-**SHELLMETAS** & 'u' \|\<\>\~;?\*\[  
+**SHELLMETAS** & 'u' \|\<\>~;?\*\[  
 
 **SHELLFLAGS** -c  
 
@@ -408,7 +408,7 @@ hardlinked filenames as a space separated list.
 
 **MATCH** This variable is assigned to by procmail whenever it is told
 to extract text from a matching regular expression. It will contain all
-text matching the regular expression past the \`**\\/**' token.  
+text matching the regular expression past the \`**\\**' token.  
 
 **SHIFT** Assigning a positive value to this variable has the same
 effect as the \`shift' command in **sh**(1). This command is most useful
@@ -474,8 +474,8 @@ or newline.
 
 **(abc)\*** Zero or more times the sequence \`abc'.  
 
-**\\.** Matches a single dot; use \\ to quote any of the magic
-characters to get rid of their special meaning. See also \$\\ variable
+**\\** Matches a single dot; use \\ to quote any of the magic characters
+to get rid of their special meaning. See also \$\\ variable
 substitution.
 
 These were only samples, of course, any more complex combination is
@@ -489,13 +489,13 @@ The following token meanings are special procmail extensions:
 encountered at the end of the expression, anchor it at the very end of
 the search area.  
 
-**\\\<** or **\\\>** Match the character before or after a word. They
-are merely a shorthand for \`\[^a-zA-Z0-9\_\]', but can also match
-newlines. Since they match actual characters, they are only suitable to
-delimit words, not to delimit inter-word space.  
+**\\** or **\\** Match the character before or after a word. They are
+merely a shorthand for \`\[^a-zA-Z0-9\_\]', but can also match newlines.
+Since they match actual characters, they are only suitable to delimit
+words, not to delimit inter-word space.  
 
-**\\/** Splits the expression in two parts. Everything matching the
-right part will be assigned to the MATCH environment variable.  
+**\\** Splits the expression in two parts. Everything matching the right
+part will be assigned to the MATCH environment variable.  
 
 Look in the **procmailex**(5) man page.  
 
@@ -564,7 +564,7 @@ Unquoted variable expansions performed by procmail are always split on
 space, tab, and newline characters; the IFS variable is not used
 internally.
 
-Procmail does not support the expansion of \`\~'.
+Procmail does not support the expansion of \`~'.
 
 A line buffer of length \$LINEBUF is used when processing the *rcfile*,
 any expansions that don't fit within this limit will be truncated and
@@ -593,7 +593,7 @@ exactly one trailing newline will be stripped.
 
 Some non-optimal and non-obvious regexps set MATCH to an incorrect
 value. The regexp can be made to work by removing one or more unneeded
-'\*', '+', or '?' operator on the left-hand side of the \\/ token.  
+'\*', '+', or '?' operator on the left-hand side of the \\ token.  
 
 If the regular expression contains \`**^TO\_**' it will be substituted
 by
@@ -619,12 +619,11 @@ substituted by
 'u' \|(send)?Mail(er)? 'u' \|daemon 'u' \|m(mdf 'u' \|ajordomo) 'u'
 \|n?uucp 'u' \|LIST(SERV 'u' \|proc) 'u' \|NETSERV 'u' \|o(wner 'u'
 \|ps) 'u' \|r(e(quest 'u' \|sponse) 'u' \|oot) 'u' \|b(ounce 'u'
-\|bs\\.smtp) 'u' \|echo 'u' \|mirror 'u' \|s(erv(ices? 'u' \|er) 'u'
+\|bs\\smtp) 'u' \|echo 'u' \|mirror 'u' \|s(erv(ices? 'u' \|er) 'u'
 \|mtp(error)? 'u' \|ystem) 'u' \|A(dmin(istrator)? 'u' \|MMGR 'u'
 \|utoanswer))((\[^).! 'u' :a-z0-9\]\[-\_a-z0-9\]\*)?\[%@\>\t
-\]\[^\<)\]\*(\\(.\*\\).\*)?)?\$(\[^\>\] 'u' \|\$)))**', which should
-catch mails coming from most daemons (how's that for a regular
-expression :-).
+\]\[^\<)\]\*(\\.\*\\.\*)?)?\$(\[^\>\] 'u' \|\$)))**', which should catch
+mails coming from most daemons (how's that for a regular expression :-).
 
 If the regular expression contains \`**^FROM_MAILER**' it will be
 substituted by
@@ -632,10 +631,10 @@ substituted by
 \`**(^(((Resent-)?(From 'u' \|Sender) 'u' \|X-Envelope-From) 'u' : 'u'
 \|\>?From )(\[^\>\]\*\[^(.%@a-z0-9\])?(Post(ma(st(er)? 'u' \|n) 'u'
 \|office) 'u' \|(send)?Mail(er)? 'u' \|daemon 'u' \|mmdf 'u' \|n?uucp
-'u' \|ops 'u' \|r(esponse 'u' \|oot) 'u' \|(bbs\\.)?smtp(error)? 'u'
+'u' \|ops 'u' \|r(esponse 'u' \|oot) 'u' \|(bbs\\)?smtp(error)? 'u'
 \|s(erv(ices? 'u' \|er) 'u' \|ystem) 'u' \|A(dmin(istrator)? 'u'
 \|MMGR))((\[^).! 'u' :a-z0-9\]\[-\_a-z0-9\]\*)?\[%@\>\t
-\]\[^\<)\]\*(\\(.\*\\).\*)?)?\$(\[^\>\] 'u' \|\$))**' (a stripped down
+\]\[^\<)\]\*(\\.\*\\.\*)?)?\$(\[^\>\] 'u' \|\$))**' (a stripped down
 version of \`**^FROM_DAEMON**'), which should catch mails coming from
 most mailer-daemons.
 

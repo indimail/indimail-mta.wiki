@@ -19,12 +19,12 @@ will exit. This option gets activated only when the first argument to
 
 **qmail-smtpd** receives mail messages via the Simple Mail Transfer
 Protocol (SMTP) and invokes the program defined by **QMAILQUEUE**
-environment variables to deposit the message into the outgoing queue. If
+environment variable to deposit the message into the outgoing queue. If
 **QMAILQUEUE** isn't defined then /usr/sbin/qmail-queue is used as a
 default.
 
-**qmail-smtpd** uses /etc/indimail as its working directory which can be
-changed by setting **SYSCONFDIR** environment variable.
+**qmail-smtpd** uses */etc/indimail* as its working directory which can
+be changed by setting **SYSCONFDIR** environment variable.
 
 **qmail-smtpd** must be supplied several environment variables; see
 **tcp-environ(5)**. One important environment variable is
@@ -710,7 +710,7 @@ itself if **QREGEX** is enabled.
 If CHECKRECIPIENT environment variable is defined, user status check
 will not be carried out for addresses listed in this file. Addresses
 listed in this file will additionally bypass *badrcptto*,
-*badrcptpatterns*, *blackholedrcp* and *blackholedrcptpatterns*. A line
+*badrcptpatterns*, *blackholedrcpt* and *blackholedrcptpatterns*. A line
 in *goodrcptto* may be of the form **@***host*, meaning every address at
 *host*. *goodrcptto* can also be in cdb format. If *goodrcptto.cdb* is
 present, it will be searched first. The filename can be overriden by the
@@ -772,7 +772,7 @@ However the client will be notified of success. A line in
 *blackholedrcpt* may be of the form **@***host*, meaning every address
 at *host*. *blackholedrcpt* can also be in cdb format. If
 *blackholedrcpt.cdb* is present, it will be searched first. The filename
-can be overriden by the environment variable **BLACKHOLERCPT**. You can
+can be overriden by the environment variable **BLACKHOLEDRCPT**. You can
 set QREGEX environment variable if you want to use regex patterns for
 blackholed envelope recipient addresses.
 
@@ -780,7 +780,7 @@ blackholed envelope recipient addresses.
 Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
 recipient address with a REGEX pattern in *blackholedrcptpatterns*. The
 filename can be overriden by the environment variable
-**BLACKHOLERCPTPATTERN**. *blackholedrcptpatterns* gets disabled of you
+**BLACKHOLEDRCPTPATTERN**. *blackholedrcptpatterns* gets disabled of you
 set **QREGEX** environment variable. *blackholedrcptpatterns* uses
 simple shell-style pattern matching unlike regular expressions used by
 setting **QREGEX** environment variable. You can use regex patterns in
@@ -859,8 +859,8 @@ required and get disabled).
 !@
 
 For badrcptto you then can have the following \# must not contain
-invalid characters, brakets or multiple @'s \[\W\D!%#:\\\*\\^\]
-\[\\(\\)\] \[\\{\\}\] @.\*@
+invalid characters, brakets or multiple @'s \[\W\D!%#:\\\\\] \[\\\\\]
+\[\\\\\] @.\*@
 
 *maxrecipients*  
 maxrecipients is the number of RCPT TO:'s **qmail-smtpd** will accept in
@@ -871,14 +871,14 @@ variable **MAXRECIPIENTS** overrides the value in this control file.
 Maximum number of bytes allowed in a message, or 0 for no limit.
 Default: 0. If a message exceeds this limit, **qmail-smtpd** returns a
 permanent error code to the client; in contrast, if the disk is full or
-**qmail-smtpd** hits a resource limit, **qmail-smtpd** returns a
+** qmail-smtpd** hits a resourcs limit, ** qmail-smtpd** returns a
 temporary error code. If you define the environment variable
 **DATABYTES_NOTIFY**, then the recipient gets notified in case a message
 is bounced back to the sender due to crossing the databyte limit.
 
 *databytes* counts bytes as stored on disk, not as transmitted through
-the network. It does not count the **qmail-smtpd** Received line, the
-**qmail-queue** Received line, or the envelope.
+the network. It does not count the ** qmail-smtpd** Received line, the
+** qmail-queue** Received line, or the envelope.
 
 If the environment variable **DATABYTES** is set, it overrides
 *databytes*.
@@ -913,7 +913,7 @@ value of GREETDELAY="30" will delay the qmail-smtpd's greeting for 30
 seconds. A value of GREETDELAY="-30" will delay the qmail-smtpd's
 greeting by 30 seconds and as well as terminate the session if any input
 is received before 30 seconds. If the environment variable
-**GREETDELAY** is set, it overrides *greetdelay* control file
+**GREETDELAY** is set, it overrides *greetdelay* control file.
 
 *dnsbllist*  
 A list of dnsbl providers that **qmail-smtpd** checks to identify
@@ -940,7 +940,7 @@ replaces *\[d.d.d.d\]* with *localiphost*. This is done before
 **qmail-smtpd** will treat all addresses in this file exactly as if they
 were local, though not identified initially by the OS; eg. in a NAT
 environment. Local IP addresses can be displayed by means of the program
-**ipmeprint .**
+**ipmeprint**.
 
 *notipme*  
 **qmail-smtpd** will ignore detected local IP addresses included in
@@ -1012,13 +1012,13 @@ here. Addresses can be expressed individually and/or for a domain:
 
 <!-- -->
 
-       god@heaven.af.mil
-       @heaven.af.mil
+      god@heaven.af.mil
+      @heaven.af.mil
 
 If the environment variable **NODNSCHECK** is set, **qmail-smtpd** will
-ignore *nodnscheck* and the DNS check will be disabled in general. A
-line in *nodnschecks* may be of the form **@***host*, meaning every
-address att *host*.
+ignore *nodnscheck* and the DNS check will be disabled. A line in
+*nodnschecks* may be of the form **@***host*, meaning every address at
+*host*.
 
 *rcpthosts*  
 Allowed RCPT domains. If *rcpthosts is supplied, ***qmail-smtpd** will
@@ -1031,8 +1031,8 @@ Exception: If the environment variable **RELAYCLIENT** is set,
 
 *rcpthosts* may include wildcards:
 
-       heaven.af.mil
-       .heaven.af.mil
+     heaven.af.mil
+     .heaven.af.mil
 
 Envelope recipient addresses without @ signs are always allowed through.
 
@@ -1052,8 +1052,8 @@ variable **RELAYCLIENTS**.
 
 Addresses in *relayclients* may be wildcarded:
 
-       192.168.0.1:
-       192.168.1.:
+      192.168.0.1:
+      192.168.1.:
     EE
 
     relaydomains
@@ -1065,8 +1065,8 @@ Addresses in *relayclients* may be wildcarded:
 
     Addresses in relaydomains may be wildcarded:
 
-       heaven.af.mil:
-       .heaven.af.mil:
+      heaven.af.mil:
+      .heaven.af.mil:
 
 *relaymailfrom*  
 envelope senders (MAIL FROM) listed in this file will be allowed to
@@ -1079,8 +1079,8 @@ address at *host*. *relaymailfrom* can also be in cdb format. If
 
 <!-- -->
 
-       joeblow@domain1.com
-       @domain2.com
+      joeblow@domain1.com
+      @domain2.com
 
 *recipients*  
 List of external resources providing acceptable, full-qualified envelope
@@ -1123,12 +1123,12 @@ The addresses' domain part is evaluted in lower-case.
 A *recipients* file is always constructed like 'domain:cdb',
 'domain\|pam', or simply 'cdb':
 
-       !nocheck.com
-       @mydomain.com:users/recipients.cdb
-       example.com|ldap_pam ldapserver host port DN passwd
-       *:control/fastforward.cdb
-       *|ldap_pam otherserver
-       !*
+      !nocheck.com
+      @mydomain.com:users/recipients.cdb
+      example.com|ldap_pam ldapserver host port DN passwd
+      *:control/fastforward.cdb
+      *|ldap_pam otherserver
+      !*
 
 Legacy format:
 
@@ -1368,26 +1368,27 @@ The name of the control file can be overriden by the environment
 variable **AUTHRULES**.
 
 The following list of environment variables can be modified using
-envrules *QREGEX*, *ENFORCE_FQDN_HELO*, *DATABYTES*, *TCPPARANOID*,
-*VIRUSCHECK*, *VIRUSFORWARD*, *REMOVEHEADERS*, *ENVHEADERS*,
-*LOGHEADERS*, *LOGHEADERFD*, *SIGNATURES*, *BODYCHECK*, *BADMAILFROM*,
+envrules *QREGEX*, *DATABYTES*, *TCPPARANOID*, *VIRUSCHECK*,
+*VIRUSFORWARD*, *REMOVEHEADERS*, *ENVHEADERS*, *LOGHEADERS*,
+*LOGHEADERFD*, *SIGNATURES*, *BODYCHECK*, *BADMAILFROM*,
 *BADMAILFROMPATTERNS*, *BADRCPTTO*, *BADRCPTPATTERNS*, *GOODRCPTTO*,
 *GOODRCPTPATTERNS*, *CLIENTCA*, *TLS_CIPHER_LIST*, *TLS_CIPHER_SUITE*,
-*SERVERCERT*, *BLACKHOLEDSENDER*, *BLACKHOLEDPATTERNS*, *BLACKHOLERCPT*,
-*BLACKHOLERCPTPATTERNS*, *BATVKEY*, *BATVKEYSTALE*, *SPFBEHAVIOR*,
-*USE_SPFIPV6,* *TMPDIR*, *TARPITCOUNT*, *TARPITDELAY*, *MAXRECIPIENTS*,
-*AUTH_ALL*, *CHECKRELAY*, *CONTROLDIR*, *CHECKRECIPIENT*, *LOGFILTER*,
-*SPAMFILTERARGS*, *SPAMEXITCODE*, *REJECTSPAM*, *SPAMREDIRECT*,
-*SPAMIGNORE*, *SPAMIGNOREPATTERNS*, *FILTERARGS*, *QUEUEDIR*,
-*QUEUE_BASE*, *QUEUE_START*, *QUEUE_COUNT*, *QMAILQUEUE*, *QUEUEPROG*,
-*QQEH*, *BADEXT*, *BADEXTPATTERNS*, *ACCESSLIST*, *EXTRAQUEUE*,
-*QUARANTINE*, *QHPSI*, *QHPSIMINSIZE*, *QHPSIMAXSIZE*, *QHPSIRC*,
-*QHPSIRN*, *USE_FSYNC*, *SCANCMD*, *PLUGINDIR*, *QUEUE_PLUGIN*,
-*PASSWORD_HASH*, *MAKESEEKABLE*, *MIN_FREE*, *ERROR_FD*, *DKSIGN*,
-*DKVERIFY*, *DKSIGNOPTIONS*, *DKQUEUE*, *DKEXCLUDEHEADERS*, *DKIMSIGN*,
-*DKIMVERIFY*, *DKIMPRACTICE*, *DKIMIDENTITY*, *DKIMEXPIRE*,
-*SIGN_PRACTICE* *DKIMQUEUE*, *MAILARCHIVE*, *SKIPDNSBLLIST*,
-*DNSBLLIST*, *SIGNATUREDOMAINS*, *NOSIGNATUREDOMAINS*, and *DOMAINQUEUE*
+*SERVERCERT*, *BLACKHOLEDSENDER*, *BLACKHOLEDPATTERNS*,
+*BLACKHOLEDRCPT*, *BLACKHOLEDRCPTPATTERNS*, *BATVKEY*, *BATVKEYSTALE*,
+*SPFBEHAVIOR*, *USE_SPFIPV6,* *TMPDIR*, *TARPITCOUNT*, *TARPITDELAY*,
+*MAXRECIPIENTS*, *AUTH_ALL*, *CHECKRELAY*, *CONTROLDIR*,
+*CHECKRECIPIENT*, *LOGFILTER*, *SPAMFILTERARGS*, *SPAMEXITCODE*,
+*REJECTSPAM*, *SPAMREDIRECT*, *SPAMIGNORE*, *SPAMIGNOREPATTERNS*,
+*FILTERARGS*, *QUEUEDIR*, *QUEUE_BASE*, *QUEUE_START*, *QUEUE_COUNT*,
+*QMAILQUEUE*, *QUEUEPROG*, *QQEH*, *BADEXT*, *BADEXTPATTERNS*,
+*ACCESSLIST*, *EXTRAQUEUE*, *QUARANTINE*, *QHPSI*, *QHPSIMINSIZE*,
+*QHPSIMAXSIZE*, *QHPSIRC*, *QHPSIRN*, *USE_FSYNC*, *SCANCMD*,
+*PLUGINDIR*, *QUEUE_PLUGIN*, *PASSWORD_HASH*, *MAKESEEKABLE*,
+*MIN_FREE*, *ERROR_FD*, *DKSIGN*, *DKVERIFY*, *DKSIGNOPTIONS*,
+*DKQUEUE*, *DKEXCLUDEHEADERS*, *DKIMSIGN*, *DKIMVERIFY*, *DKIMPRACTICE*,
+*DKIMIDENTITY*, *DKIMEXPIRE*, *SIGN_PRACTICE* *DKIMQUEUE*,
+*MAILARCHIVE*, *SKIPDNSBLLIST*, *DNSBLLIST*, *SIGNATUREDOMAINS*,
+*NOSIGNATUREDOMAINS*, and *DOMAINQUEUE*
 
     Example:
      answerme@save*:DATABYTES=2000000, MAXRECIPIENT=2,QMAILQUEUE=
@@ -1436,19 +1437,18 @@ address, envelope sender and envelope recipient form the triplet that is
 checked.
 
 **qmail-greyd** is used by qmail-smtpd to carry out these checks;
-**qmail-smtpd** communicates with qmail-greyd using UDP. **qmail-greyd**
-itself is written in Perl. To enable greylisting the environment
-variable **GREYIP** is used. For the default values (loopback address
-127.0.0.1, port 1999) use,
+**qmail-smtpd** communicates with qmail-greyd using UDP. To enable
+greylisting the environment variable **GREYIP** is used. For the default
+values (loopback address 127.0.0.1, port 19999 use,
 
-       GREYIP="127.0.0.1@1999"
+      GREYIP="127.0.0.1@1999"
 
 Alternatively a different IP address and/or port can be specified as in
 these examples,
 
-       GREYIP="192.168.1.50"
-       GREYIP="::1@1999"
-       GREYIP="192.168.1.33@1999"
+      GREYIP="192.168.1.50"
+      GREYIP="::1@1999"
+      GREYIP="192.168.1.33@1999"
 
 Exception: If the environment variable **RELAYCLIENT** is set (see
 details on this above), greylisting does not occur.
@@ -1456,7 +1456,7 @@ details on this above), greylisting does not occur.
 Greylisting may be explicitly disabled by setting **GREYIP** to an empty
 string,
 
-       GREYIP=""
+      GREYIP=""
 
 Clearly **qmail-greyd** must be available to respond to greylisting
 queries. If the GREYIP address/port is unavailable and the system

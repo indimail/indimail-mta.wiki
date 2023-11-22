@@ -74,7 +74,7 @@ o
 tcpclose clientip:clientport error
 
 o  
-tx gluelessness type name control \[!\|\~\|-\|+\|\*\] serverips...
+tx gluelessness type name control \[!\|~\|-\|+\|\*\] serverips...
 
 IP addresses, ports, ids, and query types are given in hexadecimal
 format.
@@ -309,7 +309,7 @@ startup and at the moment the entry was logged.
     	tcp-active	Number of queries that dnscache has received via TCP but not yet responded to or dropped.
 
 -\>  
-tx gluelessness type name control \[!\|\~\|-\|+\|\*\] serverips...
+tx gluelessness type name control \[!\|~\|-\|+\|\*\] serverips...
 
 This line indicates that **dnscache** transmitted a query.
 
@@ -373,4 +373,4 @@ the
 original
 document
 here
-http://www.dqd.com/\~mayoff/notes/djbdns/dnscache-log.html
+http://www.dqd.com/~mayoff/notes/djbdns/dnscache-log.html

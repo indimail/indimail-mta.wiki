@@ -22,8 +22,8 @@ internal format in *t*.
 
 **TAI_PACK** is 8.
 
-See **http://pobox.com/\~djb/proto/tai64.txt** for more information
-about TAI64 format.
+See **http://pobox.com/~djb/proto/tai64.txt** for more information about
+TAI64 format.
 
 # SEE ALSO
 [tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3)

@@ -1227,13 +1227,13 @@ is converted back into a text literal.
 
   
 
-**=\~ /pattern/:options - pattern match against string**
+**=~ /pattern/:options - pattern match against string**
 
 > >     expression =~ /pattern/:option
 > >     	    
 >
-> The left hand side of the =\~ operator can be any expression. The
-> right hand side is always a pattern specification. The result of the
+> The left hand side of the =~ operator can be any expression. The right
+> hand side is always a pattern specification. The result of the
 > operator is the weighted match of the pattern against *expression* (if
 > the options do not specify weighted scoring, the result is simply 1 if
 > the pattern was found, 0 if not).
@@ -1255,7 +1255,7 @@ is converted back into a text literal.
 
   
 
-**!, \~ - logical/bitwise not operator.**
+**!, ~ - logical/bitwise not operator.**
 
 > >     ! expression
 > >
@@ -1271,10 +1271,10 @@ is converted back into a text literal.
 > literal, or a text literal that consists of the single character "0"
 > is a logical false value. Anything else is a logical true value.
 >
-> The result of the \~ operator is a bitwise complement of its right
-> hand side expression. The right hand side expression is evaluated as a
-> 32 bit integer, and the result of this operator is a bitwise
-> complement of the result.
+> The result of the ~ operator is a bitwise complement of its right hand
+> side expression. The right hand side expression is evaluated as a 32
+> bit integer, and the result of this operator is a bitwise complement
+> of the result.
 
   
 

@@ -33,17 +33,17 @@ if it encountered trouble.
 
 > ·
 >
-> **bf_tar \~/.bogofilter \> outfile.tar**
+> **bf_tar ~/.bogofilter \> outfile.tar**
 >
 > Writes a standard .tar file containing the essential files from
-> \~/.bogofilter to outfile.tar.
+> ~/.bogofilter to outfile.tar.
 
 > ·
 >
-> **bf_tar \~/.bogofilter \| gzip -9 -c \> outfile.tar.gz**
+> **bf_tar ~/.bogofilter \| gzip -9 -c \> outfile.tar.gz**
 >
 > Writes a gzipped .tar.gz file containing the essential files from
-> \~/.bogofilter to outfile.tar.gz.
+> ~/.bogofilter to outfile.tar.gz.
 
 > ·
 >

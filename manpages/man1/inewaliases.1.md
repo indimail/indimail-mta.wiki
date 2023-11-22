@@ -62,7 +62,7 @@ to Bob:
 
 **COMPATIBILITY WARNING:** With sendmail, entries in **/etc/aliases**
 can override usernames. With **qmail**, if you install **fastforward**
-in **\~alias/.qmail-default**, it will not see addresses that are
+in **~alias/.qmail-default**, it will not see addresses that are
 controlled by other users. See **qmail-getpw**(8). To change this, see
 **qmail-users**(5).
 

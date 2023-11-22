@@ -52,7 +52,7 @@ This does not mean it is a good format. It violates basic engineering
 principles. It has produced a continuing string of interoperability
 problems.
 
-See **http://pobox.com/\~djb/proto/design.html** for further comments.
+See **http://pobox.com/~djb/proto/design.html** for further comments.
 
 # EXAMPLE
 

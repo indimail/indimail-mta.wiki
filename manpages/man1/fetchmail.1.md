@@ -143,13 +143,13 @@ or similar. Details vary by operating system.
 # GENERAL OPERATION
 
 The behavior of **fetchmail** is controlled by command-line options and
-a run control file, *\~/.fetchmailrc*, the syntax of which we describe
-in a later section (this file is what the **fetchmailconf** program
-edits). Command-line options override *\~/.fetchmailrc* declarations.
+a run control file, *~/.fetchmailrc*, the syntax of which we describe in
+a later section (this file is what the **fetchmailconf** program edits).
+Command-line options override *~/.fetchmailrc* declarations.
 
 Each server name that you specify following the options on the command
 line will be queried. If you do not specify any servers on the command
-line, each 'poll' entry in your *\~/.fetchmailrc* file will be queried,
+line, each 'poll' entry in your *~/.fetchmailrc* file will be queried,
 unless the idle option is used, which see.
 
 To facilitate the use of **fetchmail** in scripts and pipelines, it
@@ -981,7 +981,7 @@ Names](https://www.iana.org/assignments/gssapi-service-names/).
 ## Miscellaneous Options
 
 **-f \<pathname\> \| --fetchmailrc \<pathname\>**  
-Specify a non-default name for the *\~/.fetchmailrc* run control file.
+Specify a non-default name for the *~/.fetchmailrc* run control file.
 The pathname argument must be either "-" (a single dash, meaning to read
 the configuration from standard input) or a filename. Unless the
 --version option is also on, a named file argument must have permissions
@@ -1067,11 +1067,11 @@ original envelope recipient, but you have to strip the 'mbox-userstr-'
 prefix to deliver to the correct user. This is what this option is for.
 
 **--configdump**  
-Parse the *\~/.fetchmailrc* file, interpret any command-line options
+Parse the *~/.fetchmailrc* file, interpret any command-line options
 specified, and dump a configuration report to standard output. The
 configuration report is a data structure assignment in the language
 Python. This option is meant to be used with an interactive
-*\~/.fetchmailrc* editor like **fetchmailconf**, written in Python.
+*~/.fetchmailrc* editor like **fetchmailconf**, written in Python.
 
 **-y \| --yydebug**  
 Enables parser debugging, this option is meant to be used by developers
@@ -1105,19 +1105,19 @@ named 'mailgrunt', you would start **fetchmail** as follows:
 The default behavior of **fetchmail** is to prompt you for your mail
 server password before the connection is established. This is the safest
 way to use **fetchmail** and ensures that your password will not be
-compromised. You may also specify your password in your
-*\~/.fetchmailrc* file. This is convenient when using **fetchmail** in
-daemon mode or with scripts.
+compromised. You may also specify your password in your *~/.fetchmailrc*
+file. This is convenient when using **fetchmail** in daemon mode or with
+scripts.
 
 ## Using netrc files
 
 If you do not specify a password, and **fetchmail** cannot extract one
-from your *\~/.fetchmailrc* file, it will look for a *\~/.netrc* file in
+from your *~/.fetchmailrc* file, it will look for a *~/.netrc* file in
 your home directory before requesting one interactively; if an entry
 matching the mail server is found in that file, the password will be
 used. Fetchmail first looks for a match on poll name; if it finds none,
 it checks for a match on via name. See the **ftp**(1) man page for
-details of the syntax of the *\~/.netrc* file. To show a practical
+details of the syntax of the *~/.netrc* file. To show a practical
 example, a .netrc might look like this:
 
     machine hermes.example.org
@@ -1216,9 +1216,9 @@ was withdrawn in RFC1460.
 RFC1460 introduced APOP authentication. In this variant of POP3, you
 register an APOP password on your server host (on some servers, the
 program to do this is called **popauth**(8)). You put the same password
-in your *\~/.fetchmailrc* file. Each time **fetchmail** logs in, it
-sends an MD5 hash of your password and the server greeting time to the
-server, which can verify it by checking its authorization database.
+in your *~/.fetchmailrc* file. Each time **fetchmail** logs in, it sends
+an MD5 hash of your password and the server greeting time to the server,
+which can verify it by checking its authorization database.
 
 **Note that APOP is no longer considered resistant against**
 man-in-the-middle attacks.
@@ -1325,12 +1325,12 @@ Example: simply invoking
 
 > fetchmail -d 900
 
-will, therefore, poll all the hosts described in your *\~/.fetchmailrc*
+will, therefore, poll all the hosts described in your *~/.fetchmailrc*
 file (except those explicitly excluded with the 'skip' verb) a bit less
 often than once every 15 minutes (exactly: 15 minutes + time that the
 poll takes).
 
-It is also possible to set a polling interval in your *\~/.fetchmailrc*
+It is also possible to set a polling interval in your *~/.fetchmailrc*
 file by saying 'set daemon \<interval\>', where \<interval\> is an
 integer number of seconds. If you do this, fetchmail will always start
 in daemon mode unless you override it with the command-line option
@@ -1385,7 +1385,7 @@ indicate the status of the daemon and the results while fetching mail
 from the server(s). Error messages for command line options and parsing
 the *.fetchmailrc* file are still written to stderr, or to the specified
 log file. The **--nosyslog** option turns off use of **syslog**(3),
-assuming it is turned on in the *\~/.fetchmailrc* file. This option is
+assuming it is turned on in the *~/.fetchmailrc* file. This option is
 overridden, in certain situations, by **--logfile** (which see).
 
 The **-N** or **--nodetach** option suppresses backgrounding and
@@ -1403,12 +1403,12 @@ locally due to some transient error, it will be re-fetched during the
 next poll cycle. (The IMAP logic does not delete messages until they are
 delivered, so this problem does not arise.)
 
-If you touch or change the *\~/.fetchmailrc* file while fetchmail is
+If you touch or change the *~/.fetchmailrc* file while fetchmail is
 running in daemon mode, this will be detected at the beginning of the
-next poll cycle. When a changed *\~/.fetchmailrc* is detected, fetchmail
+next poll cycle. When a changed *~/.fetchmailrc* is detected, fetchmail
 rereads it and restarts from scratch (using exec(2); no state
 information is retained in the new instance). Note that if fetchmail
-needs to query for passwords, of that if you break the *\~/.fetchmailrc*
+needs to query for passwords, of that if you break the *~/.fetchmailrc*
 file's syntax, the new instance will softly and silently vanish away on
 startup.
 
@@ -1448,10 +1448,10 @@ in verbose mode. Fetchmail shows the dots by default when run in
 By specifying the **--tracepolls** option, you can ask fetchmail to add
 information to the Received header on the form "polling {label} account
 {user}", where {label} is the account label (from the specified rcfile,
-normally \~/.fetchmailrc) and {user} is the username which is used to
-log on to the mail server. This header can be used to make filtering
-email where no useful header information is available and you want mail
-from different accounts sorted into different mailboxes (this could, for
+normally ~/.fetchmailrc) and {user} is the username which is used to log
+on to the mail server. This header can be used to make filtering email
+where no useful header information is available and you want mail from
+different accounts sorted into different mailboxes (this could, for
 example, occur if you have an account on the same server running a
 mailing list, and are subscribed to the list using that account). The
 default is not adding any such header. In *.fetchmailrc*, this is called
@@ -1583,10 +1583,10 @@ indirectly via **fetchmailconf**). When there is a conflict between the
 command-line arguments and the arguments in this file, the command-line
 arguments take precedence.
 
-To protect the security of your passwords, your *\~/.fetchmailrc* may
-not normally have more than 0700 (u=rwx,g=,o=) permissions;
-**fetchmail** will complain and exit otherwise (this check is suppressed
-when --version is on).
+To protect the security of your passwords, your *~/.fetchmailrc* may not
+normally have more than 0700 (u=rwx,g=,o=) permissions; **fetchmail**
+will complain and exit otherwise (this check is suppressed when
+--version is on).
 
 You may read the *.fetchmailrc* file as a list of commands to be
 executed when **fetchmail** is called with no arguments.
@@ -1618,7 +1618,7 @@ end, the line feed character would become part of the string.
 
 **Warning:** while these resemble C-style escape sequences, they are not
 the same. fetchmail only supports these eight styles. C supports more
-escape sequences that consist of backslash (\\) and a single character,
+escape sequences that consist of backslash (\\ and a single character,
 but does not support decimal codes and does not require the leading 0 in
 octal notation. Example: fetchmail interprets \233 the same as \xE9
 (Latin small letter e with acute), where C would interpret \233 as octal
@@ -2803,20 +2803,20 @@ error status is that of the last host queried.
 
 # FILES
 
-\~/.fetchmailrc, \$HOME/.fetchmailrc, \$HOME_ETC/.fetchmailrc, \$FETCHMAILHOME/fetchmailrc  
+~/.fetchmailrc, \$HOME/.fetchmailrc, \$HOME_ETC/.fetchmailrc, \$FETCHMAILHOME/fetchmailrc  
 default run control file (location can be overridden with environment
 variables)
 
-\~/.fetchids, \$HOME/.fetchids, \$HOME_ETC/.fetchids, \$FETCHMAILHOME/.fetchids  
+~/.fetchids, \$HOME/.fetchids, \$HOME_ETC/.fetchids, \$FETCHMAILHOME/.fetchids  
 default location of file recording last message UIDs seen per host.
 (location can be overridden with environment variables)
 
-\~/.fetchmail.pid, \$HOME/.fetchmail.pid, \$HOME_ETC/.fetchmail.pid, \$FETCHMAILHOME/fetchmail.pid  
+~/.fetchmail.pid, \$HOME/.fetchmail.pid, \$HOME_ETC/.fetchmail.pid, \$FETCHMAILHOME/fetchmail.pid  
 default location of lock file (sometimes called pidfile or PID file, see
 option pidfile) to help prevent concurrent runs (non-root mode).
 (location can be overridden with environment variables)
 
-\~/.netrc, \$HOME/.netrc, \$HOME_ETC/.netrc  
+~/.netrc, \$HOME/.netrc, \$HOME_ETC/.netrc  
 your FTP run control file, which (if present) will be searched for
 passwords as a last resort before prompting for one interactively.
 (location can be overridden with environment variables)
@@ -3001,7 +3001,7 @@ Fetchmail's method of sending bounces due to errors or spam-blocking and
 spam bounces requires that port 25 of localhost be available for sending
 mail via SMTP.
 
-If you modify *\~/.fetchmailrc*** while a background instance is**
+If you modify *~/.fetchmailrc*** while a background instance is**
 running and break the syntax, the background instance will die silently.
 Unfortunately, it cannot die noisily because we do not yet know whether
 syslog should be enabled. On some systems, fetchmail dies quietly even

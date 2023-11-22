@@ -279,18 +279,20 @@ want to sign messages sent by that host. **DKIMVERIFY** should be set
 for all other hosts.
 
 If neither **DKIMSIGN** nor **DKIMVERIFY** are set, then **DKIMSIGN**
-will be set to /etc/indimail/control/domainkeys/%/default. The % will be
-replaced by the domain in the From: header. If such a file does not
-exist, then it will be set to /etc/indimail/control/domainkeys/default.
-If such a private key exists, it will be used to sign the domain. You
-can also set **DKIMKEY** to chose a key different from
-/etc/indimail/control/domainkeys/%/default. **DKIMKEY** can also have %
-character that will be replaced by the domain in the From: header. If
+will be set to */etc/indimail/control/domainkeys/%/default*. The % will
+be replaced by the domain in the From: header. If such a file does not
+exist, then it will be set to
+*/etc/indimail/control/domainkeys/default*. If such a private key
+exists, it will be used to sign the domain. You can also set **DKIMKEY**
+to chose a key different from
+*/etc/indimail/control/domainkeys/%/default*. **DKIMKEY** can also have
+% character that will be replaced by the domain in the From: header. If
 the private key does not exist, qmail-dkim will exit with return code
 35.
 
 By default **qmail-dkim** will use all of the headers when signing a
-message.
+message. You an exclude headers from gettng signed by setting a colon
+separated list of headers in **EXCLUDE_DKIMSIGN** environment variable.
 
 # NOTES
 

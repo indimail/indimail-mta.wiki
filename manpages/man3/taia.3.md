@@ -31,7 +31,7 @@ operations; applications should not look inside **struct taia.**
 
 A **struct taia** variable is commonly used to store a TAI64NA label.
 Each TAI64NA label refers to one attosecond of real time; see
-**http://pobox.com/\~djb/proto/tai64.txt** for more information. The
+**http://pobox.com/~djb/proto/tai64.txt** for more information. The
 integer in the **struct taia** is 10^18 times the second count, plus
 10^9 times the nanosecond count, plus the attosecond count.
 

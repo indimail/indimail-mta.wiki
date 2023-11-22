@@ -23,7 +23,7 @@ can specify if the records are unstructured or in key/value pair
 separated by colon ':' character by using 1 for *delimiter*. If you want
 to change the delimiter to something else, specify the character in
 *delimiter*. You can specifiy an ASCII character from SPACE ' ' to TILDE
-'\~'. Any other value sets the delimiter to the colon character ':'.
+'~'. Any other value sets the delimiter to the colon character ':'.
 
 **constmap**() returns a pointer to data pointed by *str* if found else
 it returns NULL.

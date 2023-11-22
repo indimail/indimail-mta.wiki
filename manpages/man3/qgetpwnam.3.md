@@ -51,7 +51,7 @@ occurred) is stored in *\*result*.
 
 The call
 
-sysconf(\_SC_GETPW_R\_SIZE_MAX)
+sysconf(\_SC_GETPW_R_SIZE_MAX)
 
 returns either -1, without changing *errno*, or an initial suggested
 size for *buf*. (If this size is too small, the call fails with

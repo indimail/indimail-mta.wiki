@@ -185,7 +185,7 @@ Alternatively, **ezmlm-cron** can be used:
       % ezmlm-cron -t 16:00 list@host digestcode
 
 **ezmlm-get** can also be run from the shell: To generate a digest to
-*list-digest@host* from the list housed in *\~joe/list*:
+*list-digest@host* from the list housed in *~joe/list*:
 
       % ezmlm-get ~joe/list
 

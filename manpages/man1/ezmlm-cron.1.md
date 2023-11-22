@@ -10,7 +10,7 @@ ezmlm-cron - Sets up digest request messages generation via crond
 # DESCRIPTION
 
 **ezmlm-cron** is a very restrictive interface to **crond(8)**. It edits
-the effective user's \~/crontab (see crontab(5)) file. It then executes
+the effective user's ~/crontab (see crontab(5)) file. It then executes
 **crontab(1)** to update crond(8) with the changes.
 
 **ezmlm-cron** sets up the generation of trigger messages to the list
@@ -60,10 +60,10 @@ is usually 'ezmlm'. To install **ezmlm-cron** SUID ezmlm:
       # chmod 4555 /usr/local/bin/ezmlm/ezmlm-cron
 
 **ezmlm-cron** refuses to run if installed SUID root. **ezmlm-cron**
-when executed by 'root', will still use the files in \~root.
+when executed by 'root', will still use the files in ~root.
 
 To allow **crond(8)** access, you may need to list the effective user
-(all users allowed access or \~ezmlm if **ezmlm-cron** is installed SUID
+(all users allowed access or ~ezmlm if **ezmlm-cron** is installed SUID
 ezmlm) in **/etc/cron.allow**. See **crontab(1)** for further
 information.
 
@@ -78,9 +78,9 @@ List user entry from *ezcronrc*.
 (Default.) Do not list user entry.
 
 **-d**  
-Delete entry. **ezmlm-cron** will search *\~euser**/crontab*** for an
+Delete entry. **ezmlm-cron** will search *~euser**/crontab*** for an
 entry belonging to the executing user, permitted by
-*\~euser**/ezcronrc*** and matching the command line arguments supplied.
+*~euser**/ezcronrc*** and matching the command line arguments supplied.
 *code* is ignored and may be omitted.
 
 **-D**  
@@ -101,7 +101,7 @@ Arguments, if given, still have to comply with the rules set in
 *ezcronrc*.
 
 Crude **crontab(5)** lines are listed. These are taken from the
-\~/crontab file. Usually, these are active entries, although if the last
+~/crontab file. Usually, these are active entries, although if the last
 execution of **crontab(1)** failed, they may not be.
 
 **-L**  
@@ -125,15 +125,15 @@ ignored and trigger messages are generated daily or as specified by
 
 # FILES
 
-*\~euser/ezcronrc*  
+*~euser/ezcronrc*  
 The configuration file for **ezmlm-cron**. *euser* is the effective user
 id. This is the executing user, unless **ezmlm-cron** is installed SUID
 *otheruser*, in which case it is *otheruser*.
 
-*\~euser/crontab*  
+*~euser/crontab*  
 The file edited by **ezmlm-cron**. *euser* is the effective user.
 
-*\~euser/crontabl*  
+*~euser/crontabl*  
 The lock file used to assure that only one process at a time is editing
 the **crond(8)** settings. *euser* is the effective user.
 

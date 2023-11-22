@@ -22,8 +22,8 @@ internal format in *t*.
 
 **TAIA_PACK** is 16.
 
-See **http://pobox.com/\~djb/proto/tai64.txt** for more information
-about TAI64NA format.
+See **http://pobox.com/~djb/proto/tai64.txt** for more information about
+TAI64NA format.
 
 # SEE ALSO
 [taia(3)](https://github.com/mbhangui/indimail-mta/wiki/taia.3)

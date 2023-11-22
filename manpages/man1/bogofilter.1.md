@@ -416,7 +416,7 @@ If bogofilter fails (returning 3) the message will be treated as
 non-spam.
 
 This one is for maildrop, it automatically defers the mail and retries
-later when the xfilter command fails, use this in your \~/.mailfilter:
+later when the xfilter command fails, use this in your ~/.mailfilter:
 
 >     xfilter "bogofilter -u -e -p"
 >     if (/^X-Bogosity: Spam, tests=bogofilter/)
@@ -527,11 +527,11 @@ generate messages like:
 
 > System configuration file.
 
-\~/.bogofilter.cf
+~/.bogofilter.cf
 
 > User configuration file.
 
-\~/.bogofilter/wordlist.db
+~/.bogofilter/wordlist.db
 
 > Combined list of good and spam tokens.
 

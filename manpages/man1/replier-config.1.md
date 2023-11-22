@@ -62,20 +62,20 @@ received at the help address.
 To configure a replier at the address joe-replier-help@example.com, the
 user joe issues the command
 
-replier-config \~/replier \~/.qmail-replier joe-replier example.com
+replier-config ~/replier ~/.qmail-replier joe-replier example.com
 
 If email to joe@example.com is delivered to joe@joehost.example.com, the
 following command may be appropriate to configure a replier at
 joe-replier-help@example.com:
 
-replier-config \~/replier \~/.qmail-replier joe-replier
+replier-config ~/replier ~/.qmail-replier joe-replier
 joehost.example.com joe-replier example.com
 
 If the user replier handles mail for the virtual domain
 replier.example.com, then the following command creates a replier at
 help@replier.example.com:
 
-replier-config \~/replier \~/.qmail replier example.com ""
+replier-config ~/replier ~/.qmail replier example.com ""
 
 **Adding replier addresses**
 

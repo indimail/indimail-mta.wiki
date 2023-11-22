@@ -39,7 +39,7 @@ Load menu from *menu file*.
 
 # FILE FORMAT
 
-*Note: I will be using \`:' as the token delimiter,* \`\\' as the escape
+*Note: I will be using \`:' as the token delimiter,* \`\\ as the escape
 character, and \`#' as the comment character throughout this document.
 Directive matching is case insensitive.
 
@@ -48,7 +48,7 @@ Flash files are made up of a series of *token structures* and
 line.
 
 Lines beginning with \`#' will be ignored by **flash**. Characters
-preceded by \`\\' will be treated literally by **flash**.
+preceded by \`\\ will be treated literally by **flash**.
 
 # Directives
 

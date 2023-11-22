@@ -627,7 +627,7 @@ table lists these variables and describes their use.
 | QHPSIMINSIZE qmail-queue used The minimal size of the message to             |     |     |     |
 | invoke the virus scanner; default is 0.                                      |     |     |     |
 | A typical choice would be                                                    |     |     |     |
-| QHPSIMISIZE=10000 (\~10k).                                                   |     |     |     |
+| QHPSIMISIZE=10000 (~10k).                                                    |     |     |     |
 | QHPSIMAXSIZE qmail-queue used The maximal size of the message to             |     |     |     |
 | invoke the virus scanner; default is                                         |     |     |     |
 | unrestricted. A typical choice would be                                      |     |     |     |
@@ -934,7 +934,7 @@ table lists these variables and describes their use.
 | listed in rcpthosts). Multiple domains                                       |     |     |     |
 | can also be set with ':' or newline as                                       |     |     |     |
 | the delimiter. e.g.                                                          |     |     |     |
-| AUTH_DOMAINS=\`cat \~indimail/control/authdomains\`                          |     |     |     |
+| AUTH_DOMAINS=\`cat ~indimail/control/authdomains\`                           |     |     |     |
 | where authdomains is a file containing                                       |     |     |     |
 | list of domains one per line.                                                |     |     |     |
 | CHECKRELAY Relay table in MySQL is checked for                               |     |     |     |
@@ -944,7 +944,7 @@ table lists these variables and describes their use.
 | CHECKRECIPIENT Used for checking the status of the                           |     |     |     |
 | user. The presence of the user can be                                        |     |     |     |
 | checked in MySQL (indimail) or                                               |     |     |     |
-| indimail\~/users/recipients.cdb. If the                                      |     |     |     |
+| indimail~/users/recipients.cdb. If the                                       |     |     |     |
 | control file chkrcptdomains is present,                                      |     |     |     |
 | then only domains listed in                                                  |     |     |     |
 | chkrcptdomainare checked. If                                                 |     |     |     |
