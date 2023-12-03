@@ -71,7 +71,7 @@ default value of 100 hops can be changed by having a control file
 *maxhops*.
 
 **qmail-smtpd** supports ESMTP, including the 8BITMIME, DATA,
-PIPELINING, SIZE, VRFY, ETRN, ODMR and AUTH options. You can disable
+PIPELINING, SIZE, VRFY, ETRN, ATRN and AUTH options. You can disable
 VRFY by setting environment variable **DISABLE_VRFY**.
 
 **qmail-smtpd** supports basic help usage when you use the HELP command.
@@ -364,9 +364,9 @@ carry out various activity in the mail database.
 
 **pass** specifies the password of the database user.
 
-# ETRN, AUTOTURN, ODMR
+# ETRN, AUTOTURN, ATRN
 
-**qmail-smtpd** supports ETRN, AUTOTURN (RFC 1985) and ODMR (RFC 2645).
+**qmail-smtpd** supports AUTOTURN, ETRN (RFC 1985) and ATRN (RFC 2645).
 The parameter to an ETRN request is normally a domain name.
 **qmail-smtpd** issues a new connection when a client issues ETRN
 command and uses the best MX for the domain, thus avoiding security
@@ -381,7 +381,7 @@ enabling AUTOTURN, the following entry should be present in
 
 and the following entry in the assign file
 
-    +autoturn-:indimail:508:508:/var/qmail/autoturn:-::
+    +autoturn-:autoturn:508:508:/var/indimail/autoturn:-::
 
 The above specifies that AUTOTURN be enabled for domain virt.dom.
 Clients only from the IP Address 202.144.44.3 can then issue the
@@ -396,24 +396,25 @@ the ESMTP ETRN command \[ETRN\] can be used. However, systems with
 dynamic IP addresses (which are very common with low-cost connections)
 have no widely-deployed solution.
 
-The On-Demand Mail Relay (ODMR), which is a profile of SMTP \[SMTP,
-ESMTP\], provides a secure, extensible, easy to implement approach to
-the problem. For ODMR, access is granted to domains for a user
-(specified by an email address). This is done through the **vatrn**
-command. The client has to use CRAM-MD5 authentication. To setup ODMR,
-setup **qmail-smtpd** to on port 366 without any delivery queue. ODMR
-uses **maildirserial**(1) and **serialsmtp**(1) to act as an SMTP
-client.
+The ATRN command uses On-Demand Mail Relay (ODMR), which is a profile of
+SMTP \[SMTP, ESMTP\], provides a secure, extensible, easy to implement
+approach to the problem. For ATRN, access is granted to domains for a
+user (specified by an email address). This is done through the **vatrn**
+command. The client has to use SMTP authentication. To setup ODMR, setup
+**qmail-smtpd** to on port 366 without any delivery queue. ODMR uses
+**maildirserial**(1) and **serialsmtp**(1) to act as an SMTP client.
+**qmail-smtpd**(8) running on port 366 dups descriptor 0 to 6 and
+descriptor 1 to 7 for **serialsmtp**(1) to work.
 
-ETRN/AUTOTURN/ODMR command is enabled only for domains listed in the
+ETRN/AUTOTURN/ATRN command is enabled only for domains listed in the
 control file **etrnhosts**.
 
-**NOTE:** User Status Check does not work on ETRN/AUTOTURN/ODMR domains.
+**NOTE:** User Status Check does not work on ETRN/AUTOTURN/ATRN domains.
 Hence to turn on User Status Check for selected domains, include non
-ETRN/AUTOTURN/ODMR domains in the control file *chkrcptdomains*. If the
+ETRN/AUTOTURN/ATRN domains in the control file *chkrcptdomains*. If the
 control file *chkrcptdomains* is absent and User Status Check is
 enabled, the User Status Check is turned on for all domains. In this
-case mails to ETRN/AUTOTURN/ODMR domains will bounce.
+case mails to ETRN/AUTOTURN/ATRN domains will bounce.
 
 # TRANSPARENCY
 

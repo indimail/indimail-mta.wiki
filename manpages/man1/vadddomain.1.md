@@ -123,10 +123,11 @@ optimize adding, for bulk adds set this for all except the last one
 sets the domain to use vfilter mechanism for mail filtering
 
 **-t**  
-Enable ETRN support for the domain
+Enable ETRN/ATRN support for the domain. This requires you to
+authenticate and use **vatrn**(1) to configure access.
 
 **-T** *ip_address*  
-Enable AUTOTURN Support from the IP ip_address
+Enable ETRN, AUTOTURN Support from the IP *ip_address*
 
 **-e**  
 Set the encrypted Password field. This options disables the internal

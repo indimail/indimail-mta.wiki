@@ -52,6 +52,47 @@ language (if supported). However if you are posting to mailing lists,
 please leave it in. The maintainers do not necessarily understand your
 language, please use English.
 
+## QUICKSTART
+
+1\. Set up a local SMTP mail server, or command-line based mail delivery
+agent such as maildrop or dovecot-lda, configure and test and debug it.
+Make sure that mail you deliver to yourself through it ends up in the
+right place. Do NOT continue unless and until this works or you risk
+losing mail!
+
+2\. Create a .fetchmailrc file in your home directory that looks roughly
+like this, for POP3 fetches.
+
+    poll mailserver.example.org proto POP3 uidl
+    user joe.sixpack
+    keep ssl
+
+You need to adjust several elements here: mailserver.example.org is the
+server's name. joe.sixpack is the login name to use for the server. keep
+states that messages should be left on the server, rather than deleted.
+ssl states that the connection should be encrypted. If you need to use
+IMAP instead of POP3, change "proto POP3 uidl" to "proto IMAP".
+
+If you chose to deliver through a command-line program, add an mda
+option, for instance:
+
+    mda "/usr/bin/maildrop -d %T"
+
+3\. And then make sure the ~/.fetchmailrc file is not readable or
+writable to anyone but yourself:
+
+    chmod 0600 ~/.fetchmailrc
+
+4\. Finally, run fetchmail in verbose mode and see that it works. To
+limit impact, if something goes wrong, we just try two messages:
+
+    fetchmail -v --fetchlimit 2
+
+If then the POP3 server refuses UIDL, you cannot use the "keep" option
+on that server and you need to remove the uidl and keep options, but
+note that then fetchmail will remove messages it has successfully
+delivered from the server.
+
 # TLS (SSL) QUICKSTART
 
 Your fetchmail distribution should have come with a README.SSL file,
@@ -241,6 +282,16 @@ forces retrieved mail to be deleted. It may be useful if you have
 specified a default of **keep** in your *.fetchmailrc*. This option is
 forced on with ETRN and ODMR.
 
+**--moveto \<folder\>**  
+(Keyword: moveto)  
+In IMAP mode, instead of flushing a message, move it to the given IMAP
+folder instead. This is useful for avoiding data loss while testing, and
+is the preferred way to delete emails on certain implementations, for
+example Google wants you to delete mails by moving them to
+\[Gmail\]/Trash. Only available for IMAP servers. This option is only
+accepted with **--proto imap**, but not if IMAP is chosen automatically.
+It is ineffective when **--keep** is in effect.
+
 **-F \| --flush**  
 (Keyword: flush)  
 POP3/IMAP only. This is a dangerous option and can cause mail loss when
@@ -333,6 +384,17 @@ rcfile keyword had been supported for a long time, the --idle
 command-line option was added in version 6.3.3. IDLE use means that
 fetchmail tells the IMAP server to send notice of new messages, so they
 can be retrieved sooner than would be possible with regular polls.
+
+**--forceidle (since 6.5.0)**  
+(Keyword: forceidle, since 6.5.0)  
+Use IDLE even if the server does not advertise it in their capabilities.
+This is a dangerous option, use carefully.
+
+**--idletimeout (since 6.5.0)**  
+(Keyword: idletimeout, since 6.5.0)  
+Set the timeout (in seconds) for the IDLE command because too many
+servers break the protocol (which requires 30 minutes) and hang up after
+a few minutes. Default value: 1680 s (= 28 min).
 
 **-P \<portnumber\> \| --service \<servicename\>**  
 (Keyword: service) Since version 6.3.0.  
@@ -492,39 +554,29 @@ configuration, some options cause run-time errors because the requested
 SSL or TLS versions are not supported by the particular installed
 OpenSSL library.
 
-'TLS1.2+'  
-(recommended). Since v6.4.0. Require TLS. Auto-negotiate TLSv1.2 or
-newer.
-
 'auto'  
-(default). Since v6.4.0. Require TLS. Auto-negotiate TLSv1 or newer,
-disable SSLv3 downgrade. (fetchmail 6.3.26 and older have
-auto-negotiated all protocols that their OpenSSL library supported,
-including the broken SSLv3).
+(default, the same as TLS1.2+). Since v6.4.0, changed in v6.5.0. Require
+TLS. Auto-negotiate TLSv1.2 or newer, disable downgrade below. (older
+fetchmail versions than v6.5.0 have auto-negotiated older protocols,
+v6.4.x would permit TLSv1.0 by default, v6.3.x would permit SSLv3).
 
 '', the empty string  
 Disable STARTTLS. If --ssl is given for the same server, log an error
 and pretend that '**auto**' had been used instead.
 
 'SSL23'  
-see '**auto**'.
+see '**auto**'. Deprecated, recognized for backwards compatibility.
 
-'SSL3'  
-Require SSLv3 exactly. SSLv3 is broken, not supported on all systems,
-avoid it if possible. This will make fetchmail negotiate SSLv3 only, and
-is the only way besides '**SSL3+**' to have fetchmail 6.4.0 or newer
-permit SSLv3.
-
-'SSL3+'  
-same as '**auto**', but permit SSLv3 as well. This is the only way
-besides '**SSL3**' to have fetchmail 6.4.0 or newer permit SSLv3.
+'TLS'  
+see '**auto**'. For symmetry with OpenSSL client method names.
 
 'TLS1'  
 Require TLSv1. This does not negotiate TLSv1.1 or newer, and is
 discouraged. Replace by TLS1+ unless the latter chokes your server.
 
 'TLS1+'  
-Since v6.4.0. See '**auto**'.
+Since v6.4.0. This is an auto-negotiation feature that will permit
+TLSv1.0 and newer.
 
 'TLS1.1'  
 Since v6.4.0. Require TLS v1.1 exactly.
@@ -534,6 +586,10 @@ Since v6.4.0. Require TLS. Auto-negotiate TLSv1.1 or newer.
 
 'TLS1.2'  
 Since v6.4.0. Require TLS v1.2 exactly.
+
+'TLS1.2+'  
+Since v6.4.0. Require TLS. Auto-negotiate TLSv1.2 or newer. This is the
+default in fetchmail v6.5.x.
 
 'TLS1.3'  
 Since v6.4.0. Require TLS v1.3 exactly.
@@ -693,9 +749,9 @@ a spam-block response from the listener. A value of -1 disables this
 option. For the command-line option, the list values should be
 comma-separated. Note that the antispam values only apply to "MAIL FROM"
 responses in the SMTP/LMTP dialogue, but several MTAs (Postfix in its
-default configuration, qmail) defer the anti-spam response code until
-after the RCPT TO. --antispam does not work in these circumstances. Also
-see --softbounce (default) and its inverse.
+default configuration, qmail, netqmail) defer the anti-spam response
+code until after the RCPT TO. --antispam does not work in these
+circumstances. Also see --softbounce (default) and its inverse.
 
 **-m \<command\> \| --mda \<command\>**  
 (Keyword: mda)  
@@ -952,24 +1008,25 @@ This option permits you to specify an authentication type (see USER
 AUTHENTICATION below for details). The possible values are **any**,
 **password**, **kerberos_v5**, **kerberos** (or, for excruciating
 exactness, **kerberos_v4**), **gssapi**, **cram-md5**, **otp**,
-**ntlm**, **msn** (only for POP3), **external** (only IMAP) and **ssh**.
-When **any** (the default) is specified, fetchmail tries first methods
-that do not require a password (EXTERNAL, GSSAPI, KERBEROS IV, KERBEROS
-5); then it looks for methods that mask your password (CRAM-MD5, NTLM,
+**ntlm**, **msn** (only for POP3), **external** (only IMAP) and
+**implicit** (**ssh** is understood as alias for **implicit**). When
+**any** (the default) is specified, fetchmail tries first methods that
+do not require a password (EXTERNAL, GSSAPI, KERBEROS IV, KERBEROS 5);
+then it looks for methods that mask your password (CRAM-MD5, NTLM,
 X-OTP - note that MSN is only supported for POP3, but not auto-probed);
 and only if the server does not support any of those will it ship your
 password unencrypted. Other values may be used to force various
-authentication methods: **ssh** suppresses authentication and is thus
-useful for IMAP PREAUTH (if you are using a secure --plugin, for
+authentication methods: **implicit** suppresses authentication and is
+thus useful for IMAP PREAUTH (if you are using a secure --plugin, for
 instance, a properly configured ssh, you may also need to set --sslproto
 '' or, in the rcfile, sslproto '', in order to avoid fetchmail
 negotiating STARTTLS over SSH). **external** suppresses authentication
 and is thus useful for IMAP EXTERNAL. Any value other than **password**,
 **cram-md5**, **ntlm**, **msn** or **otp** suppresses fetchmail's normal
-inquiry for a password. Specify **ssh** when you are using an end-to-end
-secure connection such as an ssh tunnel (in this case you may also want
-to specify **--sslproto ''**, which see); specify **external** when you
-use TLS with client authentication and specify **gssapi** or
+inquiry for a password. Specify **implicit** when you are using an
+end-to-end secure connection such as an ssh tunnel (in this case you may
+also want to specify **--sslproto ''**, which see); specify **external**
+when you use TLS with client authentication and specify **gssapi** or
 **kerberos_v4** if you are using a protocol variant that employs GSSAPI
 or K4. Choosing KPOP protocol automatically selects Kerberos
 authentication. This option does not work with ETRN. GSSAPI service
@@ -1048,15 +1105,17 @@ name found in the header specified with the *envelope* option (*before*
 doing multidrop name mapping or localdomain checking, if either is
 applicable). This option is useful if you are using **fetchmail** to
 collect the mail for an entire domain and your ISP (or your mail
-redirection provider) is using qmail. One of the basic features of qmail
-is the *Delivered-To:* message header. Whenever qmail delivers a message
-to a local mailbox it puts the username and host name of the envelope
-recipient on this line. The major reason for this is to prevent mail
-loops. To set up qmail to batch mail for a disconnected site the
-ISP-mailhost will have normally put that site in its 'Virtualhosts'
-control file so it will add a prefix to all mail addresses for this
-site. This results in mail sent to 'username@userhost.userdom.dom.com'
-having a *Delivered-To:* line of the form:
+redirection provider) is using indimail-mta, qmail, netqmail One of the
+basic features of indimail-mta, qmail, netqmail is the *Delivered-To:*
+message header. Whenever indimail-mta, qmail, netqmail delivers a
+message to a local mailbox it puts the username and host name of the
+envelope recipient on this line. The major reason for this is to prevent
+mail loops. To set up indimail-mta, qmail, netqmail to batch mail for a
+disconnected site the ISP-mailhost will have normally put that site in
+its 'Virtualhosts' control file so it will add a prefix to all mail
+addresses for this site. This results in mail sent to
+'username@userhost.userdom.dom.com' having a *Delivered-To:* line of the
+form:
 
 Delivered-To: mbox-userstr-username@userhost.example.com
 
@@ -1116,9 +1175,8 @@ from your *~/.fetchmailrc* file, it will look for a *~/.netrc* file in
 your home directory before requesting one interactively; if an entry
 matching the mail server is found in that file, the password will be
 used. Fetchmail first looks for a match on poll name; if it finds none,
-it checks for a match on via name. See the **ftp**(1) man page for
-details of the syntax of the *~/.netrc* file. To show a practical
-example, a .netrc might look like this:
+it checks for a match on via name. To show a practical example, a .netrc
+might look like this:
 
     machine hermes.example.org
     login joe
@@ -1129,6 +1187,42 @@ provide more than one password.
 
 This feature may allow you to avoid duplicating password information in
 more than one file.
+
+The netrc file contains login information originally set for **ftp**(1)
+but fetchmail understands typical constructs of this file to use it for
+passwords. The syntax consists of tokens (usually in pairs with
+strings). Strings can be quoted with single or double quotes, as in
+"quoted string", to allow enclosing blanks, and a backslash \\within a
+quoted string will escape the following character, so that a password
+can contain quote marks themselves. Tokens are separated by spaces, tabs
+or newline characters.
+
+These tokens are understood:
+
+**machine ***name*  
+Identify a remote computer name for which the following tokens apply. It
+needs to match either fetchmail's **poll** or **via** name.
+
+**login ***name*  
+Defines the user name that fetchmail would match when looking for
+entries. Fetchmail ignores zero-length names or entries without
+**login**.
+
+**password ***string*  
+Defines the password that fetchmail will use when machine and login
+match the poll/via name and the username.
+
+**default**  
+This is like **machine**, but would match any name. Fetchmail ignores
+it. After this, no more **machine** sections are permitted.
+
+**account ***string*  
+Fetchmail ignores this token/string pair.
+
+**macdef ***macro_name*  
+Fetchmail ignores this macro definition, meaning this, the remainder of
+the lines, and all following lines until a blank line is found (i. e.,
+two consecutive new-line characters). Then .netrc parsing resumes.
 
 On mail servers that do not provide ordinary user accounts, your user-id
 and password are usually assigned by the server administrator when you
@@ -1269,8 +1363,9 @@ the standard **--user** command or by the *.fetchmailrc* option
 If your IMAP daemon returns the PREAUTH response in its greeting line,
 fetchmail will notice this and skip the normal authentication step. This
 can be useful, e.g., if you start imapd explicitly using ssh. In this
-case you can declare the authentication value 'ssh' on that site entry
-to stop *.fetchmail* from asking you for a password when it starts up.
+case you can declare the authentication value 'implicit' on that site
+entry to stop *.fetchmail* from asking you for a password when it starts
+up.
 
 If you use client authentication with *TLS1* and your IMAP daemon
 returns the *AUTH=EXTERNAL* response, fetchmail will notice this and
@@ -1374,7 +1469,10 @@ for append, so previous messages are not deleted. This is primarily
 useful for debugging configurations. Note that fetchmail does not detect
 if the logfile is rotated, the logfile is only opened once when
 fetchmail starts. You need to restart fetchmail after rotating the
-logfile and before compressing it (if applicable).
+logfile and before compressing it (if applicable).  
+Since v6.5.0, the log file is prefixed with time stamps, in local time
+and in the format "Jun 20 23:45:01 fetchmail: ". It will be localized
+through the environment variables LC_TIME (or LC_ALL) and TZ.
 
 The **--syslog** option (keyword: set syslog) allows you to redirect
 status and error messages emitted to the **syslog**(3) system daemon if
@@ -1685,7 +1783,7 @@ Here are the legal server options:
 | timeout          | -t  |      | Server inactivity timeout in seconds (default 300)                                          |
 | envelope         | -E  | m    | Specify envelope-address header name                                                        |
 | no envelope      |     | m    | Disable looking for envelope address                                                        |
-| qvirtual         | -Q  | m    | Qmail virtual domain prefix to remove from user name                                        |
+| qvirtual         | -Q  | m    | indimail-mta, qmail, netqmail virtual domain prefix to remove from user name                |
 | aka              |     | m    | Specify alternate DNS names of mail server                                                  |
 | interface        | -I  |      | specify IP interface(s) that must be up for server poll to take place                       |
 | monitor          | -M  |      | Specify IP address to monitor for activity                                                  |
@@ -1703,6 +1801,7 @@ Here are the legal server options:
 | esmtpname        |     |      | Set name for RFC2554 authentication to the ESMTP server.                                    |
 | esmtppassword    |     |      | Set password for RFC2554 authentication to the ESMTP server.                                |
 | bad-header       |     |      | How to treat messages with a bad header. Can be reject (default) or accept.                 |
+| idletimeout      |     |      | Idle waiting timeout (in seconds), see --idle.                                              |
 
 Here are the legal user descriptions and options:
 
@@ -1795,11 +1894,11 @@ CA certificates.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">sslfingerprint</td>
+<td style="text-align: left;">&lt;HASH&gt;</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify the expected server certificate
 finger print from an MD5 hash. Fetchmail will disconnect and log an
 error if it does not match.</td>
-<td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sslkey</td>
@@ -1964,127 +2063,134 @@ messages</td>
 poll (IMAP only)</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">forceidle</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Idle waiting for new messages after each
+poll (IMAP only, forced)</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">no keep</td>
 <td style="text-align: left;">-K</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Delete seen messages from server
 (default)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">no flush</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not flush all seen messages before
 querying (default)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">no fetchall</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Retrieve only new messages (default)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">no rewrite</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not rewrite headers</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">no stripcr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not strip carriage returns
 (default)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">no forcecr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not force carriage returns at EOL
 (default)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">no pass8bits</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not force BODY=8BITMIME to ESMTP
 listener (default)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">no dropstatus</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not drop Status headers (default)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">no dropdelivered</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not drop Delivered-To headers
 (default)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">no mimedecode</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not convert quoted-printable to 8-bit
 in MIME messages (default)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">no idle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not idle waiting for new messages after
 each poll (IMAP only)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">limit</td>
 <td style="text-align: left;">-l</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Set message size limit</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">warnings</td>
 <td style="text-align: left;">-w</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Set message size warning interval</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">batchlimit</td>
 <td style="text-align: left;">-b</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Max # messages to forward in single
 connect</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">fetchlimit</td>
 <td style="text-align: left;">-B</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Max # messages to fetch in single
 connect</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">fetchsizelimit</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Max # message sizes to fetch in single
 transaction</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">fastuidl</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Use binary search for first unseen message
 (POP3 only)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">expunge</td>
 <td style="text-align: left;">-e</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Perform an expunge on every #th message
 (IMAP and POP3 only)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">properties</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -2226,8 +2332,8 @@ connection is taken down.
 The 'forcecr' option controls whether lines terminated by LF only are
 given CRLF termination before forwarding. Strictly speaking RFC821
 requires this, but few MTAs enforce the requirement so this option is
-normally off (only one such MTA, qmail, is in significant use at time of
-writing).
+normally off (only few MTAs, indimail-mta, qmail, netqmail enforce
+this).
 
 The 'stripcr' option controls whether carriage returns are stripped out
 of retrieved mail before it is forwarded. It is normally not necessary
@@ -2256,9 +2362,9 @@ servers are unconditionally discarded.)
 
 The 'dropdelivered' option controls whether Delivered-To headers will be
 kept in fetched mail (the default) or discarded. These headers are added
-by qmail and Postfix mail servers in order to avoid mail loops but may
-get in your way if you try to "mirror" a mail server within the same
-domain. Use with caution.
+by indimail-mta, qmail, netqmail and Postfix mail servers in order to
+avoid mail loops but may get in your way if you try to "mirror" a mail
+server within the same domain. Use with caution.
 
 The 'mimedecode' option controls whether MIME messages using the
 quoted-printable encoding are automatically converted into pure 8-bit
@@ -2312,13 +2418,14 @@ Legal protocol identifiers for use with the 'protocol' keyword are:
 
 Legal authentication types are 'any', 'password', 'kerberos',
 'kerberos_v4', 'kerberos_v5' and 'gssapi', 'cram-md5', 'otp', 'msn'
-(only for POP3), 'ntlm', 'ssh', 'external' (only IMAP). The 'password'
-type specifies authentication by normal transmission of a password (the
-password may be plain text or subject to protocol-specific encryption as
-in CRAM-MD5); 'kerberos' tells **fetchmail** to try to get a Kerberos
-ticket at the start of each query instead, and send an arbitrary string
-as the password; and 'gssapi' tells fetchmail to use GSSAPI
-authentication. See the description of the 'auth' keyword for more.
+(only for POP3), 'ntlm', 'implicit', 'external' (only IMAP). The
+'password' type specifies authentication by normal transmission of a
+password (the password may be plain text or subject to protocol-specific
+encryption as in CRAM-MD5); 'kerberos' tells **fetchmail** to try to get
+a Kerberos ticket at the start of each query instead, and send an
+arbitrary string as the password; and 'gssapi' tells fetchmail to use
+GSSAPI authentication. See the description of the 'auth' keyword for
+more.
 
 Specifying 'kpop' sets POP3 protocol over port 1109 with Kerberos V4
 authentication. These defaults may be overridden by later options.
@@ -2536,7 +2643,7 @@ queries are made directly on the stdin and stdout of imapd via ssh. Note
 that in this setup, IMAP authentication can be skipped.
 
     poll mailhost.net with proto imap:
-         plugin "ssh %h /usr/sbin/imapd" auth ssh;
+         plugin "ssh %h /usr/sbin/imapd" auth implicit;
          user esr is esr here
 
 # THE USE AND ABUSE OF MULTIDROP MAILBOXES
@@ -2594,11 +2701,12 @@ privacy problem.
 Postfix, since version 2.0, writes an X-Original-To: header which
 contains a copy of the envelope as it was received.
 
-Qmail and Postfix generally write a 'Delivered-To' header upon
-delivering the message to the mail spool and use it to avoid mail loops.
-Qmail virtual domains however will prefix the user name with a string
-that normally matches the user's domain. To remove this prefix you can
-use the -Q or 'qvirtual' option.
+indimail-mta, qmail, netqmail and Postfix generally write a
+'Delivered-To' header upon delivering the message to the mail spool and
+use it to avoid mail loops. indimail-mta, qmail, netqmail virtual
+domains however will prefix the user name with a string that normally
+matches the user's domain. To remove this prefix you can use the -Q or
+'qvirtual' option.
 
 Sometimes, unfortunately, neither of these methods works. That is the
 point when you should contact your ISP and ask them to provide such an
@@ -2925,6 +3033,10 @@ in the openssl development package. If using another library's OpenSSL
 compatibility interface, this may not work. Since this variable only
 specifies a default value, the option --sslcertfile takes precedence if
 given.
+
+other system default variables  
+such as TZ or the locale LC_XXX variables, will also influence program
+behaviour.
 
 # SIGNALS
 
