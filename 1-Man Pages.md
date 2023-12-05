@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 450 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 451 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -329,7 +329,7 @@ This page documents 450 manuals for indimail, indimail-mta and associated softwa
 [tai64nunix (8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nunix.8) - Convert external TAI64N timestamps to fractional seconds since epoch.  
   
 ### indimail-mta
-69 manuals  
+70 manuals  
 
 [cdb-database (8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
@@ -386,6 +386,7 @@ This page documents 450 manuals for indimail, indimail-mta and associated softwa
 [qscanq-stdin (8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq-stdin.8) - qmail virus scanner  
 [qscheduler (8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8) - turn on mail delivery with fixed number of queues or load dependent dynamic queues  
 [queue-fix (8)](https://github.com/mbhangui/indimail-mta/wiki/queue-fix.8) - Create or Repair a qmail queue structure  
+[rd-remote (8)](https://github.com/mbhangui/indimail-mta/wiki/rd-remote.8) - Redirect remote mail to another address or a Maildir  
 [run-cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/run-cleanq.8) - request cleanq to be run  
 [setqload (8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8) - set queue load manually to dynamically add a new queue  
 [slowq-send (8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8) - deliver mail messages from the queue with rate control  
