@@ -52,8 +52,8 @@ unsets FILTERARGS, SPAMFILTER before running filter.
 
 *filterargs*  
 This control file can be used to setup additional filters after running
-the SPAM filters (See Section on Spam Filtering). The format of this
-file is of the form
+the SPAM filters (See Section on Spam Filtering). This file has the
+following format.
 
 <!-- -->
 
@@ -69,9 +69,9 @@ for remote deliveries and
 
 for local deliveries.
 
-*domain* can be a wildcard or a regular expression (if QREGEX
-environment variable is defined). If there are multiple lines which
-match *domain*, the first line that matches *domain* will be used.
+*domain* can be an exact match, wildcard or a regular expression (if
+QREGEX environment variable is defined). If there are multiple lines
+which match *domain*, the first line that matches *domain* will be used.
 
 For local deliveries, *domain* refers to the recipient domain. You can
 have the match done on sender domain by setting **MATCH_SENDER_DOMAIN**.
@@ -154,10 +154,11 @@ using rcpt.envrules.
 The following list of environment variables can be modified using
 envrules
 
-*QREGEX*, *SPAMFILTER*, *LOGFILTER*, *SPAMFILTERARGS*, *FILTERARGS*,
-*SPAMEXITCODE*, *HAMEXITCODE*, *UNSUREEXITCODE*, *REJECTSPAM*,
-*SPAMREDIRECT*, *SPAMIGNORE*, *SPAMIGNOREPATTERNS*, *RATELIMIT_DIR*,
-*DATABYTES*, *MDA*, *MYSQL_INIT_COMMAND*, *MYSQL_READ_DEFAULT_FILE*,
+*QREGEX*, *QLOCAL*, *QREMOTE*, *SPAMFILTER*, *LOGFILTER*,
+*SPAMFILTERARGS*, *FILTERARGS*, *SPAMEXITCODE*, *HAMEXITCODE*,
+*UNSUREEXITCODE*, *REJECTSPAM*, *SPAMREDIRECT*, *SPAMIGNORE*,
+*SPAMIGNOREPATTERNS*, *RATELIMIT_DIR*, *DATABYTES*, *MDA*,
+*MYSQL_INIT_COMMAND*, *MYSQL_READ_DEFAULT_FILE*,
 *MYSQL_READ_DEFAULT_GROUP*, *MYSQL_OPT_CONNECT_TIMEOUT*,
 *MYSQL_OPT_READ_TIMEOUT*, *MYSQL_OPT_WRITE_TIMEOUT*, *QUEUEDIR*,
 *QUEUE_BASE*, *QUEUE_START*, *QUEUE_COUNT*, *RATELIMIT_DIR*, and
@@ -350,6 +351,7 @@ exits 0.
 [qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
 [qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
 [qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[rd-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/rd-remote.8),
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
 [qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),

@@ -23,8 +23,8 @@ Comments are allowed in *accesslist*, *authdomains*, *badext*,
 *localdomains*, *nodnscheck*, *percenthack*, *qmqpservers*,
 *relaymailfrom*, *relayclients*, *relaydomains*, *removeheaders*,
 *recipients*, *rejectspam*, *rcpthosts*, *signatures*, *smtproutes*,
-*qmtproutes*, *spamfilter*, *spamredirect*, *spamignore*,
-*spamignorepatterns*, *from.envrules*, *fromd.envrules*,
+*qmtproutes*, *redirectremote,* *spamfilter*, *spamredirect*,
+*spamignore*, *spamignorepatterns*, *from.envrules*, *fromd.envrules*,
 *rcpt.envrules*, *auth.envrules*, *domainqueue*, *signaturedomains*,
 *nosignaturedomains*, *badhost*, *badip*, *mailarchive*, *srs_secrets*,
 *removeheaders*, *envheaders*, *logheaders*, and *virtualdomains*.
@@ -168,6 +168,7 @@ MYSQL_LIB= /usr/lib64/mysql/libmysqlclient.so.21.0.15
     smtpgreeting me qmail-smtpd
     smtproutes (none) qmail-remote
     qmtproutes (none) qmail-remote
+    redirectremote (none) rd-remote
     spfbehavior 0 qmail-smtpd
     spfexp (default) qmail-smtpd
     spfguess (none) qmail-smtpd

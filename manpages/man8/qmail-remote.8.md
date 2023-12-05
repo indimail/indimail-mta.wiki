@@ -748,6 +748,7 @@ verification enforced domains.
 [qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
 [qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmtpd.8),
 [qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
+[rd-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/rd-remote.8),
 [tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/tlsacheck.3),
 [qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpok.8),
 [qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8),
