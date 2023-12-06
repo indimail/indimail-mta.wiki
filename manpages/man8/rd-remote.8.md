@@ -49,6 +49,19 @@ domain name.
 You can set **QREMOTE=/usr/sbin/rd-remote** for **spawn-filter**(8) to
 make it use **rd-remote** for remote deliveries.
 
+**rd-remote** is useful when you want to tempararily redirect mails for
+a busy/ratelimited remote mailserver to a Maildir and use
+**maildirsmtp**(1) or **maildirserial**(1) and **serialsmtp**(1) to do
+the remote delivery with a lesser concurrency.
+
+# LIMITATIONS
+
+Unlike **qmail-remote**, **rd-remote** cannot handle more than one
+recipient. But that is OK when used with indimail-mta as
+**qmail-rspawn** never invokes **qmail-remote** more than one recipient.
+If used in scripts to send an email to multiple recipients, you cannot
+use **rd-remopte**.
+
 # SEE ALSO
 [qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
 [spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
