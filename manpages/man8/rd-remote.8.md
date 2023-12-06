@@ -4,7 +4,7 @@ rd-remote - Redirect remote mail to another address or a Maildir
 
 # SYNOPSIS
 
-**rd-remote** *host* *sender* *qqeh* *size* *recip* \[ *recip* ... \]
+**rd-remote** *host* *sender* *qqeh* *size* *recip*
 
 # DESCRIPTION
 
