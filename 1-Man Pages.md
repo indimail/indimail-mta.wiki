@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 451 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 452 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -48,7 +48,7 @@ This page documents 451 manuals for indimail, indimail-mta and associated softwa
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
-97 manuals  
+98 manuals  
 
 [822addr (1)](https://github.com/mbhangui/indimail-mta/wiki/822addr.1) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/mbhangui/indimail-mta/wiki/822body.1) - print the body of a mail message  
@@ -112,6 +112,7 @@ This page documents 451 manuals for indimail, indimail-mta and associated softwa
 [plugtest (1)](https://github.com/mbhangui/indimail-mta/wiki/plugtest.1) - test qmail-smtpd plugins  
 [predate (1)](https://github.com/mbhangui/indimail-mta/wiki/predate.1) - prepend RFC 822 compliant Date header to data  
 [preline (1)](https://github.com/mbhangui/indimail-mta/wiki/preline.1) - prepend lines to message  
+[printass (1)](https://github.com/mbhangui/indimail-mta/wiki/printass.1) - print users/assign, users/cdb entries  
 [printforward (1)](https://github.com/mbhangui/indimail-mta/wiki/printforward.1) - print the instructions in a forwarding database  
 [printmaillist (1)](https://github.com/mbhangui/indimail-mta/wiki/printmaillist.1) - print the contents of a binary mailing list  
 [qaes (1)](https://github.com/mbhangui/indimail-mta/wiki/qaes.1) - qmail/IndiMail AES Encryption/Decryption Utility  

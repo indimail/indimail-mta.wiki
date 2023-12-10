@@ -398,13 +398,24 @@ have no widely-deployed solution.
 
 The ATRN command uses On-Demand Mail Relay (ODMR), which is a profile of
 SMTP \[SMTP, ESMTP\], provides a secure, extensible, easy to implement
-approach to the problem. For ATRN, access is granted to domains for a
-user (specified by an email address). This is done through the **vatrn**
-command. The client has to use SMTP authentication. To setup ODMR, setup
-**qmail-smtpd** to on port 366 without any delivery queue. ODMR uses
-**maildirserial**(1) and **serialsmtp**(1) to act as an SMTP client.
-**qmail-smtpd**(8) running on port 366 dups descriptor 0 to 6 and
-descriptor 1 to 7 for **serialsmtp**(1) to work.
+approach to the problem. To setup ODMR, setup **qmail-smtpd** to listen
+on port 366 without any delivery queue. ODMR uses **maildirserial**(1)
+and **serialsmtp**(1) to act as an SMTP client. **qmail-smtpd**(8)
+running on port 366 dups descriptor 0 to 6 and descriptor 1 to 7 for
+**serialsmtp**(1) to work.
+
+For ATRN, access is granted to domains to a user that can perform SMTP
+authentication. There are two ways to allow access to ATRN domains to a
+user. For local users (those that are in the local authentcation
+database like **passwd**(5), **shadow**(5), one has to use the
+*atrnaccess* control file. The format of this file is
+
+    user1:atrn1_domain, atrn5_domain, atrn7_domain, ...
+    user2:atrn2_domain, atrn3_domain, atrn3_domain, ...
+    user3:atrn4_domain, atrn6_domain,...
+
+For users in indimail's MySQL database, you can use the **vatrn**(1)
+command to configure access.
 
 ETRN/AUTOTURN/ATRN command is enabled only for domains listed in the
 control file **etrnhosts**.

@@ -177,26 +177,26 @@ Default: 0 which means no restriction. The environment variable
 **MAXRECIPIENTS** overrides the value in this control file.
 
 *domainqueue*  
-Specific queue can be assigned to recipient domains. The format of this
+Specific queue can be assigned for sender domains. The format of this
 file is of the form
 
 <!-- -->
 
       domain:QUEUEDIR=queue_dir
 
-where domain is the recipient domain and queue_dir is any queue which is
+where domain is the sender domain and queue_dir is any queue which is
 part of indimail's queue collection. You could also specify a set of
 queues for a domain.
 
 domain:QUEUE_COUNT=5,QUEUE_START=6,QUEUE_BASE=/var/indimail/queue
 
-specifies that any emails to \*@domain be queued in
+specifies that any emails from \*@domain be queued in
 /var/indimail/queue/queue\[6,7,8,9,10\]. You can use *domainqueue* to
-queue mails for certain domains into specific domains and specify
+queue mails from certain domains into specific domains and specify
 individual concurrencies for these queues (see qmail-send(8)). e.g.
 having
 
-      yahoo.com:QUEUEDIR=/var/indimail/queue/queue6
+      indimail.org:QUEUEDIR=/var/indimail/queue/queue6
 
 in /etc/indimail/control/domainqueue and
 
@@ -204,7 +204,8 @@ in /etc/indimail/control/domainqueue and
 
 in /etc/indimail/control/concurrencyr.queue6
 
-will set 10 as the remote concurrency for all emails sent to yahoo.com
+will set 10 as the remote concurrency for all emails sent from
+indimail.org domain.
 
 *envrules*  
 Specific environment variables can be set for specific senders. The

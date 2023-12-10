@@ -4,7 +4,7 @@ batv - Bounce Address Tag Validation Tester for indimail-mta
 
 # SYNOPSIS
 
-**batv** **-k** *signkey* \[ **-t** *stale* \] **-s** *addr* \| **-r**
+**batv** **-k** *signkey* \[ **-t** *stale* \] **-s** *addr* \| **-v**
 *addr*
 
 Where *addr* is the Mail From address.
