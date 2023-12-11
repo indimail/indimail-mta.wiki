@@ -13,14 +13,17 @@ qmta-send - standalone mail delivery
 **qmta-send** is on systems that requires a simple delivery mechanism
 for mails generated locally (like in cron scripts). It can be run as a
 daemon running continuously or as and when mail is generated. qmta-send
-doesn't require todo-proc, qmail-lspawn, qmail-rspawn, qmail-clean to
-process a queue.
+doesn't require **todo-proc**, **qmail-lspawn**, **qmail-rspawn**,
+**qmail-clean** to process a queue. **qmta-send** requires users
+*qmailq*, *qmailr* and group *nofiles*. It requires additional user
+*qmails* if **-c** is used. If *logger* argument is given, additional
+user *qmaill* and group *nofiles* is required.
 
     1. run qmta-send as a daemon.
 
        # qmta-send -d ./Maildir/
 
-    2. jun qmta-send to deliver mails currently in the queue and exit after
+    2. run qmta-send to deliver mails currently in the queue and exit after
        delivery.
 
        # qmta-send ./Maildir/
