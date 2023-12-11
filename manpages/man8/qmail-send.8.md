@@ -30,7 +30,7 @@ directory. This directory can be changed by defining the **PLUGINDIR**
 environment variable. By default, qmail-send will attempt to load the
 plugin qmail-send.so. This can be changed by defining **START_PLUGIN**
 environment variable. You can define multiple plugins separated by the
-space character in the **START_PLUGIN** environkent variable.
+space character in the **START_PLUGIN** environment variable.
 **qmail-send** will use **dlopen(3)** function to load all the plugins
 and by default try to execute the function with the symbol *startup*.
 The symbol to be loaded can be changed by defining the
@@ -63,19 +63,23 @@ undeliverable to one or more addresses, **qmail-send** leaves it in the
 queue and tries the addresses again later.
 
 **qmail-send** can run delivery and todo processing in detached mode if
-it gets **SIGUSR1** signal. In detached mode, qmail-send processes just
-the existing local and remote queue at the time of the receipt of
+it gets **SIGUSR1** signal. In detached mode, qmail-send processes the
+local and remote queue existing at the time of the receipt of
 **SIGUSR1** and schedules delivery jobs for the existing local/remote
 queue. Once there are no existing jobs, **qmail-send** instructs
 **todo-proc** to start sending new jobs. Meanwhile the todo processing
-continues to happen and emails continue to get classied as local,
+continues to happen and emails continue to get classified as local,
 remote, but they don't get scheduled for delivery. One can issue the
-signal **SIGUSR2** to enter the normal attached mode, where emails get
-scheduled immediately after todo processing. **todo-proc** start
-communicationg with **qmail-send**. **SIGUSR1** should be used if
+signal **SIGUSR2** to enter the normal attached mode, where mail deliver
+get scheduled immediately after todo processing and **todo-proc** start
+communicating with **qmail-send**. **SIGUSR1** should be used if
 **qmail-send** is unable to cope with high injection rates. One may
 issue **SIGUSR1** if you want to pre-process the incoming emails but
-schedule delivery later on receipt of **SIGUSR2**.
+schedule delivery later on receipt of **SIGUSR2**. If there are no
+pending deliveries and **SIGUSR1** is issued, only **todo-proc** enters
+detached mode. In this mode, todo-proc continues to classifies message
+but doesn't send the jobs to qmail-send until **SIGUSR1** is sent to
+**qmail-send**.
 
 **qmail-send** uses **qmail-lspawn** to deliver messages to local
 recipients and **qmail-rspawn** to deliver messages to remote
