@@ -19,28 +19,67 @@ doesn't require **todo-proc**, **qmail-lspawn**, **qmail-rspawn**,
 *qmails* if **-c** is used. If *logger* argument is given, additional
 user *qmaill* and group *nofiles* is required.
 
-    1. run qmta-send as a daemon.
+If used without the **-c** option, **qmta-send** needs special
+permissions for the queue, which can be created/fixed by running
+**queue-fix**(8) with the **-m** option. One can also use the **-f**
+option with **qmta-send** to fix queue permissions during startup.
 
-       # qmta-send -d ./Maildir/
+If used with the **-c** option, where **qmta-send** runs
+**qmail-clean**(8) to handle cleanup job, **qmta-send** doesn't require
+any special permission for the queue. The same queue permission as
+required for **qmail-send** or **slowq-send** will work for
+**qmta-send**.
 
-    2. run qmta-send to deliver mails currently in the queue and exit after
+    1. Setup a queue for qmta-send
+       mkdir -p /home/johndoe
+
+       # If using qmta-send with -c option
+       queue-fix -m -s 23 -b 0 /home/johndoe/qmta
+
+       # If using qmta-send without -c option
+       queue-fix -s 23 -b 0 /home/johndoe/qmta
+
+    2. run qmta-send as a daemon.
+
+       $ sudo env - QUEUE_BASE=/home/johndoe QUEUEDIR=/home/johndoe/qmta        CONFSPLIT=23 BIGTODO=0 qmta-send -d ./Maildir/
+
+    3. run qmta-send to deliver mails currently in the queue and exit after
        delivery.
 
-       # qmta-send ./Maildir/
+       $ sudo env - QUEUE_BASE=/home/johndoe QUEUEDIR=/home/johndoe/qmta        CONFSPLIT=23 BIGTODO=0 qmta-send ./Maildir/
 
-    3. run qmta-send as a daemon and use /usr/sbin/qmail-lspawn to handle
-       local deliveries, /usr/sbin/qmail-rspawn to handle remote deliveries,
-       /usr/sbin/qmail-clean to do cleanups.
+    4. run qmta-send as a daemon and use /usr/sbin/qmail-lspawn to handle
+       local delivery, /usr/sbin/qmail-rspawn to handle remote delivery,
+       /usr/sbin/qmail-clean to do cleanup. Since this is used with -c
+       option, this requires queue to be created using queue-fix with -m
+       option.
 
-       # qmta-send -dlrc ./Maildir/
+       $ sudo env - QUEUE_BASE=/home/johndoe QUEUEDIR=/home/johndoe/qmta        CONFSPLIT=23 BIGTODO=0 qmta-send -dlrc ./Maildir/
 
-Though not necessary, **qmta-send** can invoke **qmail-lspawn** (-l
+    5. for the above examples you can inject mail in the qmta queue by setting
+       QUEUEDIR=/home/johndoe/qmta.
+
+       $ env QUEUEDIR=/home/johndoe/qmta mail -s test mbhangui < /etc/hosts
+
+Though not necessary, **qmta-send** can offload the job of local, remote
+deliveries, queue cleanup to **qmail-local**, **qmail-remote** and
+**qmail-clean** respectively. **qmta-send** invokes **qmail-lspawn** (-l
 option), **qmail-rspawn** (-r option), **qmail-clean** (-c option) under
 the proper uids and gids for a queue defined by the environment variable
 **QUEUEDIR**. These four daemons cooperate to deliver messages from the
 queue. **qmta-send** by default uses */var/indimail/queue/qmta* as the
 queue directory for messages. This path can be changed by defining the
 **QUEUEDIR** environment variable.
+
+If running as non-root, **qmta-send** uses environment set according to
+files in \$HOME/.defaultqueue directory. You can skip
+\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
+**QUEUE_BASE** environment variable is not set, it additionally uses
+environment set according to files in /etc/indimail/control/defaultqueue
+directory (for any uid). You can set **QUEUE_BASE** environment variable
+to prevent any existing environment variable from getting overwritten by
+environment variable files in /etc/indimail/control/defaultqueue
+directory.
 
 **qmta-send** borrows most of it's code from **qmail-send**. The todo
 run can be adjusted by setting the environment variable
@@ -113,13 +152,6 @@ queues with or without the *todo*, *intd* having subdirectory split. Set
 the environment variable **BIGTODO** to process a big *todo*, *intd*
 subdirectory.
 
-If running as non-root, **qmta-send** uses environment set according to
-files in \$HOME/.defaultqueue directory. You can skip
-\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
-**QUEUE_BASE** environment variable is not set, it additionally uses
-environment set according to files in /etc/indimail/control/defaultqueue
-directory (for any uid).
-
 On Linux distributions, **qmta-send** can be started by **systemd**(1),
 using the unit file */usr/share/indimail/boot/qmta-send.service*. You
 need to copy this file to /usr/lib/systemd/system and then use the
@@ -164,21 +196,26 @@ Few Examples for using qmta-send on Linux are given below
 daemon mode. Run continuously in the background.
 
 **-l**  
-use qmail-lspawn to spawn local deliveries instead of built-in spawn
-function
+use qmail-lspawn to spawn local delivery instead of built-in spawn
+function.
 
 **-b**  
 Process *todo*, *intd* as having subdirectory split.
 
 **-r**  
-use qmail-rspawn to spawn remoe deliveries instead of built-in spawn
+use qmail-rspawn to spawn remote delivery instead of built-in spawn
 function
 
 **-c**  
 use qmail-clean for cleanup instead of the built-in clean mechansim.
+Without this option, special queue permission is required that can be
+fixed by running **queue-fix**(8) on the queue with **-m** option. This
+can also be done by running **qmta-send** with the **-f** option.
 
 **-f**  
-use queue-fix to fix the queue
+use queue-fix to fix the queue. This can be given if you alternate
+**qmta-send** runs with **-c** option and without **-c** option or
+vice-versa.
 
 **-s** *split*  
 specify the queue subdirectory split (default 151). You can also set

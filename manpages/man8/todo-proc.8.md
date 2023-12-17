@@ -79,24 +79,27 @@ If **todo-proc** receives a HUP signal, it will reread *locals*,
 *todointerval*, *virtualdomains*, *envnoathost*, *conf-syncdir*, and
 *conf-fsync*.
 
-**qmail-send** can run delivery and todo processing in detached mode if
-it gets **SIGUSR1** signal. In detached mode, qmail-send processes the
-local and remote queue existing at the time of the receipt of
-**SIGUSR1** and schedules delivery jobs for the existing local/remote
-queue. Once there are no existing jobs, **qmail-send** instructs
-**todo-proc** to start sending new jobs. Meanwhile the todo processing
-continues to happen and emails continue to get classified as local,
-remote, but they don't get scheduled for delivery. One can issue the
-signal **SIGUSR2** to enter the normal attached mode, where mail deliver
-get scheduled immediately after todo processing and **todo-proc** start
-communicating with **qmail-send**. **SIGUSR1** should be used if
-**qmail-send** is unable to cope with high injection rates. One may
-issue **SIGUSR1** if you want to pre-process the incoming emails but
-schedule delivery later on receipt of **SIGUSR2**. If there are no
-pending deliveries and **SIGUSR1** is issued, only **todo-proc** enters
-detached mode. In this mode, todo-proc continues to classifies message
-but doesn't send the jobs to qmail-send until **SIGUSR1** is sent to
-**qmail-send**.
+**qmail-send** can run delivery and todo processing in detached mode on
+receipt of **SIGUSR1**. In detached mode, **qmail-send** processes the
+existing local and remote queue present at the time of the receipt of
+**SIGUSR1** and schedules delivery jobs not yet started, for existing
+local/remote queue. Once there are no existing jobs, **qmail-send**
+instructs **todo-proc** to start sending new jobs. Meanwhile
+**todo-proc** continues to process new mails and classify them as local
+or remote, but new jobs are not sent to **qmail-send** for delivery. One
+can issue the signal **SIGUSR2** to enter the normal attached mode,
+where mail delivery gets scheduled immediately after todo processing by
+having **todo-proc** start communicating with **qmail-send**.
+**SIGUSR1** should be used if **qmail-send** is unable to cope with high
+injection rates. One may issue **SIGUSR1** if you want to pre-process
+the incoming emails but schedule delivery later on receipt of
+**SIGUSR2**. If there are no pending deliveries and **SIGUSR1** is
+issued, only **todo-proc** enters detached mode. In this mode, todo-proc
+continues to classifies message but doesn't send the jobs to qmail-send
+until **SIGUSR1** is sent to **qmail-send**. With indimail-mta's
+multi-queue architecture, this feature will most probably never be
+required. But the feature is there in case you are running with a single
+queue and you experience high injection causing sluggish delivery.
 
 If the environment variable USE_FSYNC is set, then **todo-proc** writes
 all data to disk ("flushes") all modified in-core data of (i.e.,

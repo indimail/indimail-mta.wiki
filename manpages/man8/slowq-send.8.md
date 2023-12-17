@@ -10,39 +10,45 @@ slowq-send - deliver mail messages from the queue with rate control
 
 **slowq-send** handles messages placed into the outgoing queue by
 **qmail-queue**(8). **slowq-send**(8) by default looks at
-/var/indimail/queue/slowq in the todo subdir for messages. This path can
-be changed by defining the QUEUEDIR environment variable. This manual
-will refer *queue* as the value of **QUEUEDIR**. **slowq-send** borrows
-most of it's code from **qmail-send**. The todo run can be adjusted by
-setting the environment variable **TODO_INTERVAL** to have only one
-queue run every **TODO_INTERVAL** seconds. It remembers the last
-complete queue run and will just return if it get triggered before last
-queue run plus **TODO_INTERVAL** seconds. If it get triggered before
-**TODO_INTERVAL** seconds it will schedule a forced queue run at last
-complete queue run plus TODO_INTERVAL seconds to not miss the new
+/var/indimail/queue/slowq (in the todo subdir) for messages. This path
+can be changed by defining the QUEUEDIR environment variable. This
+manual will refer *queue* as the value of **QUEUEDIR**. **slowq-send**
+borrows most of it's code from **qmail-send**. The todo run can be
+adjusted by setting the environment variable **TODO_INTERVAL** to have
+only one queue run every **TODO_INTERVAL** seconds. It remembers the
+last complete queue run and will just return if it get triggered before
+last queue run plus **TODO_INTERVAL** seconds. If it get triggered
+before **TODO_INTERVAL** seconds it will schedule a forced queue run at
+last complete queue run plus TODO_INTERVAL seconds to not miss the new
 additions to the queue. **TODO_INTERVAL** can also be set in the control
 file *todointerval*. The control file takes precedence over the
 environment variable. If TODO_INTERVAL=0, TODO_INTERVAL="" or a value
-less than zero, **slowq-send** silently uses 10 secs as the value for
-**TODO_INTERVAL**. if the environment variable **TODO_PROCESSOR** is
-set, **slow-send** forks and runs a parallel todo-processor named
-**slowq-todo**. This addresses a problem known as the silly qmail
-(queue) problem sometimes found only on system with high injection rates
-and an inefficient filesystem. With todo-processor running,
-**slowq-send** can run delivery processing and todo processing in
-detached mode if it gets**SIGUSR1** signal. In detached mode,
-**slowq-send** will process just the existing local and remote queue at
-the time of the receipt of **SIGUSR1** and then schedule delivery jobs
-for the existing local/remote queue. Once there are no existing jobs,
-**slowq-send** instructs **slowq-todo** to start sending new jobs.
-Meanwhile the todo processing continues to happen and emails continue to
-get classied as local, remote, but they don't get scheduled for
-delivery. One can also issue the signal **SIGUSR2** to enter the normal
-attached mode, where emails get scheduled immediately after todo
-processing. **SIGUSR1** should be used if **slowq-send** is unable to
-cope with high injection rates. One may issue **SIGUSR1** if you want to
-pre-process the incoming emails but schedule delivery later by issuing
-signal **SIGUSR2**.
+less than zero, **slowq-send** silently uses 10 seconds as the value for
+**TODO_INTERVAL**. If the environment variable **TODO_PROCESSOR** is set
+to non-zero value, **slow-send** forks and runs a parallel
+todo-processor named **slowq-todo**. This addresses a problem known as
+the silly qmail (queue) problem sometimes found only on system with high
+injection rates and an inefficient filesystem.
+
+When **TODO_PROCESSOR** is defined, **slowq-send** can run delivery and
+todo processing in detached mode on receipt of **SIGUSR1**. In detached
+mode, **slowq-send** processes the existing local and remote queue
+present at the time of the receipt of **SIGUSR1** and schedules delivery
+jobs not yet started, for existing local/remote queue. Once there are no
+existing jobs, todo-processor starts sending new jobs. Meanwhile
+todo-processor continues to process new mails and classify them as local
+or remote, but new jobs are not sent to **slowq-send** for delivery. One
+can issue the signal **SIGUSR2** to enter the normal attached mode,
+where mail delivery gets scheduled immediately after todo processing by
+having todo-processor start communicating with **slowq-send**.
+**SIGUSR1** should be used if **slowq-send** is unable to cope with high
+injection rates. One may issue **SIGUSR1** if you want to pre-process
+the incoming emails but schedule delivery later on receipt of
+**SIGUSR2**. If there are no pending deliveries and **SIGUSR1** is
+issued, todo-processor continues continues to classify newly injected
+message but doesn't send the jobs to slowq-send until **SIGUSR1** is
+sent to **slowq-send**. With most modern filesystems, this feature may
+never be required.
 
 **slowq-send**(8) sends a single byte 'C' through a pipe to its internal
 todo-processor indicating that it has started. After this slowq-send

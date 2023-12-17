@@ -10,9 +10,9 @@ qmail-send - deliver mail messages from the queue with rate control
 
 **qmail-send** handles messages placed into the outgoing queue by
 **qmail-queue**. **qmail-send** by default looks at /var/indimail/queue
-for messages. This path can be changed by defining the QUEUEDIR
-environment variable. If you are using **qscheduler**(8) to invoke
-qmail-send, then **qscheduler** will use environment variables
+(in the todo subdir) for messages. This path can be changed by defining
+the QUEUEDIR environment variable. If you are using **qscheduler**(8) to
+invoke qmail-send, then **qscheduler** will use environment variables
 **QUEUE_COUNT**, **QUEUE_START** to invoke multiple qmail-send
 processes, with each having its own queue defined by the **QUEUEDIR**
 environment variable. **QUEUEDIR** will typically be
@@ -62,24 +62,27 @@ deliver messages to remote recipients. If a message is temporarily
 undeliverable to one or more addresses, **qmail-send** leaves it in the
 queue and tries the addresses again later.
 
-**qmail-send** can run delivery and todo processing in detached mode if
-it gets **SIGUSR1** signal. In detached mode, qmail-send processes the
-local and remote queue existing at the time of the receipt of
-**SIGUSR1** and schedules delivery jobs for the existing local/remote
-queue. Once there are no existing jobs, **qmail-send** instructs
-**todo-proc** to start sending new jobs. Meanwhile the todo processing
-continues to happen and emails continue to get classified as local,
-remote, but they don't get scheduled for delivery. One can issue the
-signal **SIGUSR2** to enter the normal attached mode, where mail deliver
-get scheduled immediately after todo processing and **todo-proc** start
-communicating with **qmail-send**. **SIGUSR1** should be used if
-**qmail-send** is unable to cope with high injection rates. One may
-issue **SIGUSR1** if you want to pre-process the incoming emails but
-schedule delivery later on receipt of **SIGUSR2**. If there are no
-pending deliveries and **SIGUSR1** is issued, only **todo-proc** enters
-detached mode. In this mode, todo-proc continues to classifies message
-but doesn't send the jobs to qmail-send until **SIGUSR1** is sent to
-**qmail-send**.
+**qmail-send** can run delivery and todo processing in detached mode on
+receipt of **SIGUSR1**. In detached mode, **qmail-send** processes the
+existing local and remote queue present at the time of the receipt of
+**SIGUSR1** and schedules delivery jobs not yet started, for existing
+local/remote queue. Once there are no existing jobs, **qmail-send**
+instructs **todo-proc** to start sending new jobs. Meanwhile
+**todo-proc** continues to process new mails and classify them as local
+or remote, but new jobs are not sent to **qmail-send** for delivery. One
+can issue the signal **SIGUSR2** to enter the normal attached mode,
+where mail delivery gets scheduled immediately after todo processing by
+having **todo-proc** start communicating with **qmail-send**.
+**SIGUSR1** should be used if **qmail-send** is unable to cope with high
+injection rates. One may issue **SIGUSR1** if you want to pre-process
+the incoming emails but schedule delivery later on receipt of
+**SIGUSR2**. If there are no pending deliveries and **SIGUSR1** is
+issued, only **todo-proc** enters detached mode. In this mode, todo-proc
+continues to classifies message but doesn't send the jobs to qmail-send
+until **SIGUSR1** is sent to **qmail-send**. With indimail-mta's
+multi-queue architecture, this feature will most probably never be
+required. But the feature is there in case you are running with a single
+queue and you experience high injection causing sluggish delivery.
 
 **qmail-send** uses **qmail-lspawn** to deliver messages to local
 recipients and **qmail-rspawn** to deliver messages to remote
@@ -198,8 +201,8 @@ Bounce username. Default: **MAILER-DAEMON**.
 Bounce host. Default: *me*, if that is supplied; otherwise the literal
 name **bouncehost**, which is probably not what you want. If a message
 is permanently undeliverable, **qmail-send** sends a **single-bounce**
-notice back to the message's envelope sender. The notice is **From:
-*bouncefrom***@***bouncehost*,** although its envelope sender is empty.
+notice back to the message's envelope sender. The notice is **From:**
+*bouncefrom***@***bouncehost*, although its envelope sender is empty.
 
 *bouncemaxbyte*  
 Limit the size of bounces. Default: 50000 bytes.
@@ -217,8 +220,8 @@ literal name **doublebouncehost**, which is probably not what you want.
 *doublebounceto*  
 User to receive double-bounces. Default: **postmaster**. If a
 single-bounce notice is permanently undeliverable, **qmail-send** sends
-a **double-bounce** notice to *doublebounceto**@***doublebouncehost**.
-(If that bounces, **qmail-send** gives up.) As a special case, if the
+a **double-bounce** notice to *doublebounceto***@***doublebouncehost*.
+(If that bounces, **qmail-send** gives up). As a special case, if the
 first line of *doublebounceto* contains a '@' or is blank (contains a
 single linefeed), qmail-send will not queue the double-bounce at all.
 
@@ -256,7 +259,7 @@ put on hold. *concurrencyr.queue* is limited at compile time to 500.
 Presumed domain name for addresses without @ signs. Default: *me*, if
 that is supplied; otherwise the literal name **envnoathost**, which is
 probably not what you want. If **qmail-send** sees an envelope recipient
-address without an @ sign, it appends **@*envnoathost*.**
+address without an @ sign, it appends **@***envnoathost*.
 
 *locals*  
 List of domain names that the current host receives mail for, one per
@@ -264,7 +267,7 @@ line. Default: *me*, if that is supplied; otherwise **qmail-send**
 refuses to run. An address *user@domain* is considered local if *domain*
 is listed in *locals*.
 
-*percenthack*  
+* percenthack*  
 List of domain names where the percent hack is applied. If *domain* is
 listed in *percenthack*, any address of the form *user%fqdn@domain* is
 rewritten as *user@fqdn*. *user* may contain %, so the percent hack may
@@ -273,9 +276,9 @@ be applied repeatedly. **qmail-send** handles *percenthack* before
 
 *queuelifetime*  
 Number of seconds a message can stay in the queue. Default: 604800 (one
-week). After this time expires, **qmail-send** will try the message once
-more, but it will treat any temporary delivery failures as permanent
-failures.
+week). After this time expires, ** qmail-send** will try the message
+once more, but it will treat any temporary delivery failures as
+permanent failures.
 
 *bouncelifetime*  
 Number of seconds a bounce message can stay in the queue. Default:
@@ -309,11 +312,11 @@ DATABYTES gets set to 4 MB in for any email matching answerme@save\*
 
 *virtualdomains*  
 List of virtual users or domains, one per line. A virtual user has the
-form *user**@***domain***:***prepend**, without any extra spaces. When
-**qmail-send** sees the recipient address *user**@***domain**, it
-converts it to *prepend**-***user***@***domain** and treats it as local.
+form *user***@***domain***:***prepend*, without any extra spaces. When
+**qmail-send** sees the recipient address *user***@***domain*, it
+converts it to *prepend***-***user***@***domain* and treats it as local.
 
-A virtual domain has the form *domain**:***prepend**. It applies to any
+A virtual domain has the form *domain***:***prepend*. It applies to any
 recipient address at *domain*. For example, if
 
          nowhere.mil:joe-foo
@@ -331,7 +334,7 @@ is in *virtualdomains*, and a message arrives for **info@nowhere.mil**,
 *virtualdomains* may also contain exceptions: an empty *prepend* means
 that *domain* is not a virtual domain.
 
-**qmail-send** handles *virtualdomains* after *locals*: if a domain is
+**qmail-send** handles *virtualdomains* after *locals* : if a domain is
 listed in *locals*, *virtualdomains* does not apply.
 
 *holdlocal*  
@@ -389,7 +392,7 @@ all such remaining domains that do not have a local definition.
 # External BOUNCE Processor
 
 **qmail-send** will execute an external program defined by the
-environment variable *BOUNCEPROCESSOR* (if set) when delivery to a
+environment variable **BOUNCEPROCESSOR** (if set) when delivery to a
 recipient fails. The external program will be called with the following
 arguments
 
