@@ -205,5 +205,5 @@ without leaving attributions.
 # SEE ALSO
 re_comp(3)
 regcomp(3)
-[strfile(1)](https://github.com/mbhangui/indimail-mta/wiki/strfile.1),
-[unstr(1)](https://github.com/mbhangui/indimail-mta/wiki/unstr.1),
+[strfile(1)](https://github.com/indimail/indimail-mta/wiki/strfile.1),
+[unstr(1)](https://github.com/indimail/indimail-mta/wiki/unstr.1),

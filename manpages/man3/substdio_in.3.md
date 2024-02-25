@@ -83,4 +83,4 @@ space from *s.x* to *s.x*+*s.n*; data is buffered from *s.x + s.n* to
 *s.x*+*s.n*+*s.p*; the total buffer length is *s.n*+*s.p*.
 
 # SEE ALSO
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3)
+[substdio(3)](https://github.com/indimail/indimail-mta/wiki/substdio.3)

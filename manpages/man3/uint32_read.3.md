@@ -17,5 +17,5 @@ uint32_read portably reads a uint32 as stored on a little-endian
 architecture from *s* and returns it.
 
 # SEE ALSO
-[uint32_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint32_unpack.3),
-[uint32_unpack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint32_unpack_big.3),
+[uint32_unpack(3)](https://github.com/indimail/indimail-mta/wiki/uint32_unpack.3),
+[uint32_unpack_big(3)](https://github.com/indimail/indimail-mta/wiki/uint32_unpack_big.3),

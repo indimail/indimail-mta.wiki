@@ -22,4 +22,4 @@ A soft error is usually transient: out of memory, out of disk space, I/O
 error, disk quota exceeded, connection refused, host unreachable, etc.
 
 # SEE ALSO
-[qerror(3)](https://github.com/mbhangui/indimail-mta/wiki/qerror.3)
+[qerror(3)](https://github.com/indimail/indimail-mta/wiki/qerror.3)

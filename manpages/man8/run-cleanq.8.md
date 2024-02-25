@@ -23,6 +23,6 @@ interesting is to be gained by a local attacker trying to invoke
 **run-cleanq** repeatedly or rapidly.
 
 # SEE ALSO
-[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
-[qscanq-stdin(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq-stdin.8),
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
+[qscanq(8)](https://github.com/indimail/indimail-mta/wiki/qscanq.8),
+[qscanq-stdin(8)](https://github.com/indimail/indimail-mta/wiki/qscanq-stdin.8),
+[cleanq(8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8),

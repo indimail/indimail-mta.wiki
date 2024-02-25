@@ -282,6 +282,13 @@ response from the remote SMTP server.
 variables can be recipient specific by using envrules. See
 **spawn-filter(8)** for more details.
 
+**qmail-remote** runs as *qmailr* user, *qmail* group and with
+supplementary groups defined for *qmails* user, if the environment
+variable **USE_SETGROUPS** is set for **qmail-start**(8). If you are
+using signing your messages using DKIM or if you are are encrypting
+outgoing connections with TLS/SSL, *qcerts* group should be added as a
+supplementary group for *qmailr* user.
+
 # CONTROL FILES
 
 **qmail-remote** by default looks at /etc/indimail/control for all
@@ -631,11 +638,11 @@ remote SMTP server. Default: 1200.
 
 *batvkey*  
 Key for Bounce Address Tag Validation (BATV) signing. The filename can
-be overriden by the environment variable **BATVKEY**.
+be overridden by the environment variable **BATVKEY**.
 
 *batvnosignremote*  
 Exclusions of remote hosts for Bounce Address Tag Validation (BATV) that
-do not work with signed addresses. The filename can be overriden by the
+do not work with signed addresses. The filename can be overridden by the
 environment variable **BATVNOSIGNREMOTE**.
 
 Attention: If a host has more that one hostname, please list them all in
@@ -643,7 +650,7 @@ Attention: If a host has more that one hostname, please list them all in
 
 *batvnosignlocals*  
 Exclusions of domains you host for Bounce Address Tag Validation (BATV).
-The filename can be overriden by the environment variable
+The filename can be overridden by the environment variable
 **BATVNOSIGNLOCALS**.
 
 *tlsclientmethod*  
@@ -653,16 +660,16 @@ OpenSSL Version \>= 1.0.1 uses TLS_client_method(3ossl) where the actual
 protocol version used will be negotiated to the highest version mutually
 supported by the client and the server. The supported protocols are
 TLSv1.2 and TLSv1.3. The default location of /etc/indimail/control can
-be overriden by environment variable **CONTROLDIR**. You can specify the
-minimum and maximum protocol by using min:max format. e.g.
+be overridden by environment variable **CONTROLDIR**. You can specify
+the minimum and maximum protocol by using min:max format. e.g.
 TLSv1_2:TLSv1_3. It is best not to have this control file to let
 **qmail-remote** chose the highest supported protocol.
 
 *clientcipherlist* \| *clientciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
 should be separated by a colon. The default location of
-/etc/indimail/control can be overriden by environment variable
-**CONTROLDIR**. The control file can be overriden by setting the cipher
+/etc/indimail/control can be overridden by environment variable
+**CONTROLDIR**. The control file can be overridden by setting the cipher
 strings in the environment variable **TLS_CIPHER_LIST** for TLSv1.2 and
 below and **TLS_CIPHER_SUITE** for TLSv1.3 and above. *clientcipherlist*
 is used for TLSv1.2 and below. *clientciphersuite* is used for TLSv1.3
@@ -685,7 +692,7 @@ envirnoment variable, shouldn't be confused with
 directory defined by the **CERTDIR** environment variable.
 
 For TLS sessions, the default location of /etc/indimail/certs can be
-overriden by environment variable CERTDIR. This affects the location of
+overridden by environment variable CERTDIR. This affects the location of
 below files/directories *clientcert.pem*, *servercert.pem*,
 *tlshosts/\<FQDN\>.pem*, *tlshosts/exhaustivelist*,
 *notlshosts/\<FQDN\>*, *notlshosts/host*.
@@ -694,21 +701,21 @@ below files/directories *clientcert.pem*, *servercert.pem*,
 SSL certificate that is used to authenticate with the remote server
 during a TLS session. If clientcert.pem does not exist, **qmail-remote**
 will not negotiate TLS. The default location of /etc/indimail/certs can
-be overriden by environment variable CERTDIR. *clientcert.pem* can be
-overriden by environment variable **CLIENTCERT**.
+be overridden by environment variable CERTDIR. *clientcert.pem* can be
+overridden by environment variable **CLIENTCERT**.
 
 *tlshosts/\<FQDN\>.pem*  
 **qmail-remote** requires TLS authentication from servers for which this
 file exists (**\<FQDN\>** is the fully-qualified domain name of the
 remote SMTP server). One of the *dNSName* or the *CommonName* attributes
 have to match. The file contains the trusted CA certificates. The
-default location of /etc/indimail/certs can be overriden by environment
+default location of /etc/indimail/certs can be overridden by environment
 variable **CERTDIR**.
 
 *tlshosts/exhaustivelist*  
 if this file exists no TLS will be tried on hosts other than those for
 which a file **tlshosts/\<FQDN\>.pem** exists. The default location of
-/etc/indimail/certs can be overriden by environment variable
+/etc/indimail/certs can be overridden by environment variable
 **CERTDIR**.
 
 **WARNING:** this option may cause mail to be delayed, bounced,
@@ -718,14 +725,14 @@ doublebounced, or lost.
 **qmail-remote** will not try TLS on servers for which this file exists
 (**\<FQDN\>** is the fully-qualified domain name of the remote SMTP
 server). *(tlshosts/\<FQDN\>.pem* takes precedence over this file
-however). The default location of /etc/indimail/certs can be overriden
+however). The default location of /etc/indimail/certs can be overridden
 by environment variable **CERTDIR**.
 
 *notlshosts/host*  
 **qmail-remote** will not try TLS on servers for which this file exists
 (**host** is the domain name of the recipient). *(tlshosts/\<FQDN\>.pem*
 takes precedence over this file however). The default location of
-/etc/indimail/certs can be overriden by environment variable
+/etc/indimail/certs can be overridden by environment variable
 **CERTDIR**.
 
 *tlsadomains*  
@@ -737,25 +744,25 @@ in addition to the normal in-memory search in a table of tlsa
 verification enforced domains.
 
 # SEE ALSO
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[batv(1)](https://github.com/mbhangui/indimail-mta/wiki/batv.1),
-[qmtp(5)](https://github.com/mbhangui/indimail-mta/wiki/qmtp.5),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmtpd.8),
-[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
-[rd-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/rd-remote.8),
-[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/tlsacheck.3),
-[qmail-tcpok(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpok.8),
-[qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8),
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[batv(1)](https://github.com/indimail/indimail-mta/wiki/batv.1),
+[qmtp(5)](https://github.com/indimail/indimail-mta/wiki/qmtp.5),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8),
+[qmail-rspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-rspawn.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-qmtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmtpd.8),
+[qmail-daned(8)](https://github.com/indimail/indimail-mta/wiki/qmail-daned.8),
+[rd-remote(8)](https://github.com/indimail/indimail-mta/wiki/rd-remote.8),
+[tlsacheck(3)](https://github.com/indimail/indimail-mta/wiki/tlsacheck.3),
+[qmail-tcpok(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpok.8),
+[qmail-tcpto(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpto.8),
 idn2_lookup_u8(3)
-[ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8),
-[cdb-database(8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8),
+[ctrlenv(8)](https://github.com/indimail/indimail-mta/wiki/ctrlenv.8),
+[cdb-database(8)](https://github.com/indimail/indimail-mta/wiki/cdb-database.8),
 gsasl_scram_secrets_from_password(3)
 gsasl(1)
-[vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/vpasswd.1),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[vpasswd(1)](https://github.com/indimail/indimail-mta/wiki/vpasswd.1),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),

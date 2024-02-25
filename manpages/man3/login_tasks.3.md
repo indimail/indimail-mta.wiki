@@ -110,15 +110,15 @@ the *emailid* and *filename* columns. You can automate the creation of
 bulletins by using the **vbulletin(1)** program.
 
 # SEE ALSO
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[vadddomain(1)](https://github.com/indimail/indimail-mta/wiki/vadddomain.1),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
 vdeloldusers(1)
-[imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/imapd.8),
-[pop3d(8)](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8),
-[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/proxyimap.8),
-[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/proxypop3.8),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
-[clearopensmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/clearopensmtp.8),
-[authlib(7)](https://github.com/mbhangui/indimail-mta/wiki/authlib.7),
-[vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8),
-[vbulletin(1)](https://github.com/mbhangui/indimail-mta/wiki/vbulletin.1),
+[imapd(8)](https://github.com/indimail/indimail-mta/wiki/imapd.8),
+[pop3d(8)](https://github.com/indimail/indimail-mta/wiki/pop3d.8),
+[proxyimap(8)](https://github.com/indimail/indimail-mta/wiki/proxyimap.8),
+[proxypop3(8)](https://github.com/indimail/indimail-mta/wiki/proxypop3.8),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
+[clearopensmtp(8)](https://github.com/indimail/indimail-mta/wiki/clearopensmtp.8),
+[authlib(7)](https://github.com/indimail/indimail-mta/wiki/authlib.7),
+[vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8),
+[vbulletin(1)](https://github.com/indimail/indimail-mta/wiki/vbulletin.1),

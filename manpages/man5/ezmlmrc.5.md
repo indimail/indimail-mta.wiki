@@ -8,17 +8,20 @@ ezmlmrc
 
 # DESCRIPTION
 
-**ezmlmrc** is a file that configures **ezmlm-make(1)** for setting up
-new lists. **ezmlmrc** if a plain text with four types of tags. All
-start in the first position of the line. No other text is allowed on the
-same line. For security reasons, no periods are allowed anywhere in a
-tag. Any line with a \`\`#'' in position 1 is ignored, as is any text
-preceding the first tag.
+**ezmlmrc** is a file that configures **ezmlm-make**(1) for setting up
+new lists. **ezmlm**(5) programs loads **ezmlmrc** from
+*/etc/indimail/ezmlm* directory. You can set **EZMLM_ETC** environment
+variable to choose a different path for **ezmlmrc** file. **ezmlmrc** is
+a plain text with four types of tags. All start in the first position of
+the line. No other text is allowed on the same line. For security
+reasons, no periods are allowed anywhere in a tag. Any line with a
+\`\`#'' in position 1 is ignored, as is any text preceding the first
+tag.
 
 The first line in **ezmlmrc** is unique. It should start in position 1
 with \`\`x.yz'', where \`\`x'' is the major version number, \`\`y'' a
 minor version number, and \`\`z'' a bugfix version number.
-**ezmlm-make(1)** will print a warning message if it is used with an
+**ezmlm-make**(1) will print a warning message if it is used with an
 **ezmlmrc** file that lacks the version identifier, or with an
 **ezmlmrc** file that has a version identifier that differs in either
 major or minor version numbers from the **ezmlm-make** version.
@@ -285,12 +288,13 @@ ignored posts rather than returning them to their senders.
 
 **-x**  
 *dir**/mimeremove*** is created containing many MIME types not routinely
-supported. MIME types in *dir**/mimeremove** are stripped from multipart
-posts before archiving* and distribution. To view the list of MIME
-types, see **ezmlmrc** or create a list and view *dir**/mimeremove***.
-In addition *dir**/msgsize*** is created containing \`\`30000:2''
-causing **ezmlm-reject(1)** to reject all posts that have a body of less
-than 2 bytes (empty) or more than 30000 bytes (too large).
+supported. MIME types in *dir**/mimeremove*** are stripped from
+multipart posts before archiving and distribution. To view the list of
+MIME types, see **ezmlmrc** or create a list and view
+*dir**/mimeremove***. In addition *dir**/msgsize*** is created
+containing \`\`30000:2'' causing **ezmlm-reject(1)** to reject all posts
+that have a body of less than 2 bytes (empty) or more than 30000 bytes
+(too large).
 
 **-y**  
 Confirm postings. *dir**/confirmpost*** is created to signal
@@ -339,18 +343,18 @@ subscription moderation with the **-s** switch.
 for remote administration with the **-r** switch.
 
 # SEE ALSO
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[ezmlm-checksub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-checksub.1),
-[ezmlm-clean(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-clean.1),
-[ezmlm-gate(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-gate.1),
-[ezmlm-get(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1),
-[ezmlm-issubn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-issubn.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-moderate(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-moderate.1),
-[ezmlm-request(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-request.1),
-[ezmlm-return(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-return.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm-store(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-store.1),
-[ezmlm-tstdig(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-tstdig.1),
-[ezmlm-warn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-warn.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[ezmlm-checksub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-checksub.1),
+[ezmlm-clean(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-clean.1),
+[ezmlm-gate(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-gate.1),
+[ezmlm-get(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-get.1),
+[ezmlm-issubn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-issubn.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-moderate(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-moderate.1),
+[ezmlm-request(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-request.1),
+[ezmlm-return(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-return.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-store(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-store.1),
+[ezmlm-tstdig(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-tstdig.1),
+[ezmlm-warn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-warn.1),

@@ -16,6 +16,6 @@ Using the array during or after iarray_free results in undefined
 behavior.
 
 # SEE ALSO
-[iarray_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_allocate.3),
-[iarray_get(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_get.3),
-[iarray_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_allocate.3),
+[iarray_allocate(3)](https://github.com/indimail/indimail-mta/wiki/iarray_allocate.3),
+[iarray_get(3)](https://github.com/indimail/indimail-mta/wiki/iarray_get.3),
+[iarray_allocate(3)](https://github.com/indimail/indimail-mta/wiki/iarray_allocate.3),

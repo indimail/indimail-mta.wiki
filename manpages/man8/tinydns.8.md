@@ -39,6 +39,6 @@ record at least once every day will always have the corresponding NS
 records cached and will never have to talk to parent servers.
 
 # SEE ALSO
-[tinydns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-conf.8),
-[tinydns-data(8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-data.8),
+[tinydns-conf(8)](https://github.com/indimail/indimail-mta/wiki/tinydns-conf.8),
+[tinydns-data(8)](https://github.com/indimail/indimail-mta/wiki/tinydns-data.8),
 http://cr.yp.to/djbdns.html

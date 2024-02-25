@@ -18,6 +18,6 @@ extra bytes, and it does not initialize any extra bytes. It returns 0 if
 bytes are initialized.
 
 # SEE ALSO
-[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_allocate.3),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),
-[array_start(3)](https://github.com/mbhangui/indimail-mta/wiki/array_start.3),
+[array_allocate(3)](https://github.com/indimail/indimail-mta/wiki/array_allocate.3),
+[array_fail(3)](https://github.com/indimail/indimail-mta/wiki/array_fail.3),
+[array_start(3)](https://github.com/indimail/indimail-mta/wiki/array_start.3),

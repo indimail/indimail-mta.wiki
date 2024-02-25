@@ -14,7 +14,7 @@ an alias, rather than a *canonical name*. Use **dnsfq** to evaluate the
 entire *CNAME* chain.
 
 # SEE ALSO
-[dnsfq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfq.1),
-[dnsmxip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmxip.1),
-[dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1),
+[dnsfq(1)](https://github.com/indimail/indimail-mta/wiki/dnsfq.1),
+[dnsmxip(1)](https://github.com/indimail/indimail-mta/wiki/dnsmxip.1),
+[dnsptr(1)](https://github.com/indimail/indimail-mta/wiki/dnsptr.1),
 dnstxt(1).

@@ -15,9 +15,9 @@ directory of the user *user* is used. For getting the home directory of
 *account*, **maildirsize** uses getpwnam(3) from glibc(7).
 
 # SEE ALSO
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
+[maildir(5)](https://github.com/indimail/indimail-mta/wiki/maildir.5),
 maildirquota(1)
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1),
-[deliverquota(8)](https://github.com/mbhangui/indimail-mta/wiki/deliverquota.8),
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1),
+[deliverquota(8)](https://github.com/indimail/indimail-mta/wiki/deliverquota.8),
 passwd(5)
 getpwnam(3)

@@ -64,6 +64,6 @@ the local sublist is \`\`me-sub1@myhost''; the main digest is
     -d ~/DIR ~me/.qmail-sub1-digest me-sub1-digest myhost
 
 # SEE ALSO
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[ezmlmrc(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmrc.5),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[ezmlmrc(5)](https://github.com/indimail/indimail-mta/wiki/ezmlmrc.5),

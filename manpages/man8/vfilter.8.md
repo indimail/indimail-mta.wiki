@@ -120,5 +120,5 @@ the string bounce-no-mailbox to bounce the email back to the sender.
 - 111 for all temporary error occurring during mail delivery.
 
 # SEE ALSO
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
-[vcfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/vcfilter.1),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
+[vcfilter(1)](https://github.com/indimail/indimail-mta/wiki/vcfilter.1),

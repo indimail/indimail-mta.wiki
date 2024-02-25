@@ -43,8 +43,11 @@ SQL sublist.
 
 **ezmlm-split** uses **ezmlm-queue**(1) to send messages.
 **ezmlm-split** sets environment variables from
-/etc/indimail/ezmlm/global_vars. This can be used to set queue related
-variables for **ezmlm-queue**
+*/etc/indimail/ezmlm/global_vars*. This can be used to set queue related
+variables for **ezmlm-queue**. If */etc/indimail/ezmlm/global_vars
+exists*, existing environment variables are cleared except for
+**EZMLM_ETC**, **EZMLMQUEUE**, **QMAILQUEUE**. The clearing/setting of
+environment variables is done like how **envdir**(1) works.
 
 If */etc/indimail/control**/qmqpservers*** exists, **ezmlm-split will
 use** **qmail-qmqpc(1)** to send messages. Server IP addresses listed
@@ -63,7 +66,7 @@ the address to which the request would have been forwarded in normal
 operation. This is used to process a set of existing addresses into a
 set of address collections, one per sublist. The output can be sorted
 and easily processed into a set of files, one per sublist containing the
-addresses that sublist handles.
+addresses that sublist handles,
 
 # SPLIT LIST SETUP
 
@@ -133,15 +136,16 @@ lists even when normally using **ezmlm-split** and local subscriber
 databases.
 
 # SEE ALSO
-[ezmlm-list(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-list.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm-list(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-list.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
 qmail-multi(1)
 qmail-queue(1)
-[ezmlm-queue(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-queue.1),
+[ezmlm-queue(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-queue.1),
 qmail-qmqpc(1)
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[ezmlmrc(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmrc.5),
-[ezmlmsubrc(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmsubrc.5),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[ezmlmrc(5)](https://github.com/indimail/indimail-mta/wiki/ezmlmrc.5),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
+[ezmlmsubrc(5)](https://github.com/indimail/indimail-mta/wiki/ezmlmsubrc.5),

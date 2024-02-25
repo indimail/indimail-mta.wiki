@@ -26,4 +26,4 @@ See **http://pobox.com/~djb/proto/tai64.txt** for more information about
 TAI64NA format.
 
 # SEE ALSO
-[taia(3)](https://github.com/mbhangui/indimail-mta/wiki/taia.3)
+[taia(3)](https://github.com/indimail/indimail-mta/wiki/taia.3)

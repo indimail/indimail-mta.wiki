@@ -38,6 +38,6 @@ one of the following
       RECORD_OLD      5
 
 # SEE ALSO
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
-[qdane(1)](https://github.com/mbhangui/indimail-mta/wiki/qdane.1),
-[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
+[qdane(1)](https://github.com/indimail/indimail-mta/wiki/qdane.1),
+[qmail-daned(8)](https://github.com/indimail/indimail-mta/wiki/qmail-daned.8),

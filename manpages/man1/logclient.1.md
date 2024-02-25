@@ -77,5 +77,5 @@ Match *host* with common name in certificate (CN)
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[logsrv(8)](https://github.com/mbhangui/indimail-mta/wiki/logsrv.8),
+[logsrv(8)](https://github.com/indimail/indimail-mta/wiki/logsrv.8),
 incrmesg(8)

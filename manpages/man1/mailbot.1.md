@@ -390,10 +390,10 @@ RFC
 5965
 http://tools.ietf.org/html/rfc5965
 4.
-[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/maildrop.1)
+[maildrop(1)](https://github.com/indimail/indimail-mta/wiki/maildrop.1)
 http://www.courier-mta.org/maildrop/maildrop.html
 5.
-[reformail(1)](https://github.com/mbhangui/indimail-mta/wiki/reformail.1)
+[reformail(1)](https://github.com/indimail/indimail-mta/wiki/reformail.1)
 http://www.courier-mta.org/maildrop/reformail.html
 6.
 reformime(1)

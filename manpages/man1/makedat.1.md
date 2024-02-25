@@ -88,7 +88,7 @@ Author
 #
 NOTES
 1.
-[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/maildrop.1)
+[maildrop(1)](https://github.com/indimail/indimail-mta/wiki/maildrop.1)
 http://www.courier-mta.org/maildrop/maildrop.html
 2.
 maildropgdbm(5)

@@ -17,4 +17,4 @@ based on process IDs; 15-bit process IDs can easily wrap around in less
 than an hour on a busy system.
 
 # SEE ALSO
-[matchup(1)](https://github.com/mbhangui/indimail-mta/wiki/matchup.1)
+[matchup(1)](https://github.com/indimail/indimail-mta/wiki/matchup.1)

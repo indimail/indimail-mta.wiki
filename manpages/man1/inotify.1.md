@@ -46,5 +46,5 @@ Technologies Pvt. Ltd.**. - https://www.tagrem.com
 inotify(7)
 inotify_init(2)
 inotify_add_watch(2)
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
 select(2)

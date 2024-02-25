@@ -24,4 +24,4 @@ For convenience, fmt.h defines the integer FMT_ULONG to be big enough to
 contain every possible fmt_ulonglong output plus \0.
 
 # SEE ALSO
-[scan_ulonglong(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_ulonglong.3)
+[scan_ulonglong(3)](https://github.com/indimail/indimail-mta/wiki/scan_ulonglong.3)

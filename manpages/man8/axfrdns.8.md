@@ -75,7 +75,7 @@ mechanism to express records of arbitrary types;
 *data.cdb*.
 
 # SEE ALSO
-[axfrdns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns-conf.8),
-[tinydns-data(8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-data.8),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+[axfrdns-conf(8)](https://github.com/indimail/indimail-mta/wiki/axfrdns-conf.8),
+[tinydns-data(8)](https://github.com/indimail/indimail-mta/wiki/tinydns-data.8),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
 http://cr.yp.to/djbdns.html

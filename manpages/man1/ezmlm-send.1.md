@@ -96,13 +96,16 @@ been implemented by popular demand. Use at your own peril.
 *dir**/headeradd*** with substitution to achieve the same goal.
 
 **ezmlm-send** uses **ezmlm-queue**(1) to send messages. **ezmlm-send**
-sets environment variables from /etc/indimail/ezmlm/global_vars. This
-can be used to set queue related variables for **ezmlm-queue**
+sets environment variables from */etc/indimail/ezmlm/global_vars*. This
+can be used to set queue related variables for **ezmlm-queue**. If
+*/etc/indimail/ezmlm/global_vars exists*, existing environment variables
+are cleared except for **EZMLM_ETC**, **EZMLMQUEUE**, **QMAILQUEUE**.
+The clearing/setting of environment variables is done like how
+**envdir**(1) works.
 
-If */etc/indimail/control**/qmqpservers*** exists, **ezmlm-send will
-use** **qmail-qmqpc(1)** to send messages. Server IP addresses listed
-one per line in */etc/indimail/control**/qmqpservers*** will be tried in
-order.
+If */etc/indimail/control/qmqpservers* exists, **ezmlm-send will use**
+**qmail-qmqpc(1)** to send messages. Server IP addresses listed one per
+line in */etc/indimail/control**/qmqpservers*** will be tried in order.
 
 **ezmlm-send** does not distribute bounce messages: if the environment
 variable **SENDER** is set, and is either empty or **\#@\[\]**,
@@ -215,15 +218,16 @@ Since the MIME parser doesn't decode inner MIME layers of a
 be applied to the outer MIME layer only.
 
 # SEE ALSO
-[ezmlm-get(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1),
-[ezmlm-idx(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-idx.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
-[ezmlm-reject(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-reject.1),
+[ezmlm-get(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-get.1),
+[ezmlm-idx(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-idx.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm-reject(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-reject.1),
 qmail-multi(1)
 qmail-queue(1)
-[ezmlm-queue(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-queue.1),
+[ezmlm-queue(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-queue.1),
 qmail-qmqpc(1)
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),

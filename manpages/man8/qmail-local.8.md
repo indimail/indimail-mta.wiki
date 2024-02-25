@@ -113,12 +113,12 @@ nonzero if any delivery instruction failed. Exit code 111 indicates
 temporary failure.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
 fsync(2)

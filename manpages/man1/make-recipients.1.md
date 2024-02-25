@@ -18,5 +18,5 @@ them on standard output. The addresses can be reviewed and added to
     $ sudo qmail-cdb -r
 
 # SEE ALSO
-[test-recipients(1)](https://github.com/mbhangui/indimail-mta/wiki/test-recipients.1),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
+[test-recipients(1)](https://github.com/indimail/indimail-mta/wiki/test-recipients.1),
+[qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8),

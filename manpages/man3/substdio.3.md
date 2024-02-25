@@ -55,7 +55,7 @@ initialize a **substdio** variable:
 **substdio** variable.
 
 # SEE ALSO
-[substdio_in(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio_in.3),
-[substdio_out(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio_out.3),
-[substdio_copy(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio_copy.3),
+[substdio_in(3)](https://github.com/indimail/indimail-mta/wiki/substdio_in.3),
+[substdio_out(3)](https://github.com/indimail/indimail-mta/wiki/substdio_out.3),
+[substdio_copy(3)](https://github.com/indimail/indimail-mta/wiki/substdio_copy.3),
 error(3)

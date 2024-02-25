@@ -17,11 +17,11 @@ variables; see **tcp-environ(5)**.
 invoked only for connections from preauthorized users.
 
 # SEE ALSO
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
+[tcp-env(1)](https://github.com/indimail/indimail-mta/wiki/tcp-env.1),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
+[tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),
+[qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
 qmail-queue(8).
 qmail-nullqueue(8).
 qmail-direct(8).
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),

@@ -28,5 +28,5 @@ of characters read. If *s* does not start with an ISO-style date,
 **caldate_scan** returns 0.
 
 # SEE ALSO
-[caldate_mjd(3)](https://github.com/mbhangui/indimail-mta/wiki/caldate_mjd.3),
-[caltime(3)](https://github.com/mbhangui/indimail-mta/wiki/caltime.3),
+[caldate_mjd(3)](https://github.com/indimail/indimail-mta/wiki/caldate_mjd.3),
+[caltime(3)](https://github.com/indimail/indimail-mta/wiki/caltime.3),

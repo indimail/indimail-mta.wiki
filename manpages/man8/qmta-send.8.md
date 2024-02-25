@@ -25,10 +25,20 @@ permissions for the queue, which can be created/fixed by running
 option with **qmta-send** to fix queue permissions during startup.
 
 If used with the **-c** option, where **qmta-send** runs
-**qmail-clean**(8) to handle cleanup job, **qmta-send** doesn't require
-any special permission for the queue. The same queue permission as
-required for **qmail-send** or **slowq-send** will work for
-**qmta-send**.
+**qmail-clean**(8) to handle cleanup job. The cleanup is done in *intd*,
+*mess* queue subdirectory The cleanup is done after a successful
+delivery. **qmta-send** also does cleanup of files left in case of a
+crash. Without the **-c** option, **qmta-send** does the clean itself.
+See the section on **Cleanups** in **indimail-mta-internals(7)**. Any
+left over file not accessed for more than 1296000 seconds are removed.
+The default of 129600 seconds can be changed by setting **OSSIFIED**
+environment variable. If setting **OSSIFIED**, ensure that it is larger
+than the value of **DEATH** environment variable used by
+**qmail-queue**.
+
+**qmta-send** doesn't require any special permission for the queue. The
+same queue permission as required for **qmail-send** or **slowq-send**
+will work for **qmta-send**.
 
     1. Setup a queue for qmta-send
        mkdir -p /home/johndoe
@@ -338,7 +348,7 @@ pat is a regular expression which matches a bounce recipient. envar1,
 envar2 are list of environment variables to be set. If var is omitted,
 the environment variable is unset.
 
-The name of the control file can be overriden by the environment
+The name of the control file can be overridden by the environment
 variable **BOUNCERULES**. An example for *bounce.envrules*:
 
       answerme@save*:CONTROLDIR=control2,QMAILQUEUE=
@@ -397,7 +407,7 @@ always be available, as an alternative to the use of serialmail.
 Default: *zero*
 
 *todointerval*  
-The seconds to sleep between each todo run. It can be overriden by the
+The seconds to sleep between each todo run. It can be overridden by the
 environment variable **TODO_INTERVAL**.
 
 *conf-fsync*  
@@ -606,25 +616,25 @@ try number
 
 # SEE ALSO
 nice(1)
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
-[qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[drate(1)](https://github.com/mbhangui/indimail-mta/wiki/drate.1),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
-[slowq-start(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-start.8),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
-[qmail-clean(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
-[qmail-dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-dkim.8),
-[dk-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/dk-filter.8),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[indimail-mta-internals(7)](https://github.com/indimail/indimail-mta/wiki/indimail-mta-internals.7),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
+[qmail-log(5)](https://github.com/indimail/indimail-mta/wiki/qmail-log.5),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[drate(1)](https://github.com/indimail/indimail-mta/wiki/drate.1),
+[qmail-start(8)](https://github.com/indimail/indimail-mta/wiki/qmail-start.8),
+[slowq-start(8)](https://github.com/indimail/indimail-mta/wiki/slowq-start.8),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
+[qscheduler(8)](https://github.com/indimail/indimail-mta/wiki/qscheduler.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8),
+[qmail-clean(8)](https://github.com/indimail/indimail-mta/wiki/qmail-clean.8),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-dkim(8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8),
+[qmail-rspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-rspawn.8),
 fsync(2)
 fdatasync(2)
 systemd(1)

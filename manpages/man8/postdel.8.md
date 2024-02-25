@@ -50,4 +50,4 @@ Sender's email address.
 - 64 for errors due to misconfiguration.
 
 # SEE ALSO
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8)
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8)

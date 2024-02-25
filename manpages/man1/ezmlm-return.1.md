@@ -65,12 +65,12 @@ bounces are assumed to be from the digest list, and are stored in
 *dir**/digest/bounce*** rather than in *dir **/bounce** .*
 
 # SEE ALSO
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
-[ezmlm-warn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-warn.1),
-[ezmlm-weed(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-weed.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm-warn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-warn.1),
+[ezmlm-weed(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-weed.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),

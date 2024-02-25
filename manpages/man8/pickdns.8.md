@@ -24,12 +24,12 @@ query types other than A or MX or \*. It looks up other queries inside
 data.cdb, a binary file created by pickdns-data.
 
 # SEE ALSO
-[pickdns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns-conf.8),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
-[axfrdns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns-conf.8),
-[rbldns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-conf.8),
-[tinydns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-conf.8),
-[dnscache-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-conf.8),
+[pickdns-conf(8)](https://github.com/indimail/indimail-mta/wiki/pickdns-conf.8),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+[axfrdns-conf(8)](https://github.com/indimail/indimail-mta/wiki/axfrdns-conf.8),
+[rbldns-conf(8)](https://github.com/indimail/indimail-mta/wiki/rbldns-conf.8),
+[tinydns-conf(8)](https://github.com/indimail/indimail-mta/wiki/tinydns-conf.8),
+[dnscache-conf(8)](https://github.com/indimail/indimail-mta/wiki/dnscache-conf.8),
 http://cr.yp.to/djbdns.html

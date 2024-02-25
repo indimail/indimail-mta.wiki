@@ -26,4 +26,4 @@ See **http://pobox.com/~djb/proto/tai64.txt** for more information about
 TAI64 format.
 
 # SEE ALSO
-[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3)
+[tai(3)](https://github.com/indimail/indimail-mta/wiki/tai.3)

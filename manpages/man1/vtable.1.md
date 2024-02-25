@@ -64,4 +64,4 @@ Returns 0 for success, 1 for any failure.
 
 # SEE ALSO
 IndiMail(7)
-[install_tables(8)](https://github.com/mbhangui/indimail-mta/wiki/install_tables.8),
+[install_tables(8)](https://github.com/indimail/indimail-mta/wiki/install_tables.8),

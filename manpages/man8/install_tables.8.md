@@ -106,4 +106,4 @@ Returns 0 for success, 1 for any failure.
 
 # SEE ALSO
 IndiMail(7)
-[vtable(1)](https://github.com/mbhangui/indimail-mta/wiki/vtable.1),
+[vtable(1)](https://github.com/indimail/indimail-mta/wiki/vtable.1),

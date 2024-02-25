@@ -34,24 +34,32 @@ and a fully qualified domain name.
 restrictions on its contents. However, the recipients probably expect to
 see a proper header, as described in **qmail-header**(5).
 
-Programs included with qmail which invoke **qmail-direct** will invoke
-the contents of **QMAILQUEUE** environment variable instead if set.
+Programs included with qmail which use **QMAILQUEUE** will invoke
+**qmail-direct** when **QMAILQUEUE** is set to */usr/sbin/qmail-direct*.
+See **qmail-queue**(8) and **indimail-env**(5) to know which programs
+use **QMAILQUEUE**.
 
-**qmail-direct** allows you to deliver mails without requiring costly
-services and processes to manage queues and deliveries. It is useful on
-single board computers where you might want to conserve the CPU as much
-as possible but want mails generated on the system to get delivered to
-users.
+**qmail-direct** allows you to deliver mails without requiring resource
+intnsive services and processes to manage queues and deliveries. It is
+useful on single board computers where you might want to conserve the
+CPU as much as possible but want mails generated on the system to get
+directly delivered to users without requiring you to run complicated
+daemons.
 
-**qmail-direct** can deliver to any user for the root user. For any
+**qmail-direct** can deliver to any user when run as uid 0. For any
 other user to deposit mails, the setuid bit needs to be set to root for
 **qmail-direct** executable.
+
+**qmail-direct** sets an alarm of 86400 seconds to quit if it doesn't
+complete. This can be changed by setting **DEATH** environment variable.
+See the man pages for **qmail-queue**(8) and indimail-mta-internals(7)
+for more details.
 
 # EXIT CODES
 
 **qmail-direct** does not print diagnostics. It exits 0 if it has
 successfully queued the message. It exits between 1 and 99 if it has
-failed to queue the message.
+failed to deliver the message.
 
 All **qmail-direct** error codes between 11 and 40 indicate permanent
 errors:
@@ -96,12 +104,13 @@ Envelope format error.
 
 # SEE ALSO
 getpwnam(3)
-[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwnam.3),
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
-[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8)
+[qgetpwnam(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwnam.3),
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-nullqueue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-nullqueue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[indimail-mta-internals(7)](https://github.com/indimail/indimail-mta/wiki/indimail-mta-internals.7),

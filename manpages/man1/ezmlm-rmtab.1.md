@@ -34,8 +34,8 @@ Display **ezmlm-rmtab(1)** version information.
 Display **ezmlm-rmtab(1)** version information.
 
 # SEE ALSO
-[ezmlm-list(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-list.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
+[ezmlm-list(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-list.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),

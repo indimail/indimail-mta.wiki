@@ -18,7 +18,7 @@ If one or more server IP addresses are specified on the command line,
 **qmail-qmqpc** will ignore the control files and instead use the QMQP
 servers specified on the command line.
 
-The default QMQP port 628 used by **qmail-qmqpc** can be overriden by
+The default QMQP port 628 used by **qmail-qmqpc** can be overridden by
 setting PORT_QMQP environment variable.
 
 # CONTROL FILES
@@ -53,6 +53,6 @@ IP. **qmail-qmqpc** will use the modulus operator with the current time
 to pick a single IP address.
 
 # SEE ALSO
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-qmqpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpd.8),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-qmqpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpd.8),

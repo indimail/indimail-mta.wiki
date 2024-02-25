@@ -49,5 +49,5 @@ named.root from InterNIC:
      $ ftp ftp://ftp.internic.net/domain/named.root
 
 # See Also
-[dnscache(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache.8),
-[dnscache-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-conf.8),
+[dnscache(8)](https://github.com/indimail/indimail-mta/wiki/dnscache.8),
+[dnscache-conf(8)](https://github.com/indimail/indimail-mta/wiki/dnscache-conf.8),

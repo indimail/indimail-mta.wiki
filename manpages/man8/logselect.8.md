@@ -25,6 +25,6 @@ lines in the log file after the start but before the stop will be
 returned.
 
 # SEE ALSO
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
-[qlogselect(1)](https://github.com/mbhangui/indimail-mta/wiki/qlogselect.1),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
+[qlogselect(1)](https://github.com/indimail/indimail-mta/wiki/qlogselect.1),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),

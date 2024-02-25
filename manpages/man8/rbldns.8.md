@@ -31,6 +31,6 @@ outside *\$BASE*. It looks up other queries inside *data.cdb*, a binary
 file created by **rbldns-data**(8).
 
 # SEE ALSO
-[rbldns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-conf.8),
-[rbldns-data(8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-data.8),
+[rbldns-conf(8)](https://github.com/indimail/indimail-mta/wiki/rbldns-conf.8),
+[rbldns-data(8)](https://github.com/indimail/indimail-mta/wiki/rbldns-data.8),
 http://cr.yp.to/djbdns.html

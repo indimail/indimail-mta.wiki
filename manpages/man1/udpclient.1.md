@@ -51,5 +51,5 @@ fail, a diagnostic message is printed.
 **Tagrem Technologies Pvt. Ltd.**. - https://www.tagrem.com.
 
 # SEE ALSO
-[udplogger(8)](https://github.com/mbhangui/indimail-mta/wiki/udplogger.8),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
+[udplogger(8)](https://github.com/indimail/indimail-mta/wiki/udplogger.8),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),

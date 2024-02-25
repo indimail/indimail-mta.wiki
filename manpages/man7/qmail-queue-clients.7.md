@@ -174,4 +174,4 @@ reporting a non-standard error message not handled by **qmail-queue**(8)
 currently.
 
 # SEE ALSO
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8)
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8)

@@ -57,7 +57,7 @@ be overridden by the environment variables **\$QMAILDEFAULTDOMAIN**,
 default to *me*.
 
 # SEE ALSO
-[new-inject(1)](https://github.com/mbhangui/indimail-mta/wiki/new-inject.1),
-[rewritehost(3)](https://github.com/mbhangui/indimail-mta/wiki/rewritehost.3),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[ofmipd(8)](https://github.com/mbhangui/indimail-mta/wiki/ofmipd.8),
+[new-inject(1)](https://github.com/indimail/indimail-mta/wiki/new-inject.1),
+[rewritehost(3)](https://github.com/indimail/indimail-mta/wiki/rewritehost.3),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[ofmipd(8)](https://github.com/indimail/indimail-mta/wiki/ofmipd.8),

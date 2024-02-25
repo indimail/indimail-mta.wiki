@@ -49,7 +49,7 @@ The remote TCP port number. For ipv6 connections, TCP6REMOTEPORT will be
 set.
 
 # SEE ALSO
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
+[tcpclient(1)](https://github.com/indimail/indimail-mta/wiki/tcpclient.1),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
+[tcp-env(1)](https://github.com/indimail/indimail-mta/wiki/tcp-env.1),
 tcp(4)

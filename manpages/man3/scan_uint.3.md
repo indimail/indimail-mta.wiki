@@ -15,5 +15,5 @@ from *src* and writes the result into *dest*. It returns the number of
 bytes read from *src*.
 
 # SEE ALSO
-[scan_ulong(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_ulong.3),
+[scan_ulong(3)](https://github.com/indimail/indimail-mta/wiki/scan_ulong.3),
 fmt_uint(3)

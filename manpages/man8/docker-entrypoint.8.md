@@ -72,8 +72,8 @@ Set *timezone* as the timezone for the container
 # SEE ALSO
 docker(1)
 podman(1)
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-[runpod(1)](https://github.com/mbhangui/indimail-mta/wiki/runpod.1)
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
+[runpod(1)](https://github.com/indimail/indimail-mta/wiki/runpod.1)

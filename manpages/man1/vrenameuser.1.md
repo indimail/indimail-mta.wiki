@@ -59,4 +59,4 @@ Desired new email address for the user.
 0 if successful, 1 in case of any failure.
 
 # SEE ALSO
-[vmoveuserdir(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoveuserdir.1)
+[vmoveuserdir(1)](https://github.com/indimail/indimail-mta/wiki/vmoveuserdir.1)

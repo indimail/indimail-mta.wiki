@@ -16,4 +16,4 @@ int *e*;
 *e*. Normally *e* is **errno**.
 
 # SEE ALSO
-[qerror(3)](https://github.com/mbhangui/indimail-mta/wiki/qerror.3)
+[qerror(3)](https://github.com/indimail/indimail-mta/wiki/qerror.3)

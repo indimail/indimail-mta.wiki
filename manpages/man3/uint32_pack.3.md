@@ -19,5 +19,5 @@ uint32_pack portably writes a uint32 *u* to *s* in little-endian byte
 order.
 
 # SEE ALSO
-[uint32_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint32_unpack.3),
-[uint32_pack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint32_pack_big.3),
+[uint32_unpack(3)](https://github.com/indimail/indimail-mta/wiki/uint32_unpack.3),
+[uint32_pack_big(3)](https://github.com/indimail/indimail-mta/wiki/uint32_pack_big.3),

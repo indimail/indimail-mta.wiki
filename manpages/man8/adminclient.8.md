@@ -125,8 +125,8 @@ executing the **telnet**(1) client on port 4000.
      RETURNSTATUS0
 
 # SEE ALSO
-[indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/indisrvr.8),
-[mgmtpass(8)](https://github.com/mbhangui/indimail-mta/wiki/mgmtpass.8),
-[vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/vpriv.8),
+[indisrvr(8)](https://github.com/indimail/indimail-mta/wiki/indisrvr.8),
+[mgmtpass(8)](https://github.com/indimail/indimail-mta/wiki/mgmtpass.8),
+[vpriv(8)](https://github.com/indimail/indimail-mta/wiki/vpriv.8),
 IndiMail(7)
 openssl-ciphers(1ossl)

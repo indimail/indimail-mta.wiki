@@ -13,4 +13,4 @@ predate - prepend RFC 822 compliant Date header to data
 input.
 
 # SEE ALSO
-[datemail(1)](https://github.com/mbhangui/indimail-mta/wiki/datemail.1)
+[datemail(1)](https://github.com/indimail/indimail-mta/wiki/datemail.1)

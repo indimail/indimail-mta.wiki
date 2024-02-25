@@ -60,4 +60,4 @@ at the end of the line (even if the line was originally a partial final
 line). It skips blank lines and lines beginning with \#.
 
 # SEE ALSO
-[stralloc(3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3)
+[stralloc(3)](https://github.com/indimail/indimail-mta/wiki/stralloc.3)

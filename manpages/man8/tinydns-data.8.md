@@ -388,5 +388,5 @@ for
 **running a DNS server** (http://cr.yp.to/djbdns/run-server.html).
 
 # SEE ALSO
-[tinydns(8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns.8)
+[tinydns(8)](https://github.com/indimail/indimail-mta/wiki/tinydns.8)
 http://cr.yp.to/djbdns.html

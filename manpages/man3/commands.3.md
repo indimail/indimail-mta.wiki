@@ -83,4 +83,4 @@ then **commands** will call **doit("this")**, **syntax("that")**,
 **empty()**, **usage("")**, and **empty()**.
 
 # SEE ALSO
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3)
+[substdio(3)](https://github.com/indimail/indimail-mta/wiki/substdio.3)

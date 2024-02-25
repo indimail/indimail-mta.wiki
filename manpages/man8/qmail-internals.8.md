@@ -153,13 +153,13 @@ wakes up qmail-send. Before scanning todo/ again, qmail-send closes and
 reopens lock/trigger.
 
 # SEE ALSO
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
-[qmail-qmqpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpd.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-clean(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-qmqpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpd.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[qmail-clean(8)](https://github.com/indimail/indimail-mta/wiki/qmail-clean.8),

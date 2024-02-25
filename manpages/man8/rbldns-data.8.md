@@ -41,5 +41,5 @@ address.
 Comment line. The line is ignored.
 
 # SEE ALSO
-[rbldns(8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns.8)
+[rbldns(8)](https://github.com/indimail/indimail-mta/wiki/rbldns.8)
 http://cr.yp.to/djbdns.html

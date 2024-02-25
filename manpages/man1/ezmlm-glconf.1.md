@@ -36,7 +36,7 @@ editing the script.
 
 # SEE ALSO
 ezmlm-glmake(1)
-[ezmlm-request(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-request.1),
-[ezmlm-return(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-return.1),
-[ezmlm-warn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-warn.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5)
+[ezmlm-request(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-request.1),
+[ezmlm-return(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-return.1),
+[ezmlm-warn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-warn.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5)

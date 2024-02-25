@@ -27,5 +27,5 @@ Note that the UUCP-style **From\_** line placed before a message in an
 **mbox** file is not part of the message.
 
 # SEE ALSO
-[822field(1)](https://github.com/mbhangui/indimail-mta/wiki/822field.1),
-[mbox(5)](https://github.com/mbhangui/indimail-mta/wiki/mbox.5),
+[822field(1)](https://github.com/indimail/indimail-mta/wiki/822field.1),
+[mbox(5)](https://github.com/indimail/indimail-mta/wiki/mbox.5),

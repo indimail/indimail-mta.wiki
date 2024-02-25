@@ -46,7 +46,7 @@ show this help
     Decoding filename=MPSetup.exe
 
 # SEE ALSO
-[ripmime(1)](https://github.com/mbhangui/indimail-mta/wiki/ripmime.1)
+[ripmime(1)](https://github.com/indimail/indimail-mta/wiki/ripmime.1)
 #
 AUTHOR
 THis

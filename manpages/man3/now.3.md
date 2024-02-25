@@ -14,5 +14,5 @@ datetime_sec **now**();
 the end of 1969 TAI.
 
 # SEE ALSO
-[datetime(3)](https://github.com/mbhangui/indimail-mta/wiki/datetime.3),
+[datetime(3)](https://github.com/indimail/indimail-mta/wiki/datetime.3),
 time(3)

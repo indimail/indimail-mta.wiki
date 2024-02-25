@@ -73,7 +73,7 @@ Temporary error happened.
 local password database file
 
 # SEE ALSO
-[qgetpwent_r(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwent_r.3),
-[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwnam.3),
-[qgetpwuid(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwuid.3),
+[qgetpwent_r(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwent_r.3),
+[qgetpwnam(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwnam.3),
+[qgetpwuid(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwuid.3),
 passwd(5)

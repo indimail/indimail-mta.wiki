@@ -24,6 +24,6 @@ from the **time** function represents the number of TAI seconds since
 1970-01-01 00:00:10 TAI.
 
 # SEE ALSO
-[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3),
-[taia_now(3)](https://github.com/mbhangui/indimail-mta/wiki/taia_now.3),
+[tai(3)](https://github.com/indimail/indimail-mta/wiki/tai.3),
+[taia_now(3)](https://github.com/indimail/indimail-mta/wiki/taia_now.3),
 time(3)

@@ -113,10 +113,10 @@ Use bigtodo configuration for indimail queue. Default is not to use.
 # SEE ALSO
 mrtg(1)
 snmpd(8)
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
 tcpserver(8)
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8),
-[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
+[qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8),
+[inlookup(8)](https://github.com/indimail/indimail-mta/wiki/inlookup.8),

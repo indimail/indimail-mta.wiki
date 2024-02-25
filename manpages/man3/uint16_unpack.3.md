@@ -19,5 +19,5 @@ uint16_unpack portably reads a uint16 as stored on a little-endian
 architecture from *s* and writes it into *u* in the native byte order.
 
 # SEE ALSO
-[uint16_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint16_pack.3),
-[uint16_unpack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint16_unpack_big.3),
+[uint16_pack(3)](https://github.com/indimail/indimail-mta/wiki/uint16_pack.3),
+[uint16_unpack_big(3)](https://github.com/indimail/indimail-mta/wiki/uint16_unpack_big.3),

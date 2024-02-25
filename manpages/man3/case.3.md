@@ -55,6 +55,6 @@ All comparisons are performed on unsigned bytes.
 # SEE ALSO
 byte_diff(3)
 byte_equal(3)
-[str_diff(3)](https://github.com/mbhangui/indimail-mta/wiki/str_diff.3),
+[str_diff(3)](https://github.com/indimail/indimail-mta/wiki/str_diff.3),
 str_equal(3)
-[str_start(3)](https://github.com/mbhangui/indimail-mta/wiki/str_start.3),
+[str_start(3)](https://github.com/indimail/indimail-mta/wiki/str_start.3),

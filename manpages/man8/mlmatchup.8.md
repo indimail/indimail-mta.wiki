@@ -22,11 +22,11 @@ file of qmail-send's log services like this:
          !/usr/bin/mlmatchup ./qmailanalog
 
 # SEE ALSO
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
-[matchup(1)](https://github.com/mbhangui/indimail-mta/wiki/matchup.1),
-[xqp(1)](https://github.com/mbhangui/indimail-mta/wiki/xqp.1),
-[xrecipient(1)](https://github.com/mbhangui/indimail-mta/wiki/xrecipient.1),
-[xsender(1)](https://github.com/mbhangui/indimail-mta/wiki/xsender.1),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+[matchup(1)](https://github.com/indimail/indimail-mta/wiki/matchup.1),
+[xqp(1)](https://github.com/indimail/indimail-mta/wiki/xqp.1),
+[xrecipient(1)](https://github.com/indimail/indimail-mta/wiki/xrecipient.1),
+[xsender(1)](https://github.com/indimail/indimail-mta/wiki/xsender.1),
 accustamp(1)
-[qmail-log(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5),
-[splogger(8)](https://github.com/mbhangui/indimail-mta/wiki/splogger.8),
+[qmail-log(5)](https://github.com/indimail/indimail-mta/wiki/qmail-log.5),
+[splogger(8)](https://github.com/indimail/indimail-mta/wiki/splogger.8),

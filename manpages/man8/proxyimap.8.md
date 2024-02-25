@@ -145,9 +145,9 @@ printed on stdout.
 
 # SEE ALSO
 authindi(8)
-[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
-[indisrvr(8)](https://github.com/mbhangui/indimail-mta/wiki/indisrvr.8),
-[sslerator(8)](https://github.com/mbhangui/indimail-mta/wiki/sslerator.8),
-[dotls(1)](https://github.com/mbhangui/indimail-mta/wiki/dotls.1),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+[adminclient(8)](https://github.com/indimail/indimail-mta/wiki/adminclient.8),
+[indisrvr(8)](https://github.com/indimail/indimail-mta/wiki/indisrvr.8),
+[sslerator(8)](https://github.com/indimail/indimail-mta/wiki/sslerator.8),
+[dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
 couriertls(1).

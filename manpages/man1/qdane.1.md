@@ -45,7 +45,7 @@ success in S or F mode 3 for record update failure in S or F mode -1 for
 system error -2 for memory allocation error
 
 # SEE ALSO
-[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
-[tlsacheck(3)](https://github.com/mbhangui/indimail-mta/wiki/tlsacheck.3),
-[dnstlsarr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnstlsarr.1),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[qmail-daned(8)](https://github.com/indimail/indimail-mta/wiki/qmail-daned.8),
+[tlsacheck(3)](https://github.com/indimail/indimail-mta/wiki/tlsacheck.3),
+[dnstlsarr(1)](https://github.com/indimail/indimail-mta/wiki/dnstlsarr.1),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),

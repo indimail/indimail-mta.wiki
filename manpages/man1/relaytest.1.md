@@ -19,5 +19,5 @@ Exits 0 when all the commands are shut down. If a fatal error is
 encountered, it exits.
 
 # SEE ALSO
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
+[tcpclient(1)](https://github.com/indimail/indimail-mta/wiki/tcpclient.1),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),

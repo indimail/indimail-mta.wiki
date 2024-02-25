@@ -33,5 +33,5 @@ Give up on the **TCPREMOTEINFO** connection attempt after *timeout*
 seconds. Default: 30.
 
 # SEE ALSO
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
+[tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),
 inetd(8)

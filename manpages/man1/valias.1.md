@@ -57,9 +57,9 @@ executed.
 0 in case of success, 1 in case of any failure.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[vcalias(8)](https://github.com/mbhangui/indimail-mta/wiki/vcalias.8),
-[vgroup(1)](https://github.com/mbhangui/indimail-mta/wiki/vgroup.1),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
-[vrenamedomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenamedomain.1),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8)
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
+[vcalias(8)](https://github.com/indimail/indimail-mta/wiki/vcalias.8),
+[vgroup(1)](https://github.com/indimail/indimail-mta/wiki/vgroup.1),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
+[vrenamedomain(1)](https://github.com/indimail/indimail-mta/wiki/vrenamedomain.1),
+[vreorg(8)](https://github.com/indimail/indimail-mta/wiki/vreorg.8)

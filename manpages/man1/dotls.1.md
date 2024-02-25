@@ -16,7 +16,7 @@ gory details of SSL/TLS.
 application typically creates a network connection, then runs **dotls**
 with appropriate options to encrypt the network connection with SSL/TLS.
 **dotls** can also do opportunistic SSL/TLS (or delayed encryption) for
-smtp in server mode.
+SMTP or POP3 in server mode.
 
 **dotls** can be run under **tcpserver**(1) to provide SSL/TLS or
 opportunistic TLS for qmail-smtpd, qmail-pop3d. This is known as
@@ -33,12 +33,12 @@ session.
 
 **dotls** will directly execute *prog* if **NOTLS** environment variable
 is set. This can be set using the **tcpserver**(1) rules file to bypass
-SSL/TLS for hosts that don't work if STARTLS or TLS is enabled.
+SSL/TLS for hosts that don't work if **STARTTLS** or **TLS** is enabled.
 
 **dotls** is not needed by indimail-mta, as all features offered by
-**dotls** are built-in tcpserver(1) and tcpclient(1), provided by
-ucspi-tcp package from indimail-mta git repo at,
-https://github.com/mbhangui/indimail-mta/tree/master/ucspi-tcp-x
+**dotls** are built-in **tcpserver**(1) and **tcpclient**(1), provided
+by ucspi-tcp package from indimail-mta git repo at,
+https://github.com/indimail/indimail-mta/tree/master/ucspi-tcp-x
 
 **dotls** intercepts client commands for the **EHLO**, **CAPA**,
 **STARTTLS**, **STLS**, **QUIT** requests. For the **EHLO** and **CAPA**
@@ -248,8 +248,8 @@ SSL_CTX or SSL object as a result of this call, and so the caller should
 not free it if the function call is succesful..
 
 # SEE ALSO
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[tcpclient(1)](https://github.com/indimail/indimail-mta/wiki/tcpclient.1),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
 qmail-pop3d(8)
 openssl-ciphers(1ossl).

@@ -21,8 +21,8 @@ unallocated.
 If *x* x is unallocated, array_reset has no effect.
 
 # SEE ALSO
-[array_allocate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_allocate.3),
-[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/array_get.3),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),
-[array_trunc(3)](https://github.com/mbhangui/indimail-mta/wiki/array_trunc.3),
-[array_truncate(3)](https://github.com/mbhangui/indimail-mta/wiki/array_truncate.3)
+[array_allocate(3)](https://github.com/indimail/indimail-mta/wiki/array_allocate.3),
+[array_get(3)](https://github.com/indimail/indimail-mta/wiki/array_get.3),
+[array_fail(3)](https://github.com/indimail/indimail-mta/wiki/array_fail.3),
+[array_trunc(3)](https://github.com/indimail/indimail-mta/wiki/array_trunc.3),
+[array_truncate(3)](https://github.com/indimail/indimail-mta/wiki/array_truncate.3)

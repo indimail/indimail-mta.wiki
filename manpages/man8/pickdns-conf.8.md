@@ -41,15 +41,15 @@ multilog(8) processes run under the uid and gid of *logacct*.The name
 name *logacct* must not contain any special characters.
 
 # SEE ALSO
-[pickdns(8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns.8),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
-[axfrdns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns-conf.8),
-[rbldns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-conf.8),
-[tinydns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-conf.8),
+[pickdns(8)](https://github.com/indimail/indimail-mta/wiki/pickdns.8),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+[axfrdns-conf(8)](https://github.com/indimail/indimail-mta/wiki/axfrdns-conf.8),
+[rbldns-conf(8)](https://github.com/indimail/indimail-mta/wiki/rbldns-conf.8),
+[tinydns-conf(8)](https://github.com/indimail/indimail-mta/wiki/tinydns-conf.8),
 dqcache-conf(8)
-[curvedns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns-conf.8),
-[dnscache-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-conf.8),
-[walldns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/walldns-conf.8),
+[curvedns-conf(8)](https://github.com/indimail/indimail-mta/wiki/curvedns-conf.8),
+[dnscache-conf(8)](https://github.com/indimail/indimail-mta/wiki/dnscache-conf.8),
+[walldns-conf(8)](https://github.com/indimail/indimail-mta/wiki/walldns-conf.8),
 http://cr.yp.to/djbdns.html

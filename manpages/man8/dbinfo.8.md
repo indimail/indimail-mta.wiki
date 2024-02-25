@@ -116,7 +116,7 @@ Name of a file containing MySQL, MDA configuration for IndiMail
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vhostid(8)](https://github.com/mbhangui/indimail-mta/wiki/vhostid.8),
-[vsmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/vsmtp.8),
-[ipchange(8)](https://github.com/mbhangui/indimail-mta/wiki/ipchange.8),
-[hostcntrl(8)](https://github.com/mbhangui/indimail-mta/wiki/hostcntrl.8),
+[vhostid(8)](https://github.com/indimail/indimail-mta/wiki/vhostid.8),
+[vsmtp(8)](https://github.com/indimail/indimail-mta/wiki/vsmtp.8),
+[ipchange(8)](https://github.com/indimail/indimail-mta/wiki/ipchange.8),
+[hostcntrl(8)](https://github.com/indimail/indimail-mta/wiki/hostcntrl.8),

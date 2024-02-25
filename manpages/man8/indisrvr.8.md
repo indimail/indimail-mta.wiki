@@ -95,7 +95,7 @@ reasons. Most likely of a bug. Will also return on SIGTERM with exit
 status=0.
 
 # SEE ALSO
-[adminclient(8)](https://github.com/mbhangui/indimail-mta/wiki/adminclient.8),
-[mgmtpass(8)](https://github.com/mbhangui/indimail-mta/wiki/mgmtpass.8),
-[vpriv(8)](https://github.com/mbhangui/indimail-mta/wiki/vpriv.8),
+[adminclient(8)](https://github.com/indimail/indimail-mta/wiki/adminclient.8),
+[mgmtpass(8)](https://github.com/indimail/indimail-mta/wiki/mgmtpass.8),
+[vpriv(8)](https://github.com/indimail/indimail-mta/wiki/vpriv.8),
 openssl-ciphers(1ossl)

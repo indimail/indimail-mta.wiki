@@ -134,6 +134,6 @@ Some mail readers place **Status** fields in each message to indicate
 which messages have been read.
 
 # SEE ALSO
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[maildir(5)](https://github.com/indimail/indimail-mta/wiki/maildir.5),
+[qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),

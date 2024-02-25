@@ -539,7 +539,7 @@ If dir**/headerreject** exists, and the **ezmlm-reject** *dir* argument
 is specified, messages containing any of the listed headers are
 rejected.
 
-If dir**/mimekeep** exists, **ezmlm-send** removes parts except those
+If dir**/mimekeep exists,** **ezmlm-send** removes parts except those
 with corresponding content-types from composite MIME messages.
 Otherwise, if *dir**/mimeremove*** exists, **ezmlm-send** removes parts
 with the corresponding content-types. If the **ezmlm-reject** *dir*
@@ -710,25 +710,25 @@ original **ezmlmrc** file was found. It is used to create alternate
 paths for text files.
 
 # SEE ALSO
-[ezmlm-archive(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-archive.1),
-[ezmlm-check(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-check.1),
-[ezmlm-checksub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-checksub.1),
-[ezmlm-clean(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-clean.1),
-[ezmlm-gate(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-gate.1),
-[ezmlm-get(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1),
-[ezmlm-idx(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-idx.1),
-[ezmlm-issubn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-issubn.1),
-[ezmlm-list(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-list.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-moderate(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-moderate.1),
-[ezmlm-request(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-request.1),
-[ezmlm-return(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-return.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm-store(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-store.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-tstdig(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-tstdig.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
-[ezmlm-warn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-warn.1),
-[ezmlm-weed(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-weed.1),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
+[ezmlm-archive(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-archive.1),
+[ezmlm-check(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-check.1),
+[ezmlm-checksub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-checksub.1),
+[ezmlm-clean(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-clean.1),
+[ezmlm-gate(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-gate.1),
+[ezmlm-get(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-get.1),
+[ezmlm-idx(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-idx.1),
+[ezmlm-issubn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-issubn.1),
+[ezmlm-list(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-list.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-moderate(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-moderate.1),
+[ezmlm-request(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-request.1),
+[ezmlm-return(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-return.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-store(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-store.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-tstdig(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-tstdig.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm-warn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-warn.1),
+[ezmlm-weed(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-weed.1),
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),

@@ -175,6 +175,6 @@ line. Note that this line is less reliable than the **Return-Path** line
 added by **qmail-local** or **sendmail**.****
 
 # SEE ALSO
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),

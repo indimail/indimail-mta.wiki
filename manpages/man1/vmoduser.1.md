@@ -205,12 +205,12 @@ The values of pw_gid corresponding to the above options are as below.
 0 in case of success and non-zero in case of any failure.
 
 # SEE ALSO
-[vsetuserquota(1)](https://github.com/mbhangui/indimail-mta/wiki/vsetuserquota.1),
-[vpasswd(1)](https://github.com/mbhangui/indimail-mta/wiki/vpasswd.1),
+[vsetuserquota(1)](https://github.com/indimail/indimail-mta/wiki/vsetuserquota.1),
+[vpasswd(1)](https://github.com/indimail/indimail-mta/wiki/vpasswd.1),
 vmoddomlimits(1)
-[resetquota(8)](https://github.com/mbhangui/indimail-mta/wiki/resetquota.8),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
+[resetquota(8)](https://github.com/indimail/indimail-mta/wiki/resetquota.8),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
 strftime(3)
-[incrypt(1)](https://github.com/mbhangui/indimail-mta/wiki/incrypt.1),
+[incrypt(1)](https://github.com/indimail/indimail-mta/wiki/incrypt.1),
 crypt(3)
 gsasl(1)

@@ -46,9 +46,9 @@ storage.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[rpclog(8)](https://github.com/mbhangui/indimail-mta/wiki/rpclog.8),
-[incrmesg(1)](https://github.com/mbhangui/indimail-mta/wiki/incrmesg.1),
-[logclient(1)](https://github.com/mbhangui/indimail-mta/wiki/logclient.1),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[rpclog(8)](https://github.com/indimail/indimail-mta/wiki/rpclog.8),
+[incrmesg(1)](https://github.com/indimail/indimail-mta/wiki/incrmesg.1),
+[logclient(1)](https://github.com/indimail/indimail-mta/wiki/logclient.1),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
 rpcbind(8)
-[rpclog(8)](https://github.com/mbhangui/indimail-mta/wiki/rpclog.8)
+[rpclog(8)](https://github.com/indimail/indimail-mta/wiki/rpclog.8)

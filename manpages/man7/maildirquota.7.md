@@ -92,14 +92,14 @@ Author
 #
 NOTES
 1.
-[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/maildrop.1)
+[maildrop(1)](https://github.com/indimail/indimail-mta/wiki/maildrop.1)
 http://www.courier-mta.org/maildrop.html
 2.
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1)
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1)
 http://www.courier-mta.org/maildirmake.html
 3.
 maildropfilter(5)
 http://www.courier-mta.org/maildropfilter.html
 4.
-[deliverquota(8)](https://github.com/mbhangui/indimail-mta/wiki/deliverquota.8)
+[deliverquota(8)](https://github.com/indimail/indimail-mta/wiki/deliverquota.8)
 http://www.courier-mta.org/deliverquota.html

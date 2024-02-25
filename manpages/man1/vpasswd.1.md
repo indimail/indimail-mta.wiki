@@ -121,8 +121,8 @@ must be entered correctly twice in order to be accepted.
 fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
+[vadduser(1)](https://github.com/indimail/indimail-mta/wiki/vadduser.1),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
 gsasl(1)
 gsasl_scram_secrets_from_password(3)

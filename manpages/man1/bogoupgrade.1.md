@@ -86,10 +86,10 @@ David Relson \<relson@osagesoftware.com\>.
 For updates, see **the bogofilter project page**\[1\].
 
 # SEE ALSO
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
-[bogolexer(1)](https://github.com/mbhangui/indimail-mta/wiki/bogolexer.1),
-[bogotune(1)](https://github.com/mbhangui/indimail-mta/wiki/bogotune.1),
-[bogoutil(1)](https://github.com/mbhangui/indimail-mta/wiki/bogoutil.1),
+[bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1),
+[bogolexer(1)](https://github.com/indimail/indimail-mta/wiki/bogolexer.1),
+[bogotune(1)](https://github.com/indimail/indimail-mta/wiki/bogotune.1),
+[bogoutil(1)](https://github.com/indimail/indimail-mta/wiki/bogoutil.1),
 #
 NOTES
 1.

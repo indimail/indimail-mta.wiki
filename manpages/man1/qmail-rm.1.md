@@ -93,7 +93,7 @@ increase verbosity (can be used more than once)
 this help message
 
 # SEE ALSO
-[queue-fix(8)](https://github.com/mbhangui/indimail-mta/wiki/queue-fix.8)
+[queue-fix(8)](https://github.com/indimail/indimail-mta/wiki/queue-fix.8)
 #
 Author
 qmail-rm

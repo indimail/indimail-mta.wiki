@@ -49,6 +49,6 @@ the mail is a duplicate.
       /usr/bin/822header -I Subject -I Date
 
 # SEE ALSO
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
-[822header(1)](https://github.com/mbhangui/indimail-mta/wiki/822header.1),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
+[822header(1)](https://github.com/indimail/indimail-mta/wiki/822header.1),
 md5sum(1)

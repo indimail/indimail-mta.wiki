@@ -23,4 +23,4 @@ Upon a *sout* error, **substdio_copy** returns -3, leaving **errno** set
 appropriately.
 
 # SEE ALSO
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3)
+[substdio(3)](https://github.com/indimail/indimail-mta/wiki/substdio.3)

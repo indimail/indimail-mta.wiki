@@ -35,6 +35,6 @@ that its output will make sense.
 **mess822_date** can handle years from 1900 through at least 2000000000.
 
 # SEE ALSO
-[caltime(3)](https://github.com/mbhangui/indimail-mta/wiki/caltime.3),
-[mess822(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822.3),
-[mess822_when(3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_when.3),
+[caltime(3)](https://github.com/indimail/indimail-mta/wiki/caltime.3),
+[mess822(3)](https://github.com/indimail/indimail-mta/wiki/mess822.3),
+[mess822_when(3)](https://github.com/indimail/indimail-mta/wiki/mess822_when.3),

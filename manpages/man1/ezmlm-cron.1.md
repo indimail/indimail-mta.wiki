@@ -147,5 +147,5 @@ execution of **crontab(1)** was successful).
 crond(8)
 crontab(1)
 crontab(5)
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[ezmlm-get(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[ezmlm-get(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-get.1),

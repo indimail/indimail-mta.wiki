@@ -27,6 +27,6 @@ constructed from the uz5 public key and the given *name*.
 This man page was written by Peter Conrad \<conrad@quisquis.de\>.
 
 # SEE ALSO
-[curvedns(8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns.8),
+[curvedns(8)](https://github.com/indimail/indimail-mta/wiki/curvedns.8),
 http://curvedns.on2it.net/
 http://www.dnscurve.org/

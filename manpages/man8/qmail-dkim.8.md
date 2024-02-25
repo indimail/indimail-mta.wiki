@@ -9,38 +9,42 @@ mail message for delivery
 
 # DESCRIPTION
 
-**qmail-dkim**(1) allows indimail to add DKIM signature in the message.
-It gets invoked by indimail programs using qmail-queue frontend when the
-**QMAILQUEUE** environment is set to **qmail-dkim** or when passed as a
-command line argument having **qmail-dkim** like below (which will have
-the message pass through **qmail-dkim** and **qmail-spamfilter**).
+**qmail-dkim**(8) is a DKIM signing or DKIM verification program. It
+reads descriptor 0 for a RFC-5322 message and can either print a
+DKIM-Signature header or it can verify a DKIM signed RFC-5322 message
+and print a DKIM-Status header. **qmail-dkim** prints the original
+message after the DKIM-Signature or DKIM-Status header. The output of
+DKIM-Signature, DKIM-Status and the message is on a pipe to
+**qmail-queue**. If **DKIMQUEUE** is defined, the
+DKIM-Signature/DKIM-Status header and message will be written to the
+program defined by **DKIMQUEUE**. You can use */bin/cat* for
+**DKIMQUEUE** to have a signed message printed on descriptor 1.
+**qmail-dkim** is a **qmail-queue** frontend and can be called by many
+indimail-mta programs by defining **QMAILQUEUE** as
+*/usr/sbin/qmail-dkim*. You can also use it by setting **QMAILQUEUE** as
+below. Here the message will pass through **qmail-dkim** followed by
+**qmail-spamfilter**) and finally **qmail-queue**, which will deposit
+the mail in the queue.
 
-    QMAILQUEUE="@prefix@/sbin/qmail-dkim @prefix@/sbin/qmail-spamfilter"
+    QMAILQUEUE="/usr/sbin/qmail-dkim /usr/sbin/qmail-spamfilter"
 
-**qmail-dkim** has the same interface as **qmail-queue** except that it
-inserts an appropriate DKIM header (rfc4871, rfc6376) before it queues
-the message. To invoke **qmail-dkim**, set QMAILQUEUE to full path of
-qmail-dkim in the environment, when you send or receive email.
-
-After inserting the DKIM header, **qmail-dkim** will call
-**qmail-queue** as a default, to deposit message in the queue. If you
-want to call something pass it as in the command line arguments to
-**qmail-dkim** or set the **DKIMQUEUE** or **QUEUEPROG** environment
-variable. Command line arguments takes precedence over environment
-variable.
+You could also set **DKIMQUEUE** as below to have **qmail-dkim** call
+**qmail-spamfilter**
 
     DKIMQUEUE=/usr/sbin/qmail-spamfilter
 
-Will make qmail-dkim call qmail-spamfilter instead of qmail-queue.
+If you want **qmail-dkim** to call something other than **qmail-queue**,
+pass it in the command line arguments to **qmail-dkim** (first example
+above) or set the **DKIMQUEUE** or **QUEUEPROG** environment variable
+(second example above). Command line arguments takes precedence over
+environment variable. Both the examples above will make qmail-dkim call
+qmail-spamfilter instead of qmail-queue.
 
 **qmail-dkim** supports RSA-SHA1, RSA-SHA256 and ED25519-SHA256
-(rfc8463) encryption methods for signing and verification. By default
-RSA-SHA256 is used.
-
-**qmail-dkim** supports DKIM signing and verification and can optionally
-use **Sender Signing Practice (SSP)** or **Author Domain Signing**
-Practice. **qmail-dkim** uses libdkim and OpenSSL libraries for signing
-and verification.
+(RFC-8463) encryption methods for signing and verification. By default
+RSA-SHA256 is used. **qmail-dkim** can optionally use **Sender Signing**
+Practice (SSP) or **Author Domain Signing Practice**. **qmail-dkim**
+uses libdkim and OpenSSL libraries for signing and verification.
 
 To sign a message, set the **DKIMSIGN** environment variable to the
 pathname of the private key that will be used to sign the message. You
@@ -60,22 +64,24 @@ e.g.
 
     QREGEX=1,DKIMSIGNOPTIONS=-z 4
 
-    If an entry for domain exists in dkimkeys, the value of
-    DKIMSIGN environment variable is ignored. You can disable
-    dkimkeys by setting NODKIMKEYS environment variable.
+If an entry for *domain* exists in *dkimkeys*, the value of **DKIMSIGN**
+environment variable is ignored. You can disable *dkimkeys* by setting
+**NODKIMKEYS** environment variable.
 
-    If a private key file does not exist and does not have a % character, the
-    message will be rejected with error 35.
+If a private key file does not exist and does not have a % character,
+the message will be rejected with error 35.
 
-    In the absense of DKIMSIGN and DKIMVERIFY environment variable, qmail-dkim
-    will sign the message if RELAYCLIENT or AUTHINFO environment variable is
-    set. It will verify the message if RELAYCLIENT or AUTHINFO environment
-    variable is not set. Even if DKIMVERIFY is set, you can disable dkim
-    verification, if RELAYCLIENT or AUTHINFO is set, by setting
-    RELAYCLIENT_NODKIMVERIFY environment variable.
+If **RELAYCLIENT** or **AUTHINFO** environment variable is set,
+**qmail-dkim** will sign the message even if **DKIMSIGN** and
+**DKIMVERIFY** environment variables are not set. Even if DKIMVERIFY is
+set, you can disable DKIM verification by setting
+**RELAYCLIENT_NODKIMVERIFY** environment variable.
 
-    You can set various DKIM options in getopt style, by setting the
-    environment variable DKIMSIGNOPTIONS
+If **RELAYCLIENT** or **AUTHINFO** environment variable is not set,
+**qmail-dkim** will verify the message.
+
+You can set various DKIM options in getopt style, by setting the
+environment variable **DKIMSIGNOPTIONS**
 
     c <canonicalization> r for relaxed [DEFAULT], s - simple,
                          t relaxed/simple, u - simple/relaxed
@@ -101,9 +107,12 @@ expire time by setting **DKIMIDENTITY** and **DKIMEXPIRE** respectively.
 **DKIMIDENTITY** takes precedence over -i option specified in
 **DKIMSIGNOPTIONS**. Similarly, **DKIMEXPIRE** takes precedence over -x
 option specifed in **R DKIMSIGNOPTIONS**. **qmail-dkim** uses the domain
-found in the Return-Path, Sender, From headers to set the domain tag. If
-not it uses the **BOUNCEDOMAIN** environment variable. **BOUNCEDOMAIN**
-can be set to an email address or a domain (without the at sign).
+found in the Return-Path, Sender, From, X-Bounced-Address headers to set
+the domain tag. If not it uses the value in *bouncehost* control file.
+If *bouncehost* is missing, *me* is used. You can use **BOUNCEDOMAIN**
+environment variable to override the value in the control file.
+**BOUNCEDOMAIN** can be set to an email address or a domain (without the
+at sign).
 
 As a default **qmail-dkim** inserts RSA-SHA256 DKIM-Signature and
 expects the private key file to be a RSA private key. This can be
@@ -173,28 +182,31 @@ given below
     W - DKIM_STAT_INCOMPAT                  - signature error: incompatible v=
     X - DKIM_UNSIGNED_FROM                  - signature error: not found
                                               message From headers in signature
+    Y - DKIM_BAD_IDENTITY                   - signature error: invalid identity
+                                              in signature
 
 For example, if you want to permanently reject messages that have a
 signature that is expired, include the letter 'K' in the **DKIMVERIFY**
 environment variable. A conservative set of letters is
-**FGHIKLMNOQRTUVWjp**. Reject permanently 3PS, FAILURE, SYNTAX,
+**FGHIKLMNORTUVWjp**. Reject permanently 3PS, FAILURE, SYNTAX,
 SIGNATURE_BAD, SIGNATURE_EXPIRED, SELECTOR_INVALID,
 GRANULARITY_MISMATCH, SELECTOR_KEY_REVOKED, DOMAIN_NAME_TOO_LONG,
-SELECTOR_PUBLIC_KEY_INVALID, NO_VALID_SIGNATURES and BODY_HASH_MISMATCH
-errors, and temporarily SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE.
-Add in **S** if you want to reject messages that do not have a DKIM
-signature. You can use the control files **signaturedomains** and
-**nosignaturedomains** (See Below) to further fine tune the action to be
-taken when a mail arrives with no DKIM signature. Note that
-**qmail-dkim** always inserts the **DKIM-Status** header, so that
-messages can be rejected later at delivery time, or in the mail reader.
-In that case you may set **DKIMVERIFY** to an empty string or "p" to
-issue temporary error for temporary DNS resolution failure. If you want
-to check all message's From header in signature set the
-**UNSIGNED_FROM** environment variable to an empty string. If you want
-to check messages without signed subject header, set
-**UNSIGNED_SUBJECT** environment variable. If you want to honor body
-lengh tag (l=), set **HONOR_BODYLENGTHTAG** environment variable.
+SELECTOR_PUBLIC_KEY_INVALID, NO_VALID_SIGNATURES, BODY_HASH_MISMATCH,
+SELECTOR_ALGORITHM_MISMATCH, TAT_INCOMPAT errors, and temporarily
+SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE. Add in **S** if you want
+to reject messages that do not have a DKIM signature. You can use the
+control files **signaturedomains** and **nosignaturedomains** (See
+Below) to further fine tune the action to be taken when a mail arrives
+with no DKIM signature. Note that **qmail-dkim** always inserts the
+**DKIM-Status** header, so that messages can be rejected later at
+delivery time, or in the mail reader. In that case you may set
+**DKIMVERIFY** to an empty string or "p" to issue temporary error for
+temporary DNS resolution failure. If you want to check all message's
+From header in signature set the **UNSIGNED_FROM** environment variable
+to an empty string. If you want to check messages without signed subject
+header, set **UNSIGNED_SUBJECT** environment variable. If you want to
+honor body lengh tag (l=), set **HONOR_BODYLENGTHTAG** environment
+variable.
 
 qmail-dkim supports signing practice which can be additonall checked
 when a signature verifcation fails -
@@ -251,7 +263,7 @@ domains which you know are sure to sign messages using DKIM. If a
 message comes from a domain listed in *Rsignaturedomains*, and the
 signature fails verification (any of DKIM failure status),
 **qmail-dkim** will bypass ADSP/SSP checks and return DKIM_FAIL. The
-name of this control file can be overriden by the environment variable
+name of this control file can be overridden by the environment variable
 **SIGNATUREDOMAINS**.
 
 You can have a control file *nosignaturedomains* containing a list of
@@ -261,7 +273,7 @@ have a DKIM-Signature header, **qmail-dkim** will bypass ADSP/SSP checks
 and return DKIM_NEUTRAL. The wildcard entry '\*' in this file, will
 result in all mails which do not have a signature to pass DKIM test
 (unless the domain is listed in the control file **signaturedomains**).
-The name of this control file can be overriden by the environment
+The name of this control file can be overridden by the environment
 variable **NOSIGNATUREDOMAINS**.
 
 **qmail-dkim** will use the environment variable **SELECTOR_DATA**
@@ -294,6 +306,11 @@ By default **qmail-dkim** will use all of the headers when signing a
 message. You an exclude headers from gettng signed by setting a colon
 separated list of headers in **EXCLUDE_DKIMSIGN** environment variable.
 
+**qmail-dkim** sets an alarm of 86400 seconds to quit if it doesn't
+complete. This can be changed by setting **DEATH** environment variable.
+See the man pages for **qmail-queue**(8) and indimail-mta-internals(7)
+for more details.
+
 # NOTES
 
 If the environment variable **CONTROLDIR** is set, **qmail-dkim** uses
@@ -322,13 +339,14 @@ For custom errors, any error will be written to descriptor 2 or the
 value of the environment variable **ERROR_FD**, if set.
 
 # SEE ALSO
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
-[dknewkey(8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8),
-[dkim(8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
+[dknewkey(8)](https://github.com/indimail/indimail-mta/wiki/dknewkey.8),
+[dkim(8)](https://github.com/indimail/indimail-mta/wiki/dkim.8),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[indimail-mta-internals(7)](https://github.com/indimail/indimail-mta/wiki/indimail-mta-internals.7),

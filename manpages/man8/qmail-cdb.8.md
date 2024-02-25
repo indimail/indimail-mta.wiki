@@ -12,16 +12,16 @@ or
 
 # DESCRIPTION
 
-**qmail-cdb** does a chdir to */etc/indimail* directory with the -*r*
-option and proceeds to read *users/filename*. You can override
+With the -*r* option, **qmail-cdb** does a chdir to */etc/indimail*
+directory option and proceeds to read *users/filename*. You can override
 */etc/indimail* directory by setting **SYSCONFDIR** environment
-variable.
-
-**qmail-cdb** does a chdir to */etc/indimail/control* directory without
-the -*r* option and proceeds to read *filename*. You can override
-*/etc/indimail/control* directory by setting **CONTROLDIR** environment
 variable. *filename* can be omitted to use a default of
 *user/recipients* for the -*r* option.
+
+Without the -*r* option, **qmail-cdb** does a chdir to
+*/etc/indimail/control* directory and proceeds to read *filename*. You
+can override */etc/indimail/control* directory by setting **CONTROLDIR**
+environment variable.
 
 **qmail-cdb** then reads the addresses provided in *filename* (or
 *users/filename* for -r option), converts them into lowercase, and
@@ -50,12 +50,12 @@ The following control files can also be converted to cdb format using
 *tlsadomains*, *morercpthosts*, *badip*, and *recipients*.
 
 # SEE ALSO
-[qmail-sql(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-sql.8),
-[cdb-database(8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
-[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),
-[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[qmail-sql(8)](https://github.com/indimail/indimail-mta/wiki/qmail-sql.8),
+[cdb-database(8)](https://github.com/indimail/indimail-mta/wiki/cdb-database.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8),
+[setforward(1)](https://github.com/indimail/indimail-mta/wiki/setforward.1),
+[fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
 make-recipients(8)
 test-recipients(8)

@@ -131,9 +131,9 @@ this service is */var/log/svc/pwdlookup*
 
 **qmail-logfifo**  
 This services provides a logger service by providing a writeable FIFO
-using the **qmail-cat**(1) program */run/indimail/logfifo*. Anything
-written to the FIFO goes to */var/log/svc/logfifo*. This service is used
-by qmail-smtpd to write SMTP transaction details to the log when spam
+using the **qcat**(1) program */run/indimail/logfifo*. Anything written
+to the FIFO goes to */var/log/svc/logfifo*. This service is used by
+qmail-smtpd to write SMTP transaction details to the log when spam
 filtering is turned on.
 
 **qmail-daned.1998** TLSA Record Fetcher Daemon  
@@ -241,37 +241,37 @@ messages on the UDP port 3000. The log directory for this service is
 */var/log/svc/udplogger.3000*
 
 # SEE ALSO
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
-[create_services(8)](https://github.com/mbhangui/indimail-mta/wiki/create_services.8),
+[svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
+[create_services(8)](https://github.com/indimail/indimail-mta/wiki/create_services.8),
 rfc-2645(5)
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qhpsi(8)](https://github.com/mbhangui/indimail-mta/wiki/qhpsi.8),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[nssd(8)](https://github.com/mbhangui/indimail-mta/wiki/nssd.8),
-[qmail-spamfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-spamfilter.8),
-[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8),
-[qmail-direct(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-direct.8),
-[multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7),
-[qmail-queue-clients(7)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue-clients.7),
-[dnscache(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache.8),
-[qmail-showctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-showctl.8),
-[imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/imapd.8),
-[pop3d(8)](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8),
-[qmail-qmqpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpd.8),
-[qmail-qmtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmtpd.8),
-[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/proxyimap.8),
-[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/proxypop3.8),
-[indimail(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail.7),
-[qmail-poppass(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-poppass.8),
-[qmail-cat(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cat.1),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[fetchmail(1)](https://github.com/mbhangui/indimail-mta/wiki/fetchmail.1),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
-[qmail-greyd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-greyd.8),
-[qmail-daned(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-daned.8),
-[udplogger(8)](https://github.com/mbhangui/indimail-mta/wiki/udplogger.8),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qhpsi(8)](https://github.com/indimail/indimail-mta/wiki/qhpsi.8),
+[qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[nssd(8)](https://github.com/indimail/indimail-mta/wiki/nssd.8),
+[qmail-spamfilter(8)](https://github.com/indimail/indimail-mta/wiki/qmail-spamfilter.8),
+[qmail-nullqueue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-nullqueue.8),
+[qmail-direct(8)](https://github.com/indimail/indimail-mta/wiki/qmail-direct.8),
+[multi-queue(7)](https://github.com/indimail/indimail-mta/wiki/multi-queue.7),
+[qmail-queue-clients(7)](https://github.com/indimail/indimail-mta/wiki/qmail-queue-clients.7),
+[dnscache(8)](https://github.com/indimail/indimail-mta/wiki/dnscache.8),
+[qmail-showctl(8)](https://github.com/indimail/indimail-mta/wiki/qmail-showctl.8),
+[imapd(8)](https://github.com/indimail/indimail-mta/wiki/imapd.8),
+[pop3d(8)](https://github.com/indimail/indimail-mta/wiki/pop3d.8),
+[qmail-qmqpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpd.8),
+[qmail-qmtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmtpd.8),
+[proxyimap(8)](https://github.com/indimail/indimail-mta/wiki/proxyimap.8),
+[proxypop3(8)](https://github.com/indimail/indimail-mta/wiki/proxypop3.8),
+[indimail(7)](https://github.com/indimail/indimail-mta/wiki/indimail.7),
+[qmail-poppass(8)](https://github.com/indimail/indimail-mta/wiki/qmail-poppass.8),
+[qcat(1)](https://github.com/indimail/indimail-mta/wiki/qcat.1),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
+[fetchmail(1)](https://github.com/indimail/indimail-mta/wiki/fetchmail.1),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+[qmail-greyd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-greyd.8),
+[qmail-daned(8)](https://github.com/indimail/indimail-mta/wiki/qmail-daned.8),
+[udplogger(8)](https://github.com/indimail/indimail-mta/wiki/udplogger.8),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),

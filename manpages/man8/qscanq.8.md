@@ -29,7 +29,7 @@ the spool directory and creates a working directory based on a
 timestamp, the PID, and a counter, with the sticky bit set. It then
 changes to that directory and invokes **qscanq-stdin**. The spool
 directory is defined during compile time by the file **conf-scandir**.
-This can be overriden at run time by the environment variable
+This can be overridden at run time by the environment variable
 **SCANDIR**.
 
 After **qscanq-stdin** returns, **qscanq** unsets the sticky bit on its
@@ -51,7 +51,7 @@ occurs. This is for use in debugging a new configuration, and should
 never be used to capture "extra log information" during runtime.
 
 The default scanner to be called is set during compilation in
-conf-scancmd. This can be overriden at run time by the environment
+conf-scancmd. This can be overridden at run time by the environment
 variable SCANCMD. See qscanq-stdin(8)
 
 # Return Codes
@@ -93,11 +93,11 @@ That should be it. This daemon will be running as qscand, and will be
 logging to /var/log/svc/clamd.
 
 # SEE ALSO
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
-[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/run-cleanq.8),
-[qscanq-stdin(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq-stdin.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[cleanq(8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8),
+[run-cleanq(8)](https://github.com/indimail/indimail-mta/wiki/run-cleanq.8),
+[qscanq-stdin(8)](https://github.com/indimail/indimail-mta/wiki/qscanq-stdin.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
 clamd(8)
 clamav.conf(5)
 clamdscan(1)

@@ -21,8 +21,8 @@ If the environment variable **HIDE_HOST** is set, **qmail-qmtpd** does
 not write hostnames and IP addresses in the received header.
 
 # SEE ALSO
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)
+[tcp-env(1)](https://github.com/indimail/indimail-mta/wiki/tcp-env.1),
+[tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8)

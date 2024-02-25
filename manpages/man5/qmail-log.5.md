@@ -57,7 +57,7 @@ controls. It will continue operating with the original controls.
 **new msg *m***  
 **qmail-send** is going to preprocess a queued message. The message
 number, *m*, is its disk inode number. After a message is removed from
-the queue, its number can be reused immediately.
+the queue. its number can be reused immediately.
 
 **info msg *m***:** bytes *b* from \<*s***\>** qp *q* uid *u***  
 Message *m* contains *b* bytes; its envelope sender is *s*; it was
@@ -84,7 +84,7 @@ do not exist.
 
 **starting delivery *d***:** msg *m* to ...**  
 **qmail-send** is telling **qmail-lspawn** or **qmail-rspawn** to
-deliver message *m* to one recipient. The delivery number, *d*, starts
+deliver message *m* to one recipient. The delivery number, *d* , starts
 at 1 and increases by 1 for each new delivery.
 
 **delivery *d***:** success: ...**  
@@ -175,8 +175,8 @@ E-Mail was rejected due one of the following reasons:
 
 **qmail-smtpd: pid *PID* from: *IP-Address* Invalid RELAY client: MAIL from: *sender***,** RCPT to: *recipient***  
 **qmail-smtpd** has rejected an imcoming message because **(1)** the
-*sender* was not allowed to use this MTA as a relay or **(2)** the
-*recipient* was not listed in the control files *rcpthosts* or
+*sender* was not allowed to use this MTA as a relay or **(2)** th
+*recipientfR was not listed in the control files rcpthosts* or
 *morercpthosts*.
 
 **qmail-smtpd: pid *PID* from: *IP-Address* Invalid SENDER address: MAIL from: *sender***,** RCPT to: *recipient***  
@@ -203,6 +203,6 @@ comparing the envelope's sender address with the control file
 because too many envelope's recipients were encountered.
 
 # SEE ALSO
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
 indimail-control(9)

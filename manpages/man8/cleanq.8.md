@@ -108,6 +108,6 @@ sysadmin should quickly detect any breach preventing cleanq from
 deleting files.
 
 # SEE ALSO
-[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
-[qscanq-stdin(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq-stdin.8),
-[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/run-cleanq.8),
+[qscanq(8)](https://github.com/indimail/indimail-mta/wiki/qscanq.8),
+[qscanq-stdin(8)](https://github.com/indimail/indimail-mta/wiki/qscanq-stdin.8),
+[run-cleanq(8)](https://github.com/indimail/indimail-mta/wiki/run-cleanq.8),

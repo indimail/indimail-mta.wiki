@@ -40,9 +40,9 @@ clock(3)
 difftime(3)
 strftime(3)
 strptime(3)
-[datetime(3)](https://github.com/mbhangui/indimail-mta/wiki/datetime.3),
-[caltime(3)](https://github.com/mbhangui/indimail-mta/wiki/caltime.3),
-[caltime_tai(3)](https://github.com/mbhangui/indimail-mta/wiki/caltime_tai.3),
+[datetime(3)](https://github.com/indimail/indimail-mta/wiki/datetime.3),
+[caltime(3)](https://github.com/indimail/indimail-mta/wiki/caltime.3),
+[caltime_tai(3)](https://github.com/indimail/indimail-mta/wiki/caltime_tai.3),
 timegm(3)
 tzset(3)
 time(7)

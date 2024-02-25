@@ -181,6 +181,6 @@ sees an illegal space, it inserts a comma:
 **qmail-inject** also removes any **Content-Length** fields.
 
 # SEE ALSO
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),

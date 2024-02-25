@@ -31,5 +31,5 @@ ignored.
 Comment line. The line is ignored.
 
 # SEE ALSO
-[pickdns(8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns.8)
+[pickdns(8)](https://github.com/indimail/indimail-mta/wiki/pickdns.8)
 http://cr.yp.to/djbdns.html

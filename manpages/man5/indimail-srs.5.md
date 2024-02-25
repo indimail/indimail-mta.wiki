@@ -119,12 +119,12 @@ Default value is 0
 takes precedence over control file.
 
 # SEE ALSO
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
+[qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
 sendmail(1)
-[srsfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/srsfilter.1)
+[srsfilter(1)](https://github.com/indimail/indimail-mta/wiki/srsfilter.1)

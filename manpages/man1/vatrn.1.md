@@ -48,4 +48,4 @@ for all other options, it returns number of rows affected or 111 for
 failure If any of the steps fail, a diagnostic message is printed.
 
 # SEE ALSO
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1)
+[vadddomain(1)](https://github.com/indimail/indimail-mta/wiki/vadddomain.1)

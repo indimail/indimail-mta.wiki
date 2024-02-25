@@ -26,5 +26,5 @@ since 1970-01-01 00:00:10 TAI.
 
 # SEE ALSO
 gettimeofday(2)
-[tai_now(3)](https://github.com/mbhangui/indimail-mta/wiki/tai_now.3),
-[taia(3)](https://github.com/mbhangui/indimail-mta/wiki/taia.3),
+[tai_now(3)](https://github.com/indimail/indimail-mta/wiki/tai_now.3),
+[taia(3)](https://github.com/indimail/indimail-mta/wiki/taia.3),

@@ -102,7 +102,7 @@ For mailpacks which do not appear to decode correctly - please email to
 \<mailpacks-2004@pldaniels.com\>
 
 # SEE ALSO
-[ripmime(1)](https://github.com/mbhangui/indimail-mta/wiki/ripmime.1),
+[ripmime(1)](https://github.com/indimail/indimail-mta/wiki/ripmime.1),
 inflex(1)
-[ripole(1)](https://github.com/mbhangui/indimail-mta/wiki/ripole.1),
+[ripole(1)](https://github.com/indimail/indimail-mta/wiki/ripole.1),
 opentnef(1)

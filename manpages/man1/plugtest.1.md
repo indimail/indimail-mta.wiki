@@ -56,7 +56,7 @@ Pass *mailfrom* as the return path
 Pass *recip* and following arguments as recipients
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
 dlopen(3)
-[plugin_init(3)](https://github.com/mbhangui/indimail-mta/wiki/plugin_init.3),
+[plugin_init(3)](https://github.com/indimail/indimail-mta/wiki/plugin_init.3),
 gcc(1)

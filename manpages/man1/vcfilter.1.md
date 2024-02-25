@@ -100,5 +100,5 @@ through a program) 3 - Same as above but bounce as well.
 Returns 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/vfilter.8),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
+[vfilter(8)](https://github.com/indimail/indimail-mta/wiki/vfilter.8),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),

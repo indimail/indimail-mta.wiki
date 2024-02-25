@@ -22,4 +22,4 @@ For convenience, fmt.h defines the integer FMT_LONG to be big enough to
 contain every possible fmt_int output plus \0.
 
 # SEE ALSO
-[scan_long(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_long.3)
+[scan_long(3)](https://github.com/indimail/indimail-mta/wiki/scan_long.3)

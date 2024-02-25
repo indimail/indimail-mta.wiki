@@ -30,6 +30,6 @@ setting the GREYTIMEOUT environment variable.
 greylisted / whitelisted, 0 if greylisting verification fails
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-greyd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-greyd.8),
-[greydaemon(8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-greyd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-greyd.8),
+[greydaemon(8)](https://github.com/indimail/indimail-mta/wiki/greydaemon.8),

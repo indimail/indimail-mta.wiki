@@ -56,11 +56,11 @@ each of the directories for the sender. Otherwise, it only examines the
 named subdirectories within *dir*.
 
 # SEE ALSO
-[ezmlm-checksub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-checksub.1),
-[ezmlm-list(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-list.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
+[ezmlm-checksub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-checksub.1),
+[ezmlm-list(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-list.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),

@@ -34,8 +34,11 @@ single list.
 
 **ezmlm-dispatch** uses **ezmlm-queue**(1) to send messages.
 **ezmlm-dispatch** sets environment variables from
-/etc/indimail/ezmlm/global_vars. This can be used to set queue related
-variables for **ezmlm-queue**
+*/etc/indimail/ezmlm/global_vars*. This can be used to set queue related
+variables for **ezmlm-queue**. If */etc/indimail/ezmlm/global_vars
+exists*, existing environment variables are cleared except for
+**EZMLM_ETC**, **EZMLMQUEUE**, **QMAILQUEUE**. The clearing/setting of
+environment variables is done like how **envdir**(1) works.
 
 */etc/indimail/control**/qmqpservers*** exists, **ezmlm-dispatch will
 use** **qmail-qmqpc(1)** to send messages. Server IP addresses listed
@@ -56,13 +59,14 @@ Display **ezmlm-dispatch** version information.
 the programs it executes, or zero otherwise.
 
 # SEE ALSO
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
 qmail-multi(1)
 qmail-queue(1)
-[ezmlm-queue(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-queue.1),
+[ezmlm-queue(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-queue.1),
 qmail-qmqpc(1)
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 #
 CAVEATS
 Unlike

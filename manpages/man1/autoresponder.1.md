@@ -96,9 +96,9 @@ from the original mail into the autoresponse if special characters are
 inserted in the *messagefile*. - RFC 3834 compliant
 
 # SEE ALSO
-[vacation(8)](https://github.com/mbhangui/indimail-mta/wiki/vacation.8),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
-[vdelivermail(8)](https://github.com/mbhangui/indimail-mta/wiki/vdelivermail.8),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
-[srsfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/srsfilter.1),
+[vacation(8)](https://github.com/indimail/indimail-mta/wiki/vacation.8),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
+[vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
+[srsfilter(1)](https://github.com/indimail/indimail-mta/wiki/srsfilter.1),

@@ -291,12 +291,12 @@ Author
 #
 NOTES
 1.
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1)
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1)
 http://www.courier-mta.org/maildirmake.html
 2.
 RFC
 2086
 http://www.rfc-editor.org/rfc/rfc2086.txt
 3.
-[maildirkw(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirkw.1)
+[maildirkw(1)](https://github.com/indimail/indimail-mta/wiki/maildirkw.1)
 http://www.courier-mta.org/maildirkw.html

@@ -87,9 +87,9 @@ rapidly identified by the owner/moderator and their handling automated
 one by one, by simply adding them to 'addl'.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[ezmlm-issubn(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-issubn.1),
-[ezmlm-reject(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-reject.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm-store(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-store.1)
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[ezmlm-issubn(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-issubn.1),
+[ezmlm-reject(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-reject.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-store(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-store.1)

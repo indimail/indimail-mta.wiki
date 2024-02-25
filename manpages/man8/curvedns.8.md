@@ -102,6 +102,6 @@ discouraged.
 This man page was written by Peter Conrad \<conrad@quisquis.de\>.
 
 # SEE ALSO
-[curvedns-keygen(8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns-keygen.8)
+[curvedns-keygen(8)](https://github.com/indimail/indimail-mta/wiki/curvedns-keygen.8)
 http://curvedns.on2it.net/
 http://www.dnscurve.org/

@@ -97,5 +97,5 @@ set by checking the *DKIM-Status* field in the headers of the original
 email.
 
 # SEE ALSO
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1),

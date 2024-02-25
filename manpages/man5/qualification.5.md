@@ -124,5 +124,5 @@ but skip directly to heaven.af.mil if no dots
 ?++.heaven.af.mil:.heaven.af.mil
 
 # SEE ALSO
-[dnsipq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsipq.1)
+[dnsipq(1)](https://github.com/indimail/indimail-mta/wiki/dnsipq.1)
 http://cr.yp.to/djbdns.html

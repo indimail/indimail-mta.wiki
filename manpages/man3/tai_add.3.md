@@ -16,4 +16,4 @@ output may overlap.
 
 # SEE ALSO
 taia_add(3)
-[tai_sub(3)](https://github.com/mbhangui/indimail-mta/wiki/tai_sub.3),
+[tai_sub(3)](https://github.com/indimail/indimail-mta/wiki/tai_sub.3),

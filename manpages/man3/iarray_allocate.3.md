@@ -30,6 +30,6 @@ Return a pointer to the requested element. If there was a memory
 allocation failure, returns NULL.
 
 # SEE ALSO
-[iarray_init(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_init.3),
-[iarray_get(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_get.3),
-[iarray_free(3)](https://github.com/mbhangui/indimail-mta/wiki/iarray_free.3),
+[iarray_init(3)](https://github.com/indimail/indimail-mta/wiki/iarray_init.3),
+[iarray_get(3)](https://github.com/indimail/indimail-mta/wiki/iarray_get.3),
+[iarray_free(3)](https://github.com/indimail/indimail-mta/wiki/iarray_free.3),

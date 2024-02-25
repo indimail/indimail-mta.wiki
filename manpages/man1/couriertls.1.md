@@ -169,7 +169,7 @@ Author
 #
 NOTES
 1.
-[couriertcpd(1)](https://github.com/mbhangui/indimail-mta/wiki/couriertcpd.1)
+[couriertcpd(1)](https://github.com/indimail/indimail-mta/wiki/couriertcpd.1)
 http://www.courier-mta.org/couriertcpd.html
 2.
 courier(8)

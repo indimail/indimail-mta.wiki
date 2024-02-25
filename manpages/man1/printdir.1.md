@@ -24,11 +24,11 @@ The name of the virtual domain.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vdominfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vdominfo.1),
-[vadddomain(1)](https://github.com/mbhangui/indimail-mta/wiki/vadddomain.1),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
-[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
+[vdominfo(1)](https://github.com/indimail/indimail-mta/wiki/vdominfo.1),
+[vadddomain(1)](https://github.com/indimail/indimail-mta/wiki/vadddomain.1),
+[vadduser(1)](https://github.com/indimail/indimail-mta/wiki/vadduser.1),
+[vdeluser(1)](https://github.com/indimail/indimail-mta/wiki/vdeluser.1),
 vmoveuser(1)
-[vrenameuser(1)](https://github.com/mbhangui/indimail-mta/wiki/vrenameuser.1),
-[vreorg(8)](https://github.com/mbhangui/indimail-mta/wiki/vreorg.8),
-[vuserinfo(1)](https://github.com/mbhangui/indimail-mta/wiki/vuserinfo.1),
+[vrenameuser(1)](https://github.com/indimail/indimail-mta/wiki/vrenameuser.1),
+[vreorg(8)](https://github.com/indimail/indimail-mta/wiki/vreorg.8),
+[vuserinfo(1)](https://github.com/indimail/indimail-mta/wiki/vuserinfo.1),

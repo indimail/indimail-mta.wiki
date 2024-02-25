@@ -63,6 +63,6 @@ The address **joe** is handled by the third line; the address
 handled by the first line.
 
 # SEE ALSO
-[qmail-pw2u(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-pw2u.8),
-[qmail-newu(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newu.8),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-pw2u(8)](https://github.com/indimail/indimail-mta/wiki/qmail-pw2u.8),
+[qmail-newu(8)](https://github.com/indimail/indimail-mta/wiki/qmail-newu.8),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),

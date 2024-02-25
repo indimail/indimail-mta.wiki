@@ -39,7 +39,7 @@ The Email ID for the user.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vsmtp(8)](https://github.com/mbhangui/indimail-mta/wiki/vsmtp.8),
-[vhostid(8)](https://github.com/mbhangui/indimail-mta/wiki/vhostid.8),
-[dbinfo(8)](https://github.com/mbhangui/indimail-mta/wiki/dbinfo.8),
+[vsmtp(8)](https://github.com/indimail/indimail-mta/wiki/vsmtp.8),
+[vhostid(8)](https://github.com/indimail/indimail-mta/wiki/vhostid.8),
+[dbinfo(8)](https://github.com/indimail/indimail-mta/wiki/dbinfo.8),
 IndiMail(7)

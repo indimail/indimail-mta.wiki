@@ -29,7 +29,8 @@ addresses in the received header.
 **mini-smtpd** converts the SMTP newline convention into the UNIX
 newline convention by converting CR LF into LF. It returns a temporary
 error and drops the connection on bare LFs; see
-**https://cr.yp.to/docs/smtplf.html**.
+**https://cr.yp.to/docs/smtplf.html**. If you set **ALLOW_BARELF**, it
+will accept connections on bare LFs.
 
 **mini-smtpd** accepts messages that contain long lines or non-ASCII
 characters, even though such messages violate the SMTP protocol.
@@ -94,12 +95,12 @@ Number of seconds **mini-smtpd** will wait for each new buffer of data
 from the remote SMTP client. Default: 1200.
 
 # SEE ALSO
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8)
+[tcp-env(1)](https://github.com/indimail/indimail-mta/wiki/tcp-env.1),
+[tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8)

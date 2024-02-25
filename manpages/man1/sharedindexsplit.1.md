@@ -34,6 +34,6 @@ The number of characters to consider when splitting the index file.
 
 # SEE ALSO
 authnumerate(1)
-[sharedindexsplit(1)](https://github.com/mbhangui/indimail-mta/wiki/sharedindexsplit.1),
-[authenumerate(1)](https://github.com/mbhangui/indimail-mta/wiki/authenumerate.1),
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1),
+[sharedindexsplit(1)](https://github.com/indimail/indimail-mta/wiki/sharedindexsplit.1),
+[authenumerate(1)](https://github.com/indimail/indimail-mta/wiki/authenumerate.1),
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1),

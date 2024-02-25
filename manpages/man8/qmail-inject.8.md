@@ -217,7 +217,7 @@ format of this file is of the form
 where pat is a regular expression which matches a sender. envar1, envar2
 are list of environment variables to be set.
 
-The name of the control file can be overriden by the environment
+The name of the control file can be overridden by the environment
 variable FROMRULES. The following environment variables used by
 **qmail-queue** can be set by using envrules.
 
@@ -234,12 +234,12 @@ variable FROMRULES. The following environment variables used by
 *SIGNATUREDOMAINS*, and *NOSIGNATUREDOMAINS*
 
 # SEE ALSO
-[envdir(8)](https://github.com/mbhangui/indimail-mta/wiki/envdir.8),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 sendmail(1)
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
 rfc-822(5)
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),

@@ -51,7 +51,7 @@ from happening by accepting mails only when disk space greater than
 MIN_FREE is present. It uses **statfs(2)** (**statvfs** on solaris) to
 get the free space on the filesystem.
 
-**qmail-queue** uses 151 as the directory split. It can be overriden by
+**qmail-queue** uses 151 as the directory split. It can be overridden by
 environment variable **CONFSPLIT** upto a max of **151**.
 
 The envelope information is an envelope sender address followed by a
@@ -105,6 +105,17 @@ If the environment variable **FASTQUEUE** is set, qmail-queue will
 bypass QHPSI, ORIGINIPFIELD, extraqueue, removeheaders, envheaders,
 logheaders, mailarchive control files
 
+**qmail-queue** sets an alarm of 86400 seconds to quit if it doesn't
+complete. This can be changed by setting **DEATH** environment variable.
+This should be less than 1296000 seconds or the value of **OSSIFIED**
+environment variable used by **qmail-clean**, **qmail-send**,
+**slowq-send**, **qmta-send**. These four programs delete any left over
+files that have not been accessed for more than **OSSIFIED** seconds in
+the *intd*, *mess* and *todo* queue subdirectories. Any file in the
+*intd* and *mess* sub directory that do not have a corresponding file in
+the *info* and the *todo* sub directory are files probably left due to a
+situation where **qmail-queue** didn't complete.
+
 # CONTROL FILES
 
 **qmail-queue** use many control files to provide various features.
@@ -129,16 +140,18 @@ set but empty, the control will not be read.
 
 **envheaders**  
 If this control file exists, **qmail-queue** passes all headers listed
-in the control file to the queue along with the value. **qmail-local**
-and **qmail-remote** will set environment variables corresponding to the
-headers with the values. An optional length, separated by a ':', can be
-appended to the name of the header. If length is specified, the
-environment variable will be set only if the actual length of the header
-value is less than or equal to this value. This will prevent emails with
-extra long headers or malicious headers to exploit memory allocation on
-the system. The environment variable **ENVHEADERS** can be set to use a
-different name for this control file. If **ENVHEADERS** is set but
-empty, the control file will not be read.
+in the control file to the queue along with the value.
+**qmail-lspawn**(8) and **qmail-rspawn**(8) will set environment
+variables corresponding to the headers with their values. An optional
+length, separated by a ':', can be appended to the name of a header. If
+a length is specified, the environment variable will be set only if the
+actual length of the header value is less than or equal to this value.
+This will prevent emails with extra long headers or malicious headers to
+exploit memory allocation on the system. The environment variable
+**ENVHEADERS** can be set to use a different name for this control file.
+If **ENVHEADERS** is set but empty, the control file will not be read
+and hence disabled. It is a good idea to do this on your SMTP server
+that faces the internet.
 
 **logheaders**  
 If this control file exists, **qmail-queue** writes all headers (along
@@ -389,21 +402,22 @@ chain will stop at **qmail-queue**. Any programs listed after
 **qmta-send**(8), **qnotify**(1), **qreceipt**(1), **replier**(1),
 **rrforward**(1), **rrt**(1), **slowq-send**(8), **qmail-smtpd**(8),
 **srsfilter**(1), **qmail-spamfilter**(8), **qmail-multi**(8),
-**qmail-nullqueue**(8), **qmail-qfilter**(1), **qmail-dkim**(8),
-**qscanq-stdin**(8)
+**qmail-qfilter**(1), **qmail-dkim**(8), **qscanq-stdin**(8)
 
 The below programs also act as a **qmail-queue** frontend. They can be
 set in **QMAILQUEUE** environment variable and will ultimately execute
-**qmail-queue** in the end as a default.
+**qmail-queue** in the end as a default (except for **qmail-nullqueue**
+which always exits 0).
 
-**qmail-spamfilter**(8), **qmail-multi**(8), **qmail-nullqueue**(8),
-**qmail-qfilter**(1), **qmail-dkim**(8), **qscanq-stdin**(8)
+**qmail-spamfilter**(8), **qmail-multi**(8), **qmail-qfilter**(1),
+**qmail-dkim**(8), **qscanq-stdin**(8), **qmail-nullqueue**(8)
 
 # EXIT CODES
 
-**qmail-queue** does not print diagnostics. It exits 0 if it has
-successfully queued the message. It exits between 1 and 99 if it has
-failed to queue the message.
+**qmail-queue** does not print diagnostics. It exits with various exit
+codes detailed below. It exits 0 if it has successfully queued the
+message. It exits between 1 and 99 if it has failed to queue the
+message.
 
 All **qmail-queue** error codes between 11 and 40 indicate permanent
 errors:
@@ -538,24 +552,26 @@ Here is a typical sample how to customize QHPSI together with Clam AV
          > /service/qmail.smtpd.25/variables/QHPSI
 
 # SEE ALSO
-[addresses(5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5),
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-header(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[queue-fix(8)](https://github.com/mbhangui/indimail-mta/wiki/queue-fix.8),
-[qmail-rm(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rm.1),
-[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qread.8),
-[qmail-qmqpc(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qmqpc.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-internals(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-internals.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[qmail-spamfilter(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-spamfilter.8),
-[qmail-nullqueue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-nullqueue.8),
-[qmail-direct(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-direct.8),
-[multi-queue(7)](https://github.com/mbhangui/indimail-mta/wiki/multi-queue.7),
+[addresses(5)](https://github.com/indimail/indimail-mta/wiki/addresses.5),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[queue-fix(8)](https://github.com/indimail/indimail-mta/wiki/queue-fix.8),
+[qmail-rm(1)](https://github.com/indimail/indimail-mta/wiki/qmail-rm.1),
+[qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8),
+[qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-rspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-rspawn.8),
+[qmail-internals(8)](https://github.com/indimail/indimail-mta/wiki/qmail-internals.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[qmail-spamfilter(8)](https://github.com/indimail/indimail-mta/wiki/qmail-spamfilter.8),
+[qmail-nullqueue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-nullqueue.8),
+[qmail-direct(8)](https://github.com/indimail/indimail-mta/wiki/qmail-direct.8),
+[multi-queue(7)](https://github.com/indimail/indimail-mta/wiki/multi-queue.7),
 fsync(2)
 fdatasync(2)
 mq_open(3)
-[qmail-queue-clients(7)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue-clients.7)
+[qmail-queue-clients(7)](https://github.com/indimail/indimail-mta/wiki/qmail-queue-clients.7)

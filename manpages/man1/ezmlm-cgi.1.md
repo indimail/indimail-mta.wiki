@@ -242,9 +242,9 @@ relatively harmless. Avoiding it would require locking the list with
 significant implications for security and performance.
 
 # SEE ALSO
-[ezmlm-archive(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-archive.1),
-[ezmlm-get(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1),
-[ezmlm-idx(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-idx.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
+[ezmlm-archive(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-archive.1),
+[ezmlm-get(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-get.1),
+[ezmlm-idx(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-idx.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
 qmail(7)

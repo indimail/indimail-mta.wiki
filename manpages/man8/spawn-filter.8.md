@@ -4,27 +4,38 @@ spawn-filter - qmail-local / qmail-remote interceptor
 
 # SYNOPSIS
 
-**spawn-filter args**
+**spawn-filter** *args*
 
 # DESCRIPTION
 
 **spawn-filter** is a **qmail-local** / **qmail-remote** interceptor to
-help qmail run custom filters on email being sent to **qmail-local** /
-**qmail-remote**. It can run any filter which reads messages on fd 0 and
-writes the output on fd 1. Whatever is output on fd 1, will be the
-message that will be delivered to the destination. The filter can be
-turned on individually for local and remote mails by defining,
-**QMAILLOCAL** and **QMAILREMOTE** environment variables, to the path of
-**spawn-filter** respectively in **qmail-send**'s supervise or rc
-script. For spam filtering you can additionally, set the environment
-variable **SPAMFILTER**. If **spawn-filter** is invoked as
-**qmail-local**, it executes the original **qmail-local** or
-**qmail-remote** after running the custom filter. **spawn-filter**
-unsets **QMAILREMOTE** when it runs as **qmail-local**. Similarly, it
-unsets **QMAILLOCAL** when it runs as **qmail-remote**. This is useful
-in scripts to figure out whether **spawn-filter** is running as
-**qmail-local** or **qmail-remote**. You can set **QLOCAL**, **QREMOTE**
-environment variable to make spawn-filter run an alternate
+help qmail run custom filters for email being sent by **qmail-local** or
+**qmail-remote**. It can run any script or program which reads messages
+on fd 0 and writes the output on fd 1. Whatever is output on fd 1, will
+be the input on descriptor 0 for **qmail-local** and **qmail-remote**.
+Thus the output of the filter program becomes the message that will be
+delivered to the destination. The filter can be turned on individually
+for local and remote mails by defining, **QMAILLOCAL** and
+**QMAILREMOTE** environment variables, to the path of **spawn-filter**
+respectively in **qmail-send**'s supervise or rc script. If
+**spawn-filter** is invoked as **qmail-local** or **qmail-remote, it
+executes qmail-local** or **qmail-remote** after running the custom
+filter. The filter script or program is run as a child of
+**spawn-filter**.
+
+**spawn-filter** is run by **qmail-lspawn** or **qmail-rspawn** with the
+same *args* that is passed to **qmail-local** or **qmail-remote**. If
+**QMAILLOCAL** is set as */usr/bin/spawn-filter*, **qmail-lspawn** runs
+**spawn-filter** with the same *args* that is passed to **qmail-local**.
+If **QMAILREMOTE** is set as */usr/bin/spawn-filter*, **qmail-rspawn**
+runs **spawn-filter** with the same *args* that is passed to
+**qmail-remote**.
+
+**spawn-filter** unsets **QMAILREMOTE** when it runs as **qmail-local**.
+Similarly, it unsets **QMAILLOCAL** when it runs as **qmail-remote**.
+This is useful in scripts to figure out whether **spawn-filter** is
+running as **qmail-local** or **qmail-remote**. You can set **QLOCAL**,
+**QREMOTE** environment variable to make spawn-filter run an alternate
 **qmail-local**, **qmail-remote** programs. The alternate programs are
 expected to support the same interface as the original **qmail-local**
 and **qmail-remote**.
@@ -32,12 +43,12 @@ and **qmail-remote**.
 Filters can be run by defining the environment variable **FILTERARGS**
 or by using the control file *filterargs* (see below). **spawn-filter**
 uses /bin/sh to run the filter (with arguments) specified by the
-**FILTERARGS** environment variable (or the control defined in the
-control file *filterargs*). The environment variable **FILTERARGS**
-apply to both local and remote mails. For individual domain level
-control, it is best to set using the control file **filterargs** (see
-below the section on control files). The environment variable
-**FILTERARGS** takes precedence over the control file.
+**FILTERARGS** environment variable (or the control file *filterargs*).
+The environment variable **FILTERARGS** apply to both local and remote
+mails. For individual domain level control, it is best to set using the
+control file *filterargs* (see below the section on control files). The
+environment variable **FILTERARGS** takes precedence over the control
+file.
 
 **spawn-filter** sets multiple environment variables which can be
 conveniently used in programs/scripts which get invoked by setting
@@ -52,20 +63,26 @@ unsets FILTERARGS, SPAMFILTER before running filter.
 
 *filterargs*  
 This control file can be used to setup additional filters after running
-the SPAM filters (See Section on Spam Filtering). This file has the
+the SPAM filters (See the section on SPAM Filtering). This file has the
 following format.
 
 <!-- -->
 
-    domain:args
+     domain:args
+      or
+     domain:args:envstr
 
 for both local and remote deliveries
 
-    domain:remote:args
+     domain:remote:args
+      or
+     domain:remote:args:envstr
 
 for remote deliveries and
 
-    domain:local:args
+     domain:local:args
+      or
+     domain:local:args:envstr
 
 for local deliveries.
 
@@ -80,33 +97,20 @@ For remote deliveries, *domain* refers to the sender domain. You can
 have the match done on recipient domain by setting
 **MATCH_RECIPIENT_DOMAIN**.
 
-    indimail.org:remote:/usr/bin/dk-filter
+*envstr* mentioned above is a string of environment variable additions
+or removals. e.g.
 
-The sequence in which the filter program is run is given below
+     QREGEX=1,DKIMSIGNOPTIONS=-z 4,HOME=
 
-  
-create two pipes and fork
+sets QREGEX to 1, DKIMSIGNOPTIONS to "-z 4" and unsets HOME envrionment
+variable.
 
-\[step\]  
-dup write end of the first pipe to descriptor 1, dup write end of the
-second pipe to descriptor 2 in the child and exec the filter program
+Here are two examples that calls qmail-dkim for DKIM signing /
+verification for all domains that end with **.org**. The first one uses
+regular expression and the second example uses simple wildcard match.
 
-\[step\]  
-dup read end of the pipe to descriptor 0 in parent and exec qmail-local
-for local mails and qmail-remote for remote mails.
-
-\[step\]  
-Wait for filter to exit and read read end of second pipe for any error
-messages.
-
-\[step\]  
-Report success or failure
-
-This gives the ability for the any filter program to read the mail
-message from descriptor 0 before passing it to qmail-local/qmail-remote
-through the pipe.
-
-The other control files that **spawn-filter** uses are
+     .*.org:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat,QREGEX=1
+     *.org:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat,QREGEX=
 
 *databytes*  
 Maximum size of mail that will be accepted before passing it to
@@ -129,7 +133,7 @@ are list of environment variables to be set. If *var* is omitted, the
 environment variable is unset. **spawn-filter** uses *fromd*.*envrules*
 to distinguish from *from*.*envrules* used by **qmail-smtpd(8)**
 
-The name of the control file can be overriden by the environment
+The name of the control file can be overridden by the environment
 variable FROMRULES. Any environment variable used by **spawn-filter**,
 **qmail-remote** or **qmail-local** can be set sender specific by using
 fromd.envrules.
@@ -146,7 +150,7 @@ where pat is a regular expression which matches a sender. envar1, envar2
 are list of environment variables to be set. If *val* is omitted, the
 environment variable is unset.
 
-The name of the control file can be overriden by the environment
+The name of the control file can be overridden by the environment
 variable RCPTRULES. Any environment variable used by **spawn-filter**,
 **qmail-remote** or **qmail-local** can be set recpient specific by
 using rcpt.envrules.
@@ -230,57 +234,82 @@ file. The format of this file is
 <!-- -->
 
       domain:value
+      or
+      domain:value:envstr
 
 without any extra spaces. The format also can be specified as
 
       domain:remote:value
+      or
+      domain:remote:value:envstr
         and
       domain:local:value
+      or
+      domain:local:value:envstr
 
 where domain is a valid (recipient) domain for which mails are being
 processed and value should be 0 if SPAM mails should be delivered 1 for
-rejecting and greater than 1 for blackholing.
+rejecting and greater than 1 for blackholing. *envstr* mentioned above
+is a string of environment variable additions or removals. e.g.
 
-*spamredirect*  
-The value of environment variable SPAMREDIRECT overrides this control
-file. The format of this file is
+    QREGEX=1,HOME=
 
-<!-- -->
+    sets QREGEX to 1 and unsets HOME envrionment variable.
+
+    spamredirect
+    The value of environment variable SPAMREDIRECT overrides this control file.
+    The format of this file is
 
       domain:value
+      or
+      domain:value:envstr
 
 without any extra spaces. The format also can be specified as
 
       domain:remote:recipient
+      or
+      domain:remote:recipient:envstr
       and
       domain:local:recipient
+      or
+      domain:remote:recipient:envstr
 
 where domain is a valid (recipient) domain for which mails are being
 processed and address should be valid recipient where the spam mails
-should be redirected.
+should be redirected. *envstr* mentioned above is a string of
+environment variable additions or removals. e.g.
 
-*spamfilter*  
-The format of this file is of the form
+    QREGEX=1,HOME=
 
-<!-- -->
+    sets QREGEX to 1 and unsets HOME envrionment variable.
+
+    spamfilter
+    The format of this file is of the form
 
       domain:args
+      or
+      domain:args:envstr
 
 for both local and remote mails.
 
       domain:remote:args
+      or
+      domain:remote:args:envstr
 
 for remote mails and
 
       domain:local:args
+      or
+      domain:local:args,envstr
 
 for local mails
 
 where domain is a valid (recipient) domain for which mails are being
 processed and args is a list of aguments to be supplied to the filter
-program
+program. *envstr* mentioned above is a string of environment variable
+additions or removals. The example below sets SPAMEXITCODE=0.
 
-    indimail.org:bogofilter -c /etc/indimail/bogofilter.cf -p -3 -d /etc/indimail/indimail.org
+    indimail.org:local:bogofilter -c /etc/indimail/bogofilter.cf -p -d /etc/indimail/indimail:SPAMEXITCODE=0
 
 NOTE: For the control files spamfilter, filterargs, rejectspam,
 spamredirect domain can also be a regular expression or wildcard
@@ -293,14 +322,14 @@ envelope sender addresses which should bypass spam filter.
 directly exec **qmail-local** / **qmail-remote**, if the envelope sender
 address is listed in *spamignore*. A line in *spamignore* may be of the
 form **@***host*, meaning every address at *host*. *spamignore* can be
-overriden by the environment variable **SPAMIGNORE**. You can also
+overridden by the environment variable **SPAMIGNORE**. You can also
 create *spamignore.cdb* using **qmail-cdb**(8), in which case
 **spawn-filter** will use cdb function for fast lookup. You should
 create the cdb file in case you have large number of entries.
 
 *spamignorepatterns*  
 REGEX patterns of envelope sender addresses which should bypass spam
-filter. *spamignorepatterns* can be overriden by the environment
+filter. *spamignorepatterns* can be overridden by the environment
 variable **SPAMIGNOREPATTERNS** *spamignorepatterns* gets disabled of
 you set **QREGEX** environment variable. *spamignorepatterns* uses
 simple shell-style pattern matching unlike regular expressions used by
@@ -334,11 +363,11 @@ environment variables are set for both local and remote deliveries
 # EXIT CODES
 
 **spawn-filter** exits 111 for any error (non-zero exit status by called
-program) or if it is not able to exec QMAILHOME/bin/qmail-local (for
-local mails) or QMAILHOME/bin/qmail-remote (for remote mails). It exits
-100 (i.e mail will be bounced) if the REJECTSPAM environment variable is
-set (or the control file has rejectspam set for the domain) and the mail
-is found to be SPAM. It also exits 100 if the program/script defined by
+program) or if it is not able to exec /usr/bin/qmail-local (for local
+mails) or /usr/bin/qmail-remote (for remote mails). It exits 100 (i.e
+mail will be bounced) if the REJECTSPAM environment variable is set (or
+the control file has rejectspam set for the domain) and the mail is
+found to be SPAM. It also exits 100 if the program/script defined by
 **FILTERARGS** (or defined in the control file **filterargs**) returns
 100. If the program/script defined by **FILTERARGS** returns 2, then the
 mail gets blackholed. If the program/script defined by **FILTERARGS**
@@ -347,18 +376,18 @@ mail stays in the queue. For all other cases where no errors occur, it
 exits 0.
 
 # SEE ALSO
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
-[qmail-rspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
-[rd-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/rd-remote.8),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-rspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-rspawn.8),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
+[rd-remote(8)](https://github.com/indimail/indimail-mta/wiki/rd-remote.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),
+[bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1),
 #
 AUTHORS
 "Manvendra

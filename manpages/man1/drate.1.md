@@ -85,5 +85,5 @@ Reset all statistics in *ratelimit_dir/domain*. This will cause
 Display time in UTC instead of local time zone.
 
 # SEE ALSO
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),

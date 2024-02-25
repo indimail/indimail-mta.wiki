@@ -42,6 +42,6 @@ Name of a file contain valid users for the virtual domain.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[printdir(1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1),
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
-[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
+[printdir(1)](https://github.com/indimail/indimail-mta/wiki/printdir.1),
+[vadduser(1)](https://github.com/indimail/indimail-mta/wiki/vadduser.1),
+[vdeluser(1)](https://github.com/indimail/indimail-mta/wiki/vdeluser.1),

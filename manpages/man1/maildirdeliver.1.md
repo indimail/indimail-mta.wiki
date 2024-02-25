@@ -28,6 +28,6 @@ to invoke it under **preline**. For example:
 Bernstein's qmail package.
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
-[preline(1)](https://github.com/mbhangui/indimail-mta/wiki/preline.1),
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
+[maildir(5)](https://github.com/indimail/indimail-mta/wiki/maildir.5),
+[preline(1)](https://github.com/indimail/indimail-mta/wiki/preline.1),

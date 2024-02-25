@@ -66,8 +66,8 @@ Timeout TLS/SSL accept if attempt exceeds *timeoutconn* seconds. Default
 is 60 seconds.
 
 **-b** *banner*  
-Use *banner* as greeting. This is overriden if -s startls stmp option is
-given. This option overrides environment variable BANNER.
+Use *banner* as greeting. This is overridden if -s startls stmp option
+is given. This option overrides environment variable BANNER.
 
 **-e**  
 Write ssl library errors to the network. If not provided, **sslerator**
@@ -160,7 +160,7 @@ SSL_CTX or SSL object as a result of this call, and so the caller should
 not free it if the function call is succesful..
 
 # SEE ALSO
-[proxyimap(8)](https://github.com/mbhangui/indimail-mta/wiki/proxyimap.8),
-[proxypop3(8)](https://github.com/mbhangui/indimail-mta/wiki/proxypop3.8),
-[dotls(1)](https://github.com/mbhangui/indimail-mta/wiki/dotls.1),
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[proxyimap(8)](https://github.com/indimail/indimail-mta/wiki/proxyimap.8),
+[proxypop3(8)](https://github.com/indimail/indimail-mta/wiki/proxypop3.8),
+[dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),

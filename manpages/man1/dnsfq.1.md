@@ -12,7 +12,7 @@ dnsfq - retrieve PTR record for a fqdn
 DNS PTR lookup on the IP and displays the retreived records.
 
 # SEE ALSO
-[dnscname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1),
-[dnsmxip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmxip.1),
-[dnsptr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1),
+[dnscname(1)](https://github.com/indimail/indimail-mta/wiki/dnscname.1),
+[dnsmxip(1)](https://github.com/indimail/indimail-mta/wiki/dnsmxip.1),
+[dnsptr(1)](https://github.com/indimail/indimail-mta/wiki/dnsptr.1),
 dnstxt(1).

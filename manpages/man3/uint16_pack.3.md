@@ -19,5 +19,5 @@ uint16_pack portably writes a uint16 *u* to *s* in little-endian byte
 order.
 
 # SEE ALSO
-[uint16_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint16_unpack.3),
-[uint16_pack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint16_pack_big.3),
+[uint16_unpack(3)](https://github.com/indimail/indimail-mta/wiki/uint16_unpack.3),
+[uint16_pack_big(3)](https://github.com/indimail/indimail-mta/wiki/uint16_pack_big.3),

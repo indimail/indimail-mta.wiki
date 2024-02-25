@@ -13,7 +13,7 @@ execute indimail containers. indimail containers can be downloaded from
 
     https://hub.docker.com/u/cprogrammer
     or
-    https://github.com/mbhangui?tab=packages
+    https://github.com/orgs/indimail/packages
 
 *prog* is usually the binary to be executed on startup. *prog* also can
 have a special meaning. if *prog* is indimail, indimail-mta, svscan,
@@ -115,4 +115,4 @@ Specify *group* for cgroups. You can specify this option multiple times.
 # SEE ALSO
 docker(1)
 podman(1)
-[docker-entrypoint(8)](https://github.com/mbhangui/indimail-mta/wiki/docker-entrypoint.8),
+[docker-entrypoint(8)](https://github.com/indimail/indimail-mta/wiki/docker-entrypoint.8),

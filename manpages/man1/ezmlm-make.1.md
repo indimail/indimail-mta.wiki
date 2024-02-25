@@ -180,7 +180,7 @@ specified. To make all switches sticky, i.e. only specify the ones
 changed from the previous setup, use **-+**. Command line arguments
 other than *dir* can be omitted. In the unlikely case where *dot* is
 changed, you must manually remove the old links. Mail can arrive at any
-time! For safe editing, turn on the sticky bit of the home directory
+time: For safe editing, turn on the sticky bit of the home directory
 before using the edit function, then turn it off again (see
 **dot-qmail(5)**). **ezmlmrc(5)** is set up so that most text files (and
 *DIR**/headeradd***, *DIR**/headerkeep***, and *DIR**/headerremove***)
@@ -537,12 +537,12 @@ us-ascii codes.
 be truncated at the NUL). This needs to be fixed to make it 8-bit clean.
 
 # SEE ALSO
-[ezmlm-clean(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-clean.1),
-[ezmlm-get(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-moderate(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-moderate.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
-[ezmlm-store(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-store.1),
-[ezmlm-sub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1),
-[ezmlm-unsub(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1),
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
+[ezmlm-clean(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-clean.1),
+[ezmlm-get(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-get.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-moderate(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-moderate.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-store(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-store.1),
+[ezmlm-sub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-sub.1),
+[ezmlm-unsub(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-unsub.1),
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),

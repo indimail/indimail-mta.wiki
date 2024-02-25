@@ -9,22 +9,27 @@ queue-fix - Create or Repair a qmail queue structure
 
 # DESCRIPTION
 
-**queue-fix** is a small utility for checking and repairing the qmail
-queue structure. It will fix uid/gid settings and permissions. It will
-rename the message files to match their inodes. It will even create
-missing directories and files. You can even create a queue from
-scratch). It will also print warnings for any files it finds that should
-not exist.
+**queue-fix** analyzes and repairs the qmail queue structure. It will
+fix uid/gid settings and permissions. It will rename the message files
+to match their inodes. It will even create missing directories and
+files. You can even create a queue from scratch. It will also print
+warnings for any files it finds that should not exist. However,
+queue-fix doesn't attempt to fix if it finds the wrong type of file
+present; e.g. regular file instead of directory, directory instead of a
+regular file, fifo instead of a regular file, regular file instead of a
+fifo, etc
 
-If running as non-root, **queue-fix** uses environment set according to
-files in \$HOME/.defaultqueue directory. You can skip
-\$HOME/.defaultqueue if **SKIP_LOCAL_ENVIRONMENT** is set. If
-**QUEUE_BASE** environment variable is not set, it additionally uses
-environment set according to files in @controldir@/defaultqueue
-directory (for any uid).
+**queue-fix** uses environment set according to files in
+\$HOME/.defaultqueue directory. You can skip \$HOME/.defaultqueue by
+setting **SKIP_LOCAL_ENVIRONMENT** environment variable. **queue-fix**
+additionally sets environment variables according to files in
+/etc/indimail/control/defaultqueue directory (for any uid), if
+**QUEUE_BASE** is not set.
 
 **queue-fix** uses the uids *qmailq*, *qmailr* and *qmails* to set
 permissions for various directories.
+
+**queue-fix** needs root privileges to run.
 
 # OPTIONS
 
@@ -60,11 +65,11 @@ the subdirectories bounce, info, intd, local, lock, mess, pid, remote,
 todo, trash, ratelimit.
 
 # SEE ALSO
-[qmail-rm(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-rm.1),
-[svctool(8)](https://github.com/mbhangui/indimail-mta/wiki/svctool.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
+[qmail-rm(1)](https://github.com/indimail/indimail-mta/wiki/qmail-rm.1),
+[svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
 #
 Original
 AUTHOR

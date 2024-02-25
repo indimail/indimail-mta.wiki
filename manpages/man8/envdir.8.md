@@ -23,8 +23,7 @@ completely empty (0 bytes long), **envdir** removes an environment
 variable named *s* if one exists, without adding a new variable.
 **envdir** reads a maximum of 256 bytes from *s*.
 
-If **envdir** finds a link named .*envdir* pointing to a directory, or a
-directory named .*envdir*, it enters that directory and modifies
+If **envdir** finds a directory named .*envdir* or a link named modifies
 environment variables according to files in .*envdir*. **envdir** avoids
 infinite recursive loops, by storing the inode number of directories
 visited and checking against the list. Any directory already processed
@@ -37,19 +36,19 @@ contains a list of additional directories to be processed for
 environment variables. Any directory included in this file which have
 been already processed are silently ignored.
 
-if **envdir** finds a file named .*envfile*, it assumes that a file
-contains envirnoment variables in key=value format. Comments, blank
-lines and leading white spaces are removed from the file. If it finds a
-line of the form *s*=*t*, **envdir** removes an environment variable
-named *s* if one exists, and then adds an evironment variable named *s*
-with value *t*. Whitespace at end of *t* are preserved and are part of
-the value. Nulls in *t* are changed to newlines in the environment
-variable. If **envdir** finds a line *s*, without =, **envdir** removes
-an environment variable named *s* if one exists, without adding a new
-variable.
+if **envdir** finds a file or a symbolic link named .*envfile*, it
+assumes that a file contains envirnoment variables in key=value format.
+Comments, blank lines and leading white spaces are removed from the
+file. If it finds a line of the form *s*=*t*, **envdir** removes an
+environment variable named *s* if one exists, and then adds an
+evironment variable named *s* with value *t*. Whitespace at end of *t*
+are preserved and are part of the value. Nulls in *t* are changed to
+newlines in the environment variable. If **envdir** finds a line *s*,
+without =, **envdir** removes an environment variable named *s* if one
+exists, without adding a new variable.
 
-Apart from .*envdir* and *.envfile*, **envdir** skips all
-files/directories starting with the '.' dot character.
+Apart from .*envdir* and *.envfile*, **envdir** skips all files and
+directories starting with the '.' dot character.
 
 In case of any error, **envdir** will not modify or add to the existing
 set of environment variables. In case of error, **envdir** will exit 111
@@ -82,19 +81,19 @@ memory for environment variables, or if it cannot run *child*. Otherwise
 its exit code is the same as that of *child*.
 
 # SEE ALSO
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
-[svok(8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8),
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
-[svscanboot(8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[readproctitle(8)](https://github.com/mbhangui/indimail-mta/wiki/readproctitle.8),
-[fghack(8)](https://github.com/mbhangui/indimail-mta/wiki/fghack.8),
-[pgrphack(8)](https://github.com/mbhangui/indimail-mta/wiki/pgrphack.8),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
-[tai64n(8)](https://github.com/mbhangui/indimail-mta/wiki/tai64n.8),
-[tai64nlocal(8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nlocal.8),
-[setuidgid(8)](https://github.com/mbhangui/indimail-mta/wiki/setuidgid.8),
-[envuidgid(8)](https://github.com/mbhangui/indimail-mta/wiki/envuidgid.8),
-[softlimit(8)](https://github.com/mbhangui/indimail-mta/wiki/softlimit.8),
-[setlock(8)](https://github.com/mbhangui/indimail-mta/wiki/setlock.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[svok(8)](https://github.com/indimail/indimail-mta/wiki/svok.8),
+[svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
+[svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[readproctitle(8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8),
+[fghack(8)](https://github.com/indimail/indimail-mta/wiki/fghack.8),
+[pgrphack(8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+[tai64n(8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8),
+[tai64nlocal(8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8),
+[setuidgid(8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8),
+[envuidgid(8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8),
+[softlimit(8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8),
+[setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),

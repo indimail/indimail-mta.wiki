@@ -36,5 +36,5 @@ other than A, PTR, and \*.
 **walldns** uses TTLs slightly over one week.
 
 # SEE ALSO
-[walldns-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/walldns-conf.8)
+[walldns-conf(8)](https://github.com/indimail/indimail-mta/wiki/walldns-conf.8)
 http://cr.yp.to/djbdns.html

@@ -70,6 +70,6 @@ The macro **TAIA_FMTFRAC** is defined as 19; this is enough space for
 the output of **taia_fmtfrac** and a terminating NUL.
 
 # SEE ALSO
-[taia_now(3)](https://github.com/mbhangui/indimail-mta/wiki/taia_now.3),
-[taia_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/taia_pack.3),
-[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3),
+[taia_now(3)](https://github.com/indimail/indimail-mta/wiki/taia_now.3),
+[taia_pack(3)](https://github.com/indimail/indimail-mta/wiki/taia_pack.3),
+[tai(3)](https://github.com/indimail/indimail-mta/wiki/tai.3),

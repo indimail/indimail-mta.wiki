@@ -77,7 +77,7 @@ instead of **qmail-queue**.
 Unacceptable extensions for attachments. **qscanq-stdin** will reject
 mail if extensions of attachments in the mail matches lines in *badext*.
 A line in *badext* may be of the form .*ext*, meaning any attachment
-having the extension *ext*. The filename can be overriden by the
+having the extension *ext*. The filename can be overridden by the
 environment variable **BADEXT**.
 
 *badextpatterns*  
@@ -95,7 +95,7 @@ Example:
 attachment with extension .doc except for document.doc. It also rejects
 all mail with extensions like 12345@123.doc. Further, any E-Mail with a
 sender address containing a percent sign (%) is rejected. The filename
-can be overriden by the environment variable **BADEXTPATTERNS**.
+can be overridden by the environment variable **BADEXTPATTERNS**.
 
 # Environment Variables
 
@@ -117,7 +117,7 @@ to "1", "TRUE", "yes", etc., will turn on debug messages. Setting it to
 don't want debug messages, don't set DEBUG at all.
 
 The default scanner to be called is set during compilation in
-conf-scancmd. This can be overriden at run time by the environment
+conf-scancmd. This can be overridden at run time by the environment
 variable **SCANCMD**.
 
 You can run **qscanq** with virus checkers other than **clamdscan**.
@@ -152,11 +152,11 @@ and 54 (read error) if it can't reopen that file in read-only mode or if
 code 71 (temporary rejection).
 
 # SEE ALSO
-[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
-[run-cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/run-cleanq.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[qscanq(8)](https://github.com/indimail/indimail-mta/wiki/qscanq.8),
+[cleanq(8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8),
+[run-cleanq(8)](https://github.com/indimail/indimail-mta/wiki/run-cleanq.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
 clamd(8)
 clamav.conf(5)
 clamdscan(1)

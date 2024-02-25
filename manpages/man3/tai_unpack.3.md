@@ -14,5 +14,5 @@ tai_unpack converts a TAI64 label from external TAI64 format in *buf* to
 internal format in *t*.
 
 # SEE ALSO
-[taia_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/taia_unpack.3),
-[tai_pack(3)](https://github.com/mbhangui/indimail-mta/wiki/tai_pack.3),
+[taia_unpack(3)](https://github.com/indimail/indimail-mta/wiki/taia_unpack.3),
+[tai_pack(3)](https://github.com/indimail/indimail-mta/wiki/tai_pack.3),

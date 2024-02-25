@@ -43,5 +43,5 @@ The full path of a Maildir.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vsetuserquota(1)](https://github.com/mbhangui/indimail-mta/wiki/vsetuserquota.1),
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
+[vsetuserquota(1)](https://github.com/indimail/indimail-mta/wiki/vsetuserquota.1),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),

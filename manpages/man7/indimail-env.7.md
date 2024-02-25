@@ -5,15 +5,16 @@ indimail-environ - indimail-mta environment variables
 # DESCRIPTION
 
 *ACCESSLIST*  
-Override /etc/indimail/control/accesslist. Used by **qmail-smtpd**(8)
+Override */etc/indimail/control/accesslist*. Used by **qmail-smtpd**(8).
 
 *ASSIGNDIR*  
-Override /etc/indimail/users/assign. Used by **qmail-lspawn**(8),
-qmail-newu, **qmail-smtpd**
+Override */etc/indimail/users/assign*. Used by **qmail-lspawn**(8),
+**qmail-newu**(8), **qmail-smtpd**(8).
 
 *AUTH_ALL, REQUIREAUTH*  
-AUTH_ALL enforce authenticated SMTP if relaying. REQUIREAUTH forces
-authenticated SMTP for all SMTP transactions before accepting MAIL FROM.
+**AUTH_ALL** enforce authenticated SMTP if relaying. **REQUIREAUTH**
+forces authenticated SMTP for all SMTP transactions before accepting
+**MAIL FROM**.
 
 *AUTHENTICATED*  
 Set by **qmail-smtpd**(8) on successful auhentication
@@ -21,13 +22,17 @@ Set by **qmail-smtpd**(8) on successful auhentication
 *AUTHINFO*  
 Set by **qmail-smtpd**(8) to the authenticated envelope sender address
 
+*ALLOW_BARELF*  
+If set, **qmail-smtpd**(8) converts bare LF into CRLF, even though such
+messages violate the SMTP protocol.
+
 *DISABLE_CNAME_LOOKUP*  
-Used by **qmail-remote** to disable cname lookups when it fails to find
-MX record for a host.
+Used by **qmail-remote**(8) to disable cname lookups when it fails to
+find MX record for a host.
 
 *DISABLE_EXTRA_GREET*  
-Used by **qmail-smtpd** to skip additional lines in the *smtpgreeting*
-control file.
+Used by **qmail-smtpd**(8) to skip additional lines in the
+*smtpgreeting* control file.
 
 *AUTHSELF*  
 If set, **qmail-lspawn**(8) authenticates against local database,
@@ -39,11 +44,11 @@ If set, **qmail-remote**(8) will use authenticated SMTP with the remote
 host before starting delivery.
 
 *BADEXT*  
-Override /etc/indimail/control/badext. List of extensions that are
+Override */etc/indimail/control/badext*. List of extensions that are
 banned to be sent as attachments in emails. Used by **qmail-smtpd**(8)
 
 *BADEXTPATTERNS*  
-Override /etc/indimail/control/badextpatterns. List of patterns that
+Override */etc/indimail/control/badextpatterns*. List of patterns that
 match extensions that are banned to be send as attachments in emails.
 Used by **qmail-smtpd**(8)
 
@@ -51,26 +56,29 @@ Used by **qmail-smtpd**(8)
 If set, enfoces bad helo/ehlo check in **qmail-smtpd**(8).
 
 *BADHOSTCHECK*  
-Enforce badhost check which rejects connections with TCPREMOTEHOST
-matching entries in badhost control file. Used by **qmail-smtpd**(8)
+Enforce badhost check which rejects connections with **TCPREMOTEHOST**
+matching entries in */etc/indimail/control/badhost*. Used by
+**qmail-smtpd**(8)
 
 *BADIPCHECK*  
-Enforce badip check which rejects connections with TCPREMOTEIP matching
-entries in badip control file. Used by **qmail-smtpd**(8)
+Enforce badip check which rejects connections with **TCPREMOTEIP**
+matching entries in */etc/indimail/control/badip*. Used by
+**qmail-smtpd**(8).
 
 *BIGTODO*  
 This is a boolean which enables (1) or disables (0) bigtodo. Used by
-qmail-clean, qmail-qread, qmail-queue, qmail-send, qmta-send,
-qscheduler, queue-fix, slowq-send, todo-proc. If BIGTODO is non-zero,
-these programs will use *CONFSPLIT* directories in the todo directory of
-each queue.
+**qmail-clean**(8), **qmail-qread**(8), **qmail-queue**(8),
+**qmail-send**(8), **qmta-send**(8), **qscheduler**(8),
+**queue-fix**(8), **slowq-send**(8), **todo-proc**(8). If **BIGTODO** is
+non-zero, these programs will use *CONFSPLIT* directories in the todo
+directory of each queue.
 
 *BODYCHECK*  
-Override /etc/indimail/control/bodycheck control file. Used by
+Override */etc/indimail/control/bodycheck* control file. Used by
 **qmail-smtpd**(8)
 
 *BOUNCEMAIL*  
-If set, **qmail-smtpd**(8) bounces mail with value of BOUNCEMAIL
+If set, **qmail-smtpd**(8) bounces mail with value of **BOUNCEMAIL**
 environment variable as the bounce message
 
 *BOUNCEPROCESSOR*  
@@ -82,9 +90,9 @@ If set, **qmail-send**(8) will use this instead of **qmail-queue**(8) to
 queue a bounce mail
 
 *CACHELIFETIME*  
-Overrides control file /etc/indimail/control/cachelifetime. Allows you
-to override the 300 seconds default of surblfilter results in
-/etc/indimail/control/cache directory.
+Overrides control file */etc/indimail/control/cachelifetime*. Allows you
+to override the 300 seconds default of **surblfilter**(8) results in
+*/etc/indimail/control/cache* directory.
 
 *CERTDIR*  
 Used by **qmail-smtpd**(8), **qmail-remote**(8), **dotls**(1),
@@ -100,11 +108,11 @@ domains is successfully authenticated in the last 30 minutes and allows
 the user to relay mails.
 
 *CHECKSENDER*  
-If set, **qmail-smtpd**(8) enforces user to authenticate when MAIL FROM
-domain is in *rcpthosts* control file. It also prevents user from
-forging the envelope sender address (MAIL FROM) by ensuring that the
-MAIL FROM is the same as the authenticated user unless the environment
-variable **MASQUERADE** is set.
+If set, **qmail-smtpd**(8) enforces user to authenticate when **MAIL
+FROM** domain is in *rcpthosts* control file. It also prevents user from
+forging the envelope sender address (**MAIL FROM**) by ensuring that the
+**MAIL FROM** is the same as the authenticated user unless the
+environment variable **MASQUERADE** is set.
 
 *RELAY_CLEAR_MINUTES*  
 Override the default of 30 minutes within which time an indimail-virtual
@@ -113,27 +121,28 @@ domain user has authenticated, relaying will be allowed.
 *CLIENTCA*  
 A list of Certifying Authority (CA) certificates that are used to verify
 the client-presented certificates during a TLS-encrypted session. The
-default is /etc/indimail/certs/clientca.pem. Used by **qmail-smtpd**(8)
+default is */etc/indimail/certs/clientca.pem*. Used by
+**qmail-smtpd**(8).
 
 *CLIENTCERT*  
 SSL certificate that is used to authenticate with the remote server
-during a TLS session. The default is /etc/indimail/certs/clientcert.pem.
-Used by **qmail-remote**(8) as the certificate for negotiating a TLS
-session.
+during a TLS session. The default is
+*/etc/indimail/certs/clientcert.pem*. Used by **qmail-remote**(8) as the
+certificate for negotiating a TLS session.
 
 *CLIENTCRL*  
-Override the default /etc/indimail/certs/clientcrl.pem used by
+Override the default */etc/indimail/certs/clientcrl.pem* used by
 **qmail-smtpd**(8).
 
 *CONFSPLIT*  
 Used by **qmail-clean**(8), **qmail-qread**(8), **qmail-queue**(8),
 **qmail-rm**(1), **qmail-send**(8), **qmail-showctl**(8),
 **todo-proc**(8), **qmta-send**(8), **queue-fix**(8), **slowq-send**(8)
-to set the directory split. Default is 151
+to set the directory split. Default is **151**
 
 *CONTROLDIR*  
 The directory to use for control files. The default is
-/etc/indimail/control. This is used by all indimail-mta to locate
+*/etc/indimail/control*. This is used by all indimail-mta to locate
 various control files. This is a powerful variable and allows
 indimail-mta to be configured dynamically.
 
@@ -143,8 +152,8 @@ variable is not an absolute path
 
 *CUGMAIL*  
 If set, **qmail-smtpd**(8) allows email transaction between hosts listed
-in /etc/indimail/control/locals and
-/etc/indimail/control/virtualdomains.
+in */etc/indimail/control/locals* and
+*/etc/indimail/control/virtualdomains*.
 
 *DANETIMEOUT*  
 Max time to wait for a response from indimail-mta's DANE verification
@@ -157,7 +166,7 @@ Turn on DANE verifiation. Used by **qmail-remote**(8)
 Max size of mail allowed to be injected in the queue or accepted from
 remote clients. Used by **qmail-inject**(8), **qmail-smtpd**(8),
 **qmail-lspawn**(8), **qmail-rspawn**(8). Overrides the
-/etc/indimail/control/databytes.
+*/etc/indimail/control/databytes*.
 
 *DATABYTES_NOTIFY*  
 If set, **qmail-smtpd**(8) logs transactions denied when clients exceeed
@@ -168,18 +177,19 @@ Amount of time to wait in seconds for timing out select(2) call in
 **inotify**(1), **adminclient**(8), **proxyimap**(8), **proxypop3**(8).
 
 *DEATH*  
-Amount of time in seconds to wait before dying. Used by qmail-nullqueue
+Amount of time in seconds to wait before dying. Used by
+**qmail-nullqueue**(8)
 
 *DEBUG*  
-Turns on debug in ldap-checkpwd, **qhpsi**(8), **qmail-remote**(8),
-authindi, authpgsql, **vchkpass**(8) and other checkpassword modules.
-This shouldn't be set on production.
+Turns on debug in **ldap-checkpwd**(8), **qhpsi**(8),
+**qmail-remote**(8), **authindi**(7), **authpgsql**(7), **vchkpass**(8)
+and other checkpassword modules. This shouldn't be set on production.
 
 *DEBUG_LOGIN*  
-Logs logins and passwords for ldap-checkpwd, **qhpsi**(8),
-**qmail-remote**(8), authindi, authpgsql, vchkpass and other
-checkpassword modules. This shouldn't be set on production. This is
-dangerous too.
+Logs logins and passwords for **ldap-checkpwd**(8), **qhpsi**(8),
+**qmail-remote**(8), **authindi**(7), **authpgsql**(7), **vchkpass**(8)
+and other checkpassword modules. This shouldn't be set on production.
+This is dangerous too.
 
 *DEFAULT*  
 Used by **qmail-local**(8) and **fastforward**(1) as the default
@@ -206,16 +216,17 @@ Overrides the default Disposition-Notification-To header used by
 
 *DKIMEXPIRE*  
 Used by **qmail-dkim**(8) to set the expire time in seconds for the
-signature. This overrides the x option in DKIMSIGNOPTIONS
+signature. This overrides the x option in **DKIMSIGNOPTIONS**.
 
 *DKIMIDENTITY*  
 Used by **qmail-dkim**(8) to set the identity for the signature. This
-overrides the i option in DKIMSIGNOPTIONS
+overrides the i option in **DKIMSIGNOPTIONS**.
 
 *DKIMKEY*  
-When both DKIMSIGN and DKIMVERIFY are not set, this turns on DKIM
-signing by **qmail-dkim**(8), only for authenticated users and overrides
-the default DKIM private key /etc/indimail/control/domainkeys/default.
+When both **DKIMSIGN** and **DKIMVERIFY** are not set, this turns on
+DKIM signing by **qmail-dkim**(8), only for authenticated users and
+overrides the default DKIM private key
+*/etc/indimail/control/domainkeys/default*.
 
 *DKIMPRACTICE*  
 **qmail-dkim**(8) turns on SSP/ADSP signing practice for messages that
@@ -227,7 +238,7 @@ local
 
 *DKIMSIGN*  
 Path to DKIM private key. By default **qmail-dkim**(8) uses
-/etc/indimail/control/domainkeys/default
+*/etc/indimail/control/domainkeys/default*.
 
 *DKIMSIGNOPTIONS*  
 getopt sytle list of DKIM options used by **qmail-dkim**(8)
@@ -236,68 +247,72 @@ getopt sytle list of DKIM options used by **qmail-dkim**(8)
 If set, **qmail-dkim**(8) performs DKIM verification for messages.
 
 *BOUNCEDOMAIN*  
-qmail-dkim uses the domain found in the Return-Path, Sender, From
-headers to set the domain tag. If not it uses the BOUNCEDOMAIN
-environment variable. BOUNCEDOMAIN can be set to an email address or a
-domain (without the at sign).
+**qmail-dkim**(8) uses the domain found in the Return-Path, Sender, From
+headers to set the domain tag. If not it uses the **BOUNCEDOMAIN**
+environment variable. **BOUNCEDOMAIN** can be set to an email address or
+a domain (without the at sign).
 
 *DNSBLLIST*  
-Override /etc/indimail/control/dnsbllist. A list of dnsbl providers that
-**qmail-smtpd**(8) checks to identify blacklisted ip addresses.
+Override */etc/indimail/control/dnsbllist*. A list of dnsbl providers
+that **qmail-smtpd**(8) checks to identify blacklisted ip addresses.
 
 *DNSCACHEIP* *DNSREWRITEFILE* *LOCALDOMAIN*  
-Set DNSCACHEIP to make **tcpserver**(1) set the DNS resolver's IP(s)
-dynamically irrespectively of settings in /etc/resolv.conf. The
+Set **DNSCACHEIP** to make **tcpserver**(1) set the DNS resolver's IP(s)
+dynamically irrespectively of settings in */etc/resolv.conf*. The
 individual IPs are separated by blanks; If the environment variable
-\$LOCALDOMAIN is populated, this name will be appended to unqualified
+**LOCALDOMAIN** is populated, this name will be appended to unqualified
 host names. Additional rewriting of local to public names is facilitated
-in case the file /etc/dnsrewrite exists and is populated, or
-alternatively, the environment variable \$DNSREWRITEFILE points to a
-different file. See djbdns(7), qualification(5) for more detailsk
+in case the file */etc/dnsrewrite* exists and is populated, or
+alternatively, the environment variable **DNSREWRITEFILE** points to a
+different file. See **djbdns**(7), **qualification**(5) for more
+details.
 
 *DOMAINBINDINGS*  
-Override control file sysconfdir/control/domainbindings which makes
+Override control file */etc/indimail/control/domainbindings* which makes
 **qmail-remote**(8) bind specific local ip addresses based on envelope
 sender address.
 
 *DOMAIN_MASQUERADE* *PARANOID*  
-If using hostaccess feature in **qmail-smtpd**(8), DOMAIN_MASQUERADE
+If using hostaccess feature in **qmail-smtpd**(8), **DOMAIN_MASQUERADE**
 allows other mails from other domains to be accepted from an IP which
-has been listed for another domain in thoe
-/etc/indimail/control/hostaccess control file. settin PARANOID allows
-only specific domain-ip pairs listed in hostaccess control file to be
-accepted. Also look at the TCPPARANOID environment variable set by
-**tcpserver**(1).
+has been listed for another domain in the
+*/etc/indimail/control/hostaccess* control file. Settin **PARANOID**
+allows only specific domain-ip pairs listed in hostaccess control file
+to be accepted. Also look at the **TCPPARANOID** environment variable
+set by **tcpserver**(1).
 
 *HOSTACCESS*  
-Override /etc/indimail/control/hostaccess used by **qmail-smtpd**(8)
+Override */etc/indimail/control/hostaccess* used by **qmail-smtpd**(8).
 
 *DOVECOT_VERSION* *NATIVE_CHECKPASSWORD*  
-If set, vchkpass checkpassword module Supports dovecot's native
-checkpassword authentication mechanism. i.e. vchkpass will run external
-prog on successful authentication and exit 1 if password is
+If set, **vchkpass**(8) checkpassword module Supports dovecot's native
+checkpassword authentication mechanism. i.e. **vchkpass**(8) will run
+external prog on successful authentication and exit 1 if password is
 unacceptable. Totally opposite of what indimail's checkpassword programs
 do.
 
 *ENABLE_CRAM*  
-If set, vchkpass checkpassword will support the encrypted password field
-to be used as the password for CRAM authentication
+If set, **vchkpass**(8) checkpassword will support the encrypted
+password field to be used as the password for CRAM authentication. This
+variable is not required if you have used -C, -m option to
+**vpasswd**(1), **vmoduser**(1), **vadddomain**(1), **vmoddomain**(1).
 
 *ALLOW_INACTIVE*  
-If set, vchkpass will allow authentication for inactive users
+If set, **vchkpass**(8) will allow authentication for inactive users
 
 *DTLINE*  
-Used by **autoresponder**(1) **condredirect**(1) condtomaildir
-**dot-forward**(1) **fastforward**(1) **filterto**(1) forward
-maildirdeliver preline **rrforward**(1) to get the value of Delivered-To
-header. Set by **qmail-local**(8) and **serialcmd**(1)
+Used by **autoresponder**(1), **condredirect**(1), **condtomaildir**(1),
+**dot-forward**(1), **fastforward**(1), **filterto**(1), **forward**(1),
+**maildirdeliver**(1), **preline**(1), **rrforward**(1) to get the value
+of **Delivered-To** header. Set by **qmail-local**(8) and
+**serialcmd**(1)
 
 *ENFORCE_FQDN_HELO*  
 Used by **qmail-smtpd**(8) to enforce clients to supply a fully
 qualified domain name in helo/ehlo command.
 
 *ENVHEADERS*  
-Override control file /etc/indimail/control/envheaders. List of custom
+Override control file */etc/indimail/control/envheaders*. List of custom
 headers that **qmail-queue**(8) should pass to **qmail-local**(8),
 **qmail-remote**(8) in the queue.
 
@@ -316,9 +331,9 @@ Set by **qmail-local**(8), **serialcmd**(1)
 Used by checkpassword programs when using dovecot
 
 *EXTRAQUEUE*  
-Override /etc/indimail/control/extraqueue. If this control file exists,
-each line in the content is added as a recipient to the recipient list
-by **qmail-queue**(8)
+Override */etc/indimail/control/extraqueue*. If this control file
+exists, each line in the content is added as a recipient to the
+recipient list by **qmail-queue**(8)
 
 *FILTERARGS*  
 A filter program with arguments to execute. Used by **qmail-multi**(8),
@@ -333,12 +348,12 @@ Used by **tcpserver**(1) to switch to *UID*, *GID* in the child when
 passed -U option.
 
 *GREETDELAY*  
-Overrides the control file /etc/indimail/control/greetdelay used by
+Overrides the control file */etc/indimail/control/greetdelay* used by
 **qmail-smtpd**(8)
 
 *GREYIP*  
-If set, **qmail-smtpd**(8) enables GREYLISTING against qmail-greyd
-running on the IP \$GREYIP
+If set, **qmail-smtpd**(8) enables greylisting against
+**qmail-greyd**(8) running on the IP **\$GREYIP**
 
 *SPAMFILTER*, *HAMEXITCODE*, *SPAMEXITCODE*, *SPAMIGNORE*,  
 
@@ -346,27 +361,28 @@ running on the IP \$GREYIP
 
 *UNSUREEXITCODE*  
 Used by **qmail-spamfilter**(8) when spam filtering is enabled by
-setting SPAMFILTER.
+setting **SPAMFILTER**.
 
 *HELOHOSTBYIP*  
-Override /etc/indimail/control/helohostbyip contro file used by
-**qmail-remote**(8)
+Override */etc/indimail/control/helohostbyip* control file used by
+**qmail-remote**(8).
 
 *HOME*  
-Used by **condredirect**(1) **dot-forward**(1) **fastforward**(1)
-**filterto**(1) forward maildirserial **new-inject**(8) process_queue
-**qmail-inject**(8) **qmail-qread**(8) **qmail-showctl**(8)
-**qmta-send**(8) **qnotify**(1) **qreceipt**(1) **queue-fix**(8)
-**replier**(1) **rrforward**(1) **rrt**(1) to load environment variables
-from \$HOME/.defaultqueue directory
+Used by **condredirect**(1), **dot-forward**(1), **fastforward**(1),
+**filterto**(1), **forward**(1), **maildirserial**(1),
+**new-inject**(8), **process_queue**(3), **qmail-inject**(8),
+**qmail-qread**(8), **qmail-showctl**(8), **qmta-send**(8),
+**qnotify**(1), **qreceipt**(1), **queue-fix**(8), **replier**(1),
+**rrforward**(1), **rrt**(1), to load environment variables from
+*\$HOME/.defaultqueue* directory
 
 *SKIP_LOCAL_ENVIRONMENT*  
-Used by **condredirect**(1) **dot-forward**(1) **fastforward**(1)
-**filterto**(1) forward maildirserial **new-inject**(8) process_queue
-**qmail-inject**(8) **qmail-qread**(8) **qmail-showctl**(8)
-**qmta-send**(8) **qnotify**(1) **qreceipt**(1) **queue-fix**(8)
-**replier**(1) **rrforward**(1) **rrt**(1) to skip \$HOME/.defaultqueue
-directory for environment variables.
+Used by **condredirect**(1), **dot-forward**(1), **fastforward**(1),
+**filterto**(1), **forward**(1) **maildirserial**(1), **new-inject**(8),
+**process_queue**(3), **qmail-inject**(8), **qmail-qread**(8),
+**qmail-showctl**(8), **qmta-send**(8), **qnotify**(1), **qreceipt**(1),
+**queue-fix**(8) **replier**(1), **rrforward**(1), **rrt**(1) to skip
+*\$HOME/.defaultqueue* directory for environment variables.
 
 *HONOR_BODYLENGTHTAG*  
 If set, **qmail-dkim**(8) honors body length tag.
@@ -381,22 +397,22 @@ Used by **qmail-queue**(8) for putting hosname against TCPREMOTEIP in
 Received headers.
 
 *INCLUDE_TRASH*  
-If set, maildirsize and **qmail-smtpd**(8) ETRN will include mails in
-trash as part of the user's quota (size, count or size+count).
+If set, **maildirsize**(1) and **qmail-smtpd**(8) ETRN will include
+mails in trash as part of the user's quota (size, count or size+count).
 
 *INITCMD*  
-*WAIT_INITCMD* If set, svscan runs an initialization command defined by
-this variable before startup. If WAIT_INITCMD is set, svscan will wait
-for the command to exit.
+*WAIT_INITCMD* If set, **svscan**(8) runs an initialization command
+defined by this variable before startup. If **WAIT_INITCMD** is set,
+**svscan**(8) will wait for the command to exit.
 
 *LDAP_BASE*  
 *LDAP_BIND_DN* *LDAP_BIND_PASSWD* *LDAP_FILTER* *LDAP_HOST* *LDAP_PORT*
-*LDAP_SCOPE* Used by ldap-checkpasswd checkpassword authentication
+*LDAP_SCOPE* Used by **ldap-checkpwd**(8) checkpassword authentication
 module
 
 *LEVEL2_TLD*  
-*LEVEL3_TLD* Set this to override surblfilter control files level2_tld,
-level3_tld.
+*LEVEL3_TLD* Set this to override **surblfilter**(8) control files
+*level2_tld*, *level3_tld*.
 
 *LOCAL*  
 Set by **qmail-local**(8), **serialcmd**(1). Used by the **replier**(1)
@@ -404,28 +420,28 @@ program
 
 *LOCALDOMAINS*  
 If set, forces **qmail-local**(8) to treat only those domains in control
-file /etc/indimail/cotrol/localdomains as local. This restrict local
+file */etc/indimail/control/localdomains* as local. This restrict local
 deliveries for users only from certain domains.
 
 *LOGFILTER*  
-*LOGFD* LOGFILTER is used by **qmail-smtpd**(8) to log SMTP transactions
-marked as spam to a fifo created by qmail-logfilter. If this FIFO is
-pre-opened, it can be specified in LOGFD
+*LOGFD* **LOGFILTER** is used by **qmail-smtpd**(8) to log SMTP
+transactions marked as spam to a fifo created by qmail-logfilter. If
+this FIFO is pre-opened, it can be specified in **LOGFD**.
 
 *LOGHEADERS*  
-*LOGHEADERFD* Override control file /etc/indimail/control/logheaders
+*LOGHEADERFD* Override control file */etc/indimail/control/logheaders*
 used by **qmail-queue**(8). If this is set or this control files exists,
 **qmail-queue**(8) will log headers matching lines in this control file
 with the value of the header. It will do this by writing to fd equal to
-LOGHEADERFD.
+**LOGHEADERFD**.
 
 *LOGLOCK*  
 indimail-mta uses multiple queues with each queue being served by
 specific **todo-proc**(8), **qmail-send**(8), **qmail-lspawn**(8),
 **qmail-rspawn**(8) and **qmail-clean**(8) processes. The standard
-output and errors all go to a single fd (usually setup by supervise).
-The output can get jumbled up. Setting this prevents log output to be
-written only with it is a complete line.
+output and errors all go to a single fd (usually setup by
+**supervise**(8)). The output can get jumbled up. Setting this prevents
+log output to be written only with it is a complete line.
 
 *LOGNAME*  
 Used by **qmail-inject**(8), **new-inject**(8)
@@ -434,20 +450,21 @@ Used by **qmail-inject**(8), **new-inject**(8)
 Used by maildir2mbox program
 
 *MAILARCHIVE*  
-Override /etc/indimail/control/mailarchive control file used by
+Override */etc/indimail/control/mailarchive* control file used by
 **qmail-queue**(8).
 
 *MAILDIR*  
-Used by maildir2mbox, mbox2maildir and maildirwatch programs
+Used by **maildir2mbox**(1), **mbox2maildir**(1) and **maildirwatch**(1)
+programs
 
 *MAILDIRSIZE_MAX_AGE*  
-Used by vdelivermail to recalculate quota if the age for maildirsize
-exceeds this value
+Used by **vdelivermail**(8) to recalculate quota if the age for
+*maildirsize*(1) exceeds this value.
 
 *MAILDIRSIZE_MAX_SIZE*  
-Used by vdelivermail to recalcuate quota if the size for maildirsize
-exceeds this value. Multiple quota lines in maildirsize is collapsed to
-a single line containing the totals
+Used by **vdelivermail**(8) to recalcuate quota if the size for
+*maildirsize* exceeds this value. Multiple quota lines in *maildirsize*
+is collapsed to a single line containing the totals.
 
 *MAILHOST*  
 *NAME* Used by **new-inject**(8), **qmail-inject**(8) and unset by
@@ -458,7 +475,7 @@ Used by **new-inject**(8), **qmail-inject**(8) and set by
 **sendmail**(8)
 
 *MAILTMP*  
-Used by maildir2mbox
+Used by **maildir2mbox**(1).
 
 *MAILUSER*  
 Used by **new-inject**(8) and **qmail-inject**(8)
@@ -486,10 +503,11 @@ transaction.
 remote host result in temporary errors.
 
 *MESSID*  
-Set by qmail-lspawn, qmail-rspawn to the message file path in the queue
+Set by **qmail-lspawn**(1), **qmail-rspawn**(1) to the message file path
+in the queue.
 
 *MORESMTPROUTESCDB*  
-Override /etc/indimail/control/moresmtproutes.cdb used by
+Override */etc/indimail/control/moresmtproutes.cdb* used by
 **qmail-remote**(8)
 
 *MSGQSIZE*  
@@ -497,13 +515,14 @@ Set in services variables to decide POSIX message queue size limit for
 qscheduler.
 
 *MYSQL_LIB*  
-Override /etc/indimail/control/mysql_lib control file used by
-**qmail-smtpd**(8), **qmail-lspawn**(8), qmail-respawn,
-**qmail-showctl**(8), maildirsize, qmail-sql, sql-dataabase, ctrlenv
+Override */etc/indimail/control/mysql_lib* control file used by
+**qmail-smtpd**(8), **qmail-lspawn**(8), **qmail-respawn**(8),
+**qmail-showctl**(8), **maildirsize**(1), **qmail-sql**(8),
+**sql-database**(8), **ctrlenv**(8).
 
 *MYSQL_TIMEOUT*  
-Timeout for connecting to MySQL. Used by **qmail-smtpd**(8), qmail-sql,
-sql-database, ctrlenv
+Timeout for connecting to MySQL. Used by **qmail-smtpd**(8),
+**qmail-sql**(8), **sql-database**(8), **ctrlenv**(1).
 
 *NEWSENDER*  
 Used by forward, **rrforward**(1) and set by **qmail-local**(8)
@@ -513,29 +532,31 @@ If set, **qmail-smtpd**(8) disables if the envelope sender domain exists
 in dns.
 
 *NOSIGNATUREDOMAINS*  
-Override control file /etc/indimail/nosignaturedomains used by
+Override control file */etc/indimail/nosignaturedomains* used by
 **qmail-dkim**(8)
 
 *NOTLSHOSTS*  
-override /etc/indimail/control/notlshosts used by **qmail-remote**(8)
+override */etc/indimail/control/notlshosts* used by **qmail-remote**(8).
 
 *NULLQUEUE*  
-If set, qmail-nullqueue gets used to drain the message without putting
-it in the queue. This overrides QMAILQUEUE environment variable.
+If set, **qmail-nullqueue**(8) gets used to drain the message without
+putting it in the queue. This overrides **QMAILQUEUE** environment
+variable.
 
 *ONFAILURE_REMOTE* *ONSUCCESS_REMOTE* *ONTEMPORARY_REMOTE*  
 Used by **qmail-remote**(8) to execute external program / scripts after
 delivery or after a temporary failure.
 
 *ORIGINIPFIELD*  
-Overrides /etc/indimail/control/originipfield used by
-**qmail-remote**(8)
+Overrides */etc/indimail/control/originipfield* used by
+**qmail-remote**(8).
 
 *OUTGOINGIP*  
-Overrides /etc/indimail/control/outgoingip used by **qmail-remote**(8)
+Overrides */etc/indimail/control/outgoingip* used by
+**qmail-remote**(8).
 
 *PASSWORD_COMMAND*  
-The password command to execute by the qmail-poppass daemon
+The password command to execute by the **qmail-poppass**(8) daemon.
 
 *SMTP_PLUGIN* *SMTP_PLUGIN_SYMB*  
 used by **qmail-smtpd**(8) to load smtp plugins
@@ -547,35 +568,35 @@ Set in services variables to decide soft limit for various services
 Directory to look for plugins by **qhpsi**(8) and **qmail-smtpd**(8)
 
 *PORT_QMQP*  
-Override the default port 628 used by qmail-qmqpc
+Override the default port 628 used by **qmail-qmqpc**(8).
 
 *POSTAUTH*  
 Program to execute after successful authentication by
-**sys-checkpwd**(8), vchkpass, ldap-checkpassword, pam-checkpwd,
-authindi, authpgsql
+**sys-checkpwd**(8), **vchkpass**(8), **ldap-checkpwd**(8),
+**pam-checkpwd**(8), **authindi**(7), **authpgsql**(7)
 
 *PROTO*  
 Set by **tcpclient**(1), **tcpserver**(1), **sendmail**(8),
 **tcp-env**(1)
 
 *PWD*  
-Used by svscan to get the current working directory
+Used by **svscan**(8) to get the current working directory.
 
 *QIDENT*  
-queue identifier set by qscheduler. Each invocation of qmail-send uses a
-queue with a unique identifier. e.g. QIDENT is 1 for queue1, 2 for
-queue2 and so on.
+queue identifier set by **qscheduler**(8). Each invocation of
+**qmail-send**(8) uses a queue with a unique identifier. e.g. **QIDENT**
+is 1 for queue1, 2 for queue2 and so on.
 
-*QHPSI* *QHPSIMAXSIZE* *QHPSIMINSIZE* *QHPSIRC* *QHPSIRN*  
-Used by **qhpsi**(8)
+*QHPSI* *QHPSIMAXSIZE* *QHPSIMINSIZE* *QHPSIRC*  
+*QHPSIRN* Used by **qhpsi**(8)
 
 *QLOCAL*, *QREMOTE*  
 Used by spawn-filter to execute alternet **qmail-local**(8),
 **qmail-remote**(8) binaries.
 
 *QMAILDEFAULTDOMAIN*  
-*QMAILDEFAULTHOST* Used by ofmipd, **new-inject**(8)
-**qmail-inject**(8), newinclude
+*QMAILDEFAULTHOST* Used by **ofmipd**(8), **new-inject**(8)
+**qmail-inject**(8), **newinclude**(1).
 
 *QMAILGETPW*  
 Used by **qmail-spawn**(8) to execute an alternate **qmail-getpw**(8).
@@ -585,7 +606,7 @@ Used by **autoresponder**(1), **qmail-qfilter**(1). Set by
 **new-inject**(8), **qmail-inject**(8), **sendmail**(8)
 
 *QMAILIDHOST*  
-Used by ofmipd, **new-inject**(8), **qmail-inject**(8)
+Used by **ofmipd**(8), **new-inject**(8), **qmail-inject**(8)
 
 *QMAILINJECT* *QMAILINJECT_FORCE_SRS* *QMAILINJECT_SKIP_SRS*  
 Used by **qmail-inject**(8)
@@ -618,7 +639,7 @@ Used by all **qmail-queue**(8) clients **condredirect**(1),
 **srsfilter**(1)
 
 *QMAILRCPTS*  
-Used by **qmail-qfilter**(1), surblfilter
+Used by **qmail-qfilter**(1), **surblfilter**(8).
 
 *QMAILSHOST* *QMAILSUSER*  
 Used by **new-inject**(8), **qmail-inject**(8)
@@ -643,10 +664,10 @@ set the X-Filterit header.
 
 *QREGEX*  
 Used by **qmail-smtpd**(8), **qmail-inject**(8), **spawn-filter**(8),
-**qmail-send**(8), **slowq-send**(8), drate, uacl
+**qmail-send**(8), **slowq-send**(8), **drate**(1), **uacl**(1).
 
 *QUARANTINE*  
-Override /etc/indimail/control/quarantine control file Used by
+Override */etc/indimail/control/quarantine* control file Used by
 **qmail-queue**(8).
 
 *QUERY_CACHE*  
@@ -664,6 +685,22 @@ maildirserial, **new-inject**(8), **qmail-inject**(8),
 **qnotify**(1), **qreceipt**(1), **queue-fix**(8), **replier**(1),
 **rrforward**(1), **rrt**(1) to select a queue from indimail's multi
 queue.
+
+*ERROR_INTERVAL*  
+Used by **qscheduler**(8) when in dynamic mode. Any failure in accessing
+message queues, shared memory segments, opening control files
+**qscheduler** sleeps for **ERROR_INTERVAL** seconds before continuing.
+
+*QUEUE_LOAD*  
+Used by **qscheduler**(8), **qmail-send**(8) and **qmail-qread**(8) as
+the threshold for maximum queue load. queue load is the average
+concurrencies of all the queues. When this is exceeded,
+**qscheduler**(8) creates additional queue and starts **todo-proc**(8),
+**qmail-send**(8) instance to reduce the average concurrency.
+
+*QUEUE_MAX*  
+The maximun number of queues **qscheduler**(8) will create when
+*QUEUE_LOAD* is exceeded.
 
 *QUEUE_PLUGIN_SYMB*  
 Used by **qhpsi**(8)
@@ -685,31 +722,33 @@ Used by **autoresponder**(1), checkaddr, checkdomain,
 
 *REJECTVIRUS* *VIRUSFORWARD*  
 Used by **qmail-queue**(8). Infected mails will be quarantined to the
-email defined by VIRUSFORWARD. This will work only if REJECTVIRUS is not
-equal to 1. Setting VIRUSFORWARD sets the X-Quarantine-ID containing the
-list of original recipient list is added.
+email defined by **VIRUSFORWARD**. This will work only if
+**REJECTVIRUS** is not equal to 1. Setting **VIRUSFORWARD** sets the
+**X-Quarantine-ID** containing the list of original recipient list is
+added.
 
 *RELAYCLIENT*  
-Used by dnsbl, ofmipd, **qmail-dkim**(8), qmail-qmtpd,
+Used by **ofmipd**(8), **qmail-dkim**(8), **qmail-qmtpd**(8),
 **qmail-queue**(8), **qmail-spamfilter**(8), **qmail-smtpd**(8). Set by
-sendimail, **tcpserver**(1)
+**sendimail**(1), **tcpserver**(1).
 
 *RELAYCLIENT_NODKIMVERIFY*  
 used by **qmail-dkim**(8)
 
 *REMOTEINFO*  
-Used by ofmipd
+Used by **ofmipd**(8).
 
 *REMOVEHEADERS*  
-override /etc/indimail/control/removeheaders used by **qmail-queue**(8)
+override */etc/indimail/control/removeheaders* used by
+**qmail-queue**(8).
 
 *REQPTR*  
-If the environment variable REQPTR is set and TCPREMOTEHOST is absent,
-**qmail-smtpd**(8) rejects connections from unresolvable IP address
-(hosts without reverse DNS). **qmail-smtpd**(8) returns permanent error
-code 553 to the client. TCPREMOTEHOST environment variable is removed by
-**tcpserver**(1)(1) if remote host (TCPREMOTEIP) does not have a reverse
-DNS record.
+If the environment variable **REQPTR** is set and **TCPREMOTEHOST** is
+absent, **qmail-smtpd**(8) rejects connections from unresolvable IP
+address (hosts without reverse DNS). **qmail-smtpd**(8) returns
+permanent error code 553 to the client. **TCPREMOTEHOST** environment
+variable is removed by **tcpserver**(1) if remote host (**TCPREMOTEIP**)
+does not have a reverse DNS record.
 
 *ROUTE_NULL_USER*  
 If set, **qmail-lspawn**(8) redirects double bounces to a mailbox
@@ -718,31 +757,31 @@ If set, **qmail-lspawn**(8) redirects double bounces to a mailbox
 Used by **qmail-remote**(8), set by **qmail-rspawn**(8)
 
 *SMTPROUTEFILE* *QMTPROUTEFILE*  
-Override /etc/indimail/control/\[smtproutes,qmtproutes\] control file
-used by **qmail-remote**(8)
+Override */etc/indimail/control/*\[*smtproutes*,*qmtproutes*\] control
+file used by **qmail-remote**(8).
 
 *ROUTES*  
 Used by **qmail-remote**(8) If set as "smtp", **qmail-rspawn**(8) sets
-the SMTPROUTE variable for a indimail-virtualdomain user. If set as
-"qmtp", **qmail-rspawn**(8) sets the QMTPROUTE variable for a
+the **SMTPROUTE** variable for a indimail-virtualdomain user. If set as
+"qmtp", **qmail-rspawn**(8) sets the **QMTPROUTE** variable for a
 indimail-virtualdomain user.
 
 *RPLINE*  
-Used by condtomaildir, **dot-forward**(1), maildirdeliver, preline,
-**qnotify**(1) to get the Return-Path. Set by **qmail-local**(8) and
-**serialcmd**(1), **vacation**(8)
+Used by **condtomaildir**(1), **dot-forward**(1), **maildirdeliver**(1),
+**preline**(1), **qnotify**(1) to get the **Return-Path**. Set by
+**qmail-local**(8) and **serialcmd**(1), **vacation**(8).
 
 *SANITIZE_ENV*  
 Used by **qmail-local**(8) to clear all environment variables other than
-USE_FSYNC, USE_FDATASYNC, USE_SYNCDIR. You can set additional
-environment variables to preserve by setting SANITIZE_ENV as a colon ':'
-separated list of environment variables to preserve.
+**USE_FSYNC**, **USE_FDATASYNC**, **USE_SYNCDIR**. You can set
+additional environment variables to preserve by setting **SANITIZE_ENV**
+as a colon ':' separated list of environment variables to preserve.
 
 *SCANCMD* *SCANDIR*  
 Used by **qscanq-stdin**(8), **qhpsi**(8)
 
 *SCANINTERVAL* *SCANLOG*  
-Used by svscan
+Used by **svscan**(8)
 
 *SECURE_AUTH*  
 Enforces TLS when doing authenticated SMTP in **qmail-smtpd**(8). In
@@ -757,46 +796,46 @@ Used by **autoresponder**(1), **condredirect**(1), **fastforward**(1),
 **serialcmd**(1)
 
 *SERVERCERT*  
-Overrides the default certificate /etc/indimail/certs/servercert.pem
+Overrides the default certificate */etc/indimail/certs/servercert.pem*
 used by **qmail-smtpd**(8).
 
 *SERVICE_RESPONDER*  
 Used by **autoresponder**(1)
 
 *SETSID*  
-Used by svscan. If set, svscan calls setsid(2) to make the child a
-session leader.
+Used by **svscan**(8). If set, **svscan**(8) calls setsid(2) to make the
+child a session leader.
 
 *SETPGID*  
-Used by supervise. If set, supervise calls setpgid(2) to make the child
-run in its own process group.
+Used by **supervise**(8). If set, **supervise**(8) calls setpgid(2) to
+make the child run in its own process group.
 
 *TERMINATE_SESSION*  
-Used by svscan. If set along with **SETSID**, svscan calls kill(0, 15)
-to terminate all supervise processes started by it.
+Used by **svscan**(8). If set along with **SETSID**, **svscan**(8) calls
+kill(0, 15) to terminate all **supervise**(8) processes started by it.
 
 *SHUTDOWN*  
-Path to a script / command used by svscan to execute on -d option to
-svc(1)
+Path to a script / command used by **svscan**(8) to execute on -d option
+to **svc**(1).
 
 *SIGNATUREDOMAINS*  
-Override /etc/indimail/control/signaturedomains control file used by
+Override */etc/indimail/control/signaturedomains* control file used by
 **qmail-dkim**(8)
 
 *BATVKEY*  
-Override /etc/indimail/control/batvkey control file used by
+Override */etc/indimail/control/batvkey* control file used by
 **qmail-smtpd**(8), **qmail-remote**(8).
 
 *BATVKEYSTALE*  
-Override /etc/indimail/control/batvkeystale control file used by
+Override */etc/indimail/control/batvkeystale* control file used by
 **qmail-smtpd**(8), **qmail-remote**(8).
 
 *BATVNOSIGNLOCALS*  
-Override /etc/indimail/control/batvnosinlocals control file used by
+Override */etc/indimail/control/batvnosinlocals* control file used by
 **qmail-smtpd**(8), **qmail-remote**(8).
 
 *BATVNOSIGNREMOTE*  
-Override /etc/indimail/control/batvnosinremote control file used by
+Override */etc/indimail/control/batvnosinremote* control file used by
 **qmail-smtpd**(8), **qmail-remote**(8).
 
 *SKIPDNSBL*  
@@ -830,16 +869,16 @@ response
 If enabled, **sys-checkpwd**(8) strips domain component from username
 
 *SURBLDOMAINWHITE*  
-Overrides /etc/indimail/control/surbldomainwhite control file used by
+Overrides */etc/indimail/control/surbldomainwhite* control file used by
 **surblfilter**(8)
 
 *SURBLRCPT*  
-Overrides /etc/indimail/control/surblrcpt control file used by
+Overrides */etc/indimail/control/surblrcpt* control file used by
 **surblfilter**(8)
 
 *SV_PWD*  
-Set by svscan to set the current working dirctory and used by supervise
-to get the current working directory.
+Set by **svscan**(8) to set the current working dirctory and used by
+**supervise**(8) to get the current working directory.
 
 *TCP6LOCALIP* *TCP6REMOTEIP* *TCPLOCALHOST* *TCPLOCALIP*  
 *TCPLOCALPORT*
@@ -852,13 +891,13 @@ Set by **tcpserver**(1) host has reverse DNS but IP does not match
 remoteip
 
 *TLSADOMAINS*  
-Override /etc/indimail/control/tlsadomains used by **qmail-remote**(8)
+Override */etc/indimail/control/tlsadomains* used by **qmail-remote**(8)
 
 *TLS_CERTFILE*  
-Used by sslerator
+Used by **sslerator**(8).
 
 *TLS_CIPHER_LIST* *TLS_CIPHER_SUITE*  
-Used by sslerator, **qmail-smtpd**(8), qmail-remote
+Used by **sslerator**(8), **qmail-smtpd**(8), **qmail-remote**(8).
 
 *TMPDIR*  
 Used as path for creating temporary files by **autoresponder**(1), qarf,
@@ -867,6 +906,16 @@ Used as path for creating temporary files by **autoresponder**(1), qarf,
 
 *TODO_INTERVAL*  
 Used by **todo-proc**(8), **slowq-send**(8) and **qmta-send**(8)
+
+*TODO_CHUNK_SIZE*  
+Used by **todo-proc**(8) to communicate to **qmail-send**(8) new
+messages in chunks instead of transmitting a message as soon as it is
+seen in the queue.
+
+*CHUNK_WAIT*  
+Max number of seconds to wait for **TODO_CHUNK_SIZE** messages in the
+queue after which **todo-proc**(8) communicates to **qmail-send**(8)
+available messages to be scheduled for delivery.
 
 *TRY_NEXT_MX_HELO_FAIL*  
 Used by **qmail-remote**(8). If set, **qmail-remote**(8) tries the next
@@ -884,7 +933,7 @@ DKIM-Signature
 
 *USE_DLMOPEN*  
 If set, **tcpserver**(1) uses dlmopen(3) instead of dlopen(3) to load
-**tcpserver**(1)(1) modules.
+**tcpserver**(1) modules.
 
 *USE_FNMATCH*  
 If set, **qmail-smtpd**(8), **qmail-inject**(8), **spawn-filter**(8)
@@ -928,7 +977,8 @@ Used by **qmail-smtpd**(8), **qmail-spamfilter**(8) to execute
 **qscanq**(8) for checking if the mail is infected
 
 *ADDUSERCMD*  
-Used by proxyimap, proxypop3 if configured to add users automatically
+Used by **proxyimap**(8), **proxypop3**(8) if configured to add users
+automatically.
 
 *TIMEOUTCONN*  
 Timeout that **adminclient**(8) uses for connecting to **indisrvr**(8)
@@ -938,7 +988,7 @@ Timeout that **adminclient**(8) uses for data exchange between
 **indisrvr**(8) and itself.
 
 *ALLOWCHARS*  
-List of allowed characters in the usernames. Used by vadduser
+List of allowed characters in the usernames. Used by **vadduser**(1)
 
 *AVG_USER_QUOTA*  
 Used by **vfstab**(8) as the value of average user quota in bytes.
@@ -948,7 +998,7 @@ Used by **vadddomain**(1), **vadduser**(1), **vdominfo**(1)
 
 *BULK_MAILDIR*  
 The bulk mail directory. e.g. for indimail.org the bulk mail directory
-will be /var/indimail/indimail.org/\$BULK_MAILDIR
+will be */var/indimail/indimail.org/\$BULK_MAILDIR*.
 
 *BULK_HOST*  
 Environment variables to be set when the bulkmail table lies on a remote
@@ -973,17 +1023,18 @@ Socket for the 'bulkmail' MySQL
 Used by **dbinfo**(8) for editing mcdinfo (when passed the -e option)
 
 *ELIMINATE_DUPS*  
-used by vdelivermail, ismaildup to discard duplicate emails.
+used by **vdelivermail**(8), **ismaildup**(1) to discard duplicate
+emails.
 
 *ELIMINATE_DUPS_ARGS*  
-used by vdelivermail, ismaildup to run a program with the mail as input
-on stdin. The output of this command is used for md5sum calcuation to
-decide if an email is to be discarded or not. If this is not defined,
-822header program is used.
+used by **vdelivermail**(8), **ismaildup**(1) to run a program with the
+mail as input on stdin. The output of this command is used for md5sum
+calcuation to decide if an email is to be discarded or not. If this is
+not defined, **822header**(1) program is used.
 
 *ELIMINATE_DUPS_INT*  
-used by vdelivermail, ismaildup as the interval within which same email
-will be discarded as duplicate
+used by **vdelivermail**(8), ismaildup as the interval within which same
+email will be discarded as duplicate
 
 *HARD_QUOTA*  
 Used by **vadduser**(1) as the default quota to set for a user when
@@ -992,7 +1043,8 @@ adding users
 *HOLDOVERQUOTA*  
 If set, **vdelivermail**(8) will defer mails when user runs out of
 quota. The command defined by *OVERQUOTA_CMD* environment variable will
-be run. However, BOUNCE_FLAG and lastdeliver table will not be updated
+be run. However, **BOUNCE_FLAG** and lastdeliver table will not be
+updated
 
 *OVERQUOTA_CMD*  
 Command to be run when user becomes overquota. Triggered during mail
@@ -1138,5 +1190,5 @@ can overlap with indimail-mta
 | --------------------------\|--------------\|-------------------------------------- |     |
 
 # SEE ALSO
-[indimail(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail.7),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
+[indimail(7)](https://github.com/indimail/indimail-mta/wiki/indimail.7),
+[tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),

@@ -43,5 +43,5 @@ Name of the clustered virtual domain.
 0 for success, 1 for any failure.
 
 # SEE ALSO
-[vadduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vadduser.1),
-[vdeluser(1)](https://github.com/mbhangui/indimail-mta/wiki/vdeluser.1),
+[vadduser(1)](https://github.com/indimail/indimail-mta/wiki/vadduser.1),
+[vdeluser(1)](https://github.com/indimail/indimail-mta/wiki/vdeluser.1),

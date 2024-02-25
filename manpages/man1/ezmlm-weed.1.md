@@ -91,5 +91,5 @@ Mailing list indicators:
       List-Archive;
 
 # SEE ALSO
-[ezmlm-return(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-return.1),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
+[ezmlm-return(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-return.1),
+[qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),

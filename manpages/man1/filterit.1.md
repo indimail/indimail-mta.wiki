@@ -177,10 +177,10 @@ deferred.
               as a single line
 
 # SEE ALSO
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[maildir(5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5),
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8),
-[qmail-qfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qfilter.1),
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[maildir(5)](https://github.com/indimail/indimail-mta/wiki/maildir.5),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
+[qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),
+[qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1),

@@ -16,12 +16,12 @@ human-readable format.
 unable to write results to descriptor 1.
 
 # SEE ALSO
-[dnsip(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1),
-[dnsipq(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsipq.1),
-[dnsmx(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmx.1),
-[dnstxt(1)](https://github.com/mbhangui/indimail-mta/wiki/dnstxt.1),
-[dnsqr(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsqr.1),
-[dnsname(1)](https://github.com/mbhangui/indimail-mta/wiki/dnsname.1),
-[dnstrace(1)](https://github.com/mbhangui/indimail-mta/wiki/dnstrace.1),
-[tinydns-get(1)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-get.1),
+[dnsip(1)](https://github.com/indimail/indimail-mta/wiki/dnsip.1),
+[dnsipq(1)](https://github.com/indimail/indimail-mta/wiki/dnsipq.1),
+[dnsmx(1)](https://github.com/indimail/indimail-mta/wiki/dnsmx.1),
+[dnstxt(1)](https://github.com/indimail/indimail-mta/wiki/dnstxt.1),
+[dnsqr(1)](https://github.com/indimail/indimail-mta/wiki/dnsqr.1),
+[dnsname(1)](https://github.com/indimail/indimail-mta/wiki/dnsname.1),
+[dnstrace(1)](https://github.com/indimail/indimail-mta/wiki/dnstrace.1),
+[tinydns-get(1)](https://github.com/indimail/indimail-mta/wiki/tinydns-get.1),
 http://cr.yp.to/djbdns.html

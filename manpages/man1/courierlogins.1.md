@@ -26,7 +26,7 @@ Sort on number of logins
 Sort on number of logins
 
 # SEE ALSO
-[imapd(8)](https://github.com/mbhangui/indimail-mta/wiki/imapd.8),
-[pop3d(8)](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8),
-[imaplogin(8)](https://github.com/mbhangui/indimail-mta/wiki/imaplogin.8),
-[pop3login(8)](https://github.com/mbhangui/indimail-mta/wiki/pop3login.8),
+[imapd(8)](https://github.com/indimail/indimail-mta/wiki/imapd.8),
+[pop3d(8)](https://github.com/indimail/indimail-mta/wiki/pop3d.8),
+[imaplogin(8)](https://github.com/indimail/indimail-mta/wiki/imaplogin.8),
+[pop3login(8)](https://github.com/indimail/indimail-mta/wiki/pop3login.8),

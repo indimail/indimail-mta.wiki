@@ -15,6 +15,6 @@ umult32 does c=a\*b and returns 1.
 In case of an integer overflow, umult32 leaves *c* alone and returns 0.
 
 # SEE ALSO
-[umult16(3)](https://github.com/mbhangui/indimail-mta/wiki/umult16.3),
-[imult32(3)](https://github.com/mbhangui/indimail-mta/wiki/imult32.3),
-[umult64(3)](https://github.com/mbhangui/indimail-mta/wiki/umult64.3),
+[umult16(3)](https://github.com/indimail/indimail-mta/wiki/umult16.3),
+[imult32(3)](https://github.com/indimail/indimail-mta/wiki/imult32.3),
+[umult64(3)](https://github.com/indimail/indimail-mta/wiki/umult64.3),

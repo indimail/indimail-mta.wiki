@@ -192,5 +192,5 @@ PTR record of *localhost*.
 (e.g.) the domain name *192.48.96.2* an A record of *192.48.96.2*.
 
 # SEE ALSO
-[dnscache-conf(8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-conf.8)
+[dnscache-conf(8)](https://github.com/indimail/indimail-mta/wiki/dnscache-conf.8)
 http://cr.yp.to/djbdns.html

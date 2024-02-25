@@ -73,5 +73,5 @@ structure, or NULL if an error occurs or the end of the file is reached.
 services database file
 
 # SEE ALSO
-[qgetservent_r(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetservent_r.3),
+[qgetservent_r(3)](https://github.com/indimail/indimail-mta/wiki/qgetservent_r.3),
 services(5)

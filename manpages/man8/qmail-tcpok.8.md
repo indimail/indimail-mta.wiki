@@ -20,5 +20,5 @@ set, **qmail-tcpok** will process multiple queues present in the queue
 base.
 
 # SEE ALSO
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
-[qmail-tcpto(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-tcpto.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
+[qmail-tcpto(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpto.8),

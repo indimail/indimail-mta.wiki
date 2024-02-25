@@ -66,8 +66,12 @@ correct and create a \`\`List-ID:'' header by placing the contents after
 the text \`\`List-ID: ''.
 
 **ezmlm-get** uses **ezmlm-queue**(1) to send messages. **ezmlm-get**
-sets environment variables from /etc/indimail/ezmlm/global_vars. This
-can be used to set queue related variables for **ezmlm-queue**
+sets environment variables from */etc/indimail/ezmlm/global_vars*. This
+can be used to set queue related variables for **ezmlm-queue**. If
+*/etc/indimail/ezmlm/global_vars exists*, existing environment variables
+are cleared except for **EZMLM_ETC**, **EZMLMQUEUE**, **QMAILQUEUE**.
+The clearing/setting of environment variables is done like how
+**envdir**(1) works.
 
 If */etc/indimail/control**/qmqpservers*** exists, **ezmlm-get will
 use** **qmail-qmqpc(1)** to send messages. Server IP addresses listed
@@ -267,12 +271,13 @@ typing the table-of-contents to text/plain, with the \`\`x'' format
 changing the mail content-type to multipart/mixed.
 
 # SEE ALSO
-[ezmlm-make(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1),
-[ezmlm-manage(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1),
-[ezmlm-send(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1),
+[ezmlm-make(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-make.1),
+[ezmlm-manage(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-manage.1),
+[ezmlm-send(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-send.1),
 qmail-multi(1)
 qmail-queue(1)
-[ezmlm-queue(1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-queue.1),
+[ezmlm-queue(1)](https://github.com/indimail/indimail-mta/wiki/ezmlm-queue.1),
 qmail-qmqpc(1)
-[ezmlm(5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5),
-[qmail-command(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-command.8)
+[ezmlm(5)](https://github.com/indimail/indimail-mta/wiki/ezmlm.5),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
+[qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8)

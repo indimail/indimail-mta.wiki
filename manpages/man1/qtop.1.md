@@ -40,8 +40,8 @@ Change display interval to *interval* seconds instead of the default 5
 Reserve *qcount* lines for the top pane instead of the default 5 lines
 
 # SEE ALSO
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
+[qscheduler(8)](https://github.com/indimail/indimail-mta/wiki/qscheduler.8),
 setqload(1)
-[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qread.8),
-[qmonitor(8)](https://github.com/mbhangui/indimail-mta/wiki/qmonitor.8),
+[qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8),
+[qmonitor(8)](https://github.com/indimail/indimail-mta/wiki/qmonitor.8),
 multi-queue(8)

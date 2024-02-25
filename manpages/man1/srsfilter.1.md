@@ -27,7 +27,7 @@ following programs **autoresponder**(1), **qmail-send**(8),
 **qmta-send**(8), **slowq-send**(8), **qmail-smtpd**(8).
 
 # SEE ALSO
-[srs(1)](https://github.com/mbhangui/indimail-mta/wiki/srs.1),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
+[srs(1)](https://github.com/indimail/indimail-mta/wiki/srs.1),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
 sendmail(1)
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),

@@ -206,11 +206,11 @@ http://www.courier-mta.org/maildrop/maildropfilter.html#xfilter
 getaddr
 http://www.courier-mta.org/maildrop/maildropfilter.html#getaddr
 4.
-[mailbot(1)](https://github.com/mbhangui/indimail-mta/wiki/mailbot.1)
+[mailbot(1)](https://github.com/indimail/indimail-mta/wiki/mailbot.1)
 http://www.courier-mta.org/maildrop/mailbot.html
 5.
-[maildrop(1)](https://github.com/mbhangui/indimail-mta/wiki/maildrop.1)
+[maildrop(1)](https://github.com/indimail/indimail-mta/wiki/maildrop.1)
 http://www.courier-mta.org/maildrop/maildrop.html
 6.
-[maildropfilter(7)](https://github.com/mbhangui/indimail-mta/wiki/maildropfilter.7)
+[maildropfilter(7)](https://github.com/indimail/indimail-mta/wiki/maildropfilter.7)
 http://www.courier-mta.org/maildrop/maildropfilter.html

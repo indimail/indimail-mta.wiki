@@ -31,6 +31,6 @@ If **getln2** sees end-of-input before it sees *sep*, it sets *clen* to
 an error from *ss*, it returns -1, setting **errno** appropriately.
 
 # SEE ALSO
-[stralloc(3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3),
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3),
-[getln(3)](https://github.com/mbhangui/indimail-mta/wiki/getln.3),
+[stralloc(3)](https://github.com/indimail/indimail-mta/wiki/stralloc.3),
+[substdio(3)](https://github.com/indimail/indimail-mta/wiki/substdio.3),
+[getln(3)](https://github.com/indimail/indimail-mta/wiki/getln.3),

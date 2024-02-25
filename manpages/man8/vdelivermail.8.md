@@ -274,13 +274,13 @@ the user.
   the error, the mail would have got delivered
 
 # SEE ALSO
-[vmoduser(1)](https://github.com/mbhangui/indimail-mta/wiki/vmoduser.1),
-[vsetuserquota(1)](https://github.com/mbhangui/indimail-mta/wiki/vsetuserquota.1),
+[vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
+[vsetuserquota(1)](https://github.com/indimail/indimail-mta/wiki/vsetuserquota.1),
 vmoddomlimits(1)
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
-[spawn-filter(8)](https://github.com/mbhangui/indimail-mta/wiki/spawn-filter.8),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
-[maildirdeliver(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirdeliver.1),
-[ismaildup(1)](https://github.com/mbhangui/indimail-mta/wiki/ismaildup.1),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
+[spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
+[maildirdeliver(1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1),
+[ismaildup(1)](https://github.com/indimail/indimail-mta/wiki/ismaildup.1),
 strftime(3)

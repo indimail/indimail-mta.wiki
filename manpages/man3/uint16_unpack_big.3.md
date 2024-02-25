@@ -20,5 +20,5 @@ architecture (i.e. in network byte order) from *s* and writes it into
 *u* in the native byte order.
 
 # SEE ALSO
-[uint16_pack_big(3)](https://github.com/mbhangui/indimail-mta/wiki/uint16_pack_big.3),
-[uint16_unpack(3)](https://github.com/mbhangui/indimail-mta/wiki/uint16_unpack.3),
+[uint16_pack_big(3)](https://github.com/indimail/indimail-mta/wiki/uint16_pack_big.3),
+[uint16_unpack(3)](https://github.com/indimail/indimail-mta/wiki/uint16_unpack.3),

@@ -25,4 +25,4 @@ Specify module to be tested. Without this option, authtest will try all
 modules till it succeeds.
 
 # SEE ALSO
-[authlib(7)](https://github.com/mbhangui/indimail-mta/wiki/authlib.7)
+[authlib(7)](https://github.com/indimail/indimail-mta/wiki/authlib.7)

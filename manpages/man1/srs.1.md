@@ -80,12 +80,12 @@ Rewrite postmaster@argos.indimail.org
     postmaster@argos.indimail.org
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[srsfilter(1)](https://github.com/mbhangui/indimail-mta/wiki/srsfilter.1),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[slowq-send(8)](https://github.com/mbhangui/indimail-mta/wiki/slowq-send.8),
-[qmta-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmta-send.8),
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
-[condredirect(1)](https://github.com/mbhangui/indimail-mta/wiki/condredirect.1),
-[forward(1)](https://github.com/mbhangui/indimail-mta/wiki/forward.1)
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[srsfilter(1)](https://github.com/indimail/indimail-mta/wiki/srsfilter.1),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),
+[qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
+[condredirect(1)](https://github.com/indimail/indimail-mta/wiki/condredirect.1),
+[forward(1)](https://github.com/indimail/indimail-mta/wiki/forward.1)

@@ -33,4 +33,4 @@ be invisible. It's rarely a good idea for a long-running program to hold
 a database open.
 
 # SEE ALSO
-[cdbget(1)](https://github.com/mbhangui/indimail-mta/wiki/cdbget.1)
+[cdbget(1)](https://github.com/indimail/indimail-mta/wiki/cdbget.1)

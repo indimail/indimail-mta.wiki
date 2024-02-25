@@ -20,5 +20,5 @@ If *dest* equals FMT_LEN (i.e. is zero), fmt_plusminus returns the
 number of bytes it would have written.
 
 # SEE ALSO
-[fmt_minus(3)](https://github.com/mbhangui/indimail-mta/wiki/fmt_minus.3),
-[scan_plusminus(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_plusminus.3),
+[fmt_minus(3)](https://github.com/indimail/indimail-mta/wiki/fmt_minus.3),
+[scan_plusminus(3)](https://github.com/indimail/indimail-mta/wiki/scan_plusminus.3),

@@ -102,7 +102,7 @@ you have the below function in smtpd-plugin.so
     }
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
 dlopen(3)
-[plugtest(1)](https://github.com/mbhangui/indimail-mta/wiki/plugtest.1),
+[plugtest(1)](https://github.com/indimail/indimail-mta/wiki/plugtest.1),
 gcc(1)

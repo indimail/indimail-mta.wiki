@@ -44,16 +44,22 @@ passed the -*s* argument
 
 As explained earlier, **qscheduler**(8) can be used for configuring mail
 delivery with fixed number of queues or load dependent dynamic queues.
-The following additional environment variables are needed when dynamic
+The following additional environment variables can be set when dynamic
 queues are used.
 
 QUEUE_MAX - defines the maximum queues that qscheduler can use for
 deliveries when dynamic queues is configured (-*d* argument to
-**qscheduler**(8).
+**qscheduler**(8). The compile time default is 20.
 
 QUEUE_LOAD - defines the max queue load after which **qscheduler**(8)
-should increment the queue count by starting an additional
-**qmail-send**(8), **todo-proc**(8) instance.
+should increment the queue count by creating a new queue and starting an
+additional **qmail-send**(8), **todo-proc**(8) instance. The compile
+time default is 90.
+
+ERROR_INTERVAL - Used by **qscheduler**(8) when in dynamic mode. Any
+failure in accessing message queues, allocating memory, opening control
+files **qscheduler** sleeps for **ERROR_INTERVAL** seconds before
+continuing. The compile time default is 5 seconds.
 
 # Inter-Process Communication
 
@@ -130,15 +136,15 @@ avoiding **SQS**. These instances of qmail-send can be a fixed number
 (qscheduler -s) or increased dynamically (qscheduler -d).
 
 # SEE ALSO
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
-[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),
+[qscheduler(8)](https://github.com/indimail/indimail-mta/wiki/qscheduler.8),
+[setqload(8)](https://github.com/indimail/indimail-mta/wiki/setqload.8),
 qtop(8)
-[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qread.8),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
+[qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8),
+[qmail-start(8)](https://github.com/indimail/indimail-mta/wiki/qmail-start.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8),
 shm_open(3)
 mq_open(3)
 ipcs(1)

@@ -21,7 +21,7 @@ Remainder of the string is converted to a int value in the obvious
 manner, stopping at the first character which is not a valid digit.
 
 # SEE ALSO
-[scan_long(3)](https://github.com/mbhangui/indimail-mta/wiki/scan_long.3),
+[scan_long(3)](https://github.com/indimail/indimail-mta/wiki/scan_long.3),
 scan_xint(3)
 scan_8int(3)
-[fmt_int(3)](https://github.com/mbhangui/indimail-mta/wiki/fmt_int.3),
+[fmt_int(3)](https://github.com/indimail/indimail-mta/wiki/fmt_int.3),

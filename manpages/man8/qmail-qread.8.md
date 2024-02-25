@@ -32,7 +32,7 @@ consideration.
 **qmail-qread** must be run either as **root** or with user id
 **qmails** and group id **qmail**.
 
-**qmail-qread** uses 151 as the directory split. It can be overriden by
+**qmail-qread** uses 151 as the directory split. It can be overridden by
 environment variable *CONFSPLIT* upto a max of 151. **qmail-qread** can
 process a queue created with *todo*, *intd* with subdirectory split
 instead of without any split. This can be done by setting the
@@ -52,12 +52,12 @@ When using dynamic queues (See multi-queue(7)), -i option can be used to
 display queue counts, queue load and queue concurrencies.
 
 # SEE ALSO
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8),
 shm_open(3)
-[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),
-[qmonitor(8)](https://github.com/mbhangui/indimail-mta/wiki/qmonitor.8),
-[qtop(1)](https://github.com/mbhangui/indimail-mta/wiki/qtop.1),
+[setqload(8)](https://github.com/indimail/indimail-mta/wiki/setqload.8),
+[qmonitor(8)](https://github.com/indimail/indimail-mta/wiki/qmonitor.8),
+[qtop(1)](https://github.com/indimail/indimail-mta/wiki/qtop.1),
 ipcs(1)
 mq_overview(7)

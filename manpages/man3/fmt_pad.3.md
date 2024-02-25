@@ -24,4 +24,4 @@ bytes it would have written.
 
 # SEE ALSO
 fmt_strn(3)
-[fmt_fill(3)](https://github.com/mbhangui/indimail-mta/wiki/fmt_fill.3),
+[fmt_fill(3)](https://github.com/indimail/indimail-mta/wiki/fmt_fill.3),

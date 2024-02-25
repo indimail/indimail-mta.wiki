@@ -53,6 +53,6 @@ Author
 #
 NOTES
 1.
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1)
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1)
 \[set
 \$man.base.url.for.relative.links\]/maildirmake.html

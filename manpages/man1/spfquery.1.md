@@ -54,4 +54,4 @@ Use spfexp as explanation in case of a reject
     7  - SPF_NOMEM    Out of memory failure
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8)
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8)

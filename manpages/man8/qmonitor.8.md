@@ -44,8 +44,8 @@ verbose mode. Display local and remote queue loads. Normally load is
 reported only when load threshold is exceeded.
 
 # SEE ALSO
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
-[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qread.8),
-[setqload(8)](https://github.com/mbhangui/indimail-mta/wiki/setqload.8),
-[qtop(1)](https://github.com/mbhangui/indimail-mta/wiki/qtop.1),
+[qscheduler(8)](https://github.com/indimail/indimail-mta/wiki/qscheduler.8),
+[qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8),
+[setqload(8)](https://github.com/indimail/indimail-mta/wiki/setqload.8),
+[qtop(1)](https://github.com/indimail/indimail-mta/wiki/qtop.1),
 multi-queue(8)

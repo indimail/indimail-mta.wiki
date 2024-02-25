@@ -79,11 +79,11 @@ fetched.
 if **AUTHSELF** is not set.
 
 # SEE ALSO
-[envelopes(5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5),
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),
-[qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-getpw.8),
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
-[qmail-start(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-start.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[todo-proc(8)](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8),
-[qmail-local(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8),
+[envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
+[qmail-users(5)](https://github.com/indimail/indimail-mta/wiki/qmail-users.5),
+[qmail-getpw(8)](https://github.com/indimail/indimail-mta/wiki/qmail-getpw.8),
+[qscheduler(8)](https://github.com/indimail/indimail-mta/wiki/qscheduler.8),
+[qmail-start(8)](https://github.com/indimail/indimail-mta/wiki/qmail-start.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8),
+[qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),

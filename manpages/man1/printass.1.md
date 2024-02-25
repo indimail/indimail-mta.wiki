@@ -35,4 +35,4 @@ Display the uid.
 Display the gid.
 
 # SEE ALSO
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5)
+[qmail-users(5)](https://github.com/indimail/indimail-mta/wiki/qmail-users.5)

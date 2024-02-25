@@ -154,7 +154,7 @@ approach of treating **Resent-\*** as trace fields.
 **new-inject** discards incoming **Content-Length** fields.
 
 # SEE ALSO
-[leapsecs(3)](https://github.com/mbhangui/indimail-mta/wiki/leapsecs.3),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
-[rewriting(5)](https://github.com/mbhangui/indimail-mta/wiki/rewriting.5),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
+[leapsecs(3)](https://github.com/indimail/indimail-mta/wiki/leapsecs.3),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
+[rewriting(5)](https://github.com/indimail/indimail-mta/wiki/rewriting.5),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),

@@ -63,7 +63,7 @@ The function **qgetpwent_r**() is not really reentrant since it shares
 the reading position in the stream with all other threads.
 
 # SEE ALSO
-[qgetpwent(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwent.3),
-[qgetpwnam(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwnam.3),
-[qgetpwuid(3)](https://github.com/mbhangui/indimail-mta/wiki/qgetpwuid.3),
+[qgetpwent(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwent.3),
+[qgetpwnam(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwnam.3),
+[qgetpwuid(3)](https://github.com/indimail/indimail-mta/wiki/qgetpwuid.3),
 passwd(5)

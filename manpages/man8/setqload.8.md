@@ -26,8 +26,8 @@ equivalent.
     $ setqload -q 10 2/10 5/20
 
 # SEE ALSO
-[qscheduler(8)](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8),
-[qtop(1)](https://github.com/mbhangui/indimail-mta/wiki/qtop.1),
-[qmail-qread(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-qread.8),
-[qmonitor(8)](https://github.com/mbhangui/indimail-mta/wiki/qmonitor.8),
+[qscheduler(8)](https://github.com/indimail/indimail-mta/wiki/qscheduler.8),
+[qtop(1)](https://github.com/indimail/indimail-mta/wiki/qtop.1),
+[qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8),
+[qmonitor(8)](https://github.com/indimail/indimail-mta/wiki/qmonitor.8),
 multi-queue(8)

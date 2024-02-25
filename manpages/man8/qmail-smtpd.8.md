@@ -317,6 +317,11 @@ connection regarding ESMTP, UTF, TLS, date and time.
 If the environment variable **HIDE_HOST** is set, **qmail-smtpd** does
 not write hostnames and IP addresses in the received header.
 
+**qmail-smtpd** should be run as *qmaild* user, *qmail*, *indimail*
+groups. If you are using signing your messages using DKIM or if you are
+are encrypting outgoing connections with TLS/SSL, *qcerts* group should
+be added as a supplementary group for *qmailr* user.
+
 # Database Connections
 
 **qmail-smtpd** uses **inlookup(8)**, instead of directly connecting to
@@ -430,12 +435,10 @@ case mails to ETRN/AUTOTURN/ATRN domains will bounce.
 # TRANSPARENCY
 
 **qmail-smtpd** converts the SMTP newline convention into the UNIX
-newline convention by converting CR LF into LF. It also accepts
-connections on bare LFs even though such messages violate the SMTP
-protocol. Strangely some Windows MUAs do it (which is strange since CR
-LF is the natural Windows way of doing things). But what else can you
-expect from an Organization famous for stealing things. Also if sendmail
-is mis-configured it can cause this.
+newline convention by converting CR LF into LF. It returns a temporary
+error and drops the connection on bare LFs; see
+**https://cr.yp.to/docs/smtplf.html**. If you set **ALLOW_BARELF**, it
+will accept connections on bare LFs.
 
 **qmail-smtpd** accepts messages that contain long lines or non-ASCII
 characters, even though such messages violate the SMTP protocol.
@@ -480,7 +483,7 @@ without dots. A line in *badhelo* may be of the form **@***host*,
 meaning every address at *host*. *badhelo* can also be in cdb format. if
 *badhelo*.*cdb* file is present, it will be searched first,
 *badhelo*.*cdb* can be built using **qmail**-**cdb**(8). The filename
-can be overriden by the environment variable **BADHELO**. You can set
+can be overridden by the environment variable **BADHELO**. You can set
 **QREGEX** environment variable if you want to use regex patterns for
 addresses in *badhelo*.
 
@@ -493,7 +496,7 @@ BADIPCHECK or set the environment variable **BADIP** to a control file
 containing unacceptable IP addresses. *badip* can also be in cdb format.
 if *badip*.*cdb* file is present, it will be searched first.
 *badip*.*cdb* can be built using **qmail**-**cdb**(8). The filename can
-be overriden by the environment variable **BADIP**. You can set QREGEX
+be overridden by the environment variable **BADIP**. You can set QREGEX
 environment variable if you want to use regex patterns for addresses in
 *badip*.
 
@@ -541,9 +544,11 @@ listed in *badmailfrom*. A line in *badmailfrom* may be of the form
 **@***host*, meaning every address at *host*. *badmailfrom* can also be
 in cdb format. if *badmailfrom*.*cdb* file is present, it will be
 searched first. *badmailfrom*.*cdb* can be built using
-**qmail**-**cdb**(8). The filename can be overriden by the environment
-variable **BADMAILFROM**. You can set QREGEX environment variable if you
-want to use regex patterns for envelope sender addresses.
+**qmail**-**cdb**(8). The filename can be overridden by the environment
+variable **BADMAILFROM**. You can have wildcard patterns too for sender
+addresses. You can set **QREGEX** environment variable if you want to
+use regex patterns for envelope sender addresses, else simple wildcard
+match is used.
 
 *badmailpatterns*  
 gives **qmail-smtpd ** the ability to filter E-Mails by comparing the
@@ -563,12 +568,12 @@ sender address with a REGEX pattern in *badmailpatterns*.
 except from fred@earthlink.net. It also stops all mail with addresses
 like: 12345@123.com and answerme@savetrees.com. Further, any E-Mail with
 a sender address containing a percent sign (%) is rejected. The filename
-can be overriden by the environment variable **BADMAILPATTERNS**.
+can be overridden by the environment variable **BADMAILPATTERNS**.
 *badmailpatterns* gets disabled of you set **QREGEX** environment
 variable. *badmailpatterns* uses simple shell-style pattern matching
 unlike regular expressions used by setting **QREGEX** environment
-variable. You can set regex patterns in *badmailfrom* itself if
-**QREGEX** environment variable is enabled.
+variable. You can set wildcard/regex patterns in *badmailfrom* itself if
+**QREGEX** environment variable is set to 0 or 1.
 
 *tlsservermethod*  
 The TLS protocol list. Accepted values are TLSv1_2, TLSv1_3. The default
@@ -583,8 +588,8 @@ TLSv1_2:TLSv1_3. It is best not to have this control file to let
 *servercipherlist* \| *serverciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
 should be separated by a colon. The default location of SYSCONF/control
-can be overriden by environment variable **CONTROLDIR**. The control
-file can be overriden by setting the cipher strings in the environment
+can be overridden by environment variable **CONTROLDIR**. The control
+file can be overridden by setting the cipher strings in the environment
 variable **TLS_CIPHER_LIST** for TLSv1.2 and below and
 **TLS_CIPHER_SUITE** for TLSv1.3 and above. *servercipherlist* is used
 for TLSv1.2 and below. *serverciphersuite* is used for TLSv1.3 and
@@ -609,38 +614,38 @@ and the certificate email address is in *tlsclients*.
 SSL certificate to be presented to clients in TLS-encrypted sessions.
 Should contain both the certificate and the private key. Certifying
 Authority (CA) and intermediate certificates can be added at the end of
-the file. The filename can be overriden by the environment variable
+the file. The filename can be overridden by the environment variable
 **SERVERCERT**. The default location of /etc/indimail/certs can be
-overriden by environment variable CERTDIR.
+overridden by environment variable CERTDIR.
 
 *clientca.pem*  
 A list of Certifying Authority (CA) certificates that are used to verify
 the client-presented certificates during a TLS-encrypted session. The
-filename can be overriden by the environment variable **CLIENTCA**. The
-default location of /etc/indimail/certs can be overriden by environment
+filename can be overridden by the environment variable **CLIENTCA**. The
+default location of /etc/indimail/certs can be overridden by environment
 variable CERTDIR.
 
 *clientcrl.pem*  
 A list of Certificate Revocation Lists (CRLs). If present it should
 contain the CRLs of the CAs in *clientca.pem* and client certs that will
-be checked for revocation. The filename can be overriden by the
+be checked for revocation. The filename can be overridden by the
 environment variable **CLIENTCRL**. The default location of
-/etc/indimail/certs can be overriden by environment variable CERTDIR.
+/etc/indimail/certs can be overridden by environment variable CERTDIR.
 
 *rsa512.pem*  
 If this 512 bit RSA key is provided, **qmail-smtpd** will use it for TLS
 sessions instead of generating one on-the-fly. The default location of
-/etc/indimail/certs can be overriden by environment variable CERTDIR.
+/etc/indimail/certs can be overridden by environment variable CERTDIR.
 
 *dh1024.pem*  
 If these 1024 bit DH parameters are provided, **qmail-smtpd** will use
 them for TLS sessions instead of generating one on-the-fly (which is
 very timeconsuming). The default location of /etc/indimail/certs can be
-overriden by environment variable CERTDIR.
+overridden by environment variable CERTDIR.
 
 *dh512.pem*  
 512 bit counterpart for **dh1024.pem**. The default location of
-/etc/indimail/certs can be overriden by environment variable CERTDIR.
+/etc/indimail/certs can be overridden by environment variable CERTDIR.
 
 *signatures*  
 Unacceptable base64 encoded MIME types in message. **qmail-smtpd** will
@@ -665,7 +670,7 @@ body respectively and also blackhole the mail. i.e.
 
     TvqQAAMAA:An Executable from a Dirty OS:-body
 
-The filename can be overriden by the environment variable
+The filename can be overridden by the environment variable
 **SIGNATURES**.
 
 *bodycheck*  
@@ -686,7 +691,7 @@ respectively. The word blackhole can be appended to -header or -body to
 silently discard the email in case of a match. All attemts for emails
 which get rejected when they match a pattern get logged. The bodycheck
 control gets enabled if the environment variable **BODYCHECK** is set.
-The filename can be overriden by the environment variable **BODYCHECK**
+The filename can be overridden by the environment variable **BODYCHECK**
 provided that the value of **BODYCHECK** environment variable is
 non-empty. e.g. BODYCHECK=bodycheck.paranoid
 
@@ -697,9 +702,14 @@ every incoming message if the envelope recipient address is listed in
 in *badrcptto* may be of the form **@***host*, meaning every address at
 *host*. **badrcptto** can also be in cdb format. if *badrcptto*.*cdb*
 file is present, it will be searched first. *badrcptto*.*cdb* can be
-built using **qmail**-**cdb**(8). The filename can be overriden by the
-environment variable **BADRCPTTO**. You can set QREGEX environment
-variable if you want to use regex patterns for addresses in *BADRCPTTO*.
+built using **qmail**-**cdb**(8). The filename can be overridden by the
+environment variable **BADRCPTTO**. You can have wildcard patterns too
+for recipient addresses. You can set **QREGEX** environment variable if
+you want to use regex patterns for envelope sender addresses, else
+simple wildcard match is used.
+
+You can set QREGEX environment variable if you want to use regex
+patterns for addresses in *BADRCPTTO*.
 
 *badrcptpatterns*  
 employes the same filtering logic for the envelope recipient as
@@ -711,12 +721,12 @@ including the signature
       *\[dd.dd.dd.dd\]*
 
 in the *badrcptpatterns* file, where dd.dd.dd is the IP address in
-brackets. The filename can be overriden by the environment variable
+brackets. The filename can be overridden by the environment variable
 **BADRCPTPATTERNS**. *badrcptpatterns* gets disabled of you set
 **QREGEX** environment variable. *badrcptpatterns* uses simple
 shell-style pattern matching unlike regular expressions used by setting
-**QREGEX** environment variable. You can use regex patterns in *badrcpt*
-itself if **QREGEX** is enabled.
+**QREGEX** environment variable. You can use wildcard or regex patterns
+in *badrcpt* itself if **QREGEX** is set to 0 or 1.
 
 *goodrcptto*  
 If CHECKRECIPIENT environment variable is defined, user status check
@@ -725,19 +735,20 @@ listed in this file will additionally bypass *badrcptto*,
 *badrcptpatterns*, *blackholedrcpt* and *blackholedrcptpatterns*. A line
 in *goodrcptto* may be of the form **@***host*, meaning every address at
 *host*. *goodrcptto* can also be in cdb format. If *goodrcptto.cdb* is
-present, it will be searched first. The filename can be overriden by the
-environment variable **GOODRCPTTO**. You can set QREGEX environment
-variable if you want to use regex patterns for good envelope recipient
-addresses.
+present, it will be searched first. The filename can be overridden by
+the environment variable **GOODRCPTTO**. You can set **QREGEX**
+environment variable if you want to use regex patterns for good envelope
+recipient addresses. If **QREGEX** is set as 0, wildcard match is used
+instead.
 
 *goodrcptpatterns*  
 REGEX patterns of envelope recipient addresses which should bypass
-CHECKRECIPIENT checks. The filename can be overriden by the environment
+CHECKRECIPIENT checks. The filename can be overridden by the environment
 variable **GOODRCPTPATTERNS**. *goodrcptpatterns* gets disabled of you
 set **QREGEX** environment variable. *goodrcptpatterns* uses simple
 shell-style pattern matching unlike regular expressions used by setting
-**QREGEX** environment variable. You can use regex patterns in
-*goodrcpt* itself if **QREGEX** is enabled.
+**QREGEX** environment variable. You can use wildcard or regex patterns
+in *goodrcpt* itself if **QREGEX** is set to 0 or 1.
 
 *blackholedsender*  
 Envelope sender address causing delivery of mail to a blackhole.
@@ -748,9 +759,11 @@ called blackholing where the mail is forever lost. A line in
 *blackholedsender* may be of the form *@host*, meaning every address at
 *host*. *blackholedsender* can also be in cdb format. If
 *blackholedsender.cdb* is present, it will be searched first. The
-filename can be overriden by the environment variable
-**BLACKHOLEDSENDER** You can set QREGEX environment variable if you want
-to use regex patterns for blackholed envelope sender addresses.
+filename can be overridden by the environment variable
+**BLACKHOLEDSENDER** You can set **QREGEX** environment variable if you
+want to use wildcard or regex patterns for blackholed envelope sender
+addresses. Setting **QREGEX** to 1 enables regex match while setting it
+to 0 enables wildcard match.
 
 *blackholedpatterns*  
 Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
@@ -770,12 +783,12 @@ sender address with a REGEX pattern in *blackholedpatterns*.
 Earthlink except from fred@earthlink.net. It also stops all mail with
 addresses like: 12345@123.com and answerme@savetrees.com. Further, any
 E-Mail with a sender address containing a percent sign (%) is rejected.
-The filename can be overriden by the environment variable
+The filename can be overridden by the environment variable
 *BLACKHOLEDPATTERNS*. *blackholedpatterns* gets disabled of you set
 **QREGEX** environment variable. *blackholedpatterns* uses simple
 shell-style pattern matching unlike regular expressions used by setting
-**QREGEX** environment variable. You can use regex patterns in
-*blackholedsender* itself if **QREGEX** is enabled.
+**QREGEX** environment variable. You can use wildcard or regex patterns
+in *blackholedsender* itself if **QREGEX** is set to 0 or 1.
 
 *blackholedrcpt*  
 Envelope recipient address causing delivery of mail to a blackhole.
@@ -784,19 +797,19 @@ However the client will be notified of success. A line in
 *blackholedrcpt* may be of the form **@***host*, meaning every address
 at *host*. *blackholedrcpt* can also be in cdb format. If
 *blackholedrcpt.cdb* is present, it will be searched first. The filename
-can be overriden by the environment variable **BLACKHOLEDRCPT**. You can
-set QREGEX environment variable if you want to use regex patterns for
-blackholed envelope recipient addresses.
+can be overridden by the environment variable **BLACKHOLEDRCPT**. You
+can set QREGEX environment variable to 0 or 1 if you want to use
+wildcard or regex patterns for blackholed envelope recipient addresses.
 
 *blackholedrcptpatterns*  
 Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
 recipient address with a REGEX pattern in *blackholedrcptpatterns*. The
-filename can be overriden by the environment variable
+filename can be overridden by the environment variable
 **BLACKHOLEDRCPTPATTERN**. *blackholedrcptpatterns* gets disabled of you
 set **QREGEX** environment variable. *blackholedrcptpatterns* uses
 simple shell-style pattern matching unlike regular expressions used by
-setting **QREGEX** environment variable. You can use regex patterns in
-*blackholedrcpt* itself if **QREGEX** is enabled.
+setting **QREGEX** environment variable. You can use wildcard or regex
+patterns in *blackholedrcpt* itself if **QREGEX** is set to 0 or 1.
 
 *hostaccess*  
 provides domain, IP address pair access list control. You can control
@@ -838,28 +851,29 @@ if the envelope sender address is listed in *spamignore*. A line in
 *host*. If SPAMFILTER is not defined, **qmail-multi** does not apply
 spam filter on the message See **qmail-multi**(8) for more details.
 *spamignore* can also be in cdb format. If *spamignore.cdb* is present,
-it will be searched first. The filename can be overriden by the
+it will be searched first. The filename can be overridden by the
 environment variable **SPAMIGNORE**. You can set QREGEX environment
 variable if you want to use regex patterns for whitelised envelope
 sender addresses.
 
 *spamignorepatterns*  
 REGEX patterns of envelope sender addresses which should bypass spam
-filter. The filename can be overriden by the environment variable
+filter. The filename can be overridden by the environment variable
 **SPAMIGNOREPATTERNS**. *spamignorepatterns* gets disabled of you set
 **QREGEX** environment variable. *spamignorepatterns* uses simple
 shell-style pattern matching unlike regular expressions used by setting
-**QREGEX** environment variable. You can use regex patterns in
-*spamignore* itself if **QREGEX** is enabled.
+**QREGEX** environment variable. You can use wildcard or regex patterns
+in *spamignore* itself if **QREGEX** is set to 0 or 1.
 
 *QREGEX*  
 The files badhelo, badmailfrom, badrcptto, blackholedsender, spamignore,
 relaymailfrom, authdomains, chkrcptdomains, chksenderdomains,
 goodrcptto, blackholedrcpt can be used with regular expressions if the
-environment variable QREGEX is defined (in which case, the control files
-badhelopatterns, badmailfrompatterns, badrcpttopatterns,
+environment variable **QREGEX** is defined (in which case, the control
+files badhelopatterns, badmailfrompatterns, badrcpttopatterns,
 blackholedpatterns, blackholedrcptpatterns, goodrcptpatterns etc are not
-required and get disabled).
+required and get disabled). Setting **QREGEX** to 0 enables simple
+wildcard match. Setting it to 1 enables regex match.
 
 \# drop everything containing the word spam
 
@@ -929,7 +943,7 @@ is received before 30 seconds. If the environment variable
 
 *dnsbllist*  
 A list of dnsbl providers that **qmail-smtpd** checks to identify
-blacklisted ip addresses. The filename can be overriden by the
+blacklisted ip addresses. The filename can be overridden by the
 environment variable **DNSBLLIST**.
 
 If the environment variable **SKIPDNSBL** is set, **qmail-smtpd**
@@ -1019,8 +1033,9 @@ Rule of thumb for large sites: Put your 50 most commonly used domains
 into *rcpthosts*, and the rest into *morercpthosts*.
 
 *nodnscheck*  
-DNS checks are prohibited for sender addresses (Mail from:) included
-here. Addresses can be expressed individually and/or for a domain:
+DNS checks are bypassed for domain part of sender addresses (MAIL FROM)
+and helo domain included in this control file. Addresses can be
+expressed individually and/or for a domain:
 
 <!-- -->
 
@@ -1028,9 +1043,10 @@ here. Addresses can be expressed individually and/or for a domain:
       @heaven.af.mil
 
 If the environment variable **NODNSCHECK** is set, **qmail-smtpd** will
-ignore *nodnscheck* and the DNS check will be disabled. A line in
-*nodnschecks* may be of the form **@***host*, meaning every address at
-*host*.
+ignore *nodnscheck* DNS check will not be carried for MAIL, EHLO or HELO
+commands. A line in *nodnschecks* may be of the form **@***host*,
+meaning every address at *host*. **@***host* is also applicable for
+argument given to HELO or EHLO command.
 
 *rcpthosts*  
 Allowed RCPT domains. If *rcpthosts is supplied, ***qmail-smtpd** will
@@ -1059,7 +1075,7 @@ IP addresses of clients allowed to relay mail through this host. Each
 address should be followed by a colon and an (optional) string that
 should be appended to each incoming recipient address, just as with the
 **RELAYCLIENT** environment variable. Nearly always, the optional string
-should be null. The filename can be overriden by the environment
+should be null. The filename can be overridden by the environment
 variable **RELAYCLIENTS**.
 
 Addresses in *relayclients* may be wildcarded:
@@ -1161,23 +1177,23 @@ extension (VERP). Unqualified envelope recipients are appended with
 
 *batvkey*  
 Key for Bounce Address Tag Validation (BATV) signing. The filename can
-be overriden by the environment variable *BATVKEY*.
+be overridden by the environment variable *BATVKEY*.
 
 *batvkeystale*  
 Validity period in days of the BATV signing key after which the key will
-be considered Stale. The validity period can be overriden by setting the
-environment variable **BATVKEYSTALE**.
+be considered Stale. The validity period can be overridden by setting
+the environment variable **BATVKEYSTALE**.
 
 *batvnosignremote*  
 Exclusions of remote hosts for Bounce Address Tag Validation (BATV) that
-do not work with signed addresses. The filename can be overriden by the
+do not work with signed addresses. The filename can be overridden by the
 environment variable **BATVNOSIGNREMOTE**.
 
 *batvnosignlocals*  
 Exclusions of hosts for Bounce Address Tag Validation (BATV) that do not
 work with signed addresses. If you want to skip BATV validiation for any
 host in locals or rcpthosts, you need to put them here. The filename can
-be overriden by the environment variable **BATVNOSIGNLOCALS**.
+be overridden by the environment variable **BATVNOSIGNLOCALS**.
 
 *smtpgreeting*  
 SMTP greeting message. Default: *me*, if that is supplied; otherwise
@@ -1302,8 +1318,8 @@ will be carried out for addresses listed in this file. A line in
 at *host*. *chkrcptdomains* can also be in cdb format. if
 *chkrcptdomains*.*cdb* file is present, it will be searched first.
 *chkrcptdomains*.*cdb* can be built using **qmail**-**cdb**(8). You can
-set QREGEX environment variable if you want to use regex patterns for
-addresses in *chkrcptdomains*.
+set **QREGEX** environment variable to 0 or 1 if you want to use
+wildcard or regex patterns for addresses in *chkrcptdomains*.
 
 Default: All domains listed in rcpthosts are checked if CHECKRECIPIENT
 is defined and this control file is absent. If the CUGMAIL environment
@@ -1348,20 +1364,20 @@ where *pat* is a regular expression which matches a sender. envar1,
 envar2 are list of environment variables to be set. If *val* is omitted,
 the environment variable is unset.
 
-The name of the control file can be overriden by the environment
+The name of the control file can be overridden by the environment
 variable **FROMRULES**.
 
 Example: answerme@save\*:DATABYTES=2000000, MAXRECIPIENT=2,QMAILQUEUE=
 :BADRCPTTO=mybadrcptto
 
 first line sets databytes 2000000 bytes, max no of recipients in rcptto
-to two for the sender answerme@saveme.com and unsets QMAILQUEUE
+to two for the sender answerme@saveme.com and unsets **QMAILQUEUE**
 environment variable. If there are multiple lines for a pattern, all
 lines are applied. However if an environment variable is being set in
 multiple lines, the last rule takes precedence. The environment variable
-QREGEX can be set to use regular expressions for matching *pat* instead
-of the internal *wildmat* function. The second line gets applied for
-null senders
+**QREGEX** can be set to use wildcard or regular expressions for
+matching *pat* instead of the internal *wildmat* function. The second
+line gets applied for null senders.
 
 *auth.envrules*  
 Specific environment variables can be set for clients who have
@@ -1376,7 +1392,7 @@ is of the form
 envar1, envar2 are list of environment variables to be set. If *val* is
 omitted, the environment variable is unset.
 
-The name of the control file can be overriden by the environment
+The name of the control file can be overridden by the environment
 variable **AUTHRULES**.
 
 The following list of environment variables can be modified using
@@ -1567,37 +1583,37 @@ message (#5.7.1)" "553 message format wrong (#5.7.1)" "553 message
 expired (#5.7.1)" "557 sorry, too many recipients (#5.7.1)"
 
 # SEE ALSO
-https://github.com/mbhangui/indimail-mta/wiki/0-IndiMail-Wiki
+https://github.com/indimail/indimail-mta/wiki/0-IndiMail-Wiki
 mysqld(1)
-[tcp-env(1)](https://github.com/mbhangui/indimail-mta/wiki/tcp-env.1),
-[tcp-environ(5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5),
-[tcpserver(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1),
-[tcprules(1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1),
-[uacl(1)](https://github.com/mbhangui/indimail-mta/wiki/uacl.1),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
+[tcp-env(1)](https://github.com/indimail/indimail-mta/wiki/tcp-env.1),
+[tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),
+[tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),
+[tcprules(1)](https://github.com/indimail/indimail-mta/wiki/tcprules.1),
+[uacl(1)](https://github.com/indimail/indimail-mta/wiki/uacl.1),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
 MCDFILE(5)
-[qmail-inject(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
-[qscanq(8)](https://github.com/mbhangui/indimail-mta/wiki/qscanq.8),
-[cleanq(8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8),
-[qmail-remote(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8),
-[qmail-send(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8),
-[pam-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/pam-multi.8),
-[spfquery(1)](https://github.com/mbhangui/indimail-mta/wiki/spfquery.1),
+[qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
+[qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[qscanq(8)](https://github.com/indimail/indimail-mta/wiki/qscanq.8),
+[cleanq(8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8),
+[qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
+[qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8),
+[pam-multi(8)](https://github.com/indimail/indimail-mta/wiki/pam-multi.8),
+[spfquery(1)](https://github.com/indimail/indimail-mta/wiki/spfquery.1),
 pam-checkpwd(8)
-[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
-[batv(1)](https://github.com/mbhangui/indimail-mta/wiki/batv.1),
-[vchkpass(8)](https://github.com/mbhangui/indimail-mta/wiki/vchkpass.8),
+[inlookup(8)](https://github.com/indimail/indimail-mta/wiki/inlookup.8),
+[batv(1)](https://github.com/indimail/indimail-mta/wiki/batv.1),
+[vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8),
 systpass(8)
-[plugin_init(3)](https://github.com/mbhangui/indimail-mta/wiki/plugin_init.3),
+[plugin_init(3)](https://github.com/indimail/indimail-mta/wiki/plugin_init.3),
 dlopen(3)
-[plugtest(1)](https://github.com/mbhangui/indimail-mta/wiki/plugtest.1),
-[bogofilter(1)](https://github.com/mbhangui/indimail-mta/wiki/bogofilter.1),
-[greydaemon(8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8),
-[qmail-greyd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-greyd.8),
-[indimail-srs(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5),
+[plugtest(1)](https://github.com/indimail/indimail-mta/wiki/plugtest.1),
+[bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1),
+[greydaemon(8)](https://github.com/indimail/indimail-mta/wiki/greydaemon.8),
+[qmail-greyd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-greyd.8),
+[indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
 rfc-2821(5)
 rfc-1893(5)
 rfc-1894(5)

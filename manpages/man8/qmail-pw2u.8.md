@@ -105,7 +105,7 @@ Disable the user-extension mechanism.
 Use *home**/.qmail-/***... instead of *home**/.qmail-***...
 
 # SEE ALSO
-[qmail-users(5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5),
-[qmail-lspawn(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8),
-[qmail-newu(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-newu.8),
-[qmail-getpw(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-getpw.8),
+[qmail-users(5)](https://github.com/indimail/indimail-mta/wiki/qmail-users.5),
+[qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
+[qmail-newu(8)](https://github.com/indimail/indimail-mta/wiki/qmail-newu.8),
+[qmail-getpw(8)](https://github.com/indimail/indimail-mta/wiki/qmail-getpw.8),

@@ -176,7 +176,7 @@ For mailpacks which do not appear to decode correctly - please email to
 \<mailpacks-2004@pldaniels.com\>
 
 # SEE ALSO
-[altermime(1)](https://github.com/mbhangui/indimail-mta/wiki/altermime.1),
+[altermime(1)](https://github.com/indimail/indimail-mta/wiki/altermime.1),
 inflex(1)
-[ripole(1)](https://github.com/mbhangui/indimail-mta/wiki/ripole.1),
+[ripole(1)](https://github.com/indimail/indimail-mta/wiki/ripole.1),
 opentnef(1)

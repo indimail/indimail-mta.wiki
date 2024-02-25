@@ -16,6 +16,6 @@ The full documentation of shared folders with courier-imap is located at
 
 # SEE ALSO
 authnumerate(1)
-[sharedindexinstall(1)](https://github.com/mbhangui/indimail-mta/wiki/sharedindexinstall.1),
-[authenumerate(1)](https://github.com/mbhangui/indimail-mta/wiki/authenumerate.1),
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1),
+[sharedindexinstall(1)](https://github.com/indimail/indimail-mta/wiki/sharedindexinstall.1),
+[authenumerate(1)](https://github.com/indimail/indimail-mta/wiki/authenumerate.1),
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1),

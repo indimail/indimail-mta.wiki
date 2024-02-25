@@ -151,6 +151,7 @@ state by running the command
       [--setgroups]
       [--utf8]
       [--hide-host]
+      [--barelf]
       --default-domain=domain
 
      Installs a new queue with a SMTP Listener
@@ -260,6 +261,7 @@ state by running the command
       setgroups      - Add addition supplementary groups
       utf8           - Enable Email Address Internationalization Support (SMTPUTF8)
       hide-host      - Skip host names and IP addresses in received headers
+      barelf         - Convert bare LF into CRLF
 
     --delivery=ident --qbase=queue_path --qcount=N --qstart=I
       --servicedir=service_path
@@ -433,6 +435,7 @@ state by running the command
       [--dkverify=dkim|none]
       [--dksign=dkim|none --private_key=private_key]
       [--hide-host]
+      [--death=death]
 
      Installs a new queue without a SMTP Listener
       dir            - dir where to install queuedef environment variable directory
@@ -474,6 +477,8 @@ state by running the command
       syncdir        - Use BSD style sync semantics for flushing directories
       private_key    - Path to Private key created by dknewkey
       hide-host      - Skip host names and IP addresses in received headers
+      death          - Value in seconds maximum time qmail-queue will run after
+                       which it will self terminate
 
     --greylist=port --min-resend-min=m --resend-win-hr=g --timeout-days=t
       --context-file=f --save_interval=s --whitelist=w --hash-size=s
@@ -1137,16 +1142,16 @@ state by running the command
 **svctool** returns non-zero status on error.
 
 # SEE ALSO
-[create_services(8)](https://github.com/mbhangui/indimail-mta/wiki/create_services.8),
+[create_services(8)](https://github.com/indimail/indimail-mta/wiki/create_services.8),
 IndiMail(7)
-[initsvc(1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-[multilog(8)](https://github.com/mbhangui/indimail-mta/wiki/multilog.8),
-[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7),
-[qmail-showctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-showctl.8),
+[initsvc(1)](https://github.com/indimail/indimail-mta/wiki/initsvc.1),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
+[multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+[indimail-services(7)](https://github.com/indimail/indimail-mta/wiki/indimail-services.7),
+[qmail-showctl(8)](https://github.com/indimail/indimail-mta/wiki/qmail-showctl.8),
 drwxrwxr-x
 5
 root

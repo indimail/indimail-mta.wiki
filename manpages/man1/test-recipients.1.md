@@ -54,8 +54,8 @@ depending on the OS.
       test-recipients -s testuser01@example.com
 
 # SEE ALSO
-[qmail-smtpd(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8),
-[inlookup(8)](https://github.com/mbhangui/indimail-mta/wiki/inlookup.8),
+[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
+[inlookup(8)](https://github.com/indimail/indimail-mta/wiki/inlookup.8),
 inquery(3)
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[make-recipients(1)](https://github.com/mbhangui/indimail-mta/wiki/make-recipients.1)
+[qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8),
+[make-recipients(1)](https://github.com/indimail/indimail-mta/wiki/make-recipients.1)

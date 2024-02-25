@@ -37,7 +37,7 @@ thousand years, as discussed in **caldate_mjd**(3). This means that
 future.
 
 # SEE ALSO
-[caldate_mjd(3)](https://github.com/mbhangui/indimail-mta/wiki/caldate_mjd.3),
-[caltime(3)](https://github.com/mbhangui/indimail-mta/wiki/caltime.3),
-[tai(3)](https://github.com/mbhangui/indimail-mta/wiki/tai.3),
-[leapsecs(3)](https://github.com/mbhangui/indimail-mta/wiki/leapsecs.3),
+[caldate_mjd(3)](https://github.com/indimail/indimail-mta/wiki/caldate_mjd.3),
+[caltime(3)](https://github.com/indimail/indimail-mta/wiki/caltime.3),
+[tai(3)](https://github.com/indimail/indimail-mta/wiki/tai.3),
+[leapsecs(3)](https://github.com/indimail/indimail-mta/wiki/leapsecs.3),

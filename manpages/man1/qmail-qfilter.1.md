@@ -14,7 +14,7 @@ invoked by indimail programs using qmail-queue frontend when the
 a command line argument having **qmail-qfilter** like below (which will
 have the message pass through **qmail-dkim** and **qmail-qfilter**).
 
-    QMAILQUEUE="@prefix@/sbin/qmail-dkim @prefix@/sbin/qmail-qfilter"
+    QMAILQUEUE="/usr/sbin/qmail-dkim /usr/sbin/qmail-qfilter filter ..."
 
 **qmail-qfilter** sends the message text through each of the filter
 commands named on the command line. Each filter is run separately, with
@@ -45,9 +45,12 @@ data.
 **qmail-qfilter** returns exit code of filter, if the filter returns
 anything other than 0 or 99. If your filter exits 88, you can put your
 custom error string on standard error. This enables client like
-**qmail-smtpd** to report the error. If a filter returns 99,
-**qmail-qfilter** returns 0 immediately without running any other
-filters. Otherwise returns the exit code of **qmail-queue**.
+**qmail-smtpd** to report the error. The custom error string can be
+prefixed with **D** for permanent error and **Z** to indicate temporary
+error. If a filter returns 99, **qmail-qfilter** returns 0 immediately
+without running any other filters. If your filter returns 31, the mail
+will be permanently rejected. If your filter returns 71, the mail will
+be temporarily rejected.
 
 # ENVIRONMENT
 
@@ -65,9 +68,9 @@ If **QQF_QMAILQUEUE** or **QUEUEPROG** is set, that value is used in
 place of **qmail-queue**.
 
 # SEE ALSO
-[qfrontend(1)](https://github.com/mbhangui/indimail-mta/wiki/qfrontend.1),
-[qmail-queue(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8),
+[qfrontend(1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
 #
 NOTES
 \$QMAILQUEUE

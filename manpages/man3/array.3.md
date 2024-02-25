@@ -89,6 +89,6 @@ array_cate(&x,"fnord",1,4); /\* append "nor" \*/
 http://cr.yp.to/lib/array.html
 
 # SEE ALSO
-[array_get(3)](https://github.com/mbhangui/indimail-mta/wiki/array_get.3),
-[array_start(3)](https://github.com/mbhangui/indimail-mta/wiki/array_start.3),
-[array_fail(3)](https://github.com/mbhangui/indimail-mta/wiki/array_fail.3),
+[array_get(3)](https://github.com/indimail/indimail-mta/wiki/array_get.3),
+[array_start(3)](https://github.com/indimail/indimail-mta/wiki/array_start.3),
+[array_fail(3)](https://github.com/indimail/indimail-mta/wiki/array_fail.3),

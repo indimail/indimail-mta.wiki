@@ -39,5 +39,5 @@ by a plus sign, or a comment preceded by a left parenthesis.
 Each function returns 1 if it succeeds, 0 if it runs out of memory.
 
 # SEE ALSO
-[stralloc(3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3),
-[rewriting(5)](https://github.com/mbhangui/indimail-mta/wiki/rewriting.5),
+[stralloc(3)](https://github.com/indimail/indimail-mta/wiki/stralloc.3),
+[rewriting(5)](https://github.com/indimail/indimail-mta/wiki/rewriting.5),

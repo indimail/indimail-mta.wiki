@@ -24,9 +24,12 @@ Note that failure to connect to *host* is not temporary rejection. If
 **maildirsmtp** uses *helohost* as the local host name for saying hello
 to the SMTP server.
 
+**maildirsmtp** uses **PORT** environment variable as the port for SMTP
+if set.
+
 **maildirsmtp** needs **tcpclient** in **\$PATH**.
 
 # SEE ALSO
-[maildirserial(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirserial.1),
-[serialsmtp(1)](https://github.com/mbhangui/indimail-mta/wiki/serialsmtp.1),
-[tcpclient(1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1),
+[maildirserial(1)](https://github.com/indimail/indimail-mta/wiki/maildirserial.1),
+[serialsmtp(1)](https://github.com/indimail/indimail-mta/wiki/serialsmtp.1),
+[tcpclient(1)](https://github.com/indimail/indimail-mta/wiki/tcpclient.1),

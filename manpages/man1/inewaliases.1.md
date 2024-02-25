@@ -205,8 +205,8 @@ message only once; its choice of envelope sender for that recipient
 depends on the phase of the moon.
 
 # SEE ALSO
-[fastforward(1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1),
-[setforward(1)](https://github.com/mbhangui/indimail-mta/wiki/setforward.1),
-[newinclude(1)](https://github.com/mbhangui/indimail-mta/wiki/newinclude.1),
-[printforward(1)](https://github.com/mbhangui/indimail-mta/wiki/printforward.1),
-[dot-qmail(5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5)
+[fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1),
+[setforward(1)](https://github.com/indimail/indimail-mta/wiki/setforward.1),
+[newinclude(1)](https://github.com/indimail/indimail-mta/wiki/newinclude.1),
+[printforward(1)](https://github.com/indimail/indimail-mta/wiki/printforward.1),
+[dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5)

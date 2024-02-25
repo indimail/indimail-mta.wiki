@@ -25,6 +25,6 @@ partial line in *sa* and sets *match* to 0.
 error from *ss*, it returns -1, setting **errno** appropriately.
 
 # SEE ALSO
-[stralloc(3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3),
-[substdio(3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3),
-[getln2(3)](https://github.com/mbhangui/indimail-mta/wiki/getln2.3),
+[stralloc(3)](https://github.com/indimail/indimail-mta/wiki/stralloc.3),
+[substdio(3)](https://github.com/indimail/indimail-mta/wiki/substdio.3),
+[getln2(3)](https://github.com/indimail/indimail-mta/wiki/getln2.3),

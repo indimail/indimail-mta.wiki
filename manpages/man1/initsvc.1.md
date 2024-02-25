@@ -38,6 +38,6 @@ Displays the entry for svscan in /etc/inittab, /etc/event.d or
 # SEE ALSO
 init(8)
 initctl(8)
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-[indimail(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail.7),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
+[indimail(7)](https://github.com/indimail/indimail-mta/wiki/indimail.7),

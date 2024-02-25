@@ -27,6 +27,6 @@ script will look like this:
     /usr/sbin/sharedindexinstall
 
 # SEE ALSO
-[sharedindexinstall(1)](https://github.com/mbhangui/indimail-mta/wiki/sharedindexinstall.1),
-[sharedindexsplit(1)](https://github.com/mbhangui/indimail-mta/wiki/sharedindexsplit.1),
-[maildirmake(1)](https://github.com/mbhangui/indimail-mta/wiki/maildirmake.1),
+[sharedindexinstall(1)](https://github.com/indimail/indimail-mta/wiki/sharedindexinstall.1),
+[sharedindexsplit(1)](https://github.com/indimail/indimail-mta/wiki/sharedindexsplit.1),
+[maildirmake(1)](https://github.com/indimail/indimail-mta/wiki/maildirmake.1),

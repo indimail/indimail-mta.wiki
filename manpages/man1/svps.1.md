@@ -112,11 +112,11 @@ Print uptime/downtime in days, hours, minutes and seconds.
 Do not use print output through a pager
 
 # SEE ALSO
-[svstat(8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8),
-[supervise(8)](https://github.com/mbhangui/indimail-mta/wiki/supervise.8),
-[qmailctl(8)](https://github.com/mbhangui/indimail-mta/wiki/qmailctl.8),
-[svc(8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8),
-[svok(8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8),
-[svscan(8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8),
-[svscanboot(8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8),
-[indimail-services(7)](https://github.com/mbhangui/indimail-mta/wiki/indimail-services.7),
+[svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
+[supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
+[qmailctl(8)](https://github.com/indimail/indimail-mta/wiki/qmailctl.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[svok(8)](https://github.com/indimail/indimail-mta/wiki/svok.8),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
+[indimail-services(7)](https://github.com/indimail/indimail-mta/wiki/indimail-services.7),

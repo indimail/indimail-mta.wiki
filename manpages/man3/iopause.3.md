@@ -7,8 +7,8 @@ file descriptors
 
 **\#include "ioause.h"**
 
-int **iopause**(iopause_fd \**x*,unsigned int *len*,struct taia
-\**deadline*,struct taia \**stamp*);
+int **iopause**(iopause_fd \**x*, unsigned int *len*, struct taia
+\**deadline*, struct taia \**stamp*);
 
 # DESCRIPTION
 
@@ -46,8 +46,9 @@ that no descriptors are readable or writeable.
 
 If the **poll** interface is not available, **iopause** uses the
 **select** function. This function cannot see descriptor numbers past a
-system-defined limit, typically 256 or 1024; *iopause* will artificially
-pretend that those descriptors are never readable or writeable.
+system-defined limit, typically 256 or 1024; **iopause** will
+artificially pretend that those descriptors are never readable or
+writeable.
 
 Future implementations of **iopause** may work around these problems on
 some systems, at the expense of chewing up all available CPU time.
@@ -72,4 +73,4 @@ Parts of the description are taken from the 'libowfat' man page.
 # SEE ALSO
 select(2)
 poll(3)
-[taia(3)](https://github.com/mbhangui/indimail-mta/wiki/taia.3),
+[taia(3)](https://github.com/indimail/indimail-mta/wiki/taia.3),

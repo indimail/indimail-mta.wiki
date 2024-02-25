@@ -37,5 +37,5 @@ For example:
        joe@sun.af.mil:Joe Shmoe:J.Shmoe@sun.af.mil:
 
 # SEE ALSO
-[cdb(3)](https://github.com/mbhangui/indimail-mta/wiki/cdb.3),
-[ofmipd(8)](https://github.com/mbhangui/indimail-mta/wiki/ofmipd.8),
+[cdb(3)](https://github.com/indimail/indimail-mta/wiki/cdb.3),
+[ofmipd(8)](https://github.com/indimail/indimail-mta/wiki/ofmipd.8),

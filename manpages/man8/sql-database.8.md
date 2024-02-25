@@ -47,7 +47,7 @@ Table in MySQL in which data from plain-text control file will be
 inserted
 
 # SEE ALSO
-[ctrlenv(8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8),
-[cdb-database(8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8),
-[qmail-cdb(8)](https://github.com/mbhangui/indimail-mta/wiki/qmail-cdb.8),
-[indimail-control(5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5),
+[ctrlenv(8)](https://github.com/indimail/indimail-mta/wiki/ctrlenv.8),
+[cdb-database(8)](https://github.com/indimail/indimail-mta/wiki/cdb-database.8),
+[qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8),
+[indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
