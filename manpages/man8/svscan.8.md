@@ -98,7 +98,15 @@ that you require. If running as PID 1, **svscan** will immediately
 restart a **supervise** process if it dies, rather waiting for 60 (or
 SCANINTERVAL) seconds. This behaviour can be enabled as default by
 setting **SCANNOW** environment variable. Setting this variable enables
-a signal handler for **SIGCHILD**.
+a signal handler for **SIGCHILD**. If running as PID 1, **svscan** will
+relay **SIGTERM** to all children when it gets **SIGTERM**. By default,
+it will send **SIGTERM** twice - first immediately and second one after
+30 secs followed by **SIGKILL** after another 30 secs. The default of 30
+seconds can be changed by setting **KILLWAIT1** and **KILLWAIT2**
+environment variables. Instead of **KILLWAIT1**, **KILLWAIT2** you can
+set **KILLWAIT** environment variable to have second **SIGTERM** after
+**KILLWAIT**/2 secs and **SIGKILL** after **KILLWAIT** secs. Setting
+**KILLWAIT** overrides **KILLWAIT1** and **KILLWAIT2**.
 
 If **INITCMD** environment variable is defined and set to an empty
 string and if */service*/.*svscan*/*run* exists and has the executable

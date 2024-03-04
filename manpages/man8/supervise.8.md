@@ -26,17 +26,26 @@ Sometimes daemon fork themselves into background, which some consider
 bad software design. If you want to monitor such a daemon, set the
 sticky bit on ./run. This makes **supervise** go into **subreaper** mode
 using **prctl**(2) **PR_SET_CHILD_SUBREAPER** on Linux or **procctl**(2)
-**PROC_REAP_ACQUIRE** on FreeBSD. In subpreaper mode or If the
+**PROC_REAP_ACQUIRE** on FreeBSD. In subpreaper mode or when the
 environment variable **SETPGID** is set, ./run will have it's process
 Group ID set to the value of it's PID. Setting the process Group ID is
 required to monitor ./run reliably when ./run has a command which double
 forks. It is also required in such cases to make **svc**(8) command
-operate reliably for such double forked daemon/commands in ./run.
+operate and control **supervise** reliably such double forked
+daemon/commands in ./run.
 
 If the file *s*/down exists, **supervise**(8) does not start ./run
 immediately. You can use **svc**(8) to start ./run or to give other
 commands to **supervise**(8). **supervise** uses
 *s*/*supervise*/*control* fifo to read these commands.
+
+On receipt of **SIGTERM**, **supervise** sends **SIGTERM** followed by
+**SIGCONT** to its child. It uses **killpg**(3) to send the signal if
+runnning in supreaper mode or when **SETPGID** environment variable is
+set. It uses **kill**(2) to send signals when not running in subreaper
+mod and **SETPGID** environment variable is not set. **supervise**
+requires to **SIGTERM** signals to get terminated when started by
+**svscan**(8) running as PID 1.
 
 if the file *s*/shutdown exists **supervise**(8) executes *shutdown*
 when asked to exit.
@@ -45,7 +54,7 @@ if the file *s*/alert exists **supervise**(8) executes *alert* whenever
 run exits. The pid of the process that exited is passed as the first
 argument to *alert*. The exit value or signal (if killed by signal) is
 passed as the second argument to *alert*. The third argument is either
-*exited* or *stopped* / *signalled*.
+of the strings *exited* or *stopped* / *signalled*.
 
 The last argument to ./run, ./shutdown and ./alert is full path of *s*.
 
@@ -62,12 +71,12 @@ by **svstat**(8).
 the files it needs in *s* or if another copy of **supervise**(8) is
 already running in *s*. Once **supervise**(8) is successfully running,
 it will not exit unless it is killed or specifically asked to exit. On a
-successful startup **supervise**(8) it opens the fifo
-*s*/*supervise*/*ok* in O_RDONLY\|O_NDELAY mode. You can use **svok**(8)
-to check whether **supervise**(8) is successfully running. You can use
-**svscan**(8) to reliably start a collection of **supervise**(8)
-processes. **svscan** mirrors the service directory in /run or /var/run
-directory (whichever is found first). So /run/*s* will be analogous to
+successful startup **supervise**(8) opens the fifo *s*/*supervise*/*ok*
+in O_RDONLY\|O_NDELAY mode. You can use **svok**(8) to check whether
+**supervise**(8) is successfully running. You can use **svscan**(8) to
+reliably start a collection of **supervise**(8) processes. **svscan**
+mirrors the service directory in */run* or */var/run* directory
+(whichever is found first). So /run/*s* will be analogous to
 /service/*s*. When started by **svscan**, error messages printed by
 **supervise**(8) will go the standard error output of **svscan**(8)
 process.
@@ -99,12 +108,14 @@ mode. See open(2) for description of O_RDONLY, O_NDELAY
 - *s*/*supervise*/*up* - clients can open this in write mode (O_WRONLY)
   to test if service *s* is up. Any client that opens this fifo will
   block until the service *s* is up. If write returns, it means service
-  **s**(8) is running.
+  *s* is running.
 
 **supervise** logs informational, warning and error messages to
 descriptor 2. Informational messages can be turned on by setting the
 environment variable **VERBOSE**. Warning messages can be turned off by
-setting the environment variable **SILENT**.
+setting the environment variable **SILENT**. If you are using **svscan**
+for service startup, as setup for indimail-mta, you can set environment
+variables for **supervise** in */service/.svscan/variables* directory.
 
 # SEE ALSO
 [svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),

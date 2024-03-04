@@ -732,14 +732,13 @@ in *badrcpt* itself if **QREGEX** is set to 0 or 1.
 If CHECKRECIPIENT environment variable is defined, user status check
 will not be carried out for addresses listed in this file. Addresses
 listed in this file will additionally bypass *badrcptto*,
-*badrcptpatterns*, *blackholedrcpt* and *blackholedrcptpatterns*. A line
-in *goodrcptto* may be of the form **@***host*, meaning every address at
-*host*. *goodrcptto* can also be in cdb format. If *goodrcptto.cdb* is
-present, it will be searched first. The filename can be overridden by
-the environment variable **GOODRCPTTO**. You can set **QREGEX**
-environment variable if you want to use regex patterns for good envelope
-recipient addresses. If **QREGEX** is set as 0, wildcard match is used
-instead.
+*badrcptpatterns*, and *blackholedrcpt*. A line in *goodrcptto* may be
+of the form **@***host*, meaning every address at *host*. *goodrcptto*
+can also be in cdb format. If *goodrcptto.cdb* is present, it will be
+searched first. The filename can be overridden by the environment
+variable **GOODRCPTTO**. You can set **QREGEX** environment variable if
+you want to use regex patterns for good envelope recipient addresses. If
+**QREGEX** is set as 0, wildcard match is used instead.
 
 *goodrcptpatterns*  
 REGEX patterns of envelope recipient addresses which should bypass
@@ -748,7 +747,9 @@ variable **GOODRCPTPATTERNS**. *goodrcptpatterns* gets disabled of you
 set **QREGEX** environment variable. *goodrcptpatterns* uses simple
 shell-style pattern matching unlike regular expressions used by setting
 **QREGEX** environment variable. You can use wildcard or regex patterns
-in *goodrcpt* itself if **QREGEX** is set to 0 or 1.
+in *goodrcpt* itself if **QREGEX** is set to 0 or 1. Addresses listed in
+this file will additionally bypass *badrcptto*, *badrcptpatterns* and
+*blackholdrcpt*.
 
 *blackholedsender*  
 Envelope sender address causing delivery of mail to a blackhole.
@@ -765,31 +766,6 @@ want to use wildcard or regex patterns for blackholed envelope sender
 addresses. Setting **QREGEX** to 1 enables regex match while setting it
 to 0 enables wildcard match.
 
-*blackholedpatterns*  
-Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
-sender address with a REGEX pattern in *blackholedpatterns*.
-
-<!-- -->
-
-    Example:
-
-      *@earthlink.net
-      !fred@earthlink.net
-      [0-9][0-9][0-9][0-9][0-9]@[0-9][0-9][0-9].com
-      answerme@save*
-      *%*
-
-*blackholedpatterns* file with this contents stops all mail from
-Earthlink except from fred@earthlink.net. It also stops all mail with
-addresses like: 12345@123.com and answerme@savetrees.com. Further, any
-E-Mail with a sender address containing a percent sign (%) is rejected.
-The filename can be overridden by the environment variable
-*BLACKHOLEDPATTERNS*. *blackholedpatterns* gets disabled of you set
-**QREGEX** environment variable. *blackholedpatterns* uses simple
-shell-style pattern matching unlike regular expressions used by setting
-**QREGEX** environment variable. You can use wildcard or regex patterns
-in *blackholedsender* itself if **QREGEX** is set to 0 or 1.
-
 *blackholedrcpt*  
 Envelope recipient address causing delivery of mail to a blackhole.
 **qmail-smtpd** will cause the mail not to be written to the queue.
@@ -800,16 +776,6 @@ at *host*. *blackholedrcpt* can also be in cdb format. If
 can be overridden by the environment variable **BLACKHOLEDRCPT**. You
 can set QREGEX environment variable to 0 or 1 if you want to use
 wildcard or regex patterns for blackholed envelope recipient addresses.
-
-*blackholedrcptpatterns*  
-Gives **qmail-smtpd** the ability to blackhole E-Mails by comparing the
-recipient address with a REGEX pattern in *blackholedrcptpatterns*. The
-filename can be overridden by the environment variable
-**BLACKHOLEDRCPTPATTERN**. *blackholedrcptpatterns* gets disabled of you
-set **QREGEX** environment variable. *blackholedrcptpatterns* uses
-simple shell-style pattern matching unlike regular expressions used by
-setting **QREGEX** environment variable. You can use wildcard or regex
-patterns in *blackholedrcpt* itself if **QREGEX** is set to 0 or 1.
 
 *hostaccess*  
 provides domain, IP address pair access list control. You can control
@@ -856,24 +822,15 @@ environment variable **SPAMIGNORE**. You can set QREGEX environment
 variable if you want to use regex patterns for whitelised envelope
 sender addresses.
 
-*spamignorepatterns*  
-REGEX patterns of envelope sender addresses which should bypass spam
-filter. The filename can be overridden by the environment variable
-**SPAMIGNOREPATTERNS**. *spamignorepatterns* gets disabled of you set
-**QREGEX** environment variable. *spamignorepatterns* uses simple
-shell-style pattern matching unlike regular expressions used by setting
-**QREGEX** environment variable. You can use wildcard or regex patterns
-in *spamignore* itself if **QREGEX** is set to 0 or 1.
-
 *QREGEX*  
-The files badhelo, badmailfrom, badrcptto, blackholedsender, spamignore,
-relaymailfrom, authdomains, chkrcptdomains, chksenderdomains,
-goodrcptto, blackholedrcpt can be used with regular expressions if the
-environment variable **QREGEX** is defined (in which case, the control
-files badhelopatterns, badmailfrompatterns, badrcpttopatterns,
-blackholedpatterns, blackholedrcptpatterns, goodrcptpatterns etc are not
-required and get disabled). Setting **QREGEX** to 0 enables simple
-wildcard match. Setting it to 1 enables regex match.
+The files badhelo, badmailfrom, badrcptto, blackholedsender,
+blackholedrcpt, spamignore, relaymailfrom, authdomains, chkrcptdomains,
+chksenderdomains, goodrcptto, can be used with regular expressions if
+the environment variable **QREGEX** is defined (in which case, the
+control files badhelopatterns, badmailfrompatterns, badrcpttopatterns,
+goodrcptpatterns etc are not required and get disabled). Setting
+**QREGEX** to 0 enables simple wildcard match. Setting it to 1 enables
+regex match.
 
 \# drop everything containing the word spam
 
