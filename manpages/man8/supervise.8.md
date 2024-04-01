@@ -48,7 +48,8 @@ requires to **SIGTERM** signals to get terminated when started by
 **svscan**(8) running as PID 1.
 
 if the file *s*/shutdown exists **supervise**(8) executes *shutdown*
-when asked to exit.
+when asked to exit. The pid of the process that exited is passed as the
+first argument to *shutdown*.
 
 if the file *s*/alert exists **supervise**(8) executes *alert* whenever
 run exits. The pid of the process that exited is passed as the first
@@ -56,7 +57,8 @@ argument to *alert*. The exit value or signal (if killed by signal) is
 passed as the second argument to *alert*. The third argument is either
 of the strings *exited* or *stopped* / *signalled*.
 
-The last argument to ./run, ./shutdown and ./alert is full path of *s*.
+The last argument to ./run, ./shutdown and ./alert is the full path of
+*s*.
 
 If the directory *run*/*svscan* exists, **supervise**(8) creates the
 directory *s*/*supervise* in *run*/*svscan* where *run* is either /run
