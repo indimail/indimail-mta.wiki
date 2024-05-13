@@ -4,8 +4,9 @@ qmail-rm - Remove mails from Queue
 
 # SYNOPSIS
 
-**qmail-rm** \[-eidrvh\] \[-n NUM\] \[-p \] \[-q qbase\] \[-s STR\] \[-y
-yankdir\] \[-t TIME\]
+**qmail-rm** \[-eidrvh\] \[-n *NUM*\] \[-p *pattern*\] \[-q *qbase*\]
+\[-s *split*\] \[-y *yankdir*\] \[-X *secs*\] \[-f *date_format*\] \[-x
+*timespec*\]
 
 # DESCRIPTION
 
@@ -43,7 +44,7 @@ variable.
 
 See qmail-rm -h for more commandline options.
 
-WARNING: YOU MUST STOP IndiMail BEFORE USING THIS PROGRAM.
+WARNING: YOU MUST STOP qmail-send BEFORE USING THIS PROGRAM.
 
 # OPTIONS
 
@@ -79,12 +80,23 @@ qbase/queue/trash\]
 -X *secs*  
 modify timestamp on matching files, to make qmail expire mail. *secs* is
 the number of seconds we want to move the file into the past. specifying
-a value of 0 causes this to default to \[604800\]
+a value of 0 causes this to default to \[604800\] which is 7 x 86400.
+
+-f *date_format*  
+Specify date/time format for **strptime**(3). Default format is "%a %b
+%d %H:%M:%S %Z %Y".
 
 -x *timespec*  
 modify timestamp on matching files, to make qmail expire mail.
-*timespec* is a date/time string in the format of output of the "date"
-program. see manpage for **strptime(2)** for details of this format
+*timespec* is a date/time format. The default format is "%a %b %d
+%H:%M:%S %Z %Y". See manpage for **strptime(3)** for details of this
+format.
+
+<!-- -->
+
+      Restamp mails to May 11 22:04:54 IST 2024
+      qmail-rm -x "Sat May 11 22:04:54 IST 2024"
+      qmail-rm -x "11-05-2024 22:04:54" -f "%d-%m-%Y %H:%M:%S"
 
 -v  
 increase verbosity (can be used more than once)

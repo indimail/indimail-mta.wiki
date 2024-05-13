@@ -49,9 +49,13 @@ test@indi.com password.
 **-v**  
 Sets verbose option.
 
+**-l**  
+This options expects indisrvr to be run under tcpserver(1) or similar
+server.
+
 **-i** *IP_Address*  
 The IP address on which indisrvr needs to bind. Useful if a host has
-multiple IP addresses.
+multiple IP addresses and you want to bind on just one interface.
 
 **-p** *port*  
 A TCP/IP port or service in /etc/services on which indisrvr needs to
