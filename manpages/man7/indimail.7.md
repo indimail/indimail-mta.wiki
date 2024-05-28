@@ -1669,7 +1669,7 @@ vdominfo(1) - Print domain information
 printdir(1) - Print domain directory structure layout
 
 \[step\]  
-vmoddomlimits(1) - Modify domain limits
+vlimit(1) - Modify domain limits
 
 \[step\]  
 vadduser(1) - Add a user

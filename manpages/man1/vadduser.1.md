@@ -212,9 +212,9 @@ system hard quota limit is set. The default limit is either 50M or what
 ever is set via --enable-hardquota. If set to NOQUOTA then the user will
 have no quota limit.
 
-If the domain has domain limits set using vmoddomlimits(1), then domain
-limits apply. Also, this option will not be allowed if permission for
-creating quota is disabled in domain limits.
+If the domain has domain limits set using vlimit(1), then domain limits
+apply. Also, this option will not be allowed if permission for creating
+quota is disabled in domain limits.
 
 You can use the suffix k/K, m/M, g/G to specify quota in Kb, Mb or Gb.
 
@@ -261,4 +261,4 @@ fail, a diagnostic message is printed.
 [vdeluser(1)](https://github.com/indimail/indimail-mta/wiki/vdeluser.1),
 [vpasswd(1)](https://github.com/indimail/indimail-mta/wiki/vpasswd.1),
 [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
-vmoddomlimits(1)
+[vlimit(1)](https://github.com/indimail/indimail-mta/wiki/vlimit.1),

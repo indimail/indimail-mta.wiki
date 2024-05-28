@@ -276,7 +276,7 @@ the user.
 # SEE ALSO
 [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1),
 [vsetuserquota(1)](https://github.com/indimail/indimail-mta/wiki/vsetuserquota.1),
-vmoddomlimits(1)
+[vlimit(1)](https://github.com/indimail/indimail-mta/wiki/vlimit.1),
 [qmail-lspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-lspawn.8),
 [spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8),
 [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),

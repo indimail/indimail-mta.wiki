@@ -56,7 +56,7 @@ option is valid for the Host Query type.
 # EXAMPLE USAGE
 
     $ sudo setuidgid -g qmail qmaild mkdir -p /tmp/inquerytest
-    $ sudo setuidgid -g qmail qmaild env TMPDIR=/tmp/inquerytest FIFO_MODE=0666 /usr/sbin/inquerytest -v -q 3 -i "" testuser02@example.com
+    $ sudo setuidgid -g qmail qmaild env FIFOTMPDIR=/tmp/inquerytest FIFO_MODE=0666 /usr/sbin/inquerytest -v -q 3 -i "" testuser02@example.com
 
 # RETURN VALUE
 

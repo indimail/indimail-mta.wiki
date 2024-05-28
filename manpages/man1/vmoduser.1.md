@@ -44,9 +44,9 @@ existing quota by amount specified by *quota*. You can use k/K, m/M, g/G
 for kibibytes, mebibytes and gibibytes respectively, when specifying a
 value for *quota*.
 
-If the domain has domain limits set using vmoddomlimits(1), then domain
-limits apply. Also, this option will not be allowed if permission for
-modifying quota is disabled in domain limits.
+If the domain has domain limits set using vlimit(1), then domain limits
+apply. Also, this option will not be allowed if permission for modifying
+quota is disabled in domain limits.
 
 **-c** *comment*  
 Changes the gecos (comment) field for the user. Changes the field
@@ -195,10 +195,12 @@ The values of pw_gid corresponding to the above options are as below.
     NO_RELAY	0x20
     NO_DIALUP	0x40
     QA_ADMIN	0x80
-    V_USER0	0x100
-    V_USER1	0x200
-    V_USER2	0x400
-    V_USER3	0x800
+    V_OVERRIDE	0x100
+    NO_SMTP	0x200
+    V_USER0	0x400
+    V_USER1	0x800
+    V_USER2	0x1000
+    V_USER3	0x2000
 
 # RETURN VALUES
 
@@ -207,7 +209,7 @@ The values of pw_gid corresponding to the above options are as below.
 # SEE ALSO
 [vsetuserquota(1)](https://github.com/indimail/indimail-mta/wiki/vsetuserquota.1),
 [vpasswd(1)](https://github.com/indimail/indimail-mta/wiki/vpasswd.1),
-vmoddomlimits(1)
+[vlimit(1)](https://github.com/indimail/indimail-mta/wiki/vlimit.1),
 [resetquota(8)](https://github.com/indimail/indimail-mta/wiki/resetquota.8),
 [vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8),
 strftime(3)

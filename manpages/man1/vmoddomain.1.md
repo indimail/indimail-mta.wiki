@@ -5,13 +5,14 @@ domain limits
 
 # SYNOPSYS
 
-**vmoddomain** \[ *options* \] *virtual_domain*
+**vmoddomain \[ ***options* \] *virtual_domain*
 
 # DESCRIPTION
 
 **vmoddomain** modifies delivery instructions for a virtual domain by
 modifying **.qmail-default**. **vmoddomain** can also be used to set
-domain limits when using the -**l** option.
+domain limits when using the -**l** option or hash method using -**H**
+option.
 
 # OPTIONS
 
@@ -53,9 +54,14 @@ server which has the user.
 
 <!-- -->
 
-    Example Usage
+       Example Usage
 
-    vmoddomain -f 1 bounce-no-mailbox example.com
+       vmoddomain -f 1 bounce-no-mailbox example.com
+
+**-H** *hash_method*  
+You can set domain specific hash method to override hash method
+configured in */etc/indimail/control/hash_method*. It has to be one of
+DES, MD5, SHA-256, SHA-512 or YESCRYPT at the moment
 
 # RETURN VALUE
 

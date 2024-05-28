@@ -24,7 +24,7 @@ Sets verbose option.
 **-d** *ipaddr*  
 Deletes mapping for ip address ipaddr and domain *virtual_domain*
 
-**-a** *ipaddr*  
+**-i** *ipaddr*  
 Adds a mapping between IP address ipaddr and domain *virtual_domain*
 
 **-p**  
