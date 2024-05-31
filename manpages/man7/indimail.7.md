@@ -1610,7 +1610,7 @@ You can use any of the following two commands to start IndiMail on all
 systems
 
      # service indimail start
-     or 
+     or
      # initsvc -on
 
 # POST Execution Handle

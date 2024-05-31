@@ -104,8 +104,8 @@ set default quota flags
 <!-- -->
 
 perm_flags:  
-a - set deny all flag c - set deny create flag m - set deny modify flag
-d - set deny delete flag
+0 - clear all flags a - set deny all flag c - set deny create flag m -
+set deny modify flag d - set deny delete flag
 
 # RETURN VALUE
 

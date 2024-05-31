@@ -134,7 +134,7 @@ email population can be determined with the aid of the bogotune program.
 
 if **LOGFIFO** is defined and points to a named pipe, bogofilter writes
 the X-Bogosity header to the pipe. If **SPAMFD** is defined, bogofilter
-write sthe X-Bogosity header to descriptor *SPAMFD*.
+write sthe X-Bogosity header to descriptor **SPAMFD**.
 
 # OPTIONS
 
