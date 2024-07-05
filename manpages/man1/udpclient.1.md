@@ -32,11 +32,12 @@ can use shell redirection to redirect the output to a file.
 
 **-t** *timeout*  
 With this option, **udpclient** will timeout after *timeout* seconds
-when **-r** is given.
+when **-r** is given. default is 5 seconds
 
 # Example
 
     This example uses udpclient to send a packet to greylisting server on localhost, port 1999
+
     printf "I127.0.0.1\0Ftestuser01@example.com\0Ttestuser01@example.com\0Ttestuser02@example.com\0\0" > /tmp/in
     udpclient -h 127.0.0.1 -p 1999 2>/tmp/out < /tmp/in
 
@@ -47,8 +48,7 @@ fail, a diagnostic message is printed.
 
 # HISTORY
 
-**udpclient(1)** was written by Manvendra Bhangui, originally for
-**Tagrem Technologies Pvt. Ltd.**. - https://www.tagrem.com.
+Manvendra Bhangui
 
 # SEE ALSO
 [udplogger(8)](https://github.com/indimail/indimail-mta/wiki/udplogger.8),

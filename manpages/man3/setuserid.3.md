@@ -10,7 +10,7 @@ int **setuserid**(char\* *user*, int *supp*, char \**groups*);
 
 # DESCRIPTION
 
-setuserid sets the effective user ID, effective group ID of user*user*
+setuserid sets the effective user ID, effective group ID of user *user*
 using user ID, group ID from the passwd(5) database. It uses setuid(2)
 to set the effective user ID, setgid(2) to set the effective gorup ID.
 If *supp* is non zero, setgroups(2) is used to set supplementary groups

@@ -108,6 +108,12 @@ Print status for log processes
 **--days or -d**  
 Print uptime/downtime in days, hours, minutes and seconds.
 
+**--stop or -s**  
+Stop all currently running services
+
+**--resume or -r**  
+Resume all services that were stopped earlier using -s option.
+
 **--no-pager or -n**  
 Do not use print output through a pager
 

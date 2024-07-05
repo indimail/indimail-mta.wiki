@@ -18,10 +18,10 @@ supervise(8) with use of multilog(8) to log the messages on disk.
 Timeout out read after *timeout* seconds
 
 **-p** *port*  
-Connect to port *port*
+bind on port *port*
 
 *ipaddr*\[:*port*\]  
-Connect to host *host* on port *port*. If port is omitted, it binds on
+Listen on host *host* on port *port*. If port is omitted, it binds on
 port 3000. This overrides the value specified by -p option.
 
 # RETURN VALUE
@@ -31,8 +31,7 @@ fail, a diagnostic message is printed.
 
 # AUTHORS
 
-**udplogger(8)** has been written by Manvendra Bhangui for **Tagrem
-Technologies Pvt. Ltd.**. - https://www.tagrem.com
+Manvendra Bhangui
 
 # SEE ALSO
 [udpclient(1)](https://github.com/indimail/indimail-mta/wiki/udpclient.1),

@@ -16,7 +16,7 @@ name is *user*; the user's uid and gid in decimal are *uid* and *gid*;
 the user's home directory is *homedir*; and messages to *local* will be
 handled by *homedir***/.qmail***dashext*.
 
-In case of trouble,**qmail-getpw** exits nonzero without printing
+In case of trouble, **qmail-getpw** exits nonzero without printing
 anything.
 
 **WARNING**: The operating system's **getpwnam** function, which is at
@@ -34,8 +34,8 @@ to use an internal implementation of **getpwnam**(3) - **qgepwnam**(3).
 **qmail-getpw** considers an account in **/etc/passwd** to be a user if
 
     (1) the account has a nonzero uid,
-    (2) the account's home directory exists (and is visible to qmail-getpw), and
-    (3) the account owns its home directory.
+    (2) the account's home directory exists (and is visible to
+        qmail-getpw), and (3) the account owns its home directory.
 
 **qmail-getpw** ignores account names containing uppercase letters.
 **qmail-getpw** also assumes that all account names are shorter than 32
