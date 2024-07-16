@@ -9,13 +9,13 @@ sys-checkpwd - indimail-mta checkpassword program for authentication
 # DESCRIPTION
 
 **sys-checkpwd** supports authentication for ESMTP AUTH option in
-**qmail-smtpd(8)**, allowing the LOGIN, PLAIN, and CRAM-MD5, CRAM-SHA1,
-CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD,
-DIGEST-MD5 AUTH types. **sys-checkpwd** looks up userids in the systems
-authentication database (/etc/passwd or /etc/shadow). **sys-checkpwd**
-needs to be setuid root to function. **sys-checkpwd** drops all root
-privileges after reading the shadow(5) file, switches to the real uid of
-the invoking process.
+**qmail-smtpd(8)**, allowing the LOGIN, PLAIN, XOAUTH2, and CRAM-MD5,
+CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512,
+CRAM-RIPEMD, DIGEST-MD5 AUTH types. **sys-checkpwd** looks up userids in
+the systems authentication database (/etc/passwd or /etc/shadow).
+**sys-checkpwd** needs to be setuid root to function. **sys-checkpwd**
+drops all root privileges after reading the shadow(5) file, switches to
+the real uid of the invoking process.
 
 As reflected in the **qmail-smtpd(8)** man page, **qmail-smtpd(8)** must
 be invoked with three arguments: hostname, path of the sys-checkpwd
@@ -31,9 +31,9 @@ to descriptor 4 and the data which was earlier read on descriptor 3 is
 written back on descriptor 4. The alternate program is invoked when
 sys-checkpwd doesn't support authentication for the supplied login name.
 
-For LOGIN, PLAIN AUTH types, the information supplied on descriptor 3 is
-a login name terminated by \0 and password terminated by \0.
-**sys-checkpwd** encrypts the password using cyrpt(3) routine and
+For LOGIN, PLAIN, XOAUTH2 AUTH types, the information supplied on
+descriptor 3 is a login name terminated by \0 and password terminated by
+\0. **sys-checkpwd** encrypts the password using crypt(3) routine and
 compares it against the value present in the passwd database. The
 encrypted password can be in DES, MD5, SHA-256 or SHA-512 hash.
 
@@ -53,13 +53,13 @@ temporary problem checking the password, **sys-checkpwd** exits 111.
 hostname is simply used to form the CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
 CRAM-SHA256, CRAM-SHA384, CRAM-RIPEMD, DIGEST-MD5 challenge.
 **qmail-smtpd** invokes **sys-checkpwd**, feeding it the username and
-password, in the case of LOGIN or PLAIN, or the username, challenge, and
-response, in the case of CRAM-MD5, CRAM-SHA1, CRAM-RIPEMD, DIGEST-MD5.
-If the user checks out, **sys-checkpwd** exits with a status of 0 for
-the user to be authenticated. Otherwise, subprogram should exit with a
-non-zero status, or call an alternate checkpassword program. The last
-subprogram can usually be /usr/bin/false (or /bin/false, depending on
-your flavor of OS).
+password, in the case of LOGIN, PLAIN, XOAUTH2 or the username,
+challenge, and response, in the case of CRAM-MD5, CRAM-SHA1,
+CRAM-RIPEMD, DIGEST-MD5. If the user checks out, **sys-checkpwd** exits
+with a status of 0 for the user to be authenticated. Otherwise,
+subprogram should exit with a non-zero status, or call an alternate
+checkpassword program. The last subprogram can usually be /usr/bin/false
+(or /bin/false, depending on your flavor of OS).
 
 For getting the user's encrypted password, **sys-checkpwd**(8) uses
 getpwnam(3) and getspnam(3) from glibc(7). It can use an internal

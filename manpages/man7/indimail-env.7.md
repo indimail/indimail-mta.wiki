@@ -41,7 +41,10 @@ then bouncing the mail after discovring that the account doesn't exist
 
 *AUTH_SMTP*  
 If set, **qmail-remote**(8) will use authenticated SMTP with the remote
-host before starting delivery.
+host before starting delivery. Supported values are LOGIN, PLAIN,
+XOAUTH2, CRAM-MD5, CRAM-RIPEMD, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256,
+CRAM-SHA384, CRAM-SHA512, DIGEST-MD5, SCRAM-SHA1, SCRAM-SHA-1-PLUS,
+SCRAM-SHA256, SCRAM-SHA-256-PLUS
 
 *BADEXT*  
 Override */etc/indimail/control/badext*. List of extensions that are
@@ -199,7 +202,9 @@ recipient address. If this is not set, \$EXT@\$HOST is used.
 Used by various indimail-virtual programs and **qmail-smtpd**(8) when
 domain component is missing in addresses.
 
-*DISABLE_AUTH_LOGIN*, *DISABLE_AUTH_PLAIN*, *DISABLE_CRAM_MD5*, *DISABLE_CRAM_RIPEMD*,  
+*DISABLE_AUTH_LOGIN*, *DISABLE_AUTH_PLAIN*, *DISABLE_AUTH_OAUTH2*,  
+
+*DISABLE_CRAM_MD5*, *DISABLE_CRAM_RIPEMD*,  
 
 *DISABLE_CRAM_SHA1*, *DISABLE_CRAM_SHA224*, *DISABLE_CRAM_SHA256*, *DSABLE_CRAM_SHA384*,  
 

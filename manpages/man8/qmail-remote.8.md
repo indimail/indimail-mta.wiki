@@ -89,11 +89,12 @@ username and secret is provided in the
 detail in the section **CONTROL FILES**. **qmail-remote** uses libgsasl
 to use GNU Simple Authentication and Security Layer detailed here
 https://www.gnu.org/software/gsasl. **qmail-remote** supports LOGIN,
-PLAIN, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384,
-CRAM-RIPEMD, DIGEST-MD5 authentication using built-in functions and
-SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS
-authentication provided by libgsasl. Note that DIGEST-MD5 has been moved
-to historic (https://www.rfc-editor.org/rfc/rfc6331.html).
+PLAIN, XOAUTH2, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256,
+CRAM-SHA384, CRAM-RIPEMD, DIGEST-MD5 authentication using built-in
+functions and SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS,
+SCRAM-SHA-256-PLUS authentication provided by libgsasl. Note that
+DIGEST-MD5 has been moved to historic
+(https://www.rfc-editor.org/rfc/rfc6331.html).
 
 **qmail-remote** supports **Bounce Address Tag Validation (BATV)**. It
 uses BATV to replace an envelope sender like mailbox@example.com with
@@ -165,19 +166,25 @@ K
 no supported AUTH method found, continuing without authentication.
 
 Z  
-Connected to *host* but authentication was rejected (AUTH PLAIN).
-
-Z  
 Connected to *host* but unable to base64encode (plain).
 
 Z  
-Connected to *host* but authentication was rejected (plain)."
+Connected to *host* but unable to base64encode (challenge).
 
 Z  
-Connected to *host* but authentication was rejected (AUTH LOGIN).
+Connected to *host* but unable to base64encode (username+digest).
+
+Z  
+Connected to *host* but unable to base64encode (oauth2).
+
+Z  
+Connected to *host* but unable to base64encode (oauth2 error).
 
 Z  
 Connected to *host* but unable to base64encode user.
+
+Z  
+Connected to *host* but unable to base64encode password.
 
 Z  
 Connected to *host* but authentication was rejected (username).
@@ -190,9 +197,9 @@ Connected to *host* but authentication was rejected (password).
 
 Z  
 Connected to *host* but authentication was rejected (AUTH LOGIN, PLAIN,
-CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512,
-CRAM-RIPEMD, DIGEST-MD5, SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS,
-SCRAM-SHA-256-PLUS)
+XOAUTH2, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384,
+CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5, SCRAM-SHA-1, SCRAM-SHA-256,
+SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS)
 
 Z  
 Connected to *host* but unable to base64decode challenge.
@@ -496,7 +503,7 @@ password variables that **qmail-remote** will use for authenticated
 SMTP.
 
 If there are several assignments for the same *addr* address,
-**qmail-remote will use the first one.**
+**qmail-remote** will use the first one.
 
 *addr* is interpreted without regard to case.
 
@@ -529,12 +536,12 @@ You can create */etc/indimail/control/remote_auth.cdb* from
 
 **AUTH_SMTP** can have the values SCRAM-SHA-256-PLUS, SCRAM-SHA-256,
 SCRAM-SHA-1-PLUS, SCRAM-SHA-1, DIGEST-MD5, CRAM-RIPEMD, CRAM-SHA512,
-CRAM-SHA384, CRAM-SHA256, CRAM-SHA224, CRAM-SHA1, CRAM-MD5, LOGIN or
-PLAIN to use the desired authentication method. AUTH_SMTP can also be an
-empty string to let qmail-remote choose an authentication method in the
-order listed above. If no method from the above list is found supported
-by the remote server, qmail-remote will continue without using
-authentication. Remember that authenticated smtp gets disabled if
+CRAM-SHA384, CRAM-SHA256, CRAM-SHA224, CRAM-SHA1, CRAM-MD5, LOGIN,
+PLAIN, XOAUTH2 to use the desired authentication method. AUTH_SMTP can
+also be an empty string to let qmail-remote choose an authentication
+method in the order listed above. If no method from the above list is
+found supported by the remote server, qmail-remote will continue without
+using authentication. Remember that authenticated smtp gets disabled if
 username and password have not been configured in **smtproutes** control
 file or the **SMTPROUTE** / **X-SMTPROUTES** environment variable.
 
@@ -545,7 +552,7 @@ the user’s PBKDF2-prepared password. The salted password value can be
 derived by using the --mkpasswd parameter for the gsasl(1) utility.
 indimail has vpasswd(1) / vmoduser(1), which use
 gsasl_scram_secrets_from_password(3) API to set passwords for AUTH
-PLAIN, LOGIN, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256,
+PLAIN, LOGIN, XOAUTH2, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256,
 CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5, SCRAM-SHA-1,
 SCRAM-SHA-256 methods. The hex-encoded salted password can be used to
 avoid storing a clear-text credential in the client, however note that
@@ -560,6 +567,7 @@ the following environment variables.
 
     	DISABLE_AUTH_LOGIN
     	DISABLE_AUTH_PLAIN
+    	DISABLE_AUTH_OAUTH2
     	DISABLE_CRAM_MD5
     	DISABLE_CRAM_SHA1
     	DISABLE_CRAM_SHA224
@@ -573,9 +581,9 @@ the following environment variables.
     	DISABLE_SCRAM_SHA1_PLUS
     	DISABLE_SCRAM_SHA256_PLUS
 
-If you set the environment variable **SECURE_AUTH**, AUTH LOGIN and AUTH
-PLAIN gets disabled, unless qmail-remote has opened a TLS session wth
-the remote host. See the control file *clientcert.pem*.
+If you set the environment variable **SECURE_AUTH**, AUTH LOGIN, AUTH
+PLAIN and AUTH XOUTH2 gets disabled, unless qmail-remote has opened a
+TLS session with the remote host. See the control file *clientcert.pem*.
 
 If all connections to the *relay* server fail for a *max_tolerance*
 seconds, further connections to the same server are avoided for a period

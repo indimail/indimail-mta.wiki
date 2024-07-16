@@ -81,7 +81,6 @@ NOTE: *children* scope requiers LDAPv3 subordinate feature extension.
 # SEE ALSO
 [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
 [vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8),
-systpass(8)
 pam-checkpwd(8)
 [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8),
-[pam-multi(8)](https://github.com/indimail/indimail-mta/wiki/pam-multi.8),
+[pam-multi(8)](https://github.com/indimail/indimail-mta/wiki/pam-multi.8)

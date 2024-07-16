@@ -46,7 +46,7 @@ Author
 NOTES
 1.
 SMAP1
-http://www.courier-mta.org/cone/smap1.html
+https://www.courier-mta.org/cone/smap1.html
 2.
 [maildiracl(1)](https://github.com/indimail/indimail-mta/wiki/maildiracl.1)
 http://www.courier-mta.org/maildiracl.html

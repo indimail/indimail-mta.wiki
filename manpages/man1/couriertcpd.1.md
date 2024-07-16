@@ -63,7 +63,8 @@ network connections will be rejected.
 > connections only from the local system. When multiple port numbers are
 > specified, it is also possible to selectively bind different network
 > addresses to each port number when *list* specifies more than one port
-> number. See "**Multiple port list**\[1\]" below for more information.
+> number. See the section called “MULTIPLE PORT LIST” below for
+> information.
 
 -block=*zone*\[=*display_zone*\]\[,*var*\[/*n.n.n.n*\]\[,*msg*\]\] or
 -allow=*zone*\[=*display_zone*\]\[,*var*\[/*n.n.n.n*\[,\]\]\]
@@ -126,8 +127,8 @@ network connections will be rejected.
 > the POP3 server at the same time.
 >
 > The **-maxperip** option can be overridden for a given IP address by
-> setting the **MAXCPERIP** environment variable, see “Setting
-> environment variables” for more information.
+> setting the **MAXCPERIP** environment variable, see the section called
+> “Setting environment variables” for more information.
 
 -maxprocs=*n*
 
@@ -150,10 +151,10 @@ network connections will be rejected.
 > the local addres, do not initialize the **TCPREMOTEHOST** or
 > **TCPLOCALHOST** environment variables (see below).
 
--noidentlookup
+-haproxy*=options*
 
-> Do not perform an *ident* lookup, and do not initialize the
-> **TCPREMOTEINFO** environment variable.
+> Enable the HAProxy protocol. See the section called “ENABLING HAPROXY”
+> for more information.
 
 -pid=*filename*
 
@@ -211,9 +212,9 @@ network connections will be rejected.
 # MULTIPLE PORT LIST
 
 The *list* argument can be a comma-separated list of multiple port
-numbers. **couriertcpd** will create network connections on any listed
-port. Each port number can be optionally specified as "address.port",
-for example:
+numbers. **couriertcpd** listens for network connections on every listed
+port. Each port number is optionally specified as “address.port”, for
+example:
 
 >     couriertcpd -pid=/var/run/smtp.pid 127.0.0.1.25,999 program
 
@@ -252,13 +253,12 @@ reject connections from. An access file is optional. Without an access
 file **couriertcpd** accepts a connection from any IP address.
 
 Both IPv4 and IPv6 addresses can be specified, if IPv6 support is
-available. A non-standard syntax is currently used to specify IPv6
-addresses. This is subject to change in the near future. IPv6 support is
-currently considered to be experimental.
+available. A slightly non-standard syntax is used to specify IPv6
+addresses.
 
 The access file is a binary database file thats usually created by a
-script, such as **makesmtpaccess**(8)\[2\], or
-**makeimapaccess**(8)\[3\], from one or more plain text files. Blank
+script, such as **makesmtpaccess**(8)\[1\], or
+**makeimapaccess**(8)\[2\], from one or more plain text files. Blank
 lines in the text file are ignored. Lines that start with the \#
 character are also ignored.
 
@@ -269,26 +269,26 @@ from an IP address range:
 
 >     netblock<tab>deny
 
-*netblock* is an IP address, such as 192.68.0.2. \<tab\> is the ASCII
+*netblock* is an IP address, such as 192.168.0.2. \<tab\> is the ASCII
 tab character. There MUST be exactly one tab character after the IP
 address and the word "deny".
 
 You can also block connections from an entire network C block:
 
->     192.68.0<tab>deny
+>     192.168.0<tab>deny
 
-This blocks connections from IP addresses 192.68.0.0 through
-192.68.0.255. Blocking connections from an entire B or A network block
+This blocks connections from IP addresses 192.168.0.0 through
+192.168.0.255. Blocking connections from an entire B or A network block
 works the same way.
 
 Use the word "allow" instead of "deny" to explicitly allow connections
 from that IP address or netblock. For example:
 
->     192.68.0<tab>deny
->     192.68.0.10<tab>allow
+>     192.168.0<tab>deny
+>     192.168.0.10<tab>allow
 
-This blocks all connections from 192.68.0.0 to 192.68.0.255 except for
-192.68.0.10. These two lines can occur in any order. **couriertcpd**
+This blocks all connections from 192.168.0.0 to 192.168.0.255 except for
+192.168.0.10. These two lines can occur in any order. **couriertcpd**
 always uses the line with the most specific IP address.
 
 If the IP address of the connection is not found in the access file the
@@ -298,16 +298,6 @@ connections to be rejected:
 >     *<tab>deny
 
 ## IPv6 addresses
-
->   
->
-> **Note**
->
->   
->
-> IPv6 support in the access file is experimental, and is subject to
-> change in a future release. The following syntax is subject to change
-> at any time.
 
 The access file can also specify IPv6 addresses, if IPv6 support is
 available. The existing IPv4 address format is used for IPv6-mapped IPv4
@@ -343,20 +333,20 @@ assignments, separated by commas. The environment variables are set
 before executing **program** or checking access lists (see below). For
 example:
 
->     192.68.0<tab>allow,RELAYCLIENT
->     192.68.0.10<tab>allow,RELAYCLIENT,SIZELIMIT=1000000
+>     192.168.0<tab>allow,RELAYCLIENT
+>     192.168.0.10<tab>allow,RELAYCLIENT,SIZELIMIT=1000000
 
 This sets **RELAYCLIENT** environment variable for connections from the
-192.68.0 block. In addition to that, the **SIZELIMIT** environment
+192.168.0 block. In addition to that, the **SIZELIMIT** environment
 variable is set to 1000000 if the connection comes from the IP address
-192.68.0.10.
+192.168.0.10.
 
 Note that **RELAYCLIENT** must be explicitly specified for the IP
-address 192.68.0.10. The first line is NOT used for connections from
+address 192.168.0.10. The first line is NOT used for connections from
 this IP address. **couriertcpd** only reads one entry from the access
 file, the entry for the most specific IP address.
 
->     192.68.0.10<tab>allow,MAXCPERIP=100
+>     192.168.0.10<tab>allow,MAXCPERIP=100
 
 **couriertcpd** itself implements the **MAXCPERIP** environment variable
 setting in the access file, as an override to the **-maxperip**
@@ -509,7 +499,115 @@ variable.
 
 Including “allowok” keyword in an SPF setting automatically passes the
 SPF check for senders whose IP address is found in an **-allow**-ed
-access list. See **courier**(8)\[4\].
+access list. See **courier**(8)\[3\].
+
+## Using CIDR notation for IPv4 and IPv6 addresses
+
+**makesmtpaccess**(8)\[1\] and **makeimapaccess**(8)\[2\] scripts check
+if the Perl Net::CIDR module is installed. This allows netblocks in the
+access files to use the CIDR notation:
+
+>     192.168.0.0/22<tab>allow,RELAYCLIENT
+
+The scripts internally duplicate this access file entry for “192.168.0”,
+“192.168.1”, “192.168.2”, and “192.168.3”.
+
+# ENABLING HAPROXY
+
+The **-haproxy** option enables support for HAProxy version 1.
+
+>     -haproxy
+
+The default value of this option makes all connections, on all ports
+(see the section called “MULTIPLE PORT LIST”) use the **HAProxy
+protocol**\[4\] (see below on additional settings for controlling this).
+The **-haproxy** option has the following requirements:
+
+> ·
+>
+> A firewall is required to blocks all connections except the ones from
+> HAProxy servers IP address (to ports that use the HAProxy protocol),
+> this is something that must be done separately. Do not use
+> **-haproxy** without a firewall that blocks all other connections (to
+> the listening port).
+
+> ·
+>
+> The network connection between the HAProxy server and **couriertcpd**
+> must be a high availability, and a high quality connection. After
+> accepting each client connection **couriertcpd** waits to read the
+> HAProxy protocol header *before accepting any more connections*.
+
+>     -haproxy=5
+
+An optional **-haproxy** value sets a failsafe timeout in seconds
+(defaults to 15 seconds). **couriertcpd** closes the socket if the
+HAProxy protocol header is not received in the set timeout.
+
+The default 15 second timeout setting should be sufficiently
+conservative. Additionally:
+
+> ·
+>
+> With a high quality, reliable network, and
+
+> ·
+>
+> A robust HAProxy server that sends the protocol header instantly,
+> without delay:
+
+It should not be a problem to use a short timeout of four or five
+seconds in order to minimize the impact of rare, momentary, network
+hiccups.
+
+>   
+>
+> **Note**
+>
+>   
+>
+> Enabling TCP Fast Open (TFO) with HAProxy effectively guarantees an
+> immediate receipt of the protocol header for most connections. It is
+> recommended that TFO is enabled on the the HAProxy (the TFO client)
+> and **couriertcpd** (the TFO server).
+
+Additional settings follow the timeout value, each setting is prefixed
+with a “/”:
+
+>     -haproxy=5/port=143
+>
+>     -haproxy=/port=143
+
+The “/” is still required when the default timeout value is ommited. One
+setting is available:
+
+/port=*n*
+
+> Enable HAProxy support only for connections to this port (this is when
+> when **couriertcpd** accepts connections on multiple ports, see the
+> section called “MULTIPLE PORT LIST”). *n* is one of the ports that
+> **couriertcpd** listens for connection (no error is reported if *n* is
+> not, and this gets ignored). Connections to any other port, that
+> **couriertcpd** listens on, will not have HAProxy support enabled.
+
+/port=*ip*.*n*
+
+> A port number is optionally specified as “address.port”, for example:
+>
+> >     -haproxy=/port=192.168.0.1.8000
+>
+> This enables HAProxy for connections to port 8000 with IP address
+> 192.168.0.1 (presumably this machines IP address). Connections to port
+> 8000 via the loopback interface (localhost) will not use HAProxy.
+
+**-haproxy** options value is actually a comma-separated list:
+
+>     -haproxy=/port=25,/port=587
+
+This is logically equivalent to using two **-haproxy** options, one for
+each value (but only one **-haproxy** option is allowed as a
+command-line argument, so this is the only way to specify multiple proxy
+endpoints).
 
 # ENVIRONMENT VARIABLES
 
@@ -531,32 +629,64 @@ TCPLOCALHOST
 TCPLOCALIP
 
 > The IP address of the local end of the network connection.
+>
+> >   
+> >
+> > **Note**
+> >
+> >   
+> > With the **-haproxy** option this is the local end of the connection
+> > on the HAProxy server.
 
 TCPLOCALPORT
 
-> Rhe number of the port of the local end of the network connection.
+> The number of the port of the local end of the network connection.
+>
+> >   
+> >
+> > **Note**
+> >
+> >   
+> > With the **-haproxy** option this is the local end of the connection
+> > on the HAProxy server.
 
 TCPREMOTEHOST
 
 > The hostname of the connecting host. Like **TCPLOCALHOST**, but for
 > the connecting IP address.
 
+TCPREMOTEINFO
+
+> This is set only when the **-haproxy** option is used, and contains
+> brief text that repeats the contents of **TCPLOCALIP** and
+> **TCPLOCALPORT**. Courier adds this text to the Received: header.
+
 TCPREMOTEIP
 
 > Connecting IP address.
-
-TCPREMOTEINFO
-
-> Identification string received from the IDENT server on the remote IP
-> address. Not set if the IDENT server returned an error, or if the
-> **-noidentlookup** option was specified.
+>
+> >   
+> >
+> > **Note**
+> >
+> >   
+> > With the **-haproxy** option this is the remote end of the
+> > connection on the HAProxy server.
 
 TCPREMOTEPORT
 
 > TCP port of the remote end of the network connection.
+>
+> >   
+> >
+> > **Note**
+> >
+> >   
+> > With the **-haproxy** option this is the remote end of the
+> > connection on the HAProxy server.
 
 # SEE ALSO
-courier(8)\[4\].
+courier(8)\[3\].
 #
 AUTHOR
 Sam
@@ -566,16 +696,15 @@ Author
 #
 NOTES
 1.
-Multiple
-port
-list
-http://www.courier-mta.org/#list
-2.
 makesmtpaccess(8)
 http://www.courier-mta.org/makesmtpaccess.html
-3.
+2.
 [makeimapaccess(8)](https://github.com/indimail/indimail-mta/wiki/makeimapaccess.8)
 http://www.courier-mta.org/makeimapaccess.html
-4.
+3.
 courier(8)
 http://www.courier-mta.org/courier.html
+4.
+HAProxy
+protocol
+https://www.haproxy.org

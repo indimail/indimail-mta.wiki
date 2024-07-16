@@ -80,7 +80,7 @@ You can disable HELP by setteing environment variable **DISABLE_HELP**.
 **qmail-smtpd** includes a 'MAIL FROM:' parameter parser and obeys
 'AUTH' and 'SIZE' advertisements.
 
-**qmail-smtpd** can accept LOGIN, PLAIN, CRAM-MD5, CRAM-SHA1,
+**qmail-smtpd** can accept LOGIN, PLAIN, XOAUTH2, CRAM-MD5, CRAM-SHA1,
 CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-RIPEMD, DIGEST-MD5,
 SCRAM-SHA-1, SCRAM-SHA-1-PLUS, SCRAM-SHA-256, SCRAM-SHA-256-PLUS AUTH
 types. For auth types other than the SCRAM methods, it invokes
@@ -95,17 +95,17 @@ read file descriptor 3 and should in turn return 0 to **qmail-smtpd**,
 effectively setting the environment variables TCPREMOTEINFO and AUTHINFO
 (any supplied value replaced with the authenticated username). One can
 specifically disable the AUTH methods by setting DISABLE_AUTH_LOGIN,
-DISABLE_AUTH_PLAIN, DISABLE_CRAM_MD5, DISABLE_CRAM_SHA1,
-DISABLE_CRAM_SHA224, DISABLE_CRAM_SHA256, DISABLE_CRAM_SHA384,
-DISABLE_CRAM_SHA512, DISABLE_CRAM_RIPEMD, DISABLE_DIGEST_MD5,
-DISABLE_SCRAM_SHA1, DISABLE_SCRAM_SHA1_PLUS, DISABLE_SCRAM_SHA256,
-DISABLE_SCRAM_SHA256_PLUS, environment variable. If you set the
-environment variable **SECURE_AUTH**, AUTH LOGIN and AUTH PLAIN gets
-disabled unless STARTTLS is issued or you run qmail-smtpd under SSL
-(e.g. port 465). You may set **FORCE_TLS** environment variable to deny
-authentication, if the client does not provide the STARTTLS command. The
-*falsepgm* argument is the name of a program that always fails, such as
-**/bin/false**.
+DISABLE_AUTH_PLAIN, DISABLE_AUTH_OAUTH2, DISABLE_CRAM_MD5,
+DISABLE_CRAM_SHA1, DISABLE_CRAM_SHA224, DISABLE_CRAM_SHA256,
+DISABLE_CRAM_SHA384, DISABLE_CRAM_SHA512, DISABLE_CRAM_RIPEMD,
+DISABLE_DIGEST_MD5, DISABLE_SCRAM_SHA1, DISABLE_SCRAM_SHA1_PLUS,
+DISABLE_SCRAM_SHA256, DISABLE_SCRAM_SHA256_PLUS, environment variable.
+If you set the environment variable **SECURE_AUTH**, AUTH LOGIN, AUTH
+PLAIN, AUTH XOAUTH2 gets disabled unless STARTTLS is issued or you run
+qmail-smtpd under SSL (e.g. port 465). You may set **FORCE_TLS**
+environment variable to deny authentication, if the client does not
+provide the STARTTLS command. The *falsepgm* argument is the name of a
+program that always fails, such as **/bin/false**.
 
 qmail-smtpd supports SASL - Simple Authentication and Security Layer
 framework with the GNU SASL library. For SCRAM authentication types,

@@ -1565,7 +1565,7 @@ NOTES
 Courier
 mail
 server
-http://www.courier-mta.org/
+https://www.courier-mta.org/
 2.
 dot-courier(5)
 http://www.courier-mta.org/maildrop/dot-courier.html

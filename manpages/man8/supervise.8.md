@@ -116,7 +116,7 @@ mode. See open(2) for description of O_RDONLY, O_NDELAY
 descriptor 2. Informational messages can be turned on by setting the
 environment variable **VERBOSE**. Warning messages can be turned off by
 setting the environment variable **SILENT**. If you are using **svscan**
-for service startup, as setup for indimail-mta, you can set environment
+for service startup (as setup for indimail-mta), you can set environment
 variables for **supervise** in */service/.svscan/variables* directory.
 
 # SEE ALSO
