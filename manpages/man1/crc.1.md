@@ -33,7 +33,7 @@ to give L2 warnings for changes to such files.
 
       corrupt    - crc changed without date change 
       replaced   - crc + date changed
-      perm       - permissions changed
+      permiss    - permissions changed
       own/grp    - owner or group changed
       deleted    - 
       added      - Print the info for the new file

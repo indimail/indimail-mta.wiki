@@ -463,7 +463,7 @@ Author
 NOTES
 1.
 Courier
-http://www.courier-mta.org
+https://www.courier-mta.org
 2.
 "Environment"
 http://www.courier-mta.org/maildrop/maildropfilter.html#environment
