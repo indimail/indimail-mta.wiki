@@ -15,7 +15,8 @@ message clients like **logclient**(1). The log message protocol is
 simple. The first line is always the hostname on which the log message
 client runs and subsequent lines are log messages. **logsrv**(8)
 receives these messages with the filename and unique serial number
-prefixed to each log message.
+prefixed to each log message. You can use the -v option to have these
+messages written to descriptor 2.
 
 For each client from which log messages are received, **logsrv** creates
 a status file named *hostname*.status in *statusdir*. The status file
@@ -23,8 +24,8 @@ contains the pid and the bytes accumulated from the client represented
 by *hostname*. The byte position in this status file can be displayed by
 **showbytes**(1).
 
-**logsrv** can relay messages to an RPC based log server **rpclog**(8)
-using the -r option.
+**logsrv**(8) can relay messages to an RPC based log server
+**rpclog**(8) using the -r option.
 
 # OPTIONS
 

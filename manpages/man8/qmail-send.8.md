@@ -23,7 +23,8 @@ multi-queue environment, qmail-send will append the queue identifier to
 the delivery number. It uses the value of **QIDENT** environment
 variable set by **qscheduler**. This allows the **matchup**(1) program
 to process the logs in a multi-queue environment. The **matchup**(1)
-program is used by report generation qmailanalog scripts.
+program is used by qmailanalog scripts for generation of various
+reports.
 
 **qmail-send** can load startup plugins from /usr/lib/indimail/plugins
 directory. This directory can be changed by defining the **PLUGINDIR**
@@ -42,11 +43,12 @@ process the *todo* subdir of the incoming queue. **qmail-send**(8) sends
 a single byte 'C' on desciptor 7 to **todo-proc**(8) to indicate that it
 has started. **qmail-send** reads instructions from **todo-proc** on
 descriptor 8. Other instructions that **qmail-send** understands are
-instruction to log a message, instruction to quit. All instructions
+instruction to log a message and instruction to quit. All instructions
 start with a single byte character followed by zero or more bytes and
 terminated by the NULL \0 byte. All communcation between **qmail-send**
-and **todo-processor** happens on descriptors 7 and 8 which are actually
-two pipes setup by **qmail-start**(8).
+and **todo-processor** happens on descriptors 7 and 8, which are
+actually two pipes, setup by **qmail-start**(8). Below are the three
+instructions that **qmail-send** understands.
 
 | Byte \| Description                     |     |
 |:----------------------------------------|:----|
@@ -82,7 +84,8 @@ continues to classifies message but doesn't send the jobs to qmail-send
 until **SIGUSR1** is sent to **qmail-send**. With indimail-mta's
 multi-queue architecture, this feature will most probably never be
 required. But the feature is there in case you are running with a single
-queue and you experience high injection causing sluggish delivery.
+queue and you experience high injection resulting in sluggish delivery
+rate.
 
 **qmail-send** uses **qmail-lspawn** to deliver messages to local
 recipients and **qmail-rspawn** to deliver messages to remote
@@ -119,7 +122,7 @@ using **SRS**. See **indimail-srs**(5) to know how to do this.
 **qmail-send** adds the **X-Bounced-Address** header when creating a
 bounce. It assigns the address that caused the bounce to this header.
 This is useful for programs that generate DKIM signature to use the
-domain in the **X-Bounced-Address** for the d= DKIM-Signature tag.
+domain in the **X-Bounced-Address** for the d= **DKIM-Signature** tag.
 
 If **qmail-send** receives a TERM signal, it will exit cleanly, after
 waiting (possibly more than a minute) for current delivery attempts to
@@ -146,13 +149,13 @@ If the environment variable **USE_SYNCDIR** is enabled, **qmail-send**
 forces BSD style directory syncing. This can also be set by using
 *conf-syncdir* control file.
 
-if the value of the environment variables USE_FSYNC, USE_FDATASYNC,
-USE_SYNCDIR is zero, the corresponding variables is unset. This allows
-setting of these variables for **qmail-local**(8).
+if the value of the environment variables **USE_FSYNC**,
+**USE_FDATASYNC**, **USE_SYNCDIR** is zero, the corresponding variables
+is unset. This allows setting of these variables for **qmail-local**(8).
 
 **qmail-send** can be configured to use a queue with a different split
-subdirectory value than compile time value of 151. This can be done by
-setting the **CONFSPLIT** envrionment variable. Additionally, it can
+subdirectory value than compile time value of **151**. This can be done
+by setting the **CONFSPLIT** envrionment variable. Additionally, it can
 process a queue created with *todo*, *intd* with subdirectory split
 instead of without any split. This can be done by setting the
 **BIGTODO** environment variable.
@@ -160,8 +163,8 @@ instead of without any split. This can be done by setting the
 **qmail-send** runs as *qmails* user, *qmail* group and with
 supplementary groups defined for *qmails* user, if the environment
 variable **USE_SETGROUPS** is set for **qmail-start**(8). If you are
-using signing your messages using DKIM, *qcerts* group should be added
-as a supplementary group for *qmailr* user.
+using signing your messages using **DKIM**, *qcerts* group should be
+added as a supplementary group for *qmailr* user.
 
 # OPTIONS
 

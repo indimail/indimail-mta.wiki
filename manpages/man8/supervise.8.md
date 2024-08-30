@@ -9,30 +9,41 @@ supervise - starts and monitors a service.
 # DESCRIPTION
 
 **supervise**(8) switches to the directory named *s* and starts ./init
-if it exists. It restarts ./init if ./init exits with non-zero status.
-It pauses for 60 seconds after starting ./init, so that it does not loop
-too quickly in case ./init exits immediately. *s* has to be relative to
-the current working directory and cannot start with the dot (**.**) or
-the slash (**/**) character. *parent_ident* is passed as a command line
-argument by **svscan**(8) when starting supervise log process when
-*s*/*log* exists. This is useful when listing supervised log processes
-using the **ps**(1) command.
+if it exists. In case ./init exits with non-zero status, it pauses for
+60 seconds before restarting ./init. The pause is required so that
+supervise doesn't loop too quickly consuming high usage of the CPU. *s*
+has to be relative to the current working directory and cannot start
+with the dot (**.**) or the slash (**/**) character. *parent_ident* is
+passed as a command line argument by **svscan**(8) when starting
+supervise log process when *s*/*log* exists. This is useful when listing
+supervised log processes using the **ps**(1) command.
 
 After ./init exits with zero exit status, **supervise** starts ./run. It
-restarts ./run if ./run exits. It pauses for a second after starting
-./run, so that it does not loop too quickly in case ./run exits
-immediately. **supervise** expects ./run to run in the foreground.
-Sometimes daemon fork themselves into background, which some consider
-bad software design. If you want to monitor such a daemon, set the
-sticky bit on ./run. This makes **supervise** go into **subreaper** mode
-using **prctl**(2) **PR_SET_CHILD_SUBREAPER** on Linux or **procctl**(2)
+restarts ./run if ./run exits. In cae ./run exits with non-zero status,
+it pauses for a second after restarting ./run. The sleep avoids
+supervise from looping quickly when ./run has a problem. **supervise**
+expects ./run to remain in the foreground. Sometimes daemon fork
+themselves into background, which some consider bad software design. If
+you want to monitor such a daemon, set the sticky bit on ./run. This
+makes **supervise** go into **subreaper** mode using **prctl**(2)
+**PR_SET_CHILD_SUBREAPER** on Linux or **procctl**(2)
 **PROC_REAP_ACQUIRE** on FreeBSD. In subpreaper mode or when the
 environment variable **SETPGID** is set, ./run will have it's process
 Group ID set to the value of it's PID. Setting the process Group ID is
 required to monitor ./run reliably when ./run has a command which double
 forks. It is also required in such cases to make **svc**(8) command
-operate and control **supervise** reliably such double forked
-daemon/commands in ./run.
+operate and control **supervise** reliably for such double forked
+daemon/commands in ./run. The script *./run* is passed two command line
+arguments with *s* as argv\[1\] and *how* as argv\[2\]
+
+| how Description                                                  |     |
+|:-----------------------------------------------------------------|:----|
+| abnormal startup When ./run exits on its own                     |     |
+| system failure When supervise is unable to fork to execute ./run |     |
+| manual restart When svc -u or -r is used to start the service    |     |
+| one-time startup When svc -o is used to start the service        |     |
+| auto startup Normal startup after supervise is run by svscan or  |     |
+| manually                                                         |     |
 
 If the file *s*/down exists, **supervise**(8) does not start ./run
 immediately. You can use **svc**(8) to start ./run or to give other
@@ -48,17 +59,15 @@ requires to **SIGTERM** signals to get terminated when started by
 **svscan**(8) running as PID 1.
 
 if the file *s*/shutdown exists **supervise**(8) executes *shutdown*
-when asked to exit. The pid of the process that exited is passed as the
-first argument to *shutdown*.
+when asked to exit. *s* is passed as the first argument and the pid of
+the process that exited is passed as the second argument to *shutdown*.
 
 if the file *s*/alert exists **supervise**(8) executes *alert* whenever
-run exits. The pid of the process that exited is passed as the first
-argument to *alert*. The exit value or signal (if killed by signal) is
-passed as the second argument to *alert*. The third argument is either
-of the strings *exited* or *stopped* / *signalled*.
-
-The last argument to ./run, ./shutdown and ./alert is the full path of
-*s*.
+run exits. *s* is passed as the first argument, the pid of the process
+that exited is passed as the second argument, the exit value or signal
+(if killed by signal) is passed as the third argument to *alert*. The
+fourth argument is either of the strings *exited* or *stopped* /
+*signalled*.
 
 If the directory *run*/*svscan* exists, **supervise**(8) creates the
 directory *s*/*supervise* in *run*/*svscan* where *run* is either /run
