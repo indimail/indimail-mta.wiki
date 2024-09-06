@@ -13,24 +13,24 @@ argument. If *socket* is provided as a path, **tcpclient** uses UNIX
 domain socket to connect (See unix(7)). In this case *port* is not
 provided. If *host* is not a filesystem path, *host* is used as a TCP/IP
 address and TCP port is used where *port* is one argument. *prog*
-consists of one or more arguments. If *prog* is omitted, tcpclient
-enters client mode where it passes data from descriptor 0 to the network
-and data from the network to descriptor 1. client mode is similar to how
-you would use programs like telnet(1), ssh(1), etc.
+consists of one or more arguments. **tcpclient** attempts to connect to
+a TCP server or a UNIX socket. Depending on whether *prog* is provided
+or omitted, **tcpclient** does one of the two things below.
 
-**tcpclient** attempts to connect to a TCP server or a UNIX socket. If
-it is successful, it runs *prog*, with descriptor 6 reading from the
-network/socket and descriptor 7 writing to the network/socket. It also
-sets up several environment variables (see .BR tcp-environ (5)). In
-client mode, when *prog* is not run, **tcpclient** will pass data from
-descriptor 0 to the network/socket and from the network/socket to
-descriptor 1.
+if *prog* is provided, it runs *prog*, with descriptor 6 reading from
+the network/socket and descriptor 7 writing to the network/socket. It
+also sets up several environment variables (see .BR tcp-environ (5)).
+
+If *prog* is omitted, **tcpclient** enters client mode where it passes
+data from descriptor 0 to the network and data from the network to
+descriptor 1. client mode is similar to how you would use programs like
+telnet(1), ssh(1), etc.
 
 **tcpclient** can also initiate a SSL/TLS session with a remote host (-n
-option). This requires a *clientcert* to be provided. One can also do
-opportunistic TLS by using **-s** *starttls* option. The currently
-supported option for *starttls* is **smtp** and **pop3**. **imap** will
-be added later.
+option). This requires a *clientcert* to be provided. In client mode,
+one can also do opportunistic TLS by using **-s** *starttls* option. The
+currently supported option for *starttls* are **smtp**, **pop3** and
+**imap**.
 
 For TLS/SSL sessions, **tcpclient** sets the environment variable
 **TLS_PROVIDER** with details of the TLS connnection if passed the -z
@@ -135,20 +135,13 @@ this option, the actual protocol version used will be negotiated to the
 highest version mutually supported by the client and the server. The
 supported protocols at this moment are TLSv1.2 and TLSv1.3. Older
 protocols have been deprecated and removed. It is best not to use this
-option to let **tcpclient** chose the highest protocol supported.
+option to let **tcpclient** choose the highest protocol supported.
 
 **-s** *startlsType*  
-Specify smtp, pop3 or imap for *starttlsType*. This works differently
-for **server mode** and **client mode**
-
-**client mode - ** In this mode, **tcpclient** will initiate SSL/TLS
-negotation only after issuing **STARTTLS** command to the remote server.
-Currently, only **smtp** is supported.
-
-**server mode - ** In this mode, **tcpclient** will start unencrypted
-and automatically add **STARTTLS** capability for clients. It will
-initiate a TLS session only when it receives **STARTTLS** command from
-client.
+Specify smtp, pop3 or imap for *starttlsType*. This works only when
+running in **client mode** (when *prog* is omitted). In client mode,
+**tcpclient** will initiate SSL/TLS negotation after issuing
+**STARTTLS** command itself to the remote server.
 
 **-m *host***  
 Match *host* with common name in certificate (CN)
@@ -204,44 +197,59 @@ A set of OpenSSL cipher strings. Multiple ciphers contained in a string
 should be separated by a colon. This can be overriden by the -f option.
 
 **CERTDIR**  
-Sub-directory relative to /etc/indimail, having servercert.pem. Default
+Sub-directory relative to /etc/indimail, having clientcert.pem. Default
 is /etc/indimail/certs.
 
 # EXAMPLES
 
-    1. Connect to port 25 and issue the starttls command
-       read from descriptor 0 & write to network, read from network & write to
-       descriptor 1.
-       tcpclient -s smtp 0 25
+    1. Connect to port 25 and issue the starttls command. Use default
+       certificate /etc/indimail/certs/clientcert.pem.
 
-    2. Connect to port 110 and issue the STLS command
-       read from descriptor 0 & write to network, read from network & write to
-       descriptor 1.
-       tcpclient -s pop3 0 110
+       $ tcpclient -n "" -s smtp 0 25
 
-    3. Connect to port 25 on 127.0.0.1 like telnet
-       read from descriptor 0 & write to network, read from network & write to
-       descriptor 1.
-       tcpclient 127.0.0.1 25
+    2. Connect to port 110 and issue the STLS command. Use default certificate
+       /etc/indimail/certs/clientcert.pem.
 
-    4. Connect to port 465 on 127.0.0.1 like openssl s_client
-       read from descriptor 0 & write to network, read from network & write to
-       descriptor 1.
-       tcpclient -n /etc/indimail/certs/clientcert.pem 127.0.0.1 25
+       $ tcpclient -n "" -s pop3 0 110
 
-    5. Run a script under tcpclient that connects to a SSL server on port 5555
+    3. Connect to port 143, issue the STARTTLS  command and then run a script.
+       read from descriptor 6 reads from network, write to descriptor 1 writes
+       to network. Use default certificate /etc/indimail/certs/clientcert.pem.
+
+       $ tcpclient -n "" -s imap 0 143 /usr/bin/my_script
+
+    4. Connect to port 143 and issue the STARTTLS command, like openssl
+       s_client -starttls. Use default certificate
+       /etc/indimail/certs/clientcert.pem.
+
+       $ tcpclient -n "" -s imap 0 143
+
+    5. Connect to port 25 on 127.0.0.1.
+
+       $ tcpclient 127.0.0.1 25
+
+    6. Connect to port 465 on 127.0.0.1 like openssl s_client
+
+       $ tcpclient -n /etc/indimail/certs/clientcert.pem 127.0.0.1 465
+
+    7. Run a script under tcpclient that connects to a SSL server on port 5555
        read from descriptor 6 reads from network, write to descriptor 7 writes
        to network. Certificate used is the value of TLS_CERTFILE env variable.
-       tcpclient -n "" 0 5555 /usr/bin/my_script
 
-    6. Connect to qmail-smtpd on UNIX socket /run/indimail/smtpd like telnet
-       read from descriptor 0 & write to socket, read from socket & write to
-       descriptor 1.
+       $ tcpclient -n "" 0 5555 /usr/bin/my_script
+
+    8. Connect to qmail-smtpd on UNIX socket /run/indimail/smtpd like telnet
+       read from descriptor 0 reads from socket, write to descriptor 1 writes
+       to socket.
+
        a) run tcpserver
-       tcpserver -vn /etc/indimail/certs/servercert.pem \
+
+       $ tcpserver -vn /etc/indimail/certs/servercert.pem \
          /run/indimail/smtpd /usr/sbin/qmail-smtpd
+
        b) run tcpclient
-       tcpclient -n /etc/indimail/certs/servercert.pem /run/indimail/smtpd
+
+       $ tcpclient -n /etc/indimail/certs/clientcert.pem /run/indimail/smtpd
 
 # SEE ALSO
 [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1),

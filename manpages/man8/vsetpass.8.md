@@ -43,21 +43,20 @@ and password change attempts whether they are successful or not.
 # EXAMPLE CLIENT-SERVER CONVERSATION
 
 All messages passed between server and client are text based allowing a
-client session to be easily mimicked with telnet. Using telnet, changing
-a user's password would look like this:
+client session to be easily mimicked with tcpclient(1) or telnet(1).
+Using tcpclient, changing a user's password would look like this:
 
-Connected to localhost.localdomain (127.0.0.1).  
-Escape character is '^\]'.  
-200 indimail.org hello, who are you?\r\n  
-user \<username\>\r\n  
-200 Your password please.\r\n  
-pass \<current password\>  
-200 Your new password please.\r\n  
-newpass \<new password\>\r\n  
-200 Password changed, thank-you.\r\n  
-quit\r\n  
-200 Bye.\r\n  
-Connection closed by foreign host.
+    $ tcpclient -n /etc/indimail/certs/clientcert.pem 0 poppassd
+    200 indimail.org hello, who are you?\r\n
+    user <username>\r\n
+    200 Your password please.\r\n
+    pass <current password>
+    200 Your new password please.\r\n
+    newpass <new password>\r\n
+    200 Password changed, thank-you.\r\n
+    quit\r\n
+    200 Bye.\r\n
+    Connection closed by foreign host.
 
 # BUGS
 

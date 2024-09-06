@@ -17,10 +17,9 @@ change their passwords from remote locations.
 and uses the **setpassword** interface for setting the password.
 **checkpassword** interface provides a simple, uniform password-checking
 interface to all root applications. It is suitable for use by
-applications such as login, ftpd, and pop3d. **setpassword** interface
-provides a simple, uniform password-setting interface to all root
-applications. It is suitable for use by applications such as pop3d,
-imapd.
+applications such as login, ftpd. **setpassword** interface provides a
+simple, uniform password-setting interface to all root applications. It
+is suitable for use by applications such as pop3d, imapd.
 
 *checkprogram*, *subprogram* should be **checkpassword** compatible
 programs. **qmail-poppass** invokes *checkprogram*, which reads on file
@@ -54,26 +53,26 @@ change attempts whether they are successful or not.
 # EXAMPLE CLIENT-SERVER CONVERSATION
 
 All messages passed between server and client are text based allowing a
-client session to be easily mimicked with telnet. Using telnet, changing
-a user's password would look like this:
+client session to be easily mimicked with telnet on an unencrypted
+channel. On an encrypted channel you can use **tcpclient**(1), using
+which changing a user's password would look like this:
 
-Connected to localhost.localdomain (127.0.0.1).  
-Escape character is '^\]'.  
-200 indimail.org hello, who are you?\r\n  
-user \<username\>\r\n  
-200 Your password please.\r\n  
-pass \<current password\>  
-200 Your new password please.\r\n  
-newpass \<new password\>\r\n  
-200 Password changed, thank-you.\r\n  
-quit\r\n  
-200 Bye.\r\n  
-Connection closed by foreign host.
+    $ tcpclient -n /etc/indimail/certs/clientcert.pem 0 poppassd
+    200 indimail.org hello, who are you?\r\n
+    user <username>\r\n
+    200 Your password please.\r\n
+    pass <current password>
+    200 Your new password please.\r\n
+    newpass <new password>\r\n
+    200 Password changed, thank-you.\r\n
+    quit\r\n
+    200 Bye.\r\n
+    Connection closed by foreign host.
 
 # BUGS
 
 If you've found a bug in **qmail-poppass**, please report it to
-mbhangui@gmail.com
+manvendra@indimail.org
 
 # SEE ALSO
 [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8),
@@ -81,6 +80,11 @@ mbhangui@gmail.com
 #
 AUTHOR
 qmail-poppass
+is
+based
+on
+poppassd
+and
 was
 written
 by

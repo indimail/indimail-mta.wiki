@@ -4,7 +4,7 @@ dotls - Generic TLS/SSL protocol wrapper for non-TLS programs
 
 # SYNOPSIS
 
-**dotls** \[-nNdcLftDMCTz \] \[-s smtp\|pop3\] *prog* *arg ...*
+**dotls** \[-nNdcLftDMCTz \] \[-s smtp\|pop3\|imap\] *prog* *arg ...*
 
 # DESCRIPTION
 
@@ -16,11 +16,11 @@ gory details of SSL/TLS.
 application typically creates a network connection, then runs **dotls**
 with appropriate options to encrypt the network connection with SSL/TLS.
 **dotls** can also do opportunistic SSL/TLS (or delayed encryption) for
-SMTP or POP3 in server mode.
+SMTP, POP3 or IMAP in server mode.
 
 **dotls** can be run under **tcpserver**(1) to provide SSL/TLS or
-opportunistic TLS for qmail-smtpd, qmail-pop3d. This is known as
-**server mode**.
+opportunistic TLS for qmail-smtpd, qmail-pop3d and imapd. This is known
+as **server mode**.
 
 **dotls** can be run under **tcpclient**(1) to connect to any SSL/TLS
 enabled server. This is known is **client mode**. This gets enabled when
@@ -117,11 +117,11 @@ Timeout on TLS/SSL connect in client mode or TLS/SSL accept in server
 mode if attempt exceeds *timeoutconn* seconds.
 
 \-**s** *startlsType*  
-Specify smtp or pop3 for *starttlsType*. In this mode, **dotls** will
-offer STARTTLS extension. It will initiate SSL/TLS negotation only when
-it receives **STARTTLS** command from client. Currently, **smtp** and
-**pop3** are supported. If this is not provided, **dotls** will directly
-initiate a TLS session.
+Specify smtp, pop3 or imap for *starttlsType*. In this mode, **dotls**
+will offer STARTTLS extension. It will initiate SSL/TLS negotation only
+when it receives **STARTTLS** command from client. Currently, **smtp**,
+**pop3** and imap are supported. If this is not provided, **dotls** will
+directly initiate a TLS session.
 
 \-**T**  
 **tcpclient** mode. In this mode, **dotls** acts as a tls client,
@@ -164,29 +164,46 @@ should be separated by a colon. This can be overriden by the -f option.
 
 # EXAMPLES
 
-    1. Add STARTTLS extension for qmail-smtpd
-       tcpserver 0 25 /usr/bin/dotls -s smtp /var/qmail/bin/qmail-smtpd
+    1. Add STARTTLS extension for netqmail/notqmail qmail-smtpd
 
-    2. Provide SMTPS service on port 465 for qmail-smtpd
-       tcpserver 0 465 /usr/bin/dotls /var/qmail/bin/qmail-smtpd
+       $ tcpserver 0 25 /bin/dotls -s smtp /var/qmail/bin/qmail-smtpd
 
-    3. Add STLS extension for qmail-pop3d
-       tcpserver 0 110 /usr/bin/dotls -s pop3 qmail-popup host \
+    2. Provide SMTPS service on port 465 for netqmail/notqmail qmail-smtpd
+
+       $ tcpserver 0 465 /bin/dotls /var/qmail/bin/qmail-smtpd
+
+    3. Add STLS extension for netqmail/notqmail qmail-pop3d
+
+       $ tcpserver 0 110 /bin/dotls -s pop3 qmail-popup host \
          checkpassword qmail-pop3d Maildir
 
-    4. Provide POP3S service on port 993 for qmail-pop3d
-       tcpserver 0 993 /usr/bin/dotls qmail-popup host checkpassword \
+    4. Provide POP3S service on port 993 for netqmail/notqmail qmail-pop3d
+
+       $ tcpserver 0 993 /bin/dotls qmail-popup host checkpassword \
          qmail-pop3d Maildir
 
     5. Run a script under tcpclient that connects to a SSL server on port 5555
        read from descriptor 0 reads from network & write to descriptor 1 writes
        to network
-       tcpclient 0 5555 /usr/bin/dotls -T /usr/bin/myscript
+
+       $ tcpclient 0 5555 /bin/dotls -T /usr/bin/myscript
 
     6. Run a script under tcpclient that connects to a SSL server on port 5555
        read from descriptor 6 reads from network & write to descriptor 7 writes
        to network
-       tcpclient 0 5555 /usr/bin/dotls -CT /usr/bin/myscript
+
+       $ tcpclient 0 5555 /usr/bin/dotls -CT /usr/bin/myscript
+
+    7. Provide STARTTLS extension for courier-imap
+
+       $ mkdir -p $HOME/imapd/variables
+       (
+       echo -n "IMAP4rev1 UIDPLUS CHILDREN NAMESPACE THREAD=ORDEREDSUBJECT"
+       echo -n "THREAD=REFERENCES SORT QUOTA IDLE AUTH=CRAM-MD5 AUTH=CRAM-SHA1
+       echo  n "AUTH=CRAM-SHA256"
+       ) > $HOME/imapd/variables/IMAP_CAPABILITY
+       $ tcpserver 0 143 /bin/dotls -s imap envdir $HOME/imapd/variables \
+    	   /usr/sbin/imaplogin /usr/bin/imapd Maildir
 
 # NOTES
 
