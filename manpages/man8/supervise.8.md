@@ -19,7 +19,7 @@ supervise log process when *s*/*log* exists. This is useful when listing
 supervised log processes using the **ps**(1) command.
 
 After ./init exits with zero exit status, **supervise** starts ./run. It
-restarts ./run if ./run exits. In cae ./run exits with non-zero status,
+restarts ./run if ./run exits. In case ./run exits with non-zero status,
 it pauses for a second after restarting ./run. The sleep avoids
 supervise from looping quickly when ./run has a problem. **supervise**
 expects ./run to remain in the foreground. Sometimes daemon fork

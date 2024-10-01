@@ -8,7 +8,7 @@ crcdiff - compare two crc lists and report the difference
 
 **crc** \[-dv\] \[-i *initial_crc*\] file ...
 
-**crcdiff** \[-s\] \[-c *critical_list*\] *crclist* *crclist*
+**crcdiff** \[-Cs\] \[-c *critical_list*\] *crclist* *crclist*
 
 # DESCRIPTION
 
@@ -29,7 +29,8 @@ X.25 link-level protocol).
 
 **crcdiff** compares two crc lists and reports the differences. If -c
 option is used, directories/files listed in *critical_list* will be used
-to give L2 warnings for changes to such files.
+to give L2 warnings for changes to such files. The -C option displays
+the checksum in the diff.
 
       corrupt    - crc changed without date change 
       replaced   - crc + date changed

@@ -8,11 +8,11 @@ vmoveuserdir - move homedir of a virtual user to a new path
 
 # DESCRIPTION
 
-**vmoveuserdir** changes the current homedir path to *new_homedir*,
-moving all existing files to the new path. **vmoveuserdir** has setuid
-bit set and can be run by the root user, by user having uid/gid of the
-domain in /etc/indimail/users/assign or if the user has the gid of the
-domain as a supplementary group.
+**vmoveuserdir** changes the current homedir to *new_homedir*, moving
+all existing files to the new path. **vmoveuserdir** has setuid bit set
+and can be run by the root user, by user having uid/gid of the domain in
+*/etc/indimail/users/assign* or if the user has the gid of the domain as
+a supplementary group.
 
 # POST HANDLE
 
