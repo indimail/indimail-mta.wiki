@@ -38,12 +38,14 @@ option.
 
 The server's address is given by a *socket* path or *host* and *port*.
 *port* may be a name from /etc/services or a number. *host* may be 0,
-referring to the local machine, or a dotted-decimal IP address or IPv6
-address, or a host name; it is fed through qualification using
-dns_ip4_qualify.
-
-If the server has several IP addresses, **tcpclient** tries each address
-in turn.
+referring to the local machine, or a dotted-decimal IPv4/IPv6 address or
+a host name. If the address is not an IPv4/IPv6 address or if the '-e'
+option is specified, the address is fed through qualification using
+dns_ip6_qualify(3)/dns_ip4_qualify(3). If '-e' option is used,
+getaddrinfo(3) is used to get all addresses instead of
+dns_ip6_qualify(3)/dns_ip4_qualify(3). If the server has several IP
+addresses, **tcpclient** tries each address in turn until it gets
+connected.
 
 # OPTIONS
 
@@ -160,6 +162,11 @@ sockets.
 Do not look up the remote host name in DNS; remove the environment
 variable \$TCPREMOTEHOST. This option is not used for UNIX domain
 sockets.
+
+**-e**  
+Lookup remote host name in */etc/hosts*. This option also bypasses
+feeding remote address for qualification using
+dns_ip6_qualify/dns_ip4_qualify.
 
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
