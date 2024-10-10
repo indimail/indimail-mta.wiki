@@ -19,7 +19,7 @@ or omitted, **tcpclient** does one of the two things below.
 
 if *prog* is provided, it runs *prog*, with descriptor 6 reading from
 the network/socket and descriptor 7 writing to the network/socket. It
-also sets up several environment variables (see .BR tcp-environ (5)).
+also sets up several environment variables (see **tcp-environ**(5)).
 
 If *prog* is omitted, **tcpclient** enters client mode where it passes
 data from descriptor 0 to the network and data from the network to
