@@ -31,10 +31,11 @@ makes **supervise** go into **subreaper** mode using **prctl**(2)
 environment variable **SETPGID** is set, ./run will have it's process
 Group ID set to the value of it's PID. Setting the process Group ID is
 required to monitor ./run reliably when ./run has a command which double
-forks. It is also required in such cases to make **svc**(8) command
-operate and control **supervise** reliably for such double forked
-daemon/commands in ./run. The script *./run* is passed two command line
-arguments with *s* as argv\[1\] and *how* as argv\[2\]
+forks (forks in the background). It is also required in such cases to
+make **svc**(8) command operate and control **supervise** reliably for
+such double forked daemon/commands in ./run. The script *./run* is
+passed two command line arguments with *s* as argv\[1\] and *how* as
+argv\[2\].
 
 | how Description                                                  |     |
 |:-----------------------------------------------------------------|:----|
@@ -54,9 +55,9 @@ On receipt of **SIGTERM**, **supervise** sends **SIGTERM** followed by
 **SIGCONT** to its child. It uses **killpg**(3) to send the signal if
 runnning in supreaper mode or when **SETPGID** environment variable is
 set. It uses **kill**(2) to send signals when not running in subreaper
-mod and **SETPGID** environment variable is not set. **supervise**
-requires to **SIGTERM** signals to get terminated when started by
-**svscan**(8) running as PID 1.
+mod and when **SETPGID** environment variable is not set. **supervise**
+requires two **SIGTERM** signals to get terminated when running as a
+logger and when started by **svscan**(8) running as PID 1.
 
 if the file *s*/shutdown exists **supervise**(8) executes *shutdown*
 when asked to exit. *s* is passed as the first argument and the pid of
@@ -97,14 +98,24 @@ process.
 seconds and the second line is service name *w*. *w* refers to the
 service which service *s* should wait *t* secs after service *w* starts
 up. The amount of time *t* is limited to a max of 32767 secs. Any value
-above this value will be limited to 60 secs. *supervise*(8) opens
-*w*/*supervise*/*up* in write mode. If service *w* is up, the write
-returns immediately. If service *w* is down, write will block till *w*
-is up and running. If service *w* doesn't have **supervise** running,
-**supervise** will wait for 60 seconds before opening for write the file
-*w*/*supervise*/*up* again. The default value of 60 seconds gets
-overriden by the **SCANINTERVAL** environment variable used by
-**svscan**(8). If service *w* doesn't exist, *s*/*wait* will be ignored.
+above this value will be limited to 60 secs. The wait for another
+service is implemented by opening *s*/*supervise*/*up* in write mode.
+
+*supervise*(8) opens *s*/*supervise*/*up* in read mode just after it
+executes ./run. Hence, if service *w* is up, write on
+*w*/*supervise*/*up* returns immediately. If service *w* is down, the
+write will block until *w* is up and running. If service *w* doesn't
+have **supervise** running, **supervise** will wait for 60 seconds
+before opening the file *w*/*supervise*/*up* again in read mode. The
+default value of 60 seconds gets overriden by the **SCANINTERVAL**
+environment variable used by **svscan**(8). If service *w* doesn't
+exist, *s*/*wait* will be ignored.
+
+*supervise*(8) opens *s*/*supervise*/*dn* in read mode when asked to
+bring down a service using **svc** (-d or -r option). It opens this
+named pipe after issuing the TERM, CONT signal to the service. Hence, if
+service*w* is down, write on *w*/*supervise*/*dn* returns immediately.
+if service *w* is up, the write will block until *w* is down.
 
 **supervise**(8) creates the following FIFOs for with O_RDONLY\|O_NDELAY
 mode. See open(2) for description of O_RDONLY, O_NDELAY
@@ -117,9 +128,16 @@ mode. See open(2) for description of O_RDONLY, O_NDELAY
   means **supervise**(8) is running.
 
 - *s*/*supervise*/*up* - clients can open this in write mode (O_WRONLY)
-  to test if service *s* is up. Any client that opens this fifo will
-  block until the service *s* is up. If write returns, it means service
-  *s* is running.
+  to test if service *s* is up. Any client that opens this fifo in
+  O_WRONLY mode, will block until the service *s* is up. If write
+  returns, it means service *s* has executed *s*/*run*. **svc**(8) is
+  one such client (-w option) that can be used to check if a service is
+  up.
+
+- *s*/*supervise*/*dn* - clients can open this in write mode to test if
+  service *s* is down. This works like exactly like
+  *s*/*supervise*/*up*. **svc**(8) (-W option) can be used to check if a
+  service is down.
 
 **supervise** logs informational, warning and error messages to
 descriptor 2. Informational messages can be turned on by setting the

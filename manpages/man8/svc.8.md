@@ -1,6 +1,6 @@
 # NAME
 
-svc - controls services monitored by **supervise(8).**
+svc - controls services monitored by **supervise**(8).
 
 # SYNOPSIS
 
@@ -9,7 +9,7 @@ svc - controls services monitored by **supervise(8).**
 # DESCRIPTION
 
 *services* consists of any number of arguments, each argument naming a
-directory used by **supervise**(8).
+directory used by **supervise**.
 
 **svc** applies all the options to each *service* in turn.
 
@@ -53,7 +53,7 @@ Terminate. Send the *service* a TERM signal.
 **-q**  
 Quit. Send the *service* a QUIT signal.
 
-**-1**  
+**-1 \| -U**  
 SIGUSR1. Send the *service* a SIGUSR1 signal.
 
 **-2**  
@@ -66,10 +66,38 @@ Kill. Send the *service* a KILL signal.
 For all options above, the signal will be sent to the entire process
 group instead of just the pid of the *service*.
 
+**-w**  
+Wait. **svc**(8) will wait for *service* to be up. **supervise**(8)
+opens the named pipe *service*/*up* after executing *service*/*run*.
+**svc** opens this named pipe in O_WRONLY mode in blocking mode, thus
+making **svc** wait till the named pipe is opened by **supervise**. This
+option can be used by any program to wait for a supervised service. This
+can also be used by **supervise** to setup inter-dependencies between
+services.
+
+**-W**  
+Wait. **svc**(8) will wait for *service* to be down. **supervise**(8)
+opens the named pipe *service*/*dn* after sending TERM folowed by CONT
+signal to *service*, when svc -d option is used. **svc** opens this
+named pipe in O_WRONLY mode in blocking mode, thus making **svc** wait
+till the named pipe is opened by **supervise**. This option can be used
+by any program to wait for a supervised service.
+
+**-T *timeout***  
+Use *timeout* as timeout when waiting for service to be up or down (-w
+or -W options)
+
 **-x**  
 Exit. **supervise**(8) will exit as soon as the *service* is down. If
 you use this option on a stable system, you're doing something wrong;
-**supervise**(8) is designed to run forever.
+**supervise** is designed to run forever.
+
+# RETURN VALUE
+
+**svc** returns 0 if all operations succeeded, 1 if it was not able to
+open *service*/*supervise*/*control*, 2 if **supervise** for service
+*service* is not running and 3 for timeout. The return value cannot be
+used reliably when **svc** is passed multiple arguments.
 
 # SEE ALSO
 [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),

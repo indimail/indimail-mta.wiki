@@ -5,7 +5,7 @@ logged through multilog.
 
 # SYNOPSIS
 
-**svscanboot** \[ *servicedir* \]
+**svscanboot** \[ *scandir* \]
 
 # DESCRIPTION
 
@@ -15,14 +15,17 @@ command
 svscan /service 2\>&1
 
 If **svscanboot** is given a command-line argument, it starts up svscan
-for the directory *servicedir* given on the command line (instead of
-just svscan /service).
+for the directory *scandir* given on the command line (instead of just
+svscan /service).
 
-**svscanboot** uses **envdir**(8) on *servicedir*/.svscan/variables to
-set environment variables and clear all other environment variables.
+**svscanboot** uses **envdir**(8) on */service*/.svscan/variables to set
+environment variables and clear all other environment variables.
+
+If you pass *scandir* argument to **svscan**, */service* gets replaced
+by *scandir*.
 
 You can set the following typical variables in
-*servicedir*/.svscan/variables directory
+*/service*/.svscan/variables directory
 
      PATH
      SCANINTERVAL  - If set, svscan(8) uses this to look for new services every
@@ -39,6 +42,8 @@ You can set the following typical variables in
                      readproctitle(8)
      UNSHARE       - If set, svscanboot(8) uses unshare --mount command to run
                      svscan(8)
+     VERBOSE       - Display informational messages.
+     SILENT        - Supress warning messages
 
 The recommended old way was to put the following entry in /etc/inittab
 to invoke svscanboot.
@@ -47,7 +52,25 @@ to invoke svscanboot.
 
 Many of the current operating systems use systemd(1) replacement for
 init(1). **svcanboot(8)** should be invoked by your boot scripts -
-systemd(1), upstart(1), init(1) or boot rc scripts.
+systemd(1), upstart(1), init(1) or boot rc scripts. Then standard
+**systemd** service script setup by indimail-mta is
+
+    [Unit]
+    Description=SVscan Service
+    After=local-fs.target network.target
+
+    [Service]
+    ExecStart=/usr/libexec/indimail/svscanboot /service
+    ExecStop=/usr/bin/qmailctl stop
+    Restart=on-failure
+    RestartSec=10
+    Type=simple
+    PrivateTmp=no
+
+    [Install]
+    Alias=indimail.service
+    Alias=indimail-mta.service
+    WantedBy=multi-user.target
 
 # SEE ALSO
 init(1)

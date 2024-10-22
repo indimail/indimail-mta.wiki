@@ -4,70 +4,89 @@ svscan - starts and monitors a collection of services
 
 # SYNOPSIS
 
-**svscan \[ -vs \] \[ *dir* \]**
+**svscan \[ -vs \] \[ *scandir* \]**
 
 # DESCRIPTION
 
 **svscan**(8) starts one **supervise**(8) process for each subdirectory
 of the current directory, up to a limit of 1000 subdirectories. You can
-override using current directory by passing *dir* as an argument. If
-**svscan**(8) is given a command-line argument *dir*, it switches to
-that directory when it starts.
+override using current directory by passing *scandir* as an argument. If
+**svscan** is given a command-line argument *dir*, it switches to that
+directory when it starts.
 
-**svscan**(8) skips subdirectory names starting with dots.
-**supervise**(8) must be in **svscan**'s path. If the environment
-variable **SETSID** is set, **svscan**(8) calls **setsid(2)** to become
-a session leader. When running as a session leader, **svscan** will
-terminate process group if the environment vairable
-**TERMINATE_SESSION** is set. This will terminate all supervise proceses
-started by **svscan** by calling kill(0, 15).
+**svscan** skips subdirectory names starting with dots. **supervise**
+must be in **svscan**'s path. If the environment variable **SETSID** is
+set, **svscan** calls **setsid(2)** to become a session leader. When
+running as a session leader, **svscan** will terminate process group if
+the environment vairable **TERMINATE_SESSION** is set. This will
+terminate all supervise proceses started by **svscan** by calling
+kill(0, 15).
 
-**svscan**(8) optionally starts a pair of supervise(8) processes, one
-for a subdirectory *s*, one for *s*/*log*, with a pipe between them. It
-does this if the name *s* is at most 255 bytes long and *s*/*log*
-exists. **svscan**(8) needs two free descriptors for each pipe. The
-*log* supervise process additionally sets argv2 as *s* to easily locate
-the process in **ps**(1) output like below
+**svscan** optionally starts a pair of **supervise** processes, one for
+a subdirectory *s*, one for *s*/*log*, with a pipe between them. It does
+this if the name *s* is at most 255 bytes long and *s*/*log* exists.
+This makes any output on descriptor 1 of the supervised process *s* to
+be sent through the pipe to the supervise log process *s*/*log*. In this
+case the **supervise** process inherits only descriptor 2 from
+**svscan**. For every pipe it creates, **svscan** needs two free
+descriptors. Hence for *n* services with log subdir, **svscan** will
+require (**2 \* ***n* + 3) descriptors. Make sure **svscan** has enough
+open file limit **RLIMIT_NOFILE** (see **setrlimit**(3), **ulimit**(1),
+**softlimit**(8), **sysctl**(8)). Without the *log* subdirectory,
+**supervise** inherits both descriptors 1 and 2 from **svscan** and
+hence standard open file limit will suffice for supervising large number
+of processes. The *log* supervise process additionally sets
+**argv\[2\]**=*s* to easily locate the process in **ps**(1) output like
+below
 
-    root    1588    1528  0 May05 ?      00:00:00 supervise qmail-smtpd.25
-    root    1589    1528  0 May05 ?      00:00:00 supervise log qmail-smtpd.25
+    $ ps -ef | grep -E "svscan|supervise|COMMAND" | grep -E "svscan|qmail-smtpd|COMMAND"
+        PID    PPID TT       USER     GROUP    COMMAND
+     980727       1 ?        root     root     /usr/sbin/svscan /service
+     980735  980727 ?        root     root     supervise qmail-smtpd.465
+     980736  980727 ?        root     root     supervise log qmail-smtpd.465
+     980741  980727 ?        root     root     supervise qmail-smtpd.25
+     980742  980727 ?        root     root     supervise log qmail-smtpd.25
+     980743  980727 ?        root     root     supervise qmail-smtpd.587
+     980744  980727 ?        root     root     supervise log qmail-smtpd.587
+     980747  980727 ?        root     root     supervise qmail-smtpd.366
+     980749  980727 ?        root     root     supervise log qmail-smtpd.366
 
 For every **supervise** log process it runs, **svscan** also sets
 **SV_PWD**=**s** as an environment variable. **svscan** also sets
 **PPID** environment variable as the process id of the parent for
 supervise proceses and any initialization command it runs.
 
-**svscan** sets environment variable **SERVICEDIR**=*dir* on startup. If
-*dir* argument to **svscan** is omitted than it uses current working
-directory for the value of **SERVICEDIR** environment variable.
-**svscan** also sets the the environment variable **PWD** to *dir*. It
-then writes its pid to the file **.svscan.pid** in /*run*/*svscan*,
-/*var*/*run*/*svscan* (whichever is found first) or the directory *dir*
-if the system doesn't have a **run** tmpfs filesystem or if the
-environment variable **DISABLE_RUN** is set. The pid file is created
+**svscan** sets environment variable **SCANDIR**=*scandir* on startup.
+If *scandir* argument to **svscan** is omitted than it uses current
+working directory for the value of **SCANDIR** environment variable.
+**svscan** also sets the the environment variable **PWD** to *scandir*.
+It then writes its pid to the file **.svscan.pid** in /*run*/*svscan*,
+/*var*/*run*/*svscan* (whichever is found first) or the directory
+*scandir* if the system doesn't have a **run** tmpfs filesystem or if
+the environment variable **DISABLE_RUN** is set. The pid file is created
 exclusively. If the *run* directory is used, writing the pid file
 involves switching directories between the **run** filesystem and the
-*dir* directory. **svscan**(8) uses the pid file to prevent multiple
-copies of **svscan**(8) to run for the same directory. If
-**DISABLE_RUN** is set, **svscan**(8) will use *dir* instead of /*run*
-or /*/var*/*run*. If **DISABLE_RUN** is set, you can have an individual
-invocation of **svscan**(8) run for each *dir* passed on the command
-line. **svscan**(8) uses the /*proc* filesystem to verify if the pid
+*scandir* directory. **svscan** uses the pid file to prevent multiple
+copies of **svscan** to run for the same directory. If **DISABLE_RUN**
+is set, **svscan** will use *scandir* instead of /*run* or
+/*/var*/*run*. If **DISABLE_RUN** is set, you can have an individual
+invocation of **svscan** run for each *scandir* passed on the command
+line. **svscan** uses the /*proc* filesystem to verify if the pid
 belongs to a process named **svscan**, by opening the file
-/*proc*/*pid*/*comm*. **svscan**(8) will start if the file does not
-exist, or if any process with pid *pid* does not exist, or if the pid
-belongs to a non-svscan process. The file **.svscan.pid** is deleted on
+/*proc*/*pid*/*comm*. **svscan** will start if the file does not exist,
+or if any process with pid *pid* does not exist, or if the pid belongs
+to a non-svscan process. The file **.svscan.pid** is deleted on
 **SIGTERM**.
 
 After creating the pid file, **svscan** is designed to run forever. If
-it has trouble creating a pipe or running **supervise**(8), it prints a
+it has trouble creating a pipe or running **supervise**, it prints a
 message to stderr; it will try again 60 seconds (or **SCANINTERVAL**
 environment variable if set) later. If the environment variable
 **AUTOSCAN** is set **svscan** checks for subdirectories again every 60
-seconds. If it sees a new subdirectory, it starts a new **supervise**(8)
-process. If it sees an old subdirectory where a **supervise**(8) process
-has exited, it restarts the **supervise**(8) process. In the **log**
-case it reuses the same pipe so that no data is lost. The default scan
+seconds. If it sees a new subdirectory, it starts a new **supervise**
+process. If it sees an old subdirectory where a **supervise** process
+has exited, it restarts the **supervise** process. In the **log** case
+it reuses the same pipe so that no data is lost. The default scan
 interval of 60 secs can be changed by setting **SCANINTERVAL**
 environment variable. You can also send a **HUP** signal to **svscan**
 to force a directory scan. If running as PID 1, **svscan** will
@@ -84,7 +103,7 @@ missing and the earlier status of the service was down.
 **svscan** output can be driven through **multilog**. If a directory (or
 symlink to a directory) named **/service/.svscan** exists and the
 environment variable **SCANLOG** is defined in
-*/service/.svscan/variables*, **svscan**(8) will redirect its output on
+*/service/.svscan/variables*, **svscan** will redirect its output on
 descriptors 1 and 2 to the supervised service run from the
 **/service/.svscan/log** directory. This simplifies **svscan** startup
 scripts and eliminates the use of **readproctitle**, which does not work
@@ -124,7 +143,7 @@ bit set, *run* is executed once during startup. **INITCMD** can be set
 to full path of an executable / script to override
 */service*/.*svscan*/*run*. If **WAIT_INITCMD** environment variable is
 set, it will additionally wait for *run* to exit, before starting the
-scan of *dir*. Typical use of **INITCMD** is to mount --bind
+scan of *scandir*. Typical use of **INITCMD** is to mount --bind
 /etc/indimail/resolv.conf as /etc/resolv.conf, to redirect all dns
 resolver requests, to locally running **dnscache**(8). A typical *run*
 script to exploit **INITCMD** is as below
@@ -183,9 +202,9 @@ below.
     ---------
     sudo qmailctl start/stop
 
-In a container environment, **svscan**(8) is started through an
-entrypoint for docker/podman and starts as PID 1. This entrypoint is
-implemented using the **docker-entrypoint**(8) script.
+In a container environment, **svscan** is started through an entrypoint
+for docker/podman and starts as PID 1. This entrypoint is implemented
+using the **docker-entrypoint**(8) script.
 
 # OPTIONS
 
@@ -194,8 +213,8 @@ Display informational messages. Normally this is suppressed. You can
 toggle this by sending **svscan** **USR1** signal. Setting this also
 sets **VERBOSE** environment variable, which gets inherited by all
 processes started by svscan. Informational messages can also be turned
-on by setting **VERBOSE** environment variable. Note that
-**supervise**(8) uses **VERBOSE** environment variable.
+on by setting **VERBOSE** environment variable. Note that **supervise**
+uses **VERBOSE** environment variable.
 
 **-s**  
 Suppress warning message. Normally this is printed on the standard
@@ -203,7 +222,7 @@ error. You can toggle this by sending **svscan** **USR2** signal.
 Setting this also sets **SILENT** environment variable, which gets
 inherited by all processes started by svscan. Warning messages can also
 be suppressed by setting **SILENT** environment variable. Note that
-**supervise**(8) also uses the **SILENT** environment variable.
+**supervise** also uses the **SILENT** environment variable.
 
 # SEE ALSO
 proc(5)
