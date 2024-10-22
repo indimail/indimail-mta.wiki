@@ -1,7 +1,7 @@
 # NAME
 
 **svscanboot** - start svscan in service directories, with output/error
-logged through multilog.
+logged through multilog / journalctl
 
 # SYNOPSIS
 
@@ -10,22 +10,40 @@ logged through multilog.
 # DESCRIPTION
 
 **svscanboot** (without any command-line arguments) runs **svscan**
-command
+command with descriptor 0, 1 and 2 redirected to */dev/null*.
 
-svscan /service 2\>&1
+svscan /service
+
+You can configure the default *scandir* to be used when **svscanboot**
+is invoked, without any arguments, in
+*/etc/indimail*/*control*/*servicedir.conf*.
 
 If **svscanboot** is given a command-line argument, it starts up svscan
-for the directory *scandir* given on the command line (instead of just
-svscan /service).
+for the directory *scandir* given on the command line (instead of
+/service or scandir configured in *servicedir.conf*).
 
-**svscanboot** uses **envdir**(8) on */service*/.svscan/variables to set
-environment variables and clear all other environment variables.
+**svscanboot** uses **envdir**(8) on */service*/.*svscan*/*variables* to
+set environment variables and clear all other environment variables.
 
 If you pass *scandir* argument to **svscan**, */service* gets replaced
 by *scandir*.
 
+All output of **svscan** on descriptors 1 and 2 gets logged to
+*/var/log/svc*/*svc*/*svscan*/*current* using **multilog**(8) with
+following script in */service*/.*svscan*/*log*/*run*.
+
+    #!/bin/sh
+    exec /usr/bin/setuidgid qmaill /usr/sbin/multilog t /var/log/svc/svscan
+
+You can log the svscan output to systemd journal by calling
+**splogger**(8) in */service*/.*svcan*/*log*/*run*. If **splogger** is
+used, you can use **journalctl**(1) to view **svscan** logs.
+
+    #!/bin/sh
+    exec /usr/bin/setuidgid qmaill splogger svscan
+
 You can set the following typical variables in
-*/service*/.svscan/variables directory
+*/service*/.*svscan*/*variables* directory.
 
      PATH
      SCANINTERVAL  - If set, svscan(8) uses this to look for new services every
@@ -37,8 +55,8 @@ You can set the following typical variables in
                      starting supervise(8)
      SCANLOG       - If set, svscan(8) logs all messages and errors using
                      multilog with instructions in
-                     servicedir/.svscan/log/run. If not set,
-                     svscanboot(8) pipes stdout, stderr of svscan(8) to
+                     servicedir/.svscan/log/run. If not
+                     set, svscanboot(8) pipes stdout, stderr of svscan(8) to
                      readproctitle(8)
      UNSHARE       - If set, svscanboot(8) uses unshare --mount command to run
                      svscan(8)
@@ -95,5 +113,7 @@ init(1)
 unshare(1)
 unshare(2)
 [svps(1)](https://github.com/indimail/indimail-mta/wiki/svps.1),
+systemd(1)
+journalctl(1)
 ps(1)
 http://cr.yp.to/daemontools.html
