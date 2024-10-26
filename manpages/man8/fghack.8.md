@@ -28,8 +28,8 @@ even though they do not use descriptor 0; so
 might work.
 
 Instead of using **fghack** to handle daemons that puts themselves in
-background, you can set the sticky bit for the run file for the service.
-See **supervise**(8).
+background, you can set the sticky bit for the run file for the service
+to make supervise go into subreaper mode. See **supervise**(8).
 
 # SEE ALSO
 [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),

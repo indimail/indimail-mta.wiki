@@ -4,12 +4,14 @@ svscan - starts and monitors a collection of services
 
 # SYNOPSIS
 
-**svscan \[ -vs \] \[ *scandir* \]**
+**svscan \[ -vs \] \[-n count\] \[ *scandir* \]**
 
 # DESCRIPTION
 
 **svscan**(8) starts one **supervise**(8) process for each subdirectory
-of the current directory, up to a limit of 1000 subdirectories. You can
+of the current directory, up to a limit of subdirectories as default.
+You can change the default by passing -n option, in which case
+**svscan** will allocate memory for *count* service slots. You can
 override using current directory by passing *scandir* as an argument. If
 **svscan** is given a command-line argument *dir*, it switches to that
 directory when it starts.
@@ -69,10 +71,10 @@ involves switching directories between the **run** filesystem and the
 *scandir* directory. **svscan** uses the pid file to prevent multiple
 copies of **svscan** to run for the same directory. If **DISABLE_RUN**
 is set, **svscan** will use *scandir* instead of /*run* or
-/*/var*/*run*. If **DISABLE_RUN** is set, you can have an individual
-invocation of **svscan** run for each *scandir* passed on the command
-line. **svscan** uses the /*proc* filesystem to verify if the pid
-belongs to a process named **svscan**, by opening the file
+/*/var*/*run*. If **DISABLE_RUN** is set, you can have an multiple
+invocation of **svscan** run for different *scandir* passed on the
+command line. **svscan** uses the /*proc* filesystem to verify if the
+pid belongs to a process named **svscan**, by opening the file
 /*proc*/*pid*/*comm*. **svscan** will start if the file does not exist,
 or if any process with pid *pid* does not exist, or if the pid belongs
 to a non-svscan process. The file **.svscan.pid** is deleted on
@@ -207,6 +209,10 @@ for docker/podman and starts as PID 1. This entrypoint is implemented
 using the **docker-entrypoint**(8) script.
 
 # OPTIONS
+
+**-n *count***  
+Allocate memory for *count* service slots. Without this option
+**svscan** will scan upto 1000 subdirectories in *scandir*.
 
 **-v**  
 Display informational messages. Normally this is suppressed. You can
