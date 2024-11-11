@@ -14,16 +14,16 @@ service. If the directory *run/svscan* exists, **supervise** creates the
 directory *dir/supervise* in *run/svscan* where *run* is either */run*
 or */var/run* tmpfs filesystem (depending on your operating system). The
 directory *run*/*svscan* is created by **svscan**(8) when
-**DISABLE_RUN** isn't set. It also opens *dir/supervise/lock* in
-exclusive mode to prevent multiple copies of supervise run for the same
-service. It exits 100 if it cannot open *dir/supervise/lock*. The
-directory *dir* must be writable to **supervise**. This directory is
-used to maintain status information in binary format and also create few
-named pipes. The status information can be read by **svstat**(8). If
-**DISABLE_RUN** is set, or if your system doesn't have the */run* or
-*/var/run* filesystem, *dir/supervise* will be created in *orig/dir*
-directory where *orig* is the directory in which *dir* is present.
-*orig* is usually */service* on most systems.
+**DISABLE_RUN** environment variable isn't set. It also opens
+*dir/supervise/lock* in exclusive mode to prevent multiple copies of
+supervise run for the same service. It exits 100 if it cannot open
+*dir/supervise/lock*. The directory *dir* must be writable to
+**supervise**. This directory is used to maintain status information in
+binary format and also create few named pipes. The status information
+can be read by **svstat**(8). If **DISABLE_RUN** is set, or if your
+system doesn't have the */run* or */var/run* filesystem, *dir/supervise*
+will be created in *orig/dir* directory where *orig* is the directory in
+which *dir* is present. *orig* is usually */service* on most systems.
 
 **supervise** then executes *./init* if it exists. In case ./init exits
 with non-zero status, it pauses for 60 seconds before restarting
@@ -74,9 +74,7 @@ On receipt of **SIGTERM**, **supervise** sends **SIGTERM** followed by
 **SIGCONT** to its child. It uses **killpg**(3) to send the signal if
 runnning in supreaper mode or when **SETPGID** environment variable is
 set. It uses **kill**(2) to send signals when not running in subreaper
-mod and when **SETPGID** environment variable is not set. **supervise**
-requires two **SIGTERM** signals to get terminated when running as a
-logger and when started by **svscan**(8) running as PID 1.
+mode and **SETPGID** environment variable is not set.
 
 if the file *dir*/shutdown exists **supervise**(8) executes *shutdown*
 when asked to exit. *dir* is passed as the first argument and the pid of
@@ -160,7 +158,7 @@ variables for **supervise** in */service/.svscan/variables* directory.
 
 **supervise** is designed to run forever, however it can exit 100 during
 startup if it fails to open *dir/supervise/lock*, or exit 111 if it
-encounters system erros.
+encounters system errors.
 
 # SEE ALSO
 [svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),

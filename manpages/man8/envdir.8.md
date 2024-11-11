@@ -12,7 +12,16 @@ files in a specified directory.
 *d* is a single argument. *child* consists of one or more arguments.
 
 **envdir** sets various environment variables as specified by files in
-the directory named *d*. It then runs *child.*
+the directory named *d*. It then runs *child* with the environment
+variables passed to **execve**(2). These environment variables are not
+set for **envdir** running as a parent. If you want these variables to
+be accessible to **envdir** running as parent, you can use an invocation
+like this
+
+      envdir d envdir d child
+
+You might want to do the above if *child* doesn't doesn't have the full
+path and the **PATH** variable is set in *d*.
 
 If *d* contains a file named *s* whose first line is *t*, **envdir**
 removes an environment variable named *s* if one exists, and then adds
