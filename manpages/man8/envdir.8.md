@@ -14,9 +14,9 @@ files in a specified directory.
 **envdir** sets various environment variables as specified by files in
 the directory named *d*. It then runs *child* with the environment
 variables passed to **execve**(2). These environment variables are not
-set for **envdir** running as a parent. If you want these variables to
-be accessible to **envdir** running as parent, you can use an invocation
-like this
+set for **envdir** before it calls execve. If you want these variables
+to be accessible to **envdir** before the call to execve, you can use an
+invocation like this
 
       envdir d envdir d child
 
