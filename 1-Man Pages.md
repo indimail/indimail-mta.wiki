@@ -330,7 +330,7 @@ This page documents 460 manuals for indimail, indimail-mta and associated softwa
 [supervise (8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) - starts and monitors a service.  
 [svc (8)](https://github.com/indimail/indimail-mta/wiki/svc.8) - controls services monitored by supervise(8).  
 [svok (8)](https://github.com/indimail/indimail-mta/wiki/svok.8) - checks whether supervise(8) is running.  
-[svscan (8)](https://github.com/indimail/indimail-mta/wiki/svscan.8) - starts and monitors a collection of services  
+[svscan (8)](https://github.com/indimail/indimail-mta/wiki/svscan.8) - start and monitor a collection of services  
 [svscanboot (8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8) - start svscan in service directories, with output/error logged through multilog / journalctl  
 [svstat (8)](https://github.com/indimail/indimail-mta/wiki/svstat.8) - prints the status of services monitored by supervise (8).  
 [tai64n (8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8) - puts a precise timestamp on each line.  
