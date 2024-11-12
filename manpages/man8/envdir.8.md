@@ -5,7 +5,7 @@ files in a specified directory.
 
 # SYNOPSIS
 
-**envdir** \[ -cwi \] *d* *child*
+**envdir** \[ -cwip \] *d* *child*
 
 # DESCRIPTION
 
@@ -14,14 +14,13 @@ files in a specified directory.
 **envdir** sets various environment variables as specified by files in
 the directory named *d*. It then runs *child* with the environment
 variables passed to **execve**(2). These environment variables are not
-set for **envdir** before it calls execve. If you want these variables
-to be accessible to **envdir** before the call to execve, you can use an
-invocation like this
+set before the call to **execve**(2). You can however set these
+environment variables before the call to **execve**(2) like this
 
       envdir d envdir d child
 
-You might want to do the above if *child* doesn't doesn't have the full
-path and the **PATH** variable is set in *d*.
+For the **PATH** variable to be set before the call to **execve**(2),
+you can use the **-p** option.
 
 If *d* contains a file named *s* whose first line is *t*, **envdir**
 removes an environment variable named *s* if one exists, and then adds
@@ -82,6 +81,11 @@ instead of quitting before executing *child*.
 This option ignores if it cannot read a file in *d*. This allows the
 system administrator to specify different access to different users for
 any environment variable
+
+**-p**  
+This options sets the PATH environment variable if defined in *d* before
+the call to **execve**(2). This may be useful for **execve**(2) to be
+able to execute *child* passed to **envdir** without the full path.
 
 # EXIT CODES
 
