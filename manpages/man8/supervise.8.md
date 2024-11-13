@@ -1,6 +1,6 @@
 # NAME
 
-supervise - starts and monitors a service.
+supervise - start and monitor a service.
 
 # SYNOPSIS
 

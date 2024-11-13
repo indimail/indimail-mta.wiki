@@ -1,11 +1,11 @@
 # NAME
 
-envdir - runs another program with environment modified according to
-files in a specified directory.
+envdir - run a program with environment modified according to files in a
+specified directory.
 
 # SYNOPSIS
 
-**envdir** \[ -cwip \] *d* *child*
+**envdir** \[ -cipw \] *d* *child*
 
 # DESCRIPTION
 
@@ -73,10 +73,6 @@ the command
 This option clears all existing environment variables before modifying
 any environment variables.
 
-**-w**  
-This option causes envdir to issue warnings on encountering errors
-instead of quitting before executing *child*.
-
 **-i**  
 This option ignores if it cannot read a file in *d*. This allows the
 system administrator to specify different access to different users for
@@ -86,6 +82,10 @@ any environment variable
 This options sets the PATH environment variable if defined in *d* before
 the call to **execve**(2). This may be useful for **execve**(2) to be
 able to execute *child* passed to **envdir** without the full path.
+
+**-w**  
+This option causes envdir to issue warnings on encountering errors
+instead of quitting before executing *child*.
 
 # EXIT CODES
 

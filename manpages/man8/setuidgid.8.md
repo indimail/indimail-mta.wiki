@@ -1,7 +1,6 @@
 # NAME
 
-setuidgid - runs another program under a specified account's uid and
-gid.
+setuidgid - run a program under a specified account's uid and gid.
 
 # SYNOPSIS
 

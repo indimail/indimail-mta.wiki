@@ -1,6 +1,6 @@
 # NAME
 
-softlimit - runs another program with new resource limits.
+softlimit - run a program with new resource limits.
 
 # SYNOPSIS
 

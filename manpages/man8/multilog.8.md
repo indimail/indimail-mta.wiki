@@ -1,7 +1,7 @@
 # NAME
 
-multilog - reads a sequence of lines from stdin and appends selected
-lines to any number of logs.
+multilog - read a sequence of lines from stdin and append selected lines
+to any number of logs.
 
 # SYNOPSIS
 
@@ -15,7 +15,7 @@ Note that actions may contain shell metacharacters that need to be
 quoted when **multilog** is run from a shell.
 
 **multilog** exits 0 when it sees the end of stdin. If stdin has a
-partial final line then **multilog** inserts a final newline.
+partial final line then .B multilog inserts a final newline.
 
 **multilog** writes a message to stderr and exits 111, without reading
 any input, if it runs out of memory or if another **multilog** process
@@ -58,20 +58,20 @@ same order. A non-star matches itself. A star before the end of
 
 For example, the action
 
-+hello
+      +hello
 
 selects hello. It does not select hello world.
 
 The action
 
--named\[\*\]: Cleaned cache \*
+      -named[*]: Cleaned cache *
 
 deselects named\[135\]: Cleaned cache of 3121 RRs. The first star
 matches any string that does not include a right bracket.
 
 The action
 
--\*
+      -*
 
 deselects every line.
 
@@ -96,7 +96,9 @@ protection of *file* against power outages.
 
 For example, the sequence of actions
 
--\* +STAT\* =log/status
+      -*
+      +STAT*
+      =log/status
 
 maintains log/status as a copy of the most recent line starting with
 STAT.
@@ -113,15 +115,15 @@ action.
 Patterns apply to the line after the timestamp is inserted. For example,
 if
 
-multilog t '-\*' '+\* fatal: \*' ./main
+      multilog t '-*' '+* fatal: *' ./main
 
 reads the line
 
-fatal: out of memory
+      fatal: out of memory
 
 then it will log a line such as
 
-@400000003b4a39c23294b13c fatal: out of memory
+      @400000003b4a39c23294b13c fatal: out of memory
 
 with the first \* matching the timestamp.
 

@@ -11,9 +11,9 @@ qmailctl - control / query indimail startup / shutdown
 # DESCRIPTION
 
 **qmailctl**(8) is a utility to help with very basic administration of
-**IndiMail**(7). **qmailctl**(8) can be used if **IndiMail**(7) services
-are monitored by **supervise**(8). You can setup services under
-**supervise**(8) using **svctool**(8).
+**IndiMail**(7). **qmailctl** can be used if **IndiMail** services are
+monitored by **supervise**(8). You can setup services under
+**supervise** using **svctool**(8).
 
 # OPTIONS
 
@@ -106,7 +106,7 @@ continue **qmail-send**(8), **qmail-smtpd**(8). This implies using
 
 **cdb**  
 rebuild tcp.smtpd.cdb, tcp.imap.cdb, tcp.pop3.cdb and tcp.poppass.cdb
-using **tcprules**(1)
+using **tcprules**(1).
 
 # SEE ALSO
 qmail-stmpd(8)

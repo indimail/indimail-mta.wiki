@@ -1,6 +1,6 @@
 # NAME
 
-tai64nlocal - converts precise TAI64N timestamps to a human-readable
+tai64nlocal - convert precise TAI64N timestamp to a human-readable
 format.
 
 # SYNOPSIS

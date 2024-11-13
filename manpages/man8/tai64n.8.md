@@ -1,6 +1,6 @@
 # NAME
 
-tai64n - puts a precise timestamp on each line.
+tai64n - put a precise timestamp on each line.
 
 # SYNOPSIS
 

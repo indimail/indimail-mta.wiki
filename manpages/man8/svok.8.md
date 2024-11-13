@@ -1,6 +1,6 @@
 # NAME
 
-svok - checks whether **supervise(8)** is running.
+svok - check whether **supervise(8)** is running.
 
 # SYNOPSIS
 

@@ -1,6 +1,6 @@
 # NAME
 
-fghack - is an anti-backgrounding tool.
+fghack - an anti-backgrounding tool.
 
 # SYNOPSIS
 

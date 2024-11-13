@@ -3,8 +3,6 @@
 readproctitle - maintains an automatically rotated log in memory for
 inspection by **ps**(1).
 
-readproctitle is available in daemontools 0.75 and above.
-
 # SYNOPSIS
 
 **readproctitle** *L* *D*
@@ -21,15 +19,16 @@ three dots at the left of *D*.
 
 For example, if
 
-readproctitle io errors: ....................
+      readproctitle io errors: ....................
 
 reads the data
 
-fatal error xyz warning abc
+      fatal error xyz
+      warning abc
 
 then its command-line arguments change to
 
-readproctitle io errors: ... xyz!warning abc!
+     readproctitle io errors: ... xyz!warning abc!
 
 with a newline character in place of each !. Process-listing tools
 typically show the newline character as ? or \n.

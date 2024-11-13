@@ -1,6 +1,6 @@
 # NAME
 
-envuidgid - runs another program with environment variables indicating a
+envuidgid - run a program with environment variables indicating a
 specified account's uid and gid.
 
 # SYNOPSIS

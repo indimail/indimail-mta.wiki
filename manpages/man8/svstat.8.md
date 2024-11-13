@@ -1,6 +1,6 @@
 # NAME
 
-svstat - prints the status of services monitored by **supervise**(8).
+svstat - print status of services monitored by **supervise**(8).
 
 # SYNOPSIS
 

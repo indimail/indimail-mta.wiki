@@ -1,6 +1,6 @@
 # NAME
 
-pgrphack - runs a program in a separate process group.
+pgrphack - run a program in a separate process group.
 
 # SYNOPSIS
 
