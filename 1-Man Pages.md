@@ -315,26 +315,26 @@ This page documents 460 manuals for indimail, indimail-mta and associated softwa
 22 manuals  
 
 [docker-entrypoint (8)](https://github.com/indimail/indimail-mta/wiki/docker-entrypoint.8) - entry point for indimail docker/podman images  
-[envdir (8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) - runs another program with environment modified according to files in a specified directory.  
-[envuidgid (8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8) - runs another program with environment variables indicating a specified account's uid and gid.  
-[fghack (8)](https://github.com/indimail/indimail-mta/wiki/fghack.8) - is an anti-backgrounding tool.  
+[envdir (8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) - run a program with environment modified according to files in a specified directory.  
+[envuidgid (8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8) - run a program with environment variables indicating a specified account's uid and gid.  
+[fghack (8)](https://github.com/indimail/indimail-mta/wiki/fghack.8) - an anti-backgrounding tool.  
 [logselect (8)](https://github.com/indimail/indimail-mta/wiki/logselect.8) - select parts of logs created by multilog(8)  
 [minisvc (8)](https://github.com/indimail/indimail-mta/wiki/minisvc.8) - daemontools mini Service Configuration Tool  
-[multilog (8)](https://github.com/indimail/indimail-mta/wiki/multilog.8) - reads a sequence of lines from stdin and appends selected lines to any number of logs.  
-[pgrphack (8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8) - runs a program in a separate process group.  
+[multilog (8)](https://github.com/indimail/indimail-mta/wiki/multilog.8) - read a sequence of lines from stdin and append selected lines to any number of logs.  
+[pgrphack (8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8) - run a program in a separate process group.  
 [qmailctl (8)](https://github.com/indimail/indimail-mta/wiki/qmailctl.8) - control / query indimail startup / shutdown  
 [readproctitle (8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8) - maintains an automatically rotated log in memory for inspection by ps (1).  
 [setlock (8)](https://github.com/indimail/indimail-mta/wiki/setlock.8) - runs another program with a file locked.  
-[setuidgid (8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8) - runs another program under a specified account's uid and gid.  
-[softlimit (8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8) - runs another program with new resource limits.  
-[supervise (8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) - starts and monitors a service.  
+[setuidgid (8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8) - run a program under a specified account's uid and gid.  
+[softlimit (8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8) - run a program with new resource limits.  
+[supervise (8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) - start and monitor a service.  
 [svc (8)](https://github.com/indimail/indimail-mta/wiki/svc.8) - controls services monitored by supervise(8).  
-[svok (8)](https://github.com/indimail/indimail-mta/wiki/svok.8) - checks whether supervise(8) is running.  
+[svok (8)](https://github.com/indimail/indimail-mta/wiki/svok.8) - check whether supervise(8) is running.  
 [svscan (8)](https://github.com/indimail/indimail-mta/wiki/svscan.8) - start and monitor a collection of services  
 [svscanboot (8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8) - start svscan in service directories, with output/error logged through multilog / journalctl  
-[svstat (8)](https://github.com/indimail/indimail-mta/wiki/svstat.8) - prints the status of services monitored by supervise (8).  
-[tai64n (8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8) - puts a precise timestamp on each line.  
-[tai64nlocal (8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8) - converts precise TAI64N timestamps to a human-readable format.  
+[svstat (8)](https://github.com/indimail/indimail-mta/wiki/svstat.8) - print status of services monitored by supervise(8).  
+[tai64n (8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8) - put a precise timestamp on each line.  
+[tai64nlocal (8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8) - convert precise TAI64N timestamp to a human-readable format.  
 [tai64nunix (8)](https://github.com/indimail/indimail-mta/wiki/tai64nunix.8) - Convert external TAI64N timestamps to fractional seconds since epoch.  
   
 ### indimail-mta
