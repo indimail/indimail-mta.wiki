@@ -93,26 +93,42 @@ process (spid)
 --*all* or -a  
 Print status for both main and log processes
 
+<!-- -->
+
 **--main or -m**  
 Print status for main processes
+
+<!-- -->
 
 --*hup* or -h  
 Send HUP signal to svscan
 
+<!-- -->
+
 --*term* or -t  
 Send TERM signal to svscan
+
+<!-- -->
 
 **--logs or -l**  
 Print status for log processes
 
+<!-- -->
+
 **--days or -d**  
 Print uptime/downtime in days, hours, minutes and seconds.
+
+<!-- -->
 
 **--stop or -s**  
 Stop all currently running services
 
+<!-- -->
+
 **--resume or -r**  
 Resume all services that were stopped earlier using -s option.
+
+<!-- -->
 
 **--no-pager or -n**  
 Do not use print output through a pager

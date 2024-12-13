@@ -33,8 +33,12 @@ of the program.
 **-c** *command*  
 Use *command* instead of tail -F /var/log/svc/deliver.25/current
 
+<!-- -->
+
 **-i** *interval*  
 Change display interval to *interval* seconds instead of the default 5
+
+<!-- -->
 
 **-q** *qcount*  
 Reserve *qcount* lines for the top pane instead of the default 5 lines

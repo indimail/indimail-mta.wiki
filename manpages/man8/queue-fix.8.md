@@ -36,28 +36,42 @@ permissions for various directories.
 **-i**  
 Interactive mode
 
+<!-- -->
+
 **-N**  
 Test mode. This option will report inconsistencies in the queue and not
 make any changes.
 
+<!-- -->
+
 **-b** *big*  
 Create *todo* and *intd* directory with queue subdirectory split if
 *big* is specified as non-zero.
+
+<!-- -->
 
 **-s** *split*  
 specify the queue subdirectory split (default 151). You can also set
 this by setting the environment variable **CONFSPLIT**. Any value above
 151 is silently ignored.
 
+<!-- -->
+
 **-r**  
 create ratelimit subdirectory for rate controlled delivery. See
 slowq-send(8)
 
+<!-- -->
+
 **-m**  
 Set permissions for qmta-send where qmta-send will run as *qmailq* user.
 
+<!-- -->
+
 **-v**  
 Verbose mode
+
+<!-- -->
 
 *queue_dir*  
 Directory where the qmail queue stucture is created. This directory has

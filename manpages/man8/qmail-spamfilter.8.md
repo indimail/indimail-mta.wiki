@@ -31,7 +31,6 @@ Antispam filter is bypassed when **SPAMFILTER** is not set or if
 The sequence in which the filter program is run is given below
 
 1\. create a pipe and fork  
-
 2\. dup write end of the pipe to descriptor 1 in the child and exec the  
 filter program
 

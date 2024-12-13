@@ -53,20 +53,30 @@ the TLS connnection if the -z option is passed.
 **-q**  
 Quiet. Do not print error messages.
 
+<!-- -->
+
 **-Q**  
 (Default.) Print error messages.
+
+<!-- -->
 
 **-v**  
 Verbose. Print error messages and status messages.
 
+<!-- -->
+
 \-**d** *certdir*  
 Directory having certificates. Default is /etc/indimail/certs.
+
+<!-- -->
 
 \-**n** *certfile*  
 Use *certfile* as the certificate The certificate to use and is required
 for SSL/TLS servers. *certfile* must not be world-readable. This option
 overrides environment variable TLS_CERTFILE. If this is not provided,
 the file /etc/indimail/certs/clientcert.pem will be used.
+
+<!-- -->
 
 \-**c** *cafile*  
 Specify *cafile* as the file containing CA certificates. Sometimes,
@@ -77,11 +87,15 @@ certificates, which will be used during SSL connection negotiation to
 close any gap in the certificate chain. If this is not provided, the
 file /etc/indimail/certs/clientca.pem will be used.
 
+<!-- -->
+
 \-**L** *crlfile*  
 A list of Certificate Revocation Lists (CRLs). If present it should
 contain the CRLs of the CAs in *cafile* and client certs that will be
 checked for revocation. If this is not provided, the file
 /etc/indimail/certs/clientcrl.pem will be used.
+
+<!-- -->
 
 \-**f** *cipher_list*  
 Use ciphers listed in *cipher_list*. Without this **dotls** uses
@@ -89,6 +103,8 @@ TLS_CIPHER_LIST environment variable if set (or system configured
 PROFILE=SYSTEM ciphers for TLSv1.2 and below). For TLSv1.3 the
 environment variable TLS_CIPHER_SUITE is used instead. See
 openssl-ciphers(1ossl).
+
+<!-- -->
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -99,22 +115,32 @@ supported protocols at this moment are TLSv1.2 and TLSv1.3. Older
 protocols have been deprecated and removed. It is best not to use this
 option to let **dotls** chose the highest protocol supported.
 
+<!-- -->
+
 \-**N**  
 Client-initiated renegotiation is disabled by default. This option
 enables it.
+
+<!-- -->
 
 \-**z**  
 Set **TLS_PROVIDER** environment variables with details of the TLS/SSL
 connection. This environment variable will be available for *prog* when
 using TLS/SSL.
 
+<!-- -->
+
 \-**D** *timeoutdata*  
 Quit if read or write to/from *program* or application exceeds
 *timeoutdata* seconds.
 
+<!-- -->
+
 \-**t** *timeoutconn*  
 Timeout on TLS/SSL connect in client mode or TLS/SSL accept in server
 mode if attempt exceeds *timeoutconn* seconds.
+
+<!-- -->
 
 \-**s** *startlsType*  
 Specify smtp, pop3 or imap for *starttlsType*. In this mode, **dotls**
@@ -123,11 +149,15 @@ when it receives **STARTTLS** command from client. Currently, **smtp**,
 **pop3** and imap are supported. If this is not provided, **dotls** will
 directly initiate a TLS session.
 
+<!-- -->
+
 \-**T**  
 **tcpclient** mode. In this mode, **dotls** acts as a tls client,
 expecting **tcpclient** be connected to a port where data is being
 encrypted with TLS/SSL. *prog* will be run reading descriptor 0 for
 input and descriptor 1 for output.
+
+<!-- -->
 
 \-**C**  
 **tcpclient** mode. In this mode, **dotls** acts as a tls client,
@@ -145,18 +175,26 @@ configure the SSL/TLS protocol:
 Directory having servercert.pem. This can be overriden by the -d option.
 Default is /etc/indimail/certs.
 
+<!-- -->
+
 **TLS_CERTFILE**  
 client/server ssl certificate. This can be overriden by the -n option.
 Default is /etc/indimail/certs/servercert.pem in server mode and
 /etc/indimail/certs/clientcert.pem in client mode.
 
+<!-- -->
+
 **CLIENTCA**  
 CA certificate. This can be overriden by the -c option. Default is
 /etc/indimail/certs/clientca.pem
 
+<!-- -->
+
 **CLIENTCRL**  
 Certificate Revocation Lists. Default is
 /etc/indimail/certs/clientcrl.pem
+
+<!-- -->
 
 **TLS_CIPHER_LIST**  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string

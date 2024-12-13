@@ -56,6 +56,13 @@ argv\[2\]. **supervise** uses the self pipe trick to handle all SIGCHLD
 events reliably. This requires the use of two file descriptors for the
 selfpipe.
 
+**supervise** can set environment variables for *./run* using
+*envdir*(8) if the directory *./variables* exists. Files in
+*./variables* directory must be compatible as environment variables for
+**envdir**(8). If the directory *./variables* doesn't have execute
+permissions for **others** group, all existing environment variables
+will be cleared before setting environment variables for *./run*.
+
 | how Description                                                  |     |
 |:-----------------------------------------------------------------|:----|
 | abnormal startup When ./run exits on its own                     |     |

@@ -238,7 +238,6 @@ be useful in some situations.
 sent to the subscription address.
 
 **-k**  
-
 **-K**  
 Ignored for backwards compatibility. The *dir**/deny/*** subscribers
 directory is always created to allow denying messages from selected
@@ -253,6 +252,8 @@ To add/remove blacklisted addresses:
     ezmlm-sub dir deny bad@host
 
     ezmlm-unsub dir deny bad@host
+
+<!-- -->
 
 **-l**  
 List subscribers. **ezmlm-make** sets up the list so that remote
@@ -280,6 +281,8 @@ To add/remove moderators:
     ezmlm-sub dir mod moderator@host
 
     ezmlm-unsub dir mod moderator@host
+
+<!-- -->
 
 **-M**  
 (Default.) Message posting is not moderated.
@@ -312,7 +315,6 @@ creation, remote administration, and archive retrieval by remote
 administrators, (if the list is configured with these options).
 
 **-q**  
-
 **-Q**  
 Ignored for backwards compatibility. The request address is always
 serviced. Commands sent in the subject to *local**-request@***host** are

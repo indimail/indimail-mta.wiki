@@ -20,20 +20,32 @@ It can handle most of Microsoft Office documents like "doc" (Word),
 *ole2_file*  
 Input OLE2 file (usually any Microsoft Office Document).
 
+<!-- -->
+
 *directory*  
 Extract attachments to *directory*
+
+<!-- -->
 
 --*save-unknown-streams*  
 Extract unknown attachments too.
 
+<!-- -->
+
 --*version*, -*V*  
 print ripOLE version.
+
+<!-- -->
 
 --*verbose*, -*v*  
 print verbose output.
 
+<!-- -->
+
 --*debug*  
 print debugging information.
+
+<!-- -->
 
 --*help*, -*h*  
 show this help

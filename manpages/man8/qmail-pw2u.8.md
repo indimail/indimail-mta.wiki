@@ -49,8 +49,6 @@ in **exclude**, *user* is ignored.
 **mailnames**  
 Replacement names for users. Each line has the form
 
-<!-- -->
-
        user:mailname1:mailname2:...
 
 The addresses *mailname1* and *mailname1**-***ext** and *mailname2* and
@@ -63,8 +61,6 @@ A line in **mailnames** is silently ignored if the user does not exist.
 
 **subusers**  
 Extra addresses. Each line has the form
-
-<!-- -->
 
        sub:user:pre:
 

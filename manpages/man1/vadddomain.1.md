@@ -69,6 +69,8 @@ password.
 **-v**  
 make **vaddomain** be verbose
 
+<!-- -->
+
 **-B** *base_path*  
 sets the BASE PATH for user's home directory for users created on this
 domain. This overrides the environment variable **BASE_PATH** and the
@@ -76,6 +78,8 @@ default base path */home/mail*. You can use this option to assign
 specific directories/filesystems to users added to a domain. The base
 path is maintained in the file
 /var/indimail/*virtual_domain*/.*base_path*
+
+<!-- -->
 
 **-l** users_per_level  
 By default, **vadduser** uses an adaptive directory structure based on a
@@ -86,18 +90,28 @@ so that there are never more than 100 user directories in a single
 directory. Use this option to change the default compile time value of
 100 users per directory.
 
+<!-- -->
+
 **-q** *quota_in_bytes*  
 sets the quota for postmaster account
+
+<!-- -->
 
 **-b**  
 bounces all mail that doesn't match a user, default
 
+<!-- -->
+
 **-E**  
 email_address (forwards all non matching user to this address)
+
+<!-- -->
 
 **-u** *user*  
 sets the uid/gid based on a user in /etc/passwd. Default is user
 **indimail**
+
+<!-- -->
 
 **-d** *dir*  
 Defaults to /var/indimail. Sets the directory as
@@ -106,28 +120,44 @@ file */etc/indimail/users/assign*. See **dot-qmail(5)**. All
 configuration files for the domain are placed in the directory
 *dir*/domains/*virtual_domain*.
 
+<!-- -->
+
 **-i** *uid*  
 sets the uid to use for this domain
 
+<!-- -->
+
 **-g** *gid*  
 sets the gid to use for this domain
+
+<!-- -->
 
 **-R**  
 Sets RECIPIENT Check for this domain. **qmail-smtpd(8)** verifies all
 users in the RCPT TO command.
 
+<!-- -->
+
 **-O**  
 optimize adding, for bulk adds set this for all except the last one
 
+<!-- -->
+
 **-f**  
 sets the domain to use vfilter mechanism for mail filtering
+
+<!-- -->
 
 **-t**  
 Enable ETRN/ATRN support for the domain. This requires you to
 authenticate and use **vatrn**(1) to configure access.
 
+<!-- -->
+
 **-T** *ip_address*  
 Enable ETRN, AUTOTURN Support from the IP *ip_address*
+
+<!-- -->
 
 **-e**  
 Set the encrypted Password field. This options disables the internal
@@ -137,9 +167,13 @@ the command line without any encryption. It expects you to give a
 standard encrypted password or you can use this to set plaintext/salted
 password for CRAM authentication.
 
+<!-- -->
+
 **-r** *len*  
 Generates Random Password of length *len*. Need not give password on
 command line.
+
+<!-- -->
 
 **-h** *hash*  
 Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
@@ -187,40 +221,60 @@ database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 
+<!-- -->
+
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.
 If not specified, this will be generated using libsodium/gsasl. Here
 base64 implies characters \[0-9\], \[a-z\], \[A-Z\] and the two
 characters \[./\].
 
+<!-- -->
+
 **-I** *iteration*  
 Specify the iteration count to be used when generating SCRAM password.
 The default is 4096.
+
+<!-- -->
 
 **-D** *database*  
 Adds domain information to dbinfo table. This implies use of the **-H**,
 **-U**, **-P**, **-L** options additionally
 
+<!-- -->
+
 **-H** *SqlServer*  
 IP address or hostname of MySQL(1) server
+
+<!-- -->
 
 **-U** *User*  
 User for accessing MySQL Database
 
+<!-- -->
+
 **-P** *Password*  
 Password for the user to access the MySQL database
 
+<!-- -->
+
 **-p ***MySQL Port*  
 Port to connect to for accessing the database
+
+<!-- -->
 
 **-c**  
 Adds a clustered domain. This implies use of the **-H**, **-U**, **-P**,
 **-L** options
 
+<!-- -->
+
 *virtual_domain*  
 Name of the new virtual domain. *new_domain* can contain alphanumeric
 characters besides '-' and '.' . However the first and the last
 character cannot be '-'.
+
+<!-- -->
 
 \[*postmaster password*\]  
 The password for the RFC required postmaster account. If the password is

@@ -116,9 +116,13 @@ variable **SENDER** is set, and is either empty or **\#@\[\]**,
 **-c**  
 No longer supported. Ignored for backwards compatibility.
 
+<!-- -->
+
 **-C**  
 No longer supported. Ignored for backwards compatibility. **ezmlm-send**
 has to parse the subscriber database.
+
+<!-- -->
 
 **-h header**  
 If the list is a sublist, i.e. *dir**/sublist*** exists, *header* is
@@ -128,8 +132,12 @@ that uses *header* rather than \`\`Mailing-List'' to identify messages
 from the list. Anything after the first colon (if present) in *header*
 is ignored.
 
+<!-- -->
+
 **-r**  
 Copy incoming \`\`Received:'' headers to the outgoing message.
+
+<!-- -->
 
 **-R**  
 (Default.) Do not copy incoming \`\`Received:'' headers, except the one
@@ -144,8 +152,12 @@ Pre-list \`\`Received:'' headers are of little interest to normal list
 subscribers. \`\`Received:'' headers are still copied to the archive and
 available to anyone from there for message tracking purposes.
 
+<!-- -->
+
 **-v**  
 Display **ezmlm-send** version information.
+
+<!-- -->
 
 **-V**  
 Display **ezmlm-send** version information.

@@ -8,19 +8,12 @@ qmail-qread - list outgoing messages and recipients
 *\[-i\]*
 
 -a List Mails in local, remote and todo  
-
 -l List Mails in local  
-
 -r List Mails in remote  
-
 -t List Mails in todo  
-
 -c Display counts only  
-
 -s Silent display for option -**c**  
-
 -i Display queue count, concurrency and load  
-
 # DESCRIPTION
 
 **qmail-qread** scans the outgoing queue of messages. For each message

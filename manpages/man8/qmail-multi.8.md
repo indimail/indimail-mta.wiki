@@ -36,11 +36,15 @@ controlled by the following environment variables.
 is not defined, the control file *queue_base* is used. This is typically
 /var/indimail/queue.
 
+<!-- -->
+
 **QUEUE_START** This is a number which defines the first queue that  
 should be used.
 
 e.g. QUEUE_START=1 implies the first queue to be
 /var/indimail/queue/queue1
+
+<!-- -->
 
 **QUEUE_COUNT** This defines the number of queues that should be used for  
 load balancing. **qmail-multi**(8) used a random number to select a
@@ -49,6 +53,8 @@ queue in a multi-queue setup.
 e.g. QUEUE_START=1, QUEUE_COUNT=5 implies 5 queues
 /var/indimail/queue/queue1, /var/indimail/queue/queue2, ...,
 /var/indimail/queue/queue5
+
+<!-- -->
 
 **MIN_FREE**  
 This is the minimum free disk space that should be available in the
@@ -63,6 +69,8 @@ and remote messages and thus disk space never gets freed up.
 **qmail-multi**(8) prevents this from happening by accepting mails only
 when disk space greater than MIN_FREE is present. It uses **statfs(2)**
 (**statvfs** on solaris) to get the free space on the filesystem.
+
+<!-- -->
 
 **DYNAMIC_QUEUE**  
 If this is set, **qmail-multi**(8) uses a queue with the lowest
@@ -97,9 +105,10 @@ will append the output of altermime command to all mails.
 The sequence in which the filter program is run is given below
 
 1\. create a pipe and fork  
-
 2\. dup write end of the pipe to descriptor 1 in the child and exec the  
 filter program
+
+<!-- -->
 
 3\. dup read end of the pipe to descriptor 0 in parent and exec  
 **qmail-queue**.

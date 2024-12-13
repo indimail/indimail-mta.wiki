@@ -37,75 +37,115 @@ directory.
 **-D**  
 Turn on debugging
 
+<!-- -->
+
 **-E** *end_time*  
 Use *end_time* as the maximum timestamp of records to be processed in
 logs in *logdir*.
+
+<!-- -->
 
 **-I** *interval*  
 Change the time interval of records to process from the current time. As
 a default **qmailmrtg** processes only records which are less than 5
 minutes older from *end_time*.
 
+<!-- -->
+
 **-f**  
 Process all records in logs present in *logdir*.
+
+<!-- -->
 
 **-t**  
 print current and configured concurrency for **tcpserver**(1)
 
+<!-- -->
+
 **-a**  
 print allowed and denied connections by **tcpserver**(1)
+
+<!-- -->
 
 **-s**  
 print success and failure rate per hour from **qmail-send**(8) mail
 delivery log.
+
+<!-- -->
 
 **-m**  
 print success and attempt rate per hour from **qmail-send**(8) mail
 delivery log. An attempt is calculated as the sum of successful attempt
 and a deferred attempt.
 
+<!-- -->
+
 **-c**  
 print remote and local delivery concurrency from **qmail-send**(8) mail
 delivery log.
 
+<!-- -->
+
 **-b**  
 print bits transferred from **qmail-send**(8) mail delivery log.
+
+<!-- -->
 
 **-q**  
 print total messages in queue and total unprocessed messages in queue
 /var/indimail/queue.
 
+<!-- -->
+
 **-Q**  
 print total local messages in queue and total remote messages in queue
 /var/indimail/queue.
+
+<!-- -->
 
 **-l**  
 This option counts the number of lines of all files in *dir* and prints
 the hourly rate lines per hour.
 
+<!-- -->
+
 **-u**  
 print total unsubscriptions per hour.
+
+<!-- -->
 
 **-v**  
 print total pages viewed and total pages clicked.
 
+<!-- -->
+
 **-S**  
 print total ham and total spam messages delivered.
+
+<!-- -->
 
 **-C**  
 print messages found to have virus and messages that failed to be
 scanned.
 
+<!-- -->
+
 **-d**  
 print dnscache cached and total requests.
+
+<!-- -->
 
 **-i** *subopt*  
 print stats for inlookup queries where *subopt* specfies stats for user,
 relay, password, limit, alias, host domain, cached requests
 respectiviely.
 
+<!-- -->
+
 **-p** *split*  
 Use confsplit for indimail queue as *split*. Default 23
+
+<!-- -->
 
 **-B**  
 Use bigtodo configuration for indimail queue. Default is not to use.

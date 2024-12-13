@@ -19,17 +19,23 @@ changed by setting the DANETIMEOUT environment variable.
 **-d *mxhost***  
 mxhost to be queried for DANE verification
 
+<!-- -->
+
 **-q**  
 Query mode in which qmail-daned will just return back if a record exists
 for host *mxhost*. This mode is used by qmail-remote(8). In this mode,
 qmail-daned(8) will not carry out any dns lookups or carry out any TLS
 transactions. The inbuilt cache of qmail-daned(8) will not be updated.
 
+<!-- -->
+
 **-S**  
 Update mode in which qmail-daned will update DANE verification as
 success for host *mxhost*. This mode is used by qmail-remote(8). In this
 mode, qmail-daned(8) will not carry out any dns lookups or carry out any
 TLS transactions.
+
+<!-- -->
 
 **-F**  
 Update mode in which qmail-daned will update DANE verification as

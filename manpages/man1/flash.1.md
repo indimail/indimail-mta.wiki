@@ -70,7 +70,6 @@ Read *filename* and interperet its lines as *rc token structures* until
 the end of the file.
 
 *Module \[module name\] \[module options\]*  
-
 *Include filename \[filenames...\]*  
 Include further menu files.
 
@@ -132,26 +131,26 @@ and Options.
 *Title*  
 Title inserts a non-selectable title line in the menu.
 
-> Title:Name:  
-> or  
-> Title:Name:Options:
+> > Title:Name:  
+> > or  
+> > Title:Name:Options:
 
 *Nop*  
 Nop inserts a non-selectable line in the menu. If the item text is blank
 then a horizontal line will be displayed.
 
-> Nop:Name:  
-> or  
-> Nop:Name:Options:  
-> or  
-> Nop::
+> > Nop:Name:  
+> > or  
+> > Nop:Name:Options:  
+> > or  
+> > Nop::
 
 *SubMenu*  
 SubMenu creates a link to another menu named in the *Args* field.
 
-> SubMenu:Name:Args:  
-> or  
-> SubMenu:Name:Options:Args:
+> > SubMenu:Name:Args:  
+> > or  
+> > SubMenu:Name:Options:Args:
 
 *Exec*  
 Exec executes the command specified in the *Args* field. The process is
@@ -159,9 +158,9 @@ put into a seperate process group. Note that the command is started
 using *execvp* which will search the PATH if the command is not
 specified absolutely, this may not be what you want for a secure setup.
 
-> Exec:Name:Args:  
-> or  
-> Exec:Name:Options:Args:
+> > Exec:Name:Args:  
+> > or  
+> > Exec:Name:Options:Args:
 
 *Args*  
 Args executes the command in the *Args* field with user inputted
@@ -169,26 +168,26 @@ command-line arguments. The optional *Prompt* field contains the prompt
 for the dialog box. *Use with care!* If you use this improperly, you
 could open up a big security whole on your system.
 
-> Args:Name:Args:  
-> or  
-> Args:Name:Args:Prompt:  
-> or  
-> Args:Name:Options:Args:Prompt:
+> > Args:Name:Args:  
+> > or  
+> > Args:Name:Args:Prompt:  
+> > or  
+> > Args:Name:Options:Args:Prompt:
 
 *Exit*  
 Exit exits the current menu, returning to the previous menu. If Exit is
 executed in the main menu *flash* will quit.
 
-> Exit:Name:  
-> or  
-> Exit:Name:Options:
+> > Exit:Name:  
+> > or  
+> > Exit:Name:Options:
 
 *Quit*  
 Exits *flash*.
 
-> Quit:Name:  
-> or  
-> Quit:Name:Options:
+> > Quit:Name:  
+> > or  
+> > Quit:Name:Options:
 
 **Menu Token Options**
 

@@ -66,8 +66,6 @@ This control file can be used to setup additional filters after running
 the SPAM filters (See the section on SPAM Filtering). This file has the
 following format.
 
-<!-- -->
-
      domain:args
       or
      domain:args:envstr
@@ -112,6 +110,8 @@ regular expression and the second example uses simple wildcard match.
      .*.org:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat,QREGEX=1
      *.org:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat,QREGEX=
 
+<!-- -->
+
 *databytes*  
 Maximum size of mail that will be accepted before passing it to
 **qmail-remote** or **qmail-local**
@@ -120,11 +120,11 @@ If the environment variable **DATABYTES** is set, it overrides
 *databytes*. The value of databytes determines the maximum size of a
 message that **spawn-filter** will accept.
 
+<!-- -->
+
 *fromd.envrules*  
 Specific environment variables can be set for specific senders. The
 format of this file is of the form
-
-<!-- -->
 
     pat:envar1=val,envar2=val,...]
 
@@ -138,11 +138,11 @@ variable FROMRULES. Any environment variable used by **spawn-filter**,
 **qmail-remote** or **qmail-local** can be set sender specific by using
 fromd.envrules.
 
+<!-- -->
+
 *rcpt.envrules*  
 Specific environment variables can be set for specific recipients. The
 format of this file is of the form
-
-<!-- -->
 
     pat:envar1=val,envar2=val,...]
 
@@ -231,8 +231,6 @@ The other control files that control spam filtering are
 The value of environment variable REJECTSPAM overrides this control
 file. The format of this file is
 
-<!-- -->
-
       domain:value
       or
       domain:value:envstr
@@ -316,6 +314,8 @@ spamredirect domain can also be a regular expression or wildcard
 pattern. If QREGEX envronment variable is defined, regex is used, else
 wildmat)
 
+<!-- -->
+
 *spamignore*  
 envelope sender addresses which should bypass spam filter.
 **spawn-filter** will bypass the filter defined by SPAMFILTER and
@@ -326,6 +326,8 @@ overridden by the environment variable **SPAMIGNORE**. You can also
 create *spamignore.cdb* using **qmail-cdb**(8), in which case
 **spawn-filter** will use cdb function for fast lookup. You should
 create the cdb file in case you have large number of entries.
+
+<!-- -->
 
 *spamignorepatterns*  
 REGEX patterns of envelope sender addresses which should bypass spam

@@ -210,6 +210,8 @@ environment variable.
 *bouncefrom*  
 Bounce username. Default: **MAILER-DAEMON**.
 
+<!-- -->
+
 *bouncehost*  
 Bounce host. Default: *me*, if that is supplied; otherwise the literal
 name **bouncehost**, which is probably not what you want. If a message
@@ -217,18 +219,28 @@ is permanently undeliverable, **qmail-send** sends a **single-bounce**
 notice back to the message's envelope sender. The notice is **From:**
 *bouncefrom***@***bouncehost*, although its envelope sender is empty.
 
+<!-- -->
+
 *bouncemaxbyte*  
 Limit the size of bounces. Default: 50000 bytes.
+
+<!-- -->
 
 *bouncesubject*  
 Configures the bounce message subject
 
+<!-- -->
+
 *bouncemessage*  
 Text for bounce message. Remember that this may break QSBMF
+
+<!-- -->
 
 *doublebouncehost*  
 Double-bounce host. Default: *me*, if that is supplied; otherwise the
 literal name **doublebouncehost**, which is probably not what you want.
+
+<!-- -->
 
 *doublebounceto*  
 User to receive double-bounces. Default: **postmaster**. If a
@@ -238,16 +250,24 @@ a **double-bounce** notice to *doublebounceto***@***doublebouncehost*.
 first line of *doublebounceto* contains a '@' or is blank (contains a
 single linefeed), qmail-send will not queue the double-bounce at all.
 
+<!-- -->
+
 *doublebouncesubject*  
 Configures the double bounce message subject
 
+<!-- -->
+
 *doublebouncemessage*  
 Text for double bounce message. Remember that this may break QSBMF
+
+<!-- -->
 
 *concurrencylocal*  
 Maximum number of simultaneous local delivery attempts. Default: 10. If
 0, local deliveries will be put on hold. *concurrencylocal* is limited
 at compile time to 500.
+
+<!-- -->
 
 *concurrencyl.queue*  
 Maximum number of simultaneous local delivery attempts for the queue
@@ -256,10 +276,14 @@ variable, referring to the path of the queue. Here *queue* refers to the
 basename of the queue path. Default: 10. If 0, local deliveries will be
 put on hold. *concurrencyl.queue* is limited at compile time to 500.
 
+<!-- -->
+
 *concurrencyremote*  
 Maximum number of simultaneous remote delivery attempts. Default: 20. If
 0, remote deliveries will be put on hold. *concurrencyremote* is limited
 at compile time to 500.
+
+<!-- -->
 
 *concurrencyr.queue*  
 Maximum number of simultaneous remote delivery attempts for the queue
@@ -268,17 +292,23 @@ variable, referring to the path of the queue. Here *queue* refers to the
 basename of the queue path. Default: 20. If 0, remote deliveries will be
 put on hold. *concurrencyr.queue* is limited at compile time to 500.
 
+<!-- -->
+
 *envnoathost*  
 Presumed domain name for addresses without @ signs. Default: *me*, if
 that is supplied; otherwise the literal name **envnoathost**, which is
 probably not what you want. If **qmail-send** sees an envelope recipient
 address without an @ sign, it appends **@***envnoathost*.
 
+<!-- -->
+
 *locals*  
 List of domain names that the current host receives mail for, one per
 line. Default: *me*, if that is supplied; otherwise **qmail-send**
 refuses to run. An address *user@domain* is considered local if *domain*
 is listed in *locals*.
+
+<!-- -->
 
 * percenthack*  
 List of domain names where the percent hack is applied. If *domain* is
@@ -287,17 +317,23 @@ rewritten as *user@fqdn*. *user* may contain %, so the percent hack may
 be applied repeatedly. **qmail-send** handles *percenthack* before
 *locals*.
 
+<!-- -->
+
 *queuelifetime*  
 Number of seconds a message can stay in the queue. Default: 604800 (one
 week). After this time expires, ** qmail-send** will try the message
 once more, but it will treat any temporary delivery failures as
 permanent failures.
 
+<!-- -->
+
 *bouncelifetime*  
 Number of seconds a bounce message can stay in the queue. Default:
 604800 (one week). After this time expires, **qmail-send** will try the
 message once more, but it will treat any temporary delivery failures as
 permanent failures.
+
+<!-- -->
 
 *bounce.envrules*  
 Specific environment variables can be set for bounce recipients. The
@@ -322,6 +358,8 @@ Example: answerme@save\*:DATABYTES=2000000,MAXRECIPIENT=2,QMAILQUEUE=
 answerme@save\*:DATABYTES=4000000
 
 DATABYTES gets set to 4 MB in for any email matching answerme@save\*
+
+<!-- -->
 
 *virtualdomains*  
 List of virtual users or domains, one per line. A virtual user has the
@@ -350,10 +388,14 @@ that *domain* is not a virtual domain.
 **qmail-send** handles *virtualdomains* after *locals* : if a domain is
 listed in *locals*, *virtualdomains* does not apply.
 
+<!-- -->
+
 *holdlocal*  
 A boolean parameter indicating whether mail for local hosts should be
 queued without delivery. Zero indicates delivery as normal; any other
 value causes local mail to be held. Default: *zero*
+
+<!-- -->
 
 *holdremote*  
 A boolean parameter indicating whether mail for remote hosts should be
@@ -363,9 +405,13 @@ qmail in a dial-up environment when the remote delivery path may not
 always be available, as an alternative to the use of serialmail.
 Default: *zero*
 
+<!-- -->
+
 *conf-fsync*  
 A boolean parameter to turn on fsync of file descriptors when writing to
 a file during delivery
+
+<!-- -->
 
 *conf-syncdir*  
 A boolean parameter to turn on BSD style sync semantics for flushing
@@ -394,6 +440,8 @@ regular expression which matches the domain part the recipient. When a
 match occurs, qmail-send will automatically create a local rate
 definition file and the rate control will apply to the individual domain
 that got matched.
+
+<!-- -->
 
 *RATELIMIT_DIR/.global*  
 For recpient domains that do not have a local rate control definition

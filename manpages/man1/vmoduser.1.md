@@ -32,9 +32,13 @@ steps have been successful.
 **-v**  
 Sets verbose mode
 
+<!-- -->
+
 **-n**  
 Toggles between Inactive and Active state for the user i.e. Moves the
 user between indimail and indibak
+
+<!-- -->
 
 **-q** *quota*  
 Changes the quota for the user. Changes the field pw_shell in indimail
@@ -48,9 +52,13 @@ If the domain has domain limits set using vlimit(1), then domain limits
 apply. Also, this option will not be allowed if permission for modifying
 quota is disabled in domain limits.
 
+<!-- -->
+
 **-c** *comment*  
 Changes the gecos (comment) field for the user. Changes the field
 pw_gecos in indimail or indibak.
+
+<!-- -->
 
 **-P** *clear_text*  
 Sets an encrypted password for the user after encrypting the clear text
@@ -58,12 +66,16 @@ password given on the command line. Changes the field pw_passwd in
 indimail or indibak. Changes the pw_passwd field in indimail/indibak
 tables.
 
+<!-- -->
+
 **-e**  
 Changes the passwd for the user as given after '**-P**' argument
 (without performing any encryption). It is expected to supply a crypted
 password using crypt(3) library call. You can use this to set clear-text
 password for CRAM/SCRAM methods. Changes the *pw_passwd* field in
 indimail/indibak tables.
+
+<!-- -->
 
 **-h** *hash*  
 Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
@@ -94,14 +106,14 @@ Sets the CRAM or SCRAM method for encryption. This will set SCRAM
 password in the *scram* field in indimail/indibak tables. For CRAM
 method, it will set clear text password when -C option is specified.
 
-<!-- -->
-
     CRAM/SCRAM method	Description
     -----------------	-----------
     CRAM	Sets clear text password suitable for any
     	CRAM method (CRAM-MD5, CRAM-SHA1, ...)
     SCRAM-SHA-1	SHA1 encryption suitable for SCRAM-SHA-1.
     SCRAM-SHA-256	SHA256 encryption suitable for SCRAM-SHA-256.
+
+<!-- -->
 
 **-C**  
 Sets up authentication suitable for CRAM-MD5, CRAM-SHA1, CRAM-SHA224,
@@ -111,13 +123,19 @@ database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 
+<!-- -->
+
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.
 If not specified, this will be generated using libsodium/gsasl.
 
+<!-- -->
+
 **-I** *iteration*  
 Specify the iteration count to be used when generating SCRAM password.
 The default is 4096.
+
+<!-- -->
 
 **-D** *date_format*  
 Delivery to a date folder instead of Maildir (Inbox) as per format
@@ -125,10 +143,10 @@ specification *date_format*. **vdelivermail**(8) uses **strftime**(3) to
 process the date format. This format is maintained in the file
 *folder.dateformat* in user's Maildir.
 
-<!-- -->
-
     The format %b-%Y will cause emails to be delivered to Apr-2014 if the
     delivery date happens to be anytime in Apr 2014
+
+<!-- -->
 
 **-l** *vacation_messsage_file*  
 Sets up autoresponder for the user. It creates .qmail file in user's
@@ -144,41 +162,67 @@ indimail or indibak)
 **-t**  
 Toggle the bit flags in the gid int field
 
+<!-- -->
+
 **-u**  
 Set no dialup flag.
+
+<!-- -->
 
 **-d**  
 Set no password changing flag for the user
 
+<!-- -->
+
 **-p**  
 Set no POP3 access flag.
+
+<!-- -->
 
 **-w**  
 Set no web mail access flag.
 
+<!-- -->
+
 **-i**  
 Set no IMAP4 access flag.
+
+<!-- -->
 
 **-b**  
 Set bounce mail flag.
 
+<!-- -->
+
 **-r**  
 Set no external relay flag.
+
+<!-- -->
 
 **-a**  
 Grant administrator privileges.
 
+<!-- -->
+
 **-0**  
 Reserved for future use.
+
+<!-- -->
 
 **-1**  
 Reserved for future use.
 
+<!-- -->
+
 **-2**  
 Reserved for future use.
 
+<!-- -->
+
 **-3**  
 Reserved for future use.
+
+<!-- -->
 
 **-x **  
 Clear all flags

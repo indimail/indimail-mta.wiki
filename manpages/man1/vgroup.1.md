@@ -39,6 +39,8 @@ Common Options
 **-v**  
 Sets verbose mode while vgroup is operating
 
+<!-- -->
+
 *groupAddress*  
 Email address for the group.
 
@@ -52,9 +54,13 @@ the command line without any encryption. It expects you to give a
 standard encrypted password or you can use this to set plaintext/salted
 password for CRAM authentication.
 
+<!-- -->
+
 **-r** *len*  
 Generates Random Password of length *len*. Need not give password on
 command line.
+
+<!-- -->
 
 **-h** *hash*  
 Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
@@ -102,29 +108,43 @@ database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 
+<!-- -->
+
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.
 If not specified, this will be generated using libsodium/gsasl. Here
 base64 implies characters \[0-9\], \[a-z\], \[A-Z\] and the two
 characters \[./\].
 
+<!-- -->
+
 **-I** *iteration*  
 Specify the iteration count to be used when generating SCRAM password.
 The default is 4096.
 
+<!-- -->
+
 *passwd*  
 Passwd for the user. If not given, user will be prompted.
 
+<!-- -->
+
 **-a**  
 Add a new group.
+
+<!-- -->
 
 **-H** *hostid*  
 For a clustered domain, this option can be used to create the user on a
 specific host having *hostid* as the hostid.
 
+<!-- -->
+
 **-M** *mdahost*  
 For a clustered domain, this option can be used to create the user on a
 specific cluster having Mail Delivery Host as *mdahost*.
+
+<!-- -->
 
 **-c**  
 Comment field (gecos) for the group account. Internally the comment
@@ -134,9 +154,13 @@ this by external programs such as vmoduser. IndiMail figures out
 difference between a normal email account and a group account by
 checking if gecos field starts with the word 'IndiGroup'.
 
+<!-- -->
+
 **-q**  
 Sets the Quota for the group. This should be set in case the group will
 also function as a normal user and receive mails.
+
+<!-- -->
 
 **-n**  
 Ignore requirement of groupAddress to be a local address on the node
@@ -148,14 +172,16 @@ Options for an Existing Group
 Insert alias line *aliasLine* in the group. An alias line has one of the
 3 forms. See **dot-qmail(5)** for more details.
 
-<!-- -->
-
      1. &email       - Forward mails to email
      2. Maildir      - copy mails to a Maildir with path Maildir
      3. | Command    - pipe the mail through command Command
 
+<!-- -->
+
 **-d** *aliasLine*  
 delete aliasLine from the group. See valias for more details
+
+<!-- -->
 
 **-u** *newaliasLine* **-o** *oldaliasLine*  
 Modify oldaliasLine to newaliasLine alias in the group. See valias for

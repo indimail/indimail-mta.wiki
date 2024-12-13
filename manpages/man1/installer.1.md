@@ -102,12 +102,18 @@ indimail-mta package.
 This turns on check mode where installer checks the existence, owner,
 group and permission mode of the *target*.
 
+<!-- -->
+
 **-f**  
 This option turns on check mode as well as fix mode where owner, group
 or mode of the *target* is fixed.
 
+<!-- -->
+
 **-u**  
 Uninstall *target* from *dest*.
+
+<!-- -->
 
 **-m**  
 Continue if there is an error with reading source file. This option can

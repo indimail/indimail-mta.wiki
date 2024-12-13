@@ -73,22 +73,24 @@ root:root with perm 0644.
 
 This segment is used to store two integers
 
->   
-> **queue count** - *qcount* number of queues in use by
-> **qscheduler**(8). This value will be the value of **QUEUE_COUNT**
-> environment variable on **qscheduler**(8) startup. This is a dynamic
-> number that is incremented when the total concurrency load goes beyond
-> a threshold (defined by **QUEUE_LOAD** environment variable).
-> **qscheduler**(8) will increase the queue count upto a maximum defined
-> by the **QUEUE_MAX** environment variable. **qmail-multi**(8),
-> **qmail-queue**(8) cycles through *qcount* queues to find the queue
-> with the least concurrency and uses that queue to queue the message.
->
-> \[step\]  
-> **queue configured** - *qconf* number of existing queues in
-> /var/indimail directory. This number is incremented by qscheduler when
-> it creates a new queue. This number cannot go beyond the value of
-> **QUEUE_MAX** environment variable.
+  
+**queue count** - *qcount* number of queues in use by **qscheduler**(8).
+This value will be the value of **QUEUE_COUNT** environment variable on
+**qscheduler**(8) startup. This is a dynamic number that is incremented
+when the total concurrency load goes beyond a threshold (defined by
+**QUEUE_LOAD** environment variable). **qscheduler**(8) will increase
+the queue count upto a maximum defined by the **QUEUE_MAX** environment
+variable. **qmail-multi**(8), **qmail-queue**(8) cycles through *qcount*
+queues to find the queue with the least concurrency and uses that queue
+to queue the message.
+
+\[step\]  
+**queue configured** - *qconf* number of existing queues in
+/var/indimail directory. This number is incremented by qscheduler when
+it creates a new queue. This number cannot go beyond the value of
+**QUEUE_MAX** environment variable.
+
+<!-- -->
 
 **shared memory** /**queue***N*  
 This is created by **qscheduler**(8) but used by **qmail-send**(8) to

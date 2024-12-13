@@ -32,9 +32,13 @@ by *hostname*. The byte position in this status file can be displayed by
 **-v**  
 Run verbose. This option prints the log messages on descriptor 2.
 
+<!-- -->
+
 **-d** *dtimeout*  
 Use *dtimeout* as the timeout for sending acknowledgement to
 **logclient**(1).
+
+<!-- -->
 
 **-r** *loghost*  
 Apart from writing received log messages to standard out, send the

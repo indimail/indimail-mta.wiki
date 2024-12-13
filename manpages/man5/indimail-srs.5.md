@@ -49,13 +49,13 @@ A domain to use in rewritten address. If not set, SRS is disabled. You
 must create a MX record for srs.*domain*. If your *domain* is
 example.com, this will be.
 
-<!-- -->
-
     srs.example.com
 
 *srs_domain* can also be configured by setting **SRS_DOMAIN**
 environment variable. The environment variable takes precedence over
 control file.
+
+<!-- -->
 
 *srs_secrets*  
 A random string to generate and check SRS addresses. You can specify a
@@ -64,13 +64,13 @@ generating new SRS addresses. All secrets on the list may be used to
 verify SRS addresses. You can use the following command to generate a
 random string of 24 charactoers.
 
-<!-- -->
-
     $ tr -dc 'A-Za-z0-9!"#$%&'''()*+,-./:;<=>?@[]^_`{|}~' 	</dev/urandom | head -c 24; echo
 
 *srs_secrets* can also be configured by setting **SRS_SECRETS**
 environment variable. The environment variable takes precedence over
 control file.
+
+<!-- -->
 
 *srs_maxage*  
 The maximum permitted age of a rewritten address. SRS rewritten
@@ -81,6 +81,8 @@ is 21. But a week is enough to get all bounces. Recommended value is 7
 environment variable. The environment variable takes precedence over
 control file.
 
+<!-- -->
+
 *srs_hashlength*  
 The hash length to generate in a rewritten address. The hash length is a
 measure of security in the SRS system; longer is more secure.
@@ -89,6 +91,8 @@ Recommended value 4
 *srs_hashlength* can also be configured by setting **SRS_HASHLENGTH**
 environment variable. The environment variable takes precedence over
 control file.
+
+<!-- -->
 
 *srs_hashmin*  
 The hash length to require when checking an address. If the hash length
@@ -101,6 +105,8 @@ most *srs_hashlength*. Recommended value 4
 environment variable. The environment variable takes precedence over
 control file.
 
+<!-- -->
+
 *srs_separator*  
 The separator to appear immediately after SRS\[01\] in rewritten
 addresses. This must be -, + or =. Default value is =
@@ -108,6 +114,8 @@ addresses. This must be -, + or =. Default value is =
 *srs_separator* can also be configured by setting **SRS_SEPARATOR**
 environment variable. The environment variable takes precedence over
 control file.
+
+<!-- -->
 
 *srs_alwaysrewrite*  
 Skip *rcpthosts* check and perform SRS rewriting for all forwarding,

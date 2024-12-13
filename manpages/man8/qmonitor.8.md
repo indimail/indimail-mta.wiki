@@ -36,8 +36,12 @@ load is calculated by the formula
 increment queue if the load crosses *threshold*. The default threshold
 is 180
 
+<!-- -->
+
 **-i** *interval*  
 Monitor queue every *interval* seconds instead of the default 60 seconds
+
+<!-- -->
 
 **-v**  
 verbose mode. Display local and remote queue loads. Normally load is

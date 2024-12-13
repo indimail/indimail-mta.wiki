@@ -325,14 +325,22 @@ additions:
 **35**  
 The private key file does not exist.
 
+<!-- -->
+
 **57**  
 Trouble waiting for qmail-queue to exit.
+
+<!-- -->
 
 **58**  
 Unable to vfork.
 
+<!-- -->
+
 **59**  
 Unable to create a pipe to qmail-queue.
+
+<!-- -->
 
 **88**  
 For custom errors, any error will be written to descriptor 2 or the

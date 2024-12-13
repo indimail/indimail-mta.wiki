@@ -17,6 +17,8 @@ qualified IndiMail administrators.
 **-v**  
 Set Verbose mode
 
+<!-- -->
+
 **-q** *query_type*  
 Type of query to be tested as given below
 
@@ -32,6 +34,8 @@ Limit Query Displays Domain limits for the domain portion of *email*. 7
 – Local Password Query Similar to (3) except that the email address is
 checked only on the local MDA..
 
+<!-- -->
+
 **-i** *infifo*  
 Path of the fifo to be used for communication with InLookup. A null
 string (“”) makes inquerytest to use INFIFO environment variable if
@@ -45,8 +49,12 @@ not defined, /run/indimail/inlookup directory will be used as a default.
 inquerytest will invoke a new InLookup on the given fifo, run the test,
 terminate InLookup and delete the fifo after the test.
 
+<!-- -->
+
 *email*  
 Fully qualified email address.
+
+<!-- -->
 
 *ip_address*  
 IP address (TCPREMOTEIP) recorded in relay table after successful

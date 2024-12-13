@@ -93,6 +93,8 @@ Default: 40. In the second form, *file* can be a full path to a filename
 containing an integer specifying *n*. This file will be reread when
 **tcpserver**(1) receives SIGHUP.
 
+<!-- -->
+
 **-C *n***  
 Do not handle more than *n* simultaneous connections from a particular
 host/socket. If there are *n* simultaneous copies of prog running, defer
@@ -103,16 +105,22 @@ database. The \$**MAXPERIP** environment variables gives
 **tcpserver**(1) the ability to have different per host concurrency
 limit for each and every host that is defined in the rules database.
 
+<!-- -->
+
 **-x *cdb***  
 Follow the rules compiled into *cdb* by **tcprules**(1). These rules may
 specify setting environment variables or rejecting connections from bad
 sources. You can rerun **tcprules**(1) to change the rules while
 **tcpserver**(1) is running. This option is ignored for UNIX sockets.
 
+<!-- -->
+
 **-X**  
 With **-x *cdb,*** allow connections even if *cdb* does not exist.
 Normally **tcpserver**(1) will drop the connection if *cdb* does not
 exist. This option is ignored for UNIX sockets.
+
+<!-- -->
 
 **-m *db.conf***  
 Follow rules specified in the MySQL table tcprules. This table has 4
@@ -122,8 +130,6 @@ can have the value '*D*' to deny connections for matching IP addresses.
 The column *env* contains a list of comma separated environment
 variables. e.g HOME=/tmp,SERVER=galaxy. The *db.conf* file has the
 following layout
-
-<!-- -->
 
     database server ip:database user:database password:database name:table name
 
@@ -142,12 +148,16 @@ under *supervise*(8)). You can also set the value in the control file
 *mysql_lib*. Environment variable takes precedence over the control
 file. This option is ignored for UNIX sockets.
 
+<!-- -->
+
 **-B *banner***  
 Write *banner* to the network immediately after each connection is made.
 **tcpserver**(1) writes *banner* before looking up \$**TCPREMOTEHOST**,
 before looking up \$TCPREMOTEINFO, and before checking *cdb*. This
 feature can be used to reduce latency in protocols where the client
 waits for a greeting from the server.
+
+<!-- -->
 
 **-u ***uid* \| **-u ***user*  
 One can either pass a positive integer *uid* or a user in /etc/passwd.
@@ -159,18 +169,26 @@ If *user* is passed, then switch user ID to uid, group ID to gid and
 supplementary groups associated with the user *user* after preparing to
 receive connnection.
 
+<!-- -->
+
 **-g ***gid* \| **-g ***gid*,*gid*,..  
 Switch group ID to *gid* after preparing to receive connections. *gid*
 can be a positive integer or group id from /etc/group. It can also be a
 comma separated list of numerical IDs or groups from /etc/group.
 
+<!-- -->
+
 **-U**  
 Same as **-g** *GID* **-u** *UID*. Typically \$*GID* and \$*UID* are set
 by **envuidgid**(8).
 
+<!-- -->
+
 **-1**  
 After preparing to receive connections, print the local port number to
 standard output. This option is ignored for UNIX sockets.
+
+<!-- -->
 
 **-4**  
 Fall back to IPv4 sockets. This is necessary for terminally broken
@@ -180,37 +198,51 @@ lookups, so you will have to use an DNS resolver with an IPv6 address to
 accept IPv6 connections. Use **DNSCACHEIP** to set the DNS resolver IP
 dynamically. This option is ignored for UNIX sockets.
 
+<!-- -->
+
 **-6**  
 Force IPv6 mode in **UCSPI** environment variables, even for IPv4
 connections. This will set \$**PROTO** to **TCP6** and put IPv4-mapped
 IPv6 addresses in \$**TCP6LOCALIP** and \$**TCP6REMOTEIP**. This option
 is ignored for UNIX sockets.
 
+<!-- -->
+
 **-I*interface***  
 Bind to the network interface *interface* ("eth0" on Linux, for
 example). This is only defined and needed for IPv6 link-local addresses.
 This option is ignored for UNIX sockets.
+
+<!-- -->
 
 **-b *n***  
 Allow a backlog of approximately *n* TCP SYNs. On some systems, *n* is
 silently limited to 5. On systems supporting SYN cookies, the backlog is
 irrelevant.
 
+<!-- -->
+
 **-o**  
 Leave IP options alone. If the client is sending packets along an IP
 source route, send packets back along the same route. This option is
 ignored for UNIX sockets.
+
+<!-- -->
 
 **-O**  
 (Default.) Kill IP options. A client can still use source routing to
 connect and to send data, but packets will be sent back along the
 default route. This option is ignored for UNIX sockets.
 
+<!-- -->
+
 **-d**  
 Delay sending data for a fraction of a second whenever the remote host
 is responding slowly. This is currently the default, but it may not be
 in the future; if you want it, set it explicitly. This option is ignored
 for UNIX sockets.
+
+<!-- -->
 
 **-D**  
 Never delay sending data; enable TCP_NODELAY. This option is ignored for
@@ -222,10 +254,14 @@ UNIX sockets.
 (Default.) Look up the remote host name in DNS to set the environment
 variable \$**TCPREMOTEHOST**. This option is ignored for UNIX sockets.
 
+<!-- -->
+
 **-H**  
 Do not look up the remote host name in DNS; remove the environment
 variable \$**TCPREMOTEHOST**. To avoid loops, you must use this option
 for servers on TCP port 53. This option is ignored for UNIX sockets.
+
+<!-- -->
 
 **-p**  
 Paranoid. After looking up the remote host name in DNS, look up the IP
@@ -235,8 +271,12 @@ The environment variable \$**TCPPARANOID** is set if host has a reverse
 dns but IP does not match \$**TCPREMOTEIP**. This option is ignored for
 UNIX sockets.
 
+<!-- -->
+
 **-P**  
 (Default.) Not paranoid.
+
+<!-- -->
 
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
@@ -244,38 +284,56 @@ environment variable \$**TCPLOCALHOST**. A common choice for *localname*
 is 0. To avoid loops, you must use this option for servers on TCP
 port 53. This option is ignored for UNIX sockets.
 
+<!-- -->
+
 **-r**  
 (Default.) Attempt to obtain \$**TCPREMOTEINFO** from the remote host.
 (Ignored for UNIX)
+
+<!-- -->
 
 **-R**  
 Do not attempt to obtain \$**TCPREMOTEINFO** from the remote host. To
 avoid loops, you must use this option for servers on TCP ports 53
 and 113. (Ignored for UNIX)
 
+<!-- -->
+
 **-t *n***  
 Give up on the \$TCPREMOTEINFO connection attempt after *n* seconds.
 Default: 26. (Ignored for UNIX)
+
+<!-- -->
 
 **-T *n***  
 Terminate connection if no data is received in *n* seconds. Default:
 300.
 
+<!-- -->
+
 **-S *n***  
 Timeout accept for TLS/SSL connection in *n* seconds. Default: 60.
+
+<!-- -->
 
 **-s**  
 Use default cert servercert.pem in /etc/indimail/certs. The location of
 certificate directory can be changed by using -i option or setting
 \$**CERTDIR** environment variable.
 
+<!-- -->
+
 \-**i** *certdir*  
 Directory having certificates. Default is /etc/indimail/certs.
+
+<!-- -->
 
 **-n *certfile***  
 Use *certfile* as the TLS/SSL certificate. If the -n option is not
 provided, tcpserver will not initiate a TLS/SSL session. *certfile* can
 be an empty string to use **TLS_CERTFILE** environment variable.
+
+<!-- -->
 
 **-a *cafile***  
 Specify *cafile* as the file containing CA certificates. Sometimes,
@@ -286,11 +344,15 @@ certificates, which will be used during SSL connection negotiation to
 close any gap in the certificate chain. If this is not provided, the
 file /etc/indimail/certs/clientca.pem will be used.
 
+<!-- -->
+
 \-**L** *crlfile*  
 A list of Certificate Revocation Lists (CRLs). If present it should
 contain the CRLs of the CAs in *cafile* and client certs that will be
 checked for revocation. If this is not provided, the file
 /etc/indimail/certs/clientcrl.pem will be used.
+
+<!-- -->
 
 \-**f** *cipher_list*  
 Use ciphers listed in *cipher_list*. Without this **tcpserver** uses
@@ -298,6 +360,8 @@ TLS_CIPHER_LIST environment variable if set (or system configured
 PROFILE=SYSTEM ciphers for TLSv1.2 and below). For TLSv1.3 the
 environment variable TLS_CIPHER_SUITE is used instead. See
 openssl-ciphers(1ossl).
+
+<!-- -->
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -308,9 +372,13 @@ supported protocols at this moment are TLSv1.2 and TLSv1.3. Older
 protocols have been deprecated and removed. It is best not to use this
 option to let **tcpserver** chose the highest protocol supported.
 
+<!-- -->
+
 \-**N**  
 Client-initiated renegotiation is disabled by default. This option
 enables it. This option is ignored for UNIX sockets.
+
+<!-- -->
 
 \-**z**  
 Set **TLS_PROVIDER** environment variables with details of the TLS/SSL
@@ -402,17 +470,25 @@ equivalent to executing the binary versions rblsmtpd, qmail-smtpd.
 server ssl certificate. This is used when an empty string is passed as
 the argument to the -n option. Default is servercert.pem
 
+<!-- -->
+
 **CLIENTCA**  
 CA certificate. This can be overriden by the -c option. Default is
 /etc/indimail/certs/clientca.pem
+
+<!-- -->
 
 **CLIENTCRL**  
 Certificate Revocation Lists. Default is
 /etc/indimail/certs/clientcrl.pem
 
+<!-- -->
+
 **TLS_CIPHER_LIST**  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
 should be separated by a colon. This can be overriden by the -f option.
+
+<!-- -->
 
 **CERTDIR**  
 Directory having servercert.pem. Default is /etc/indimail/certs.

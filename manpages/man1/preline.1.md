@@ -26,9 +26,13 @@ for manual routing.
 **-e**  
 Do not include the **QQEH** contents.
 
+<!-- -->
+
 **-f**  
 Do not include the **From\_** line. You should use this option except
 for *command*s that create *mbox* files.
+
+<!-- -->
 
 **-r**  
 Do not include the **Return-Path** line.

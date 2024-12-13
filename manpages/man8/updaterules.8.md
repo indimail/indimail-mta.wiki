@@ -51,8 +51,12 @@ Connect to cluster. Allows **clearopensmtp** to operate on all hosts
 defined in **dbinfo** Mail Cluster Definition (MCD) File. This option
 causes *relay* table to be cleared on all hosts defined in the MCD file.
 
+<!-- -->
+
 **-t**  
 Rebuild the cdb only.
+
+<!-- -->
 
 **-s**  
 Clear the table *relay*** in MySQL only.**

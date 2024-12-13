@@ -24,29 +24,39 @@ Set Verbose mode
 Show aliases (domain_name needs to be given). Give @*domain_name* for
 all aliases for the domain.
 
+<!-- -->
+
 **-S**  
 Track all aliases which deliver to *address*.
 
+<!-- -->
+
 **-d** *address*  
 Delete *address* corresponding to alias *alias*
+
+<!-- -->
 
 **-i** *address*  
 Insert new address for the *alias*. If the alias does not exist, it will
 be created. An address has one of the 3 forms. See **dot-qmail(5)** for
 more details.
 
-<!-- -->
-
      1. &user@domain  - Forward mails to user@domain
      2. Maildir       - copy mails to a Maildir with path Maildir
      3. | Command     - pipe the mail through command Command
 
+<!-- -->
+
 **-u** *old_address* **-i** *new_address*  
 Change address for an existing *alias*
+
+<!-- -->
 
 **-m**  
 Ignore requirement of *alias* to be local (option for clustered domain
 only)
+
+<!-- -->
 
 *alias*  
 Should be a local deliverable address on the host where **valias** is

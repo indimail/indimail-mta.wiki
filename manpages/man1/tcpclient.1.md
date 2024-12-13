@@ -54,8 +54,12 @@ connected.
 **-q**  
 Quiet. Do not print error messages.
 
+<!-- -->
+
 **-Q**  
 (Default.) Print error messages.
+
+<!-- -->
 
 **-v**  
 Verbose. Print error messages and status messages.
@@ -72,11 +76,15 @@ the second try. Before version 0.88, **tcpserver**(1) will use only *x*
 (default: 60). For a UNIX domain socket, there is just one connection
 attempt.
 
+<!-- -->
+
 **-i *localip***  
 Use *localip* as the IP address for the local side of the connection;
 quit if *localip* is not available. Normally **tcpclient** lets the
 operating system choose an address. This option is not used for UNIX
 domain sockets.
+
+<!-- -->
 
 **-p *localport***  
 Use *localport* as the TCP port for the local side of the connection;
@@ -84,23 +92,33 @@ quit if *localport* is not available. Normally **tcpclient** lets the
 operating system choose a port. This option is not used for UNIX domain
 sockets.
 
+<!-- -->
+
 **-d**  
 Delay sending data for a fraction of a second whenever the remote host
 is responding slowly. This is currently the default, but it may not be
 in the future; if you want it, set it explicitly. This option is not
 used for UNIX domain sockets.
 
+<!-- -->
+
 **-D**  
 Never delay sending data; enable TCP_NODELAY. This option is not used
 for UNIX domain sockets.
 
+<!-- -->
+
 **-C *certdir***  
 Directory having certificates. Default is /etc/indimail/certs.
+
+<!-- -->
 
 **-n *clientcert***  
 Use *certfile* as the TLS/SSL certificate. If the -n option is not
 provided, tcpclient will not initiate a TLS/SSL session. *certfile* can
 be an empty string to use **TLS_CERTFILE** environment variable.
+
+<!-- -->
 
 **-c *cafile***  
 Specify *cafile* as the file containing CA certificates. Sometimes,
@@ -111,6 +129,8 @@ certificates, which will be used during SSL connection negotiation to
 close any gap in the certificate chain. If this is not provided, the
 file /etc/indimail/certs/serverca.pem will be used.
 
+<!-- -->
+
 \-**L** *crlfile*  
 A list of Certificate Revocation Lists (CRLs). If present it should
 contain the CRLs of the CAs in *cafile* and server certs that will be
@@ -118,10 +138,14 @@ checked for revocation. If this is not provided, the file close any gap
 in the certificate chain. If this is not provided, the file
 /etc/indimail/certs/servercrl.pem will be used.
 
+<!-- -->
+
 \-**z**  
 Set **TLS_PROVIDER** environment variables with details of the TLS/SSL
 connection. This environment variable will be available for *prog* when
 using TLS/SSL.
+
+<!-- -->
 
 \-**f** *cipher_list*  
 Use ciphers listed in *cipher_list*. Without this **tcpclient** uses
@@ -129,6 +153,8 @@ TLS_CIPHER_LIST environment variable if set (or system configured
 PROFILE=SYSTEM ciphers for TLSv1.2 and below). For TLSv1.3 the
 environment variable TLS_CIPHER_SUITE is used instead. See
 openssl-ciphers(1ossl).
+
+<!-- -->
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -139,14 +165,20 @@ supported protocols at this moment are TLSv1.2 and TLSv1.3. Older
 protocols have been deprecated and removed. It is best not to use this
 option to let **tcpclient** choose the highest protocol supported.
 
+<!-- -->
+
 **-s** *startlsType*  
 Specify smtp, pop3 or imap for *starttlsType*. This works only when
 running in **client mode** (when *prog* is omitted). In client mode,
 **tcpclient** will initiate SSL/TLS negotation after issuing
 **STARTTLS** command itself to the remote server.
 
+<!-- -->
+
 **-m *host***  
 Match *host* with common name in certificate (CN)
+
+<!-- -->
 
 **-a *timeoutdata***  
 Timeout if read or write to/from *host* exceeds *timeoutdata* seconds.
@@ -158,28 +190,40 @@ Timeout if read or write to/from *host* exceeds *timeoutdata* seconds.
 variable \$TCPREMOTEHOST. This option is not used for UNIX domain
 sockets.
 
+<!-- -->
+
 **-H**  
 Do not look up the remote host name in DNS; remove the environment
 variable \$TCPREMOTEHOST. This option is not used for UNIX domain
 sockets.
+
+<!-- -->
 
 **-e**  
 Lookup remote host name in */etc/hosts*. This option also bypasses
 feeding remote address for qualification using
 dns_ip6_qualify/dns_ip4_qualify.
 
+<!-- -->
+
 **-l *localname***  
 Do not look up the local host name in DNS; use *localname* for the
 environment variable \$TCPLOCALHOST. A common choice for localname is 0.
 This option is not used for UNIX domain sockets.
 
+<!-- -->
+
 **-r**  
 (Default.) Attempt to obtain \$TCPREMOTEINFO from the remote host. This
 option is not used for UNIX domain sockets.
 
+<!-- -->
+
 **-R**  
 Do not attempt to obtain \$TCPREMOTEINFO from the remote host. This
 option is not used for UNIX domain sockets.
+
+<!-- -->
 
 **-t *n***  
 Timeout on the \$TCPREMOTEINFO connection attempt after *n* seconds.
@@ -191,17 +235,25 @@ Default: 26. This option is not used for UNIX domain sockets.
 client ssl certificate. This is used when an empty string is passed as
 the argument to the -n option. Default is clientcert.pem
 
+<!-- -->
+
 **SERVERCA**  
 CA certificate. This can be overriden by the -c option. Default is
 /etc/indimail/certs/serverca.pem
+
+<!-- -->
 
 **SERVERCRL**  
 Certificate Revocation Lists. Default is
 /etc/indimail/certs/servercrl.pem
 
+<!-- -->
+
 **TLS_CIPHER_LIST**  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
 should be separated by a colon. This can be overriden by the -f option.
+
+<!-- -->
 
 **CERTDIR**  
 Sub-directory relative to /etc/indimail, having clientcert.pem. Default

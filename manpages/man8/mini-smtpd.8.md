@@ -44,6 +44,8 @@ permanent error code to the client; in contrast, if the disk is full or
 **mini-smtpd** hits a resource limit, **mini-smtpd** returns a temporary
 error code.
 
+<!-- -->
+
 *databytes*  
 counts bytes as stored on disk, not as transmitted through the network.
 It does not count the **mini-smtpd** Received line, the **qmail-queue**

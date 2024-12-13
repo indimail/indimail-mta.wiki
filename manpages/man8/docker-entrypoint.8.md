@@ -58,14 +58,20 @@ Start svscan(1) in /service directory and create a link /etc/mnttab to
 Start svscan(1) in /service directory and create a link /etc/mnttab to
 /proc/mounts. ALso starts the httpd and php-fpm service.
 
+<!-- -->
+
 -r or --repair  
 Drop to shell prompt. This doesn't start svscan(1) command, allowing you
 to execute maintenance, repairs without starting the
 indimail/indimail-mta services.
 
+<!-- -->
+
 -d *domain* or --domain *domain*  
 By default the hostname argument passed to podman or docker command is
 used as the domain name. This option overrides that value.
+
+<!-- -->
 
 -t *timezone*  
 Set *timezone* as the timezone for the container

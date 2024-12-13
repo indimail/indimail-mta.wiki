@@ -38,8 +38,8 @@ you'd normally use.
 
 > (This command line prints in English how fetchmail understands your
 > configuration.)
-
-    env LC_ALL=C fetchmail -vvv  --nodetach --nosyslog
+>
+>     env LC_ALL=C fetchmail -vvv  --nodetach --nosyslog
 
 > (This command line actually runs fetchmail with verbose English
 > output.)
@@ -687,8 +687,6 @@ as long as --nosslcertck is in effect.
 To obtain the fingerprint of a certificate stored in the file cert.pem,
 try:
 
-<!-- -->
-
     	openssl x509 -in cert.pem -noout -md5 -fingerprint
 
 For details, see **x509**(1ssl).
@@ -707,16 +705,14 @@ specify an absolute path name (beginning with a /), it will be
 interpreted as the name of a UNIX socket accepting LMTP connections
 (such as is supported by the Cyrus IMAP daemon) Example:
 
-<!-- -->
-
     	--smtphost server1,server2/2525,server3,/var/imap/socket/lmtp
 
 This option can be used with ODMR, and will make fetchmail a relay
 between the ODMR server and SMTP or LMTP receiver.
 
-> WARNING: if you use address numeric IP addresses here, be sure to use
-> --smtpaddress or --smtpname (either of which see) with a valid SMTP
-> address literal!
+WARNING: if you use address numeric IP addresses here, be sure to use
+--smtpaddress or --smtpname (either of which see) with a valid SMTP
+address literal!
 
 **--fetchdomains \<hosts\>**  
 (Keyword: fetchdomains)  
@@ -818,6 +814,8 @@ qmail-inject's deviations from the standard. Some of qmail-inject's
 command-line and environment options are actually dangerous and can
 cause broken threads, non-detected duplicate messages and forwarding
 loops.
+
+<!-- -->
 
 **--lmtp**  
 (Keyword: lmtp)  
@@ -970,8 +968,6 @@ clear password over the net at predictable intervals). The --interface
 option may be used to prevent this. When the specified link is not up or
 is not connected to a matching IP address, polling will be skipped. The
 format is:
-
-<!-- -->
 
     	interface/iii.iii.iii.iii[/mmm.mmm.mmm.mmm]
 

@@ -26,16 +26,14 @@ forward; (4) mbox; (5) maildir; (6) branch;
 \(1\)  
 A comment line begins with a number sign:
 
-<!-- -->
-
       # this is a comment
 
 **qmail-local** ignores the line.
 
+<!-- -->
+
 \(2\)  
 A program line begins with a vertical bar:
-
-<!-- -->
 
       |preline /usr/ucb/vacation djb
 
@@ -49,12 +47,12 @@ internal **filterit** filter.
 If program line has filterit with the path, **qmail-local** will execute
 filterit as an external command like any other program line.
 
+<!-- -->
+
       | /bin/filterit ...
 
 \(3\)  
 A forward line begins with an ampersand:
-
-<!-- -->
 
          &me@new.job.com
 
@@ -85,11 +83,11 @@ ampersand:
 Note that **qmail-local** omits its new **Return-Path** line when
 forwarding messages.
 
+<!-- -->
+
 \(4\)  
 An *mbox* line begins with a slash or dot, and does not end with a
 slash:
-
-<!-- -->
 
       /home/djb/Mailbox.sos
 
@@ -107,10 +105,10 @@ it (because, for example, the disk is full), it will truncate the file
 back to its original length. However, it cannot prevent mailbox
 corruption if the system crashes during delivery.
 
+<!-- -->
+
 \(5\)  
 A *maildir* line begins with a slash or dot, and ends with a slash:
-
-<!-- -->
 
       /home/djb/Maildir/
 
@@ -118,10 +116,10 @@ A *maildir* line begins with a slash or dot, and ends with a slash:
 *maildir* format. It reliably stores the incoming message in that
 directory. See **maildir**(5) for more details.
 
+<!-- -->
+
 \(6\)  
 A *branch* line begins with a question mark, and ends with a label
-
-<!-- -->
 
       ?label command arg ...
       ...
@@ -167,10 +165,10 @@ functionality is already available with \|command lines, but then you
 need multiple **.qmail** files, which exposes extra addresses to outside
 senders, so it gets a little more complicated.
 
+<!-- -->
+
 \(7\)  
 A envdir line begins with a percent sign:
-
-<!-- -->
 
          % envdir_path
 

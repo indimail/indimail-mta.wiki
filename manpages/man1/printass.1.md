@@ -28,8 +28,12 @@ users/assign file.
 **-d**  
 Display the directory.
 
+<!-- -->
+
 **-u**  
 Display the uid.
+
+<!-- -->
 
 **-g**  
 Display the gid.

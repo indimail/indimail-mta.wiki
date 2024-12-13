@@ -20,30 +20,30 @@ monitored by **supervise**(8). You can setup services under
 **start**  
 start **qmail-smtpd**(8) and **qmail-send**(8)
 
-<!-- -->
-
      svc -u /service/qmail-smtpd.*
      svc -u /service/qmail-qmtpd.* /service/qmail-qmtpd.*
      svc -u /service/qmail-send.*
 
+<!-- -->
+
 **stop**  
 stop **qmail-smtpd**(8) and **qmail-send**(8)
-
-<!-- -->
 
      svc -d /service/qmail-smtpd.*
      svc -d /service/qmail-qmtpd.* /service/qmail-qmtpd.*
      svc -d /service/qmail-send.*
 
+<!-- -->
+
 **shut**  
 stop **svscan**(8) and shut all services configured in services
 directory
 
+<!-- -->
+
 **restart**  
 stop **qmail-stmpd**(8), **qmail-send**(8) and restart
 **qmail-smtpd**(8), **qmail-send**(8)
-
-<!-- -->
 
      svc -d /service/qmail-smtpd.*
      svc -d /service/qmail-qmtpd.* /service/qmail-qmqpd.*
@@ -52,11 +52,11 @@ stop **qmail-stmpd**(8), **qmail-send**(8) and restart
      svc -u /service/qmail-qmtpd.* /service/qmail-qmqpd.*
      svc -d /service/qmail-send.*
 
+<!-- -->
+
 **condrestart**  
 stop **qmail-stmpd**(8), send SIGTERM to **qmail-send**(8) and restart
 **qmail-smtpd**(8)
-
-<!-- -->
 
      svc -d /service/qmail-smtpd.*
      svc -d /service/qmail-qmtpd.* /service/qmail-qmqpd.*
@@ -64,13 +64,15 @@ stop **qmail-stmpd**(8), send SIGTERM to **qmail-send**(8) and restart
      svc -u /service/qmail-smtpd.*
      svc -u /service/qmail-qmtpd.* /service/qmail-qmqpd.*
 
+<!-- -->
+
 **flush**  
 Reset qmail tcp timeout table using **qmail-tcpok**(8) and send SIGALRM
 to **qmail-send**(8)
 
-<!-- -->
-
      svc -a /service/qmail-send.*
+
+<!-- -->
 
 **reload**  
 send SIGHUP to **qmail-send**(8)
@@ -82,27 +84,33 @@ send SIGHUP to **qmail-send**(8)
 **status**  
 check status of **svscan**(8) service
 
+<!-- -->
+
 **stat**  
 run **svstat**(8) on all directories in the service directory
 
+<!-- -->
+
 **queue**  
 run **qmail-qstat**(8)
+
+<!-- -->
 
 **pause**  
 pause **qmail-send**(8), **qmail-smtpd**(8). This implies using
 **svc**(8) with -p option.
 
-<!-- -->
-
      svc -p /service/qmail-send.*
+
+<!-- -->
 
 **cont**  
 continue **qmail-send**(8), **qmail-smtpd**(8). This implies using
 **svc**(8) with -c option.
 
-<!-- -->
-
      svc -c /service/qmail-send.*
+
+<!-- -->
 
 **cdb**  
 rebuild tcp.smtpd.cdb, tcp.imap.cdb, tcp.pop3.cdb and tcp.poppass.cdb

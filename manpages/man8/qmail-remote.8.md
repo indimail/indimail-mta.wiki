@@ -165,35 +165,57 @@ The following reports are provided:
 K  
 no supported AUTH method found, continuing without authentication.
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64encode (plain).
+
+<!-- -->
 
 Z  
 Connected to *host* but unable to base64encode (challenge).
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64encode (username+digest).
+
+<!-- -->
 
 Z  
 Connected to *host* but unable to base64encode (oauth2).
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64encode (oauth2 error).
+
+<!-- -->
 
 Z  
 Connected to *host* but unable to base64encode user.
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64encode password.
+
+<!-- -->
 
 Z  
 Connected to *host* but authentication was rejected (username).
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64encode pass.
 
+<!-- -->
+
 Z  
 Connected to *host* but authentication was rejected (password).
+
+<!-- -->
 
 Z  
 Connected to *host* but authentication was rejected (AUTH LOGIN, PLAIN,
@@ -201,14 +223,22 @@ XOAUTH2, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384,
 CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5, SCRAM-SHA-1, SCRAM-SHA-256,
 SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS)
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64decode challenge.
+
+<!-- -->
 
 Z  
 Connected to *host* but got no challenge.
 
+<!-- -->
+
 Z  
 Connected to *host* but unable to base64encode username+digest.
+
+<!-- -->
 
 Z  
 Connected to *host* but authentication was rejected (username+digest).
@@ -222,18 +252,28 @@ begins with a single letter:
 r  
 Recipient report: acceptance.
 
+<!-- -->
+
 h  
 Recipient report: permanent rejection.
 
+<!-- -->
+
 s  
 Recipient report: temporary rejection.
+
+<!-- -->
 
 K  
 Message report: success. *host* has taken responsibility for delivering
 the message to each acceptable recipient.
 
+<!-- -->
+
 Z  
 Message report: temporary failure.
+
+<!-- -->
 
 D  
 Message report: permanent failure.
@@ -274,12 +314,18 @@ This will contain last SMTP conversion with the remote SMTP server. In
 case of any error, this will contain the latest local error that
 happened while conversing with the remote SMTP server.
 
+<!-- -->
+
 **SMTPCODE**  
 This will contain the 3 digit SMTP code returned by the remote SMTP
 server.
 
+<!-- -->
+
 **SMTPHOST**  
 This will contain the IP of the remote SMTP server
+
+<!-- -->
 
 **SMTPSTATUS**  
 This will be either 'D' or 'Z' indicating permanent or temporary failure
@@ -309,6 +355,8 @@ equivalent to the system default. You can have multiple IP addresses one
 per line, one per line for each IP. **qmail-remote** will use the
 modulus operator with the current time to pick a single IP address.
 
+<!-- -->
+
 *outgoingip.host*  
 file having a local IP address to be bound on socket and used on
 outgoing connections. *host* is the domain or host to which the mail is
@@ -319,6 +367,8 @@ control files *outgoingip* and *outgoingip.host*. You can have multiple
 IP addresses, one per line for each IP. **qmail-remote** will use the
 modulus operator with the current time to pick a single IP address.
 
+<!-- -->
+
 *domainbindings*  
 file having local IP addresses to be bound based on envelope sender
 domain or envelope sender address. Each binding has the form
@@ -328,8 +378,6 @@ spaces. If *domain* matches * host*, or *sender_addr* matches * sender*,
 connection to *local-ip*. *local-ip* may be empty; this tells
 **qmail-remote** to let the OS choose the local address for outgoing
 connections as usual. *domainbindings* may include wildcards:
-
-<!-- -->
 
      user1@example.com:6.5.4.3
      example.com:5.6.7.8
@@ -356,6 +404,8 @@ does not protect you if you specify an invalid local address to bind to.
 domainbindings control file can be configured by setting
 **DOMAINBINDINGS** environment variable.
 
+<!-- -->
+
 *bindroutes*  
 Artificial interface binding routes. Each route has the form
 *remote-address*:*local-address*, without any extra spaces. If the
@@ -366,14 +416,14 @@ named local address instead of the default local address. *bindroutes*
 may contain suffix wildcards. *bindroutes* takes precedence over
 *domainbindings*.
 
-<!-- -->
-
     # Send this on the internal net
     10.:10.0.0.1
     # Rest goes on external "mail" address (yes, its bogus!)
     :301.32.1.1
     # Hey, we could 'cheat' on stopping qmail-remote sending to this host
     555.123.123.123:this-isnt-an-ip-address
+
+<!-- -->
 
 *helohost*  
 Current host name, for use solely in saying hello to the remote SMTP
@@ -382,6 +432,8 @@ refuses to run. If the envelope sender address matches a domain in the
 *domainbindings* control file, the envelope sender domain will be used
 instead of this value.
 
+<!-- -->
+
 *helohostbyip*  
 Map helohost for specific outgoing IPs.s, for use solely in saying hello
 to the remote SMTP server. Default: *me*, if that is supplied; otherwise
@@ -389,14 +441,14 @@ to the remote SMTP server. Default: *me*, if that is supplied; otherwise
 a domain in the *domainbindings* control file, the envelope sender
 domain will be used instead of this value.
 
+<!-- -->
+
 *smtproutes*  
 Artificial SMTP routes. Each route has the form *domain*:*relay*,
 without any extra spaces. If *domain* matches *host*, **qmail-remote**
 will connect to *relay*, as if *host* had *relay* as its only MX. (It
 will also avoid doing any CNAME lookups on *recip*.) *relay* may include
 a colon and a port number to use instead of the normal SMTP port, 25:
-
-<!-- -->
 
        inside.af.mil:firewall.af.mil:26
 
@@ -565,6 +617,8 @@ password.
 You can disable specific AUTH methods by defining any one more more of
 the following environment variables.
 
+<!-- -->
+
     	DISABLE_AUTH_LOGIN
     	DISABLE_AUTH_PLAIN
     	DISABLE_AUTH_OAUTH2
@@ -600,8 +654,6 @@ variable **MAX_TOLERANCE**.
 This file gives smtproutes functionality on a per-user basis. You need
 to create **moresmtproutes.cdb** file in the following format
 
-<!-- -->
-
     <email_address><sp><ip_address>
 
 Then run the following command in /usr/libexec/indimail directory
@@ -616,6 +668,8 @@ redirect all bounces to a host by specifying
 
 You can override the moresmtproutes.cdb filename by setting environment
 variable **MORESMTPROUTESCDB**.
+
+<!-- -->
 
 *qmtproutes*  
 Additional QMTP routes which have precedence over *smtproutes*. QMTP
@@ -635,18 +689,26 @@ QMTPROUTE variable points to the host where the user's mailbox lies.
 You can override the qmtproutes filename by setting environment variable
 **QMTPROUTESFILE**.
 
+<!-- -->
+
 *timeoutconnect*  
 Number of seconds **qmail-remote** will wait for the remote SMTP server
 to accept a connection. Default: 60. The kernel normally imposes a
 75-second upper limit.
 
+<!-- -->
+
 *timeoutremote*  
 Number of seconds **qmail-remote** will wait for each response from the
 remote SMTP server. Default: 1200.
 
+<!-- -->
+
 *batvkey*  
 Key for Bounce Address Tag Validation (BATV) signing. The filename can
 be overridden by the environment variable **BATVKEY**.
+
+<!-- -->
 
 *batvnosignremote*  
 Exclusions of remote hosts for Bounce Address Tag Validation (BATV) that
@@ -656,10 +718,14 @@ environment variable **BATVNOSIGNREMOTE**.
 Attention: If a host has more that one hostname, please list them all in
 *batvnosignremote*.
 
+<!-- -->
+
 *batvnosignlocals*  
 Exclusions of domains you host for Bounce Address Tag Validation (BATV).
 The filename can be overridden by the environment variable
 **BATVNOSIGNLOCALS**.
+
+<!-- -->
 
 *tlsclientmethod*  
 The TLS protocol list. Accepted values are TLSv1_2, TLSv1_3. The default
@@ -672,6 +738,8 @@ be overridden by environment variable **CONTROLDIR**. You can specify
 the minimum and maximum protocol by using min:max format. e.g.
 TLSv1_2:TLSv1_3. It is best not to have this control file to let
 **qmail-remote** chose the highest supported protocol.
+
+<!-- -->
 
 *clientcipherlist* \| *clientciphersuite*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
@@ -691,6 +759,8 @@ merged list of TLSv1.2 and TLSv1.3 ciphersuites. Earlier verions of
 qmail-remote used *tlsclientciphers*. The changes for TLSv1.3 has
 necessitated having *clientciphersuite* for TLSv1.3 and
 *clientcipherlist* for TLSv1.2 and below.
+
+<!-- -->
 
 *notlhosts*  
 domains for which **qmail-remote** will not initiate TLS sesson. This
@@ -712,6 +782,8 @@ will not negotiate TLS. The default location of /etc/indimail/certs can
 be overridden by environment variable CERTDIR. *clientcert.pem* can be
 overridden by environment variable **CLIENTCERT**.
 
+<!-- -->
+
 *tlshosts/\<FQDN\>.pem*  
 **qmail-remote** requires TLS authentication from servers for which this
 file exists (**\<FQDN\>** is the fully-qualified domain name of the
@@ -719,6 +791,8 @@ remote SMTP server). One of the *dNSName* or the *CommonName* attributes
 have to match. The file contains the trusted CA certificates. The
 default location of /etc/indimail/certs can be overridden by environment
 variable **CERTDIR**.
+
+<!-- -->
 
 *tlshosts/exhaustivelist*  
 if this file exists no TLS will be tried on hosts other than those for
@@ -729,6 +803,8 @@ which a file **tlshosts/\<FQDN\>.pem** exists. The default location of
 **WARNING:** this option may cause mail to be delayed, bounced,
 doublebounced, or lost.
 
+<!-- -->
+
 *notlshosts/\<FQDN\>*  
 **qmail-remote** will not try TLS on servers for which this file exists
 (**\<FQDN\>** is the fully-qualified domain name of the remote SMTP
@@ -736,12 +812,16 @@ server). *(tlshosts/\<FQDN\>.pem* takes precedence over this file
 however). The default location of /etc/indimail/certs can be overridden
 by environment variable **CERTDIR**.
 
+<!-- -->
+
 *notlshosts/host*  
 **qmail-remote** will not try TLS on servers for which this file exists
 (**host** is the domain name of the recipient). *(tlshosts/\<FQDN\>.pem*
 takes precedence over this file however). The default location of
 /etc/indimail/certs can be overridden by environment variable
 **CERTDIR**.
+
+<!-- -->
 
 *tlsadomains*  
 file having the list of MX hosts for which TLSA records needs to be

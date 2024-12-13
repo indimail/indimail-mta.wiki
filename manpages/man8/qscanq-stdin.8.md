@@ -80,11 +80,15 @@ A line in *badext* may be of the form .*ext*, meaning any attachment
 having the extension *ext*. The filename can be overridden by the
 environment variable **BADEXT**.
 
+<!-- -->
+
 *badextpatterns*  
 Gives **qscanq-stdin** the ability to filter E-Mails by comparing the
 attachment extensions with a REGEX pattern in *badextpatterns*.
 
 Example:
+
+<!-- -->
 
       *.doc
       !document.doc

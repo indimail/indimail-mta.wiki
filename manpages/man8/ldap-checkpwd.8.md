@@ -68,6 +68,8 @@ user's uid LDAP_FIELD_GID=gidNumber - fetches user's gid
 LDAP_FIELD_HOME=homeDirectory - fetches home directory
 LDAP_FIELD_PASS=userPassword - fetches user password
 
+<!-- -->
+
 **LDAP_BASE**  
 Specify a search base as the starting point
 

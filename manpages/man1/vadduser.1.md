@@ -110,6 +110,8 @@ program **vreorg(8)**.
 **-v**  
 Set verbose mode.
 
+<!-- -->
+
 **-e**  
 Set the encrypted Password field This options disables the internal
 encryption routine which encrypts the password provided on the command
@@ -118,9 +120,13 @@ the command line without any encryption. It expects you to give a
 standard encrypted password or you can use this to set plaintext/salted
 password for CRAM authentication.
 
+<!-- -->
+
 **-r**  
 Generates Random Password of length *len*. Need not give password on
 command line.
+
+<!-- -->
 
 **-h** *hash*  
 Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
@@ -168,23 +174,33 @@ database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 
+<!-- -->
+
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.
 If not specified, this will be generated using libsodium/gsasl. Here
 base64 implies characters \[0-9\], \[a-z\], \[A-Z\] and the two
 characters \[./\].
 
+<!-- -->
+
 **-I** *iteration*  
 Specify the iteration count to be used when generating SCRAM password.
 The default is 4096.
 
+<!-- -->
+
 **-c** *Comment*  
 Set Comment (Sets the gecos comment field)
+
+<!-- -->
 
 **-d**  
 Create the directory for the user. If this option is not given, the home
 directory is not created. It gets created when the user logs in either
 through IMAP4 or POP3 protocol.
+
+<!-- -->
 
 **-B** *base_path*  
 Set the base path for the user's home directory. This overrides the base
@@ -192,10 +208,14 @@ path defined in the domain's directory defined in
 */var/indimail/users/assign* file, the environment variable
 **BASE_PATH** and the default base path */home/mail*.
 
+<!-- -->
+
 **-b**  
 Balances users across filesystems listed in fstab table as they are
 created. This option should be used if vfstab (with -b option) is
 enabled in cron. This option overrides the **-B** option.
+
+<!-- -->
 
 **-l** users_per_level  
 By default, **vadduser** uses an adaptive directory structure based on a
@@ -205,6 +225,8 @@ user** Maildir directories across multiple directories and sub
 directories so that there are never more than 100 user directories in a
 single directory. Use this option to change the default compile time
 value of 100 users per directory.
+
+<!-- -->
 
 **-q** \[*quota in bytes*\]  
 Set the hard quota limit for the user. If not supplied then the default
@@ -218,18 +240,26 @@ quota is disabled in domain limits.
 
 You can use the suffix k/K, m/M, g/G to specify quota in Kb, Mb or Gb.
 
+<!-- -->
+
 **-H** *hostid*  
 For a clustered domain, this option can be used to create the user on a
 specific host having *hostid* as the hostid.
+
+<!-- -->
 
 **-M** *mdahost*  
 For a clustered domain, this option can be used to create the user on a
 specific cluster having Mail Delivery Host as *mdahost*.
 
+<!-- -->
+
 *address*  
 The new email address of the user. Requires the domain name as well as
 the user name. For example: user@domain.com. If the domain name is not
 specified the user is added to the default domain.
+
+<!-- -->
 
 *password*  
 Set the password for the user. If the password is not supplied on the

@@ -90,6 +90,8 @@ from the startup scripts.
 Instead of reading and delivering the message, print a description of
 the delivery instructions.
 
+<!-- -->
+
 **-N**  
 (Default.) Read and deliver the message.
 

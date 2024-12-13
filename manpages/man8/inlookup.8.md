@@ -103,14 +103,20 @@ The program **inquerytest(8)** implements all the queries supported by
 **-v**  
 Sets verbose option.
 
+<!-- -->
+
 \[**-f** *infifo*\]  
 Name of a FIFO to read query requests for back end database like
 MySQL(1). This overrides the environment variable INFIFO.
+
+<!-- -->
 
 \[**-i** *instance*\]  
 Start multiple instances of **inlookup**(8) (as given by 'instance') for
 load balancing purpose. The default is one instance. If you find that
 your queries are taking a long time, you can increase this value.
+
+<!-- -->
 
 \[**-c** *activeSecs*\]  
 cache active records which have been active in the last *activeSecs*

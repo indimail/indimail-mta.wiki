@@ -21,27 +21,43 @@ user has the gid of the domain as a supplementary group.
 **-v**  
 Sets verbose option
 
+<!-- -->
+
 **-C**  
 Connect to cluster. Allows vcfilter to operate on users belonging to any
 cluster rather than just the local users.
 
+<!-- -->
+
 **-s**  
 Show Filters
+
+<!-- -->
 
 **-r**  
 unformatted display (for -s option)
 
+<!-- -->
+
 **-i**  
 add filter
+
+<!-- -->
 
 **-d** *filter_no*  
 delete filter(s)
 
+<!-- -->
+
 **-u** *filter_no*  
 update filter
 
+<!-- -->
+
 **-t** *filter_name*  
 Textual name for the filter
+
+<!-- -->
 
 **-c**  
 Comparison with the headers to make. This could be one of the following
@@ -51,6 +67,8 @@ textual name or number.
 with 5 - Sender not in address book 6 - My ID not in To, Cc, Bcc 7 -
 Numerical or Logical Expression %p in keyword is replaced with value of
 data of the Header Field 8 - RegExp
+
+<!-- -->
 
 **-h**  
 header value. textual name or number denoting the following
@@ -71,11 +89,15 @@ X-Forwarded-For 42 - Return-Receipt-To 43 - Dispostion-Notification-To
 You can add your own headers by appending headers to
 /etc/indimail/headerlist.
 
+<!-- -->
+
 **-k** *keyword*  
 A keyword or string which will be used in comparison with the header
 value (depending on -c option). The string should be a NULL "" string if
 -c option is either 5 or 6. The keyword can also be any Regular
 Expression (i.e. \*, ? \[\], etc) if comparison equals 7..
+
+<!-- -->
 
 **-f** *Folder*  
 Folder to which the mail should be delivered if a filter match occurs.
@@ -83,6 +105,8 @@ This can be the keyword Inbox to have the email delivered to the inbox
 (as it was originally). This can be the Trash folder in case the mail
 needs to be rejected. It can be /NoDeliver if the mail needs to be
 discarded completely.
+
+<!-- -->
 
 **-b** *bounce_action*  
 bounce_action can be one of the four numbers 0 - Do not bounce 1 -

@@ -222,6 +222,8 @@ using the **docker-entrypoint**(8) script in */usr/sbin*.
 Allocate memory for *count* service slots. Without this option
 **svscan** will scan upto 1000 subdirectories in *scandir*.
 
+<!-- -->
+
 **-v**  
 Display informational messages. Normally this is suppressed. You can
 toggle this by sending **svscan** **USR1** signal. Setting this also
@@ -229,6 +231,8 @@ sets **VERBOSE** environment variable, which gets inherited by all
 processes started by svscan. Informational messages can also be turned
 on by setting **VERBOSE** environment variable. Note that **supervise**
 uses **VERBOSE** environment variable.
+
+<!-- -->
 
 **-s**  
 Suppress warning message. Normally this is printed on the standard

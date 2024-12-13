@@ -16,8 +16,12 @@ has setuid bit set and must be run as root or indimail user.
 **-v**  
 Set verbose mode.
 
+<!-- -->
+
 *email_address*  
 The email address of the user.
+
+<!-- -->
 
 *quota_in_bytes*  
 The hard quota limit in bytes. Abbrievations can be used for kilobytes,

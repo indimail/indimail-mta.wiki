@@ -14,6 +14,8 @@ arguments.
 **-s**  
 Set supplementary group ids
 
+<!-- -->
+
 **-g** *groups*  
 Set additional supplementary groups from a comma separated list of
 groups. *groups* can be numeric group IDs or group IDs from /etc/groups.

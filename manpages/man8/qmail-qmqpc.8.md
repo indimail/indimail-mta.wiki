@@ -39,9 +39,13 @@ Number of seconds **qmail-qmqpc** will wait for the remote QMQP server
 to accept a connection. Default: 10. The kernel normally imposes a
 75-second upper limit.
 
+<!-- -->
+
 *timeoutremote*  
 Number of seconds **qmail-qmqpc** will wait for each response (read or
 write) from the remote QMQP server. Default: 60.
+
+<!-- -->
 
 *outgoingip*  
 IP address to be used on outgoing connections. Default: system-defined.

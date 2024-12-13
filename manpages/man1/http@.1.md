@@ -11,8 +11,8 @@ http@ - gets a web page from a remote host.
 **http@** connects to *port* on *host*, sends
 
 > GET */page* HTTP/1.0
-
-Host: host
+>
+> Host: host
 
 to *host*, and prints the contents of the response, removing CR from the
 end of each line.

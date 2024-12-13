@@ -26,10 +26,14 @@ future will be deprecated.
 **-d** *certdir*  
 Directory having certificates. Default is /etc/indimail/certs.
 
+<!-- -->
+
 **-n** *certfile*  
 The certificate to use and is required for SSL/TLS servers. *certfile*
 must not be world-readable. This option overrides environment variable
 TLS_CERTFILE.
+
+<!-- -->
 
 **-C** *cafile*  
 Specify *cafile* as the file containing CA certificates. Sometimes,
@@ -39,11 +43,15 @@ to SSL_CTX_load_verify_locations and thus may contain several CA
 certificates, which will be used during SSL connection negotiation to
 close any gap in the certificate chain.
 
+<!-- -->
+
 **-c** *cipherfile*  
 Use ciphers listed in *cipherfile*. Without this **dotls** uses
 TLS_CIPHER_LIST environment variable if set or system configured
 PROFILE=SYSTEM ciphers for TLSv1.2 and below. For TLSv1.3 and above,
 **TLS_CIPHER_SUITE** is used instead.
+
+<!-- -->
 
 \-**M** *tls_method*  
 Use *tls_method* to set client/server method / protocol. This will be
@@ -53,21 +61,31 @@ mutually supported by the client and the server. The supported protocols
 are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. Ths option must not be
 used to avoid the version-specific methods as they are deprecated.
 
+<!-- -->
+
 \-**N**  
 Client-initiated renegotiation is disabled by default. This option
 enables it.
+
+<!-- -->
 
 **-t** *timeoutdata*  
 Timeout after *timeoutdata* seconds if no data is received. Default is
 from the control file /etc/indimail/control/**timeoutremote**
 
+<!-- -->
+
 **-T** *timeoutconn*  
 Timeout TLS/SSL accept if attempt exceeds *timeoutconn* seconds. Default
 is 60 seconds.
 
+<!-- -->
+
 **-b** *banner*  
 Use *banner* as greeting. This is overridden if -s startls stmp option
 is given. This option overrides environment variable BANNER.
+
+<!-- -->
 
 **-e**  
 Write ssl library errors to the network. If not provided, **sslerator**
@@ -75,10 +93,14 @@ will write all ssl library errors to fd 2. This mode is disabled if
 environment variable **TCPREMOTEIP** is defined (running under
 tcpserver(1)).
 
+<!-- -->
+
 **-s**  
 Issue SMTP Greeting code on successful TLS/SSL negotiation. This code is
 obtained from *prog*. *prog* could be something like qmail-smtpd from
 qmail/indimail/notqmail/netqmail package.
+
+<!-- -->
 
 **-f** *socket*  
 network descriptor to use for communication. This is the socket
@@ -96,9 +118,13 @@ The certificate to use. The -n option overrides this. **TLS_CERTFILE**
 is required for SSL/TLS servers, and is optional for SSL/TLS clients.
 *filename* must not be world-readable.
 
+<!-- -->
+
 **SSL_CIPHER=***cipherList*  
 A set of OpenSSL cipher strings. Multiple ciphers contained in a string
 should be separated by a colon. The -c option overrides this.
+
+<!-- -->
 
 **BANNER=***string*  
 Banner to issue before starting SSL/TLS negotiation.

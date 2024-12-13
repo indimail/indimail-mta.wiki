@@ -28,14 +28,22 @@ and 256 bits.
 Argument is a key to use for encryption. The same key needs to be
 supplied to decrypt a previous encrypted data
 
+<!-- -->
+
 **-s** *salt*  
 salt to use for encryption. The default salt is 12345
+
+<!-- -->
 
 **-i**  
 When encoding, ignore line terminating newline character.
 
+<!-- -->
+
 **-d**  
 Decrypt input data
+
+<!-- -->
 
 **-e**  
 Encrypt input data. This is the default

@@ -26,8 +26,12 @@ inotify(1) uses inotify_init(2), inotify_add_watch(2) system calls.
 **-n**  
 Do not read stdin for data
 
+<!-- -->
+
 **-d** *timeout*  
 With this option, **inotify** will *timeout* seconds for select(2)
+
+<!-- -->
 
 *dir1* *dir2*  
 Paths to be monitored for filesystem events

@@ -55,9 +55,13 @@ Thus, for normal edits with unchanged list name, the files tagged with
 the list name changes or if explicitly specified by **-ee** or **-++**
 the **\#E** switch is ignored.
 
+<!-- -->
+
 **\</filename#5^i/\>**  
 This is an alternative way of specifying \`\`if switch -5 is specified
 and the -i switch is not specified''. \`\`^'' is used as \`\`not''.
+
+<!-- -->
 
 **\</-filename#eA/\>**  
 *dir**/filename*** will be erased, if the options after the \`\`#'' are
@@ -65,10 +69,14 @@ active, in this case *not archived* and *edit*. An alternative to
 specify that a flag, e.g. \`\`4'' should not be active is to use
 \`\`^4''.
 
+<!-- -->
+
 **\</+directory#aI/\>**  
 The directory \`\`directory'' is created if the flags specified are
 active, in this case *archived* and not *indexed*. If no flags are
 specified, the \`\`#'' can be omitted.
+
+<!-- -->
 
 **\</:link/directory#aI/\>**  
 **dot*-link*** is symlinked to *dir/directory* if the flags specified
@@ -82,32 +90,52 @@ as is.
 **\<#B#\>**  
 The path to the **ezmlm-idx** binaries.
 
+<!-- -->
+
 **\<#C#\>**  
 *digestcode*
+
+<!-- -->
 
 **\<#D#\>**  
 *dir*
 
+<!-- -->
+
 **\<#F#\>**  
 The alphanumeric flags given to *ezmlm-make* concatenated together.
+
+<!-- -->
 
 **\<#H#\>**  
 *host*
 
+<!-- -->
+
 **\<#L#\>**  
 *local*
+
+<!-- -->
 
 **\<#T#\>**  
 *dot*
 
+<!-- -->
+
 **\<#0#\>**  
 The argument for *-0*.
+
+<!-- -->
 
 **\<#1#\>**  
 The part of *dot* between the first two hyphens (if any).
 
+<!-- -->
+
 **\<#2#\>**  
 The part of *dot* between the second and third hyphen (if any).
+
+<!-- -->
 
 **\<#3#\>**..**\<#9#\>**  
 The argument to *-3*..*-9*.
@@ -143,29 +171,45 @@ default sets the **-a**, and **-p** switches.
 *dir**/text/bottom*** is adjusted to mention archive access. **-A**
 *dir**/archived*** and *dir**/indexed*** are removed.
 
+<!-- -->
+
 **-b**  
 Block archive. *dir**/modgetonly*** is created to allow only moderators
 archive access.
 
+<!-- -->
+
 **-B**  
 *dir**/modgetonly*** is removed.
+
+<!-- -->
 
 **-d**  
 *dir**/digested*** is created, signalling to programs to send digests.
 
+<!-- -->
+
 **-D**  
 *dir**/digested*** is removed, signalling to not send digests.
+
+<!-- -->
 
 **-f**  
 The text \`\`\[*local*\]'' is placed in *dir**/prefix*** resulting in
 the text being used as the list's subject index.
 
+<!-- -->
+
 **-F**  
 *dir**/prefix*** is removed.
+
+<!-- -->
 
 **-g**  
 *dir**/subgetonly*** is created, signalling **ezmlm-get(1)** to only
 allow subscribers to access the archive.
+
+<!-- -->
 
 **-G**  
 *dir**/subgetonly*** is removed, signalling **ezmlm-get(1)** That anyone
@@ -173,20 +217,30 @@ can access the archive if archive (access) in general is enabled (see
 **-p** for \`\`public'', **-a** for \`\`archived'', and **-i** for
 \`\`indexed''.
 
+<!-- -->
+
 **-i**  
 *dir**/threaded*** is created to signal **ezmlm-archive(1)** to run as
 appropriate after messages are posted. This sets up the cross-reference
 for **ezmlm-cgi(1)** WWW access.
 
+<!-- -->
+
 **-I**  
 *dir**/threaded*** is removed.
+
+<!-- -->
 
 **-j**  
 *dir**/nounsubconfirm*** is created to signal **ezmlm-manage(1)** to not
 require confirmation after unsubscription requests.
 
+<!-- -->
+
 **-J**  
 *dir**/nounsubconfirm*** is removed.
+
+<!-- -->
 
 **-l**  
 *dir**/modcanlist*** is created to signal **ezmlm-manage(1)** to allow
@@ -194,9 +248,13 @@ retrieval of subscriber list and list log by remote administrators.
 **NOTE**: This is pointless, unless the list is also set up for remote
 administration with the **-r** switch.
 
+<!-- -->
+
 **-L**  
 *dir**/modcanlist*** is removed, disallowing access to the subscriber
 list under any circumstances.
+
+<!-- -->
 
 **-m**  
 Message moderation. *dir**/modpost*** is created, which signals
@@ -210,8 +268,12 @@ with other envelope senders. The consequence is that posts from
 subscribers (with the usual caveats for SENDER checks) are posted
 directly, whereas other posts are sent for moderation.
 
+<!-- -->
+
 **-M**  
 *dir**/modpost*** is removed, undoing the changes above.
+
+<!-- -->
 
 **-n**  
 Allow text file editing. *dir**/modcanedit*** is created to signal
@@ -219,48 +281,72 @@ Allow text file editing. *dir**/modcanedit*** is created to signal
 in *dir**/text/***. **NOTE**: This is pointless, unless the list is also
 set up for remote administration with the **-r** switch.
 
+<!-- -->
+
 **-N**  
 *dir**/modcanedit*** is removed to disallow editing of files in
 *dir**/text***.
+
+<!-- -->
 
 **-o**  
 *dir**/modpostonly*** is created to signal **ezmlm-store(1)** ro reject
 posts from non-moderators on moderated lists rather than sending them
 for moderation. This is for some announcement lists.
 
+<!-- -->
+
 **-O**  
 *dir**/modpostonly*** is removed.
+
+<!-- -->
 
 **-p**  
 Public. *dir**/public*** is created, signaling **ezmlm-get(1)** to allow
 archive retrieval attempts, and **ezmlm-manage(1)** to allow
 subscription and unsubscription attempts.
 
+<!-- -->
+
 **-P**  
 Not public. *dir**/public*** is removed.
+
+<!-- -->
 
 **-r**  
 Remote admin. *dir**/remote*** is created to signal **ezmlm-manage(1)**
 to allow remote administration of mailing lists.
 
+<!-- -->
+
 **-R**  
 *dir**/remote*** is removed.
+
+<!-- -->
 
 **-s**  
 Subscription moderation. *dir**/modsub*** is created to signal
 **ezmlm-manage(1)** to forward confirmed subscription requests to the
 moderators for approval. The unsubscription process is unchanged.
 
+<!-- -->
+
 **-S**  
 *dir**/modsub*** is removed.
+
+<!-- -->
 
 **-t**  
 *dir**/addtrailer*** is created to signal **ezmlm-send(1)** to include
 the trailer portions in *dir**/text/trailer*** in messages posted to the
 list.
 
+<!-- -->
+
 **-T**  
 *dir**/addtrailer*** is removed.
+
+<!-- -->
 
 **-u**  
 Subscriber-only posts. *dir**/subpostonly*** is created to allow posts
@@ -277,14 +363,22 @@ checks) are posted directly, whereas other posts are sent for
 moderation. Also, *dir**/noreturnposts*** is created to silently drop
 ignored posts rather than returning them to their senders.
 
+<!-- -->
+
 **-U**  
 *dir**/subpostonly** is removed.*
+
+<!-- -->
 
 **-w**  
 *dir**/nowarn*** is created to signal **ezmlm-warn(1)** to do no work.
 
+<!-- -->
+
 **-W**  
 *dir**/nowarn*** is removed.
+
+<!-- -->
 
 **-x**  
 *dir**/mimeremove*** is created containing many MIME types not routinely
@@ -296,23 +390,33 @@ containing \`\`30000:2'' causing **ezmlm-reject(1)** to reject all posts
 that have a body of less than 2 bytes (empty) or more than 30000 bytes
 (too large).
 
+<!-- -->
+
 **-y**  
 Confirm postings. *dir**/confirmpost*** is created to signal
 **ezmlm-store(1)** to send a confirmation probe to the sender of each
 post.
 
+<!-- -->
+
 **-Y**  
 *dir**/confirmpost*** is removed.
+
+<!-- -->
 
 **-0* mainlist@mainhost***  
 *dir**/sublist*** is created with \`\`mainlist@mainhost''.
 **dir**/ezmlm-reject**** is not used in *dir**/editor*** to avoid
 rejecting messages that the main list has accepted.
 
+<!-- -->
+
 **-3* fromarg***  
 The list is set up to add \`\`from'' to *dir**/headerremove*** and
 **From: fromarg** to *dir**/headeradd***. This replaces the incoming
 \`\`From:'' header as desirable for some announcement lists.
+
+<!-- -->
 
 **-4* tstdigopts***  
 *tstdigopts* will be used as the arguments for **ezmlm-tstdig(1)** in
@@ -320,23 +424,33 @@ The list is set up to add \`\`from'' to *dir**/headerremove*** and
 **ezmlm-tstdig(1)**. **NOTE**: This is pointless, unless the list is
 also set up for digests with the **-d** switch.
 
+<!-- -->
+
 **-5* owner@ownerhost***  
 *owner@ownerhost is placed in* *dir**/owner*** so that mail to
 \`\`list-owner'' is forwarded to that address, rather than being stored
 in *dir**/Mailbox***. If the address does not start with an underscore
 or alphanumeric character, the argument must start with an ampersand.
 
+<!-- -->
+
 **-6* plugin:host:port:user:password:datab:table***  
 The string, followed by the list name is placed in *dir**/subdb***,
 indicating what subscriber database plugin and parameters to use.
+
+<!-- -->
 
 **-7* /msgmodPath***  
 *msgmodPath* is placed in *dir**/modpost*** is the list is set up for
 message moderation with the **-m** switch.
 
+<!-- -->
+
 **-8* /submodPath***  
 *submodPath* is placed in *dir**/modsub*** is the list is set up for
 subscription moderation with the **-s** switch.
+
+<!-- -->
 
 **-9* /remoteAdminPath***  
 *remoteAdminPath* is placed in *dir**/remote*** is the list is set up

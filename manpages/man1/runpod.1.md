@@ -71,12 +71,12 @@ container image.
 **--id**=*imageID* \| -i *imageID*  
 Use this option to specify image id
 
+<!-- -->
+
 **--name**=*name* \| -**n** *name*  
 Use this option to specify name for the running image. *name* has
 special significance if name is either of **indimail**,
 **indimail-mta**, **webmail** which causes following ports to be mapped
-
-<!-- -->
 
     2025 -> 25, 2106 -> 106, 2110 -> 110  2143 -> 143, 2209 -> 209,
     2366 -> 366, 2465 -> 465, 2587 -> 587 2628 -> 628, 2993 -> 993,
@@ -86,28 +86,42 @@ special significance if name is either of **indimail**,
 *name* is what you see in the **podman** ps or the **docker** ps
 command.
 
+<!-- -->
+
 **--args**=*extra_args* \| -**a** *extra_args*  
 Pass extra arguments to podman or docker command. You need use this for
 every extra arg that you need to supply to the podman or docker command.
+
+<!-- -->
 
 **--capability**=*cap* \| -**C** *cap*  
 Use this option to add capabilities like SYS_PTRACE, SYS_ADMIN,
 IPC_LOCK, SYS_RESOURCE. You can specify this option multiple times.
 
+<!-- -->
+
 **--host**=*host* \| -**h** *host*  
 Specify hostname for the container.
+
+<!-- -->
 
 **--port**=*lport*:*rport* -**p** *lport*:*rport*  
 Map local port *lport* to remote port *rport* in the container. You can
 specify this option multiple times.
 
+<!-- -->
+
 **--command**=*docker*\|*podman* \| -**c** *docker*\|*podman*  
 Use **docker**(1) or **podman**(1) to run the container. Default is
 **podman**(1).
 
+<!-- -->
+
 **--volume**=*local_dir*:*remote_dir* \| **-v**  
 *local_dir*:*remote_dir* mount *local_dir* as *remote_dir* in the
 container. You can specify this option multiple times.
+
+<!-- -->
 
 **--cgroup**=*group* \| -**g** *group*  
 Specify *group* for cgroups. You can specify this option multiple times.

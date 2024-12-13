@@ -2503,13 +2503,9 @@ http://sourceforge.net/tracker/?group_id=230686
 You can also get titbits about IndiMail at
 
 Tips&Tricks - http://indimail.blogspot.com  
-
 twitter - http://twitter.com/indimail  
-
 facebook - http://www.facebook.com/pages/indimail/88063516703?\_fb_noscript=1  
-
 sourceforge - https://sourceforge.net/apps/laconica/indimail/  
-
 # Download/Repository
 
 IndiMail provides the package in both source and binary forms.
@@ -2523,11 +2519,8 @@ binary packages are also provided which can be downloaded from the RPM
 repo mentioned below.
 
 Source Download - http://sourceforge.net/projects/indimail/  
-
 Git Repository - http://indimail.git.sourceforge.net/  
-
 Stable RPM Repo - http://download.opensuse.org/repositories/home:/indimail/  
-
 Raw RPM Repo - http://download.opensuse.org/repositories/home:/mbhangui/  
 
 IndiMail uses openSUSE Build service to build the RPM whenever there is

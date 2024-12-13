@@ -57,6 +57,8 @@ is set to NULL.
 **ENOENT**  
 (**qgetservent_r**()) No more records in database.
 
+<!-- -->
+
 **ERANGE**  
 *buf* is too small. Try again with a larger buffer (and increased
 *buflen*).

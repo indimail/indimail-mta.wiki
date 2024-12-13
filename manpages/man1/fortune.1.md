@@ -40,15 +40,15 @@ Print out all fortunes which match the basic regular expression
 defines **re_comp**(3) or **regcomp**(3), but it should nevertheless be
 similar to the syntax used in **grep**(1).
 
-The fortunes are output to standard output, while the names of the file
-from which each fortune comes are printed to standard error. Either or
-both can be redirected; if standard output is redirected to a file, the
-result is a valid fortunes database file. If standard error is *also*
-redirected to this file, the result is *still valid*, **but there will
-be \`\`bogus''** **fortunes**, i.e. the filenames themselves, in
-parentheses. This can be useful if you wish to remove the gathered
-matches from their original files, since each filename-record will
-precede the records from the file it names.
+> The fortunes are output to standard output, while the names of the
+> file from which each fortune comes are printed to standard error.
+> Either or both can be redirected; if standard output is redirected to
+> a file, the result is a valid fortunes database file. If standard
+> error is *also* redirected to this file, the result is *still valid*,
+> **but there will be \`\`bogus''** **fortunes**, i.e. the filenames
+> themselves, in parentheses. This can be useful if you wish to remove
+> the gathered matches from their original files, since each
+> filename-record will precede the records from the file it names.
 
 **-n ***length*  
 Set the longest fortune length (in characters) considered to be

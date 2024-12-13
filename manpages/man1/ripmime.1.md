@@ -28,6 +28,8 @@ as exploitation holes.
 -i  
 Input MIME encoded file (use '-' to input from STDIN)
 
+<!-- -->
+
 -d  
 Output directory
 
@@ -43,6 +45,8 @@ Turn on verbosity
 
 -q  
 Run quietly, do not report non-fatal errors
+
+<!-- -->
 
 --verbose-contenttype  
 Turn on verbosity of file content type
@@ -159,7 +163,6 @@ Terse information on how to use ripMIME.
 # ENVIRONMENT VARIABLES
 
 *None*  
-
 # EXAMPLES
 
 To unpack an email in a file 'mailpack' to the directory /tmp with

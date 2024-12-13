@@ -17,8 +17,12 @@ supervise(8) with use of multilog(8) to log the messages on disk.
 **-t** *timeout*  
 Timeout out read after *timeout* seconds
 
+<!-- -->
+
 **-p** *port*  
 bind on port *port*
+
+<!-- -->
 
 *ipaddr*\[:*port*\]  
 Listen on host *host* on port *port*. If port is omitted, it binds on

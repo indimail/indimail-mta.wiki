@@ -78,14 +78,22 @@ error number is returned, and NULL is stored in *\*result*.
 **0** or **ENOENT**  
 The given *name* or *gid* was not found.
 
+<!-- -->
+
 **EINTR**  
 A signal was caught; see **signal**(7).
+
+<!-- -->
 
 **ENOMEM**  
 Insufficient memory to allocate *group* structure.
 
+<!-- -->
+
 **ERANGE**  
 Insufficient buffer space supplied.
+
+<!-- -->
 
 **ETXTBUSY**  
 Temporary error happened.

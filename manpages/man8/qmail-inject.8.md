@@ -65,28 +65,40 @@ following letters:
 Use address-comment style for the **From** field. Normally
 **qmail-inject** uses name-address style.
 
+<!-- -->
+
 **s**  
 Do not look at any incoming **Return-Path** field. Normally, if
 **Return-Path** is supplied, it sets the envelope sender address,
 overriding all environment variables. **Return-Path** is deleted in any
 case.
 
+<!-- -->
+
 **f**  
 Delete any incoming **From** field. Normally, if **From** is supplied,
 it overrides the usual **From** field created by **qmail-inject**.
+
+<!-- -->
 
 **i**  
 Delete any incoming **Message-ID** field. Normally, if **Message-ID** is
 supplied, it overrides the usual **Message-ID** field created by
 **qmail-inject**.
 
+<!-- -->
+
 **r**  
 Use a per-recipient VERP. **qmail-inject** will append each recipient
 address to the envelope sender of the copy going to that recipient.
 
+<!-- -->
+
 **m**  
 Use a per-message VERP. **qmail-inject** will append the current date
 and process ID to the envelope sender.
+
+<!-- -->
 
 **n**  
 Print the message rather than feeding it to
@@ -104,6 +116,8 @@ is not processed.
 Send the message to all addresses given as *recip* arguments; do not use
 header recipient addresses.
 
+<!-- -->
+
 **-h**  
 Send the message to all header recipient addresses. For non-forwarded
 messages, this means the addresses listed under **To**, **Cc**, **Bcc**,
@@ -111,21 +125,31 @@ messages, this means the addresses listed under **To**, **Cc**, **Bcc**,
 listed under **Resent-To**, **Resent-Cc**, **Resent-Bcc**. Do not use
 any *recip* arguments.
 
+<!-- -->
+
 **-A**  
 (Default.) Send the message to all addresses given as *recip* arguments.
 If no *recip* arguments are supplied, send the message to all header
 recipient addresses.
 
+<!-- -->
+
 **-H**  
 Send the message to all header recipient addresses, and to all addresses
 given as *recip* arguments.
+
+<!-- -->
 
 **-f*sender***  
 Pass *sender* to **qmail-queue** as the envelope sender address. This
 overrides **Return-Path** and all environment variables.
 
+<!-- -->
+
 **-N**  
 (Default.) Feed the resulting message to **qmail-queue**.
+
+<!-- -->
 
 **-n**  
 Print the message rather than feeding it to **qmail-queue**.
@@ -142,6 +166,8 @@ literal name **defaultdomain**, which is probably not what you want.
 The **QMAILDEFAULTDOMAIN** environment variable overrides
 *defaultdomain*.
 
+<!-- -->
+
 *defaulthost*  
 Default host name. Default: *me*, if that is supplied; otherwise the
 literal name **defaulthost**, which is probably not what you want.
@@ -150,6 +176,8 @@ literal name **defaulthost**, which is probably not what you want.
 prefer that outgoing mail show just your domain name.
 
 The **QMAILDEFAULTHOST** environment variable overrides *defaulthost*.
+
+<!-- -->
 
 *idhost*  
 Host name for Message-IDs. Default: *me*, if that is supplied; otherwise
@@ -161,6 +189,8 @@ should use a different *idhost*.
 
 The **QMAILIDHOST** environment variable overrides *idhost*.
 
+<!-- -->
+
 *plusdomain*  
 Plus domain name. Default: *me*, if that is supplied; otherwise the
 literal name **plusdomain**, which is probably not what you want.
@@ -171,16 +201,18 @@ a host name does not have dots but ends with a plus sign,
 
 The **QMAILPLUSDOMAIN** environment variable overrides *plusdomain*.
 
+<!-- -->
+
 *maxrecipients*  
 maxrecipients is the number of RCPT TO:'s **qmail-inject** will accept.
 Default: 0 which means no restriction. The environment variable
 **MAXRECIPIENTS** overrides the value in this control file.
 
+<!-- -->
+
 *domainqueue*  
 Specific queue can be assigned to recipient domains. The format of this
 file is of the form
-
-<!-- -->
 
       domain:QUEUEDIR=queue_dir
 
@@ -206,11 +238,11 @@ in /etc/indimail/control/concurrencyr.queue6
 
 will set 10 as the remote concurrency for all emails sent to yahoo.com
 
+<!-- -->
+
 *envrules*  
 Specific environment variables can be set for specific senders. The
 format of this file is of the form
-
-<!-- -->
 
       pat:envar1=val,envar2=val,...]
 

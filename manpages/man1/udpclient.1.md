@@ -22,13 +22,19 @@ for a generic usage.
 **-h** *host*  
 Connect to host *host*
 
+<!-- -->
+
 **-p** *port*  
 Connect to port *port*
+
+<!-- -->
 
 **-r** *responsesize*  
 With this option, **udpclient** will read *responsesize* bytes of data
 from remote server. The data will be printed on file descriptor 2. You
 can use shell redirection to redirect the output to a file.
+
+<!-- -->
 
 **-t** *timeout*  
 With this option, **udpclient** will timeout after *timeout* seconds

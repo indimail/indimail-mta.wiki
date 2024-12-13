@@ -56,14 +56,22 @@ subsequent calls to **qgetgrent**(), **qgetgrgid**(3), or
 **EINTR**  
 A signal was caught; see **signal**(7).
 
+<!-- -->
+
 **ENOENT**  
 A necessary input file cannot be found
+
+<!-- -->
 
 **ENOMEM**  
 Insufficient memory to allocate *group* structure.
 
+<!-- -->
+
 **ERANGE**  
 Insufficient buffer space supplied.
+
+<!-- -->
 
 **ETXTBUSY**  
 Temporary error happened.

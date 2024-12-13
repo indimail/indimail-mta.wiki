@@ -35,11 +35,17 @@ selector. Reads the email message on stdin. Prints the
 multiple signatures. For each **-s** option, you can pass **-y**, **-z**
 option before the **-s** option.
 
+<!-- -->
+
 -z *hash*  
 1 - sha1, 2 - sha256, 3 - sha1+sha256, 4 - ed25519
 
+<!-- -->
+
 -y *selector*  
 the selector tag DEFAULT=private
+
+<!-- -->
 
 -v  
 Verifies the email on stdin. Exits with a non-zero exit code and a
@@ -48,8 +54,6 @@ prints a **DKIM-Status:** header to stdout. This option requires the
 **s**.\_domainkey.**d** txt record in dns (public key). Here **s** is
 the selector and **d** is the domain
 
-<!-- -->
-
     DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
     d=gmail.com; s=gamma; h=DomainKey-Status:
     To:Subject:Message-Id:Date:From; bh=IarZI4AMTl/vy1jTbPphDcOl4YNS
@@ -57,21 +61,33 @@ the selector and **d** is the domain
     0RRtuyw9igFwY7q7FNaPVlfZ0cfLPh0mRrlExu4V7uQaTP8nnnHO2cAokYbncGS5
     ADU9NbAcpDh+E2YQwzCX
 
+<!-- -->
+
 -l  
 include body length tag when signing. Honor body length tag when
 verifying
 
+<!-- -->
+
 -q  
 include query method tag
+
+<!-- -->
 
 -t  
 include a timestamp tag
 
+<!-- -->
+
 -f  
 issue error if not all message's From headers are in signature
 
+<!-- -->
+
 -S  
 Allow unsigned subject in signature
+
+<!-- -->
 
 -h  
 include Copied Headers. This adds the z= tag with a list of the
@@ -79,27 +95,41 @@ message's original headers and may differ from the headers listed in the
 h= tag. This tag may be used by some mailbox providers in the process of
 diagnosing a verification error. Its value is not well defined.
 
+<!-- -->
+
 -p *ssp* \| *adsp*  
 0 - disable practice (default), 1- SSP, or 2 - ADSP verification
+
+<!-- -->
 
 -c *canonicalization*  
 r for relaxed \[DEFAULT\], s - simple, t relaxed/simple, u -
 simple/relaxed
 
+<!-- -->
+
 -d *domain*  
 the domain tag, if not provided, determined from the
 return-path/sender/from header
 
+<!-- -->
+
 -i *identity*  
 the identity, if not provided it will not be included
+
+<!-- -->
 
 -x *expire_time*  
 the expire time in seconds since epoch ( DEFAULT = current time +
 604800). If set to - then it will not be included
 
+<!-- -->
+
 -T *selectorRecord*  
 Bypass DNS and use *selectorRecord* instead of fetching the record using
 DNS.
+
+<!-- -->
 
 -X *exclude_headers*  
 *exclude_headers* is a colon separated list of headers to be excluded
@@ -107,8 +137,12 @@ from DKIM signing. You can also set list of headers to be excluded by
 setting **EXCLUDE_DKIMSIGN** environment variable. The -X option takes
 precedence.
 
+<!-- -->
+
 -V  
 Sets verbose output
+
+<!-- -->
 
 -H  
 this help

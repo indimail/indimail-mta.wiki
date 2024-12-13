@@ -103,6 +103,8 @@ the queue /var/indimail/queue/queue1 and the second instance will use
 /var/indimail/queue/queue2. This will cause two copies of todo-proc,
 qmail-send, qmail-lspawn, qmail-rspawn, qmail-clean to run
 
+<!-- -->
+
 **-d**  
 This implements dynamic queues and uses POSIX IPC for communcation
 between **qscheduler**(8), **qmail-send**(8), **todo-proc**(8),
@@ -170,6 +172,8 @@ environment if you run **qmail-start** manually:
 **msgqueuelen**  
 The maximum message queue length of POSIX message queue /queue*N*, where
 *N* is the queue number of the queue.
+
+<!-- -->
 
 **msgqueuesize**  
 The maximum message size of POSIX message queue /queue*N*, where *N* is

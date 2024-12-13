@@ -70,8 +70,6 @@ you can use any program that can encrypt data on descriptors 0 and 1 and
 can print a BANNER on descriptor 1 before initiating a TLS/SSL session.
 This banner should be one of the following
 
-<!-- -->
-
     for imap
     IMAPTAG Begin SSL/TLS negotiation now.
 

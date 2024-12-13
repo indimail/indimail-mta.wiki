@@ -44,6 +44,8 @@ the command line without any encryption. It expects you to give a
 standard encrypted password or you can use this to set plaintext/salted
 password for CRAM, SCRAM authentication methods.
 
+<!-- -->
+
 **-h** *hash*  
 Specify hash which is one of DES, MD5, SHA-256, SHA-512. Here *ID* is
 the id in */etc/shadow*. See **incrypt**(1).
@@ -90,25 +92,37 @@ database. if the -*m* option is selected, this will additionally store a
 hex-encoded salted password for SCRAM methods, which can be used instead
 of clear text passwords by clients (for SCRAM authentication).
 
+<!-- -->
+
 **-S** *salt*  
 Specify a base64 encoded salt to be used when generating SCRAM password.
 If not specified, this will be generated using libsodium/gsasl. Here
 base64 implies characters \[0-9\], \[a-z\], \[A-Z\] and the two
 characters \[./\].
 
+<!-- -->
+
 **-I** *iteration*  
 Specify the iteration count to be used when generating SCRAM password.
 The default is 4096.
+
+<!-- -->
 
 **-r** *length*  
 Generate a random password of length *length* characters. This option is
 ignored when *password* is supplied on the command line.
 
+<!-- -->
+
 **-v**  
 Set verbose mode.
 
+<!-- -->
+
 *email_address*  
 username including the domain component
+
+<!-- -->
 
 \[*password*\]  
 Set the password on the command line. If the password is not supplied on

@@ -67,37 +67,59 @@ errors:
 **11**  
 Address too long.
 
+<!-- -->
+
 **51**  
 Out of memory.
+
+<!-- -->
 
 **52**  
 Timeout.
 
+<!-- -->
+
 **53**  
 Write error; e.g., disk full.
+
+<!-- -->
 
 **54**  
 Unable to read the message or envelope.
 
+<!-- -->
+
 **55**  
 Unable to read a configuration file.
+
+<!-- -->
 
 **61**  
 Problem with the indimail or user's home directory.
 
+<!-- -->
+
 **63**  
 Problem with *Maildir/tmp/pid*.
+
+<!-- -->
 
 **64**  
 Problem with *Maildir/tmp/fnnum.b*. Here *fnnum* is the inode number of
 *Maildir/tmp/pid*
 
+<!-- -->
+
 **65**  
 Problem with *Maildir/tmp/fnnum.h*. Here *fnnum* is the inode number of
 *Maildir/tmp/pid*
 
+<!-- -->
+
 **81**  
 Internal bug; e.g., segmentation fault.
+
+<!-- -->
 
 **91**  
 Envelope format error.

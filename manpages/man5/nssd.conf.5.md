@@ -40,23 +40,21 @@ to specify what type of program is logging the message. This lets the
 configuration file specify that messages from different facilities will
 be handled differently.
 
-    Level	Description
-    -----------	------------------------------------
-    kern	kernel messages
-    user	random user-level messages
-    mail	mail system
-    daemon	system daemons
-    auth	security/authorization messages
-    syslog	messages generated internally by syslogd
-    lpr	line printer subsystem
-    news	network news subsystem
-    uucp	UUCP subsystem
-    cron	clock daemon
-    authpriv	security/authorization messages (private)
-    ftp	ftp daemon
-    local0 to local7	reserved for local use
-
-<!-- -->
+>     Level	Description
+>     -----------	------------------------------------
+>     kern	kernel messages
+>     user	random user-level messages
+>     mail	mail system
+>     daemon	system daemons
+>     auth	security/authorization messages
+>     syslog	messages generated internally by syslogd
+>     lpr	line printer subsystem
+>     news	network news subsystem
+>     uucp	UUCP subsystem
+>     cron	clock daemon
+>     authpriv	security/authorization messages (private)
+>     ftp	ftp daemon
+>     local0 to local7	reserved for local use
 
 priority  
 syslog priority to use for log messages. Higher the priority, more the
@@ -65,16 +63,16 @@ log everything. Set *priority* to *alert* to log all alert messags and
 above. *priority* determines the importance of the message. The
 priorities are, in order of decreasing importance:
 
-    Level	Description
-    -----------	------------------------------------
-    LOG_EMERG	| system is unusable
-    LOG_ALERT	| action must be taken immediately
-    LOG_CRIT	| critical conditions
-    LOG_ERR	| error conditions
-    LOG_WARNING	| warning conditions
-    LOG_NOTICE	| normal, but significant, condition
-    LOG_INFO	| informational message
-    LOG_DEBUG	| debug-level message
+>     Level	Description
+>     -----------	------------------------------------
+>     LOG_EMERG	| system is unusable
+>     LOG_ALERT	| action must be taken immediately
+>     LOG_CRIT	| critical conditions
+>     LOG_ERR	| error conditions
+>     LOG_WARNING	| warning conditions
+>     LOG_NOTICE	| normal, but significant, condition
+>     LOG_INFO	| informational message
+>     LOG_DEBUG	| debug-level message
 
 The example below shows a configuration file /etc/indimail/nssd.conf
 

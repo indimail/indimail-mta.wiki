@@ -42,12 +42,18 @@ Usage Examples
 **-s**  
 Generate a BATV address
 
+<!-- -->
+
 **-v**  
 Validate a BATV address
+
+<!-- -->
 
 **-k** *signkey*  
 An alphanumeric key to be used for generating a BATV tag that will be
 used to encode the Mail From address.
+
+<!-- -->
 
 **-t** *stale*  
 Used for defining the validity in days of the BATV encoded address. A

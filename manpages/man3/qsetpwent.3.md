@@ -58,11 +58,17 @@ subsequent calls to **qgetpwent**(), **qgetpwnam**(3), or
 **EINTR**  
 A signal was caught; see **signal**(7).
 
+<!-- -->
+
 **ENOMEM**  
 Insufficient memory to allocate *passwd* structure.
 
+<!-- -->
+
 **ERANGE**  
 Insufficient buffer space supplied.
+
+<!-- -->
 
 **ETXTBUSY**  
 Temporary error happened.

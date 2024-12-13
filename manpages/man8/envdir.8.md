@@ -73,15 +73,21 @@ the command
 This option clears all existing environment variables before modifying
 any environment variables.
 
+<!-- -->
+
 **-i**  
 This option ignores if it cannot read a file in *d*. This allows the
 system administrator to specify different access to different users for
 any environment variable
 
+<!-- -->
+
 **-p**  
 This options sets the PATH environment variable if defined in *d* before
 the call to **execve**(2). This may be useful for **execve**(2) to be
 able to execute *child* passed to **envdir** without the full path.
+
+<!-- -->
 
 **-w**  
 This option causes envdir to issue warnings on encountering errors

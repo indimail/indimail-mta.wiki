@@ -55,12 +55,18 @@ print DKIM public key for selector *selector*, domain *domain*. If
 *selector* is not provided, all selectors will be printed. If *domain*
 is not provided, all selectors for all domains will be printed.
 
+<!-- -->
+
 \-**r** \| --**remove**  
 remove DKIM keys for selector *selector*, domain *domain*
+
+<!-- -->
 
 \-**t** *type* \| --**type** *type*  
 Key type to use for cryptography method. Valid values are rsa and
 ed25519. Defaults to rsa.
+
+<!-- -->
 
 \-**d** *domain* \| --**domain** *domain*  
 domain name for the DKIM key. The private key *selector*, public key
@@ -71,12 +77,18 @@ If this is not specified, the private key *selector*, public key
 *selector.pub* will be created in the directory
 /etc/indimail/control/domainkeys.
 
+<!-- -->
+
 \-**b** \| --**bits** *keysize*  
 Specify the key size for the DKIM record. Default is 1024
+
+<!-- -->
 
 \-**f** \| --**force**  
 Force creation of DKIM key even if it exists. Without this, **dknewkey**
 will not overwrite an existing DKIM key
+
+<!-- -->
 
 \-**e** \| --**enforce**  
 Create a production key. This will not have the t=y in the selector

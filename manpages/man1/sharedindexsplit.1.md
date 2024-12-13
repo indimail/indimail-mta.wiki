@@ -11,6 +11,8 @@ sharedindexsplit - Splits a shared index file into multiple ones
 *directory*  
 The directory where the shared index files should be created.
 
+<!-- -->
+
 *number*  
 The number of characters to consider when splitting the index file.
 
@@ -28,6 +30,8 @@ The full documentation of shared folders with courier-imap is located at
 
 *directory*  
 The directory where the shared index files should be created.
+
+<!-- -->
 
 *number*  
 The number of characters to consider when splitting the index file.

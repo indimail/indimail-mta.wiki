@@ -69,8 +69,12 @@ Use debug mode to make **surbfilter** write debug information on
 descriptor 5. If **SURBL_DEBUG_FN** is set, **surblqueue** will redirect
 descriptor 5 to the filename set by **SURBL_DEBUG_FN**.
 
+<!-- -->
+
 **-c**  
 Do not cache results
+
+<!-- -->
 
 **-t**  
 Do dns text query to get the reason. This option will slow

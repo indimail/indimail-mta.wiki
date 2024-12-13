@@ -56,34 +56,30 @@ granted. The comparision will utilize one of the four hashing schemes.
 > \$6\$ .. SHA512
 
 The following three methods are supported in configuration file in /etc/pam.d  
-
 **-m** *sql_statement*  
-
-MySQL mode. You will need to specify -u, -p, -D, -H and -P options. When
-pam-multi is used for authentication, it is expected that the
-sql_statement will return a row containing the encrypted password for
-the user. When pam-multi is used for account management, it is expected
-that the sql_statement will return the expiry date (as a long data type)
-for the account. The password expiry can be returned along with the
-account expiry separated by a ',' comma sign.
+> MySQL mode. You will need to specify -u, -p, -D, -H and -P options.
+> When pam-multi is used for authentication, it is expected that the
+> sql_statement will return a row containing the encrypted password for
+> the user. When pam-multi is used for account management, it is
+> expected that the sql_statement will return the expiry date (as a long
+> data type) for the account. The password expiry can be returned along
+> with the account expiry separated by a ',' comma sign.
 
 <!-- -->
 
 ***-c** *command**  
-
-Command mode. pam-multi will do sh -c "command". When pam-multi is used
-for authentication, it is expected that the output of the command will
-be an encrypted password. When pam-multi is used for account management,
-it is expected that the output of the command will be the expiry date
-for the account. The password expiry can be returned along with the
-account expiry separated by a ',' comma sign.
+> Command mode. pam-multi will do sh -c "command". When pam-multi is
+> used for authentication, it is expected that the output of the command
+> will be an encrypted password. When pam-multi is used for account
+> management, it is expected that the output of the command will be the
+> expiry date for the account. The password expiry can be returned along
+> with the account expiry separated by a ',' comma sign.
 
 <!-- -->
 
 ***-s** *shared_library**  
-
-Library Mode. pam-multi will dynamically load the shared library. It is
-expected for the library to provide the function
+> Library Mode. pam-multi will dynamically load the shared library. It
+> is expected for the library to provide the function
 
 <!-- -->
 
@@ -108,9 +104,10 @@ The *service* can also be set by setting the environment variable
 <!-- -->
 
 ***-d** Turn on debug mode*  
-
 The following tokens if present in command string or the sql string (-m
 or -c options), will be replaced as follows
+
+<!-- -->
 
   
 %u - Username (the username will be escaped using
@@ -122,9 +119,9 @@ mysql_real_escape_string() function).
 > mysql_real_escape_string() function).
 
 > %D - Domain
-
-**pam-multi** cannot be used for applications which do not use the PAM
-interface.
+>
+> **pam-multi** cannot be used for applications which do not use the PAM
+> interface.
 
 # EXAMPLE
 
@@ -199,46 +196,46 @@ ultimately denied. This control flag was introduced by Sun in Solaris™ 9
 (SunOS™ 5.9), and is also supported by OpenPAM.
 
 > *required*
-
-If the module succeeds, the rest of the chain is executed, and the
-request is granted unless some other module fails. If the module fails,
-the rest of the chain is also executed, but the request is ultimately
-denied.
+>
+> If the module succeeds, the rest of the chain is executed, and the
+> request is granted unless some other module fails. If the module
+> fails, the rest of the chain is also executed, but the request is
+> ultimately denied.
 
 > *requisite*
-
-If the module succeeds, the rest of the chain is executed, and the
-request is granted unless some other module fails. If the module fails,
-the chain is immediately terminated and the request is denied.
+>
+> If the module succeeds, the rest of the chain is executed, and the
+> request is granted unless some other module fails. If the module
+> fails, the chain is immediately terminated and the request is denied.
 
 > *sufficient*
-
-If the module succeeds and no earlier module in the chain has failed,
-the chain is immediately terminated and the request is granted. If the
-module fails, the module is ignored and the rest of the chain is
-executed. As the semantics of this flag may be somewhat confusing,
-especially when it is used for the last module in a chain, it is
-recommended that the binding control flag be used instead if the
-implementation supports it.
+>
+> If the module succeeds and no earlier module in the chain has failed,
+> the chain is immediately terminated and the request is granted. If the
+> module fails, the module is ignored and the rest of the chain is
+> executed. As the semantics of this flag may be somewhat confusing,
+> especially when it is used for the last module in a chain, it is
+> recommended that the binding control flag be used instead if the
+> implementation supports it.
 
 > *optional*
-
-The module is executed, but its result is ignored. If all modules in a
-chain are marked optional, all requests will always be granted. When a
-server invokes one of the six PAM primitives, PAM retrieves the chain
-for the facility the primitive belongs to, and invokes each of the
-modules listed in the chain, in the order they are listed, until it
-reaches the end, or determines that no further processing is necessary
-(either because a binding or sufficient module succeeded, or because a
-requisite module failed.) The request is granted if and only if at least
-one module was invoked, and all non-optional modules succeeded.
-
-Note that it is possible, though not very common, to have the same
-module listed several times in the same chain. For instance, a module
-that looks up user names and passwords in a directory server could be
-invoked multiple times with different parameters specifying different
-directory servers to contact. PAM treat different occurrences of the
-same module in the same chain as different, unrelated modules.
+>
+> The module is executed, but its result is ignored. If all modules in a
+> chain are marked optional, all requests will always be granted. When a
+> server invokes one of the six PAM primitives, PAM retrieves the chain
+> for the facility the primitive belongs to, and invokes each of the
+> modules listed in the chain, in the order they are listed, until it
+> reaches the end, or determines that no further processing is necessary
+> (either because a binding or sufficient module succeeded, or because a
+> requisite module failed.) The request is granted if and only if at
+> least one module was invoked, and all non-optional modules succeeded.
+>
+> Note that it is possible, though not very common, to have the same
+> module listed several times in the same chain. For instance, a module
+> that looks up user names and passwords in a directory server could be
+> invoked multiple times with different parameters specifying different
+> directory servers to contact. PAM treat different occurrences of the
+> same module in the same chain as different, unrelated modules.
 
 # Policies
 

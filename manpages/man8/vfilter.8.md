@@ -64,6 +64,8 @@ defined for this user will be applied for all users before applying the
 user defined filters. Pre-filters can be turned off for specific users
 by having a file named .noglobal in the user's Maildir.
 
+<!-- -->
+
 **Post Filter**  
 This can be set by setting filters for the special user postfilt@virtual
 domain using the **vfilter** program. These filters will be applied for

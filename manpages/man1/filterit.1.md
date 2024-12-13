@@ -70,19 +70,29 @@ You can use the -b option to change the bounce message;
 **-n**  
 Do not take any action. Just display the result of filtering
 
+<!-- -->
+
 **-r**  
 Reverse the match. A match becomes no match. No match becomes match
+
+<!-- -->
 
 **-x**  
 Insert X-FilterIT header which shows the filterit invocation arguments
 and if a matched occurred
 
+<!-- -->
+
 **-n** *header*  
 Use *header* to match all headers in a 822-format message.
+
+<!-- -->
 
 **-k** *keyword*  
 Use the string *keyword* in *header* from a 822-format message. The
 criteria for a match depends on the type of comparision used (-c option)
+
+<!-- -->
 
 **-c** *comparision*  
 Use *comparision* as the criteria for deciding a match. This is a string
@@ -125,6 +135,8 @@ following values:
 
 **-b** *bounce_message*  
 Set *bounce_message* as the default bounce message.
+
+<!-- -->
 
 **-e** *exit_value_on_match*  
 When a match occurs and when **filterit** is either doing maildir

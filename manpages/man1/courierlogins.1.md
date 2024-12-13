@@ -16,11 +16,17 @@ along with bytes received and sent.
 **-r**  
 Sort on bytes received from client
 
+<!-- -->
+
 **-s**  
 Sort on bytes sent to client
 
+<!-- -->
+
 **-l**  
 Sort on number of logins
+
+<!-- -->
 
 **-L**  
 Sort on number of logins

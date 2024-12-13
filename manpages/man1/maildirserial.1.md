@@ -39,6 +39,8 @@ not set, it additionally uses environment set according to files in
 Bounce permanently rejected messages back to the envelope sender, and
 then remove them.
 
+<!-- -->
+
 **-t*lifetime***  
 Treat temporary rejection as permanent rejection for messages more than
 *lifetime* seconds old.

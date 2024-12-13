@@ -128,7 +128,6 @@ ind.
 recipients, showdist, review, rev, who.
 
 Some commands are handled differently when used without arguments:  
-
 **query**  
 Treated like \`\`which''.
 

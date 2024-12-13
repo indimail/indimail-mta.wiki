@@ -42,8 +42,6 @@ Parse *file* and print the forwarding instructions in it, one per line;
 do not follow the instructions. You can use this option from the command
 line to see how your **.forward** file will be interpreted:
 
-<!-- -->
-
        dot-forward -n .forward
 
 # FILE HANDLING

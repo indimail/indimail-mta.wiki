@@ -51,40 +51,62 @@ WARNING: YOU MUST STOP qmail-send BEFORE USING THIS PROGRAM.
 -e  
 use extended POSIX regular expressions
 
+<!-- -->
+
 -i  
 search case insensitively \[default: case sensitive\]
+
+<!-- -->
 
 -n *bytes*  
 limit our search to the first *bytes* bytes of each file
 
+<!-- -->
+
 -p *pattern*  
 specify the *pattern* to search for
+
+<!-- -->
 
 -q *qbase*  
 specify the base qmail queue dir \[default: /var/indimail/queue\]. This
 directory has indimail's multiple qmail queues.
 
+<!-- -->
+
 -d  
 actually remove files not yank them, no -p will delete all the messages!
+
+<!-- -->
 
 -r  
 actually remove files, without this we'll only print them
 
+<!-- -->
+
 -s *split*  
 specify your conf-split value if non-standard \[default: SPLIT\]
+
+<!-- -->
 
 -y *yankdir*  
 directory to put files trash from the queue \[default:
 qbase/queue/trash\]
+
+<!-- -->
 
 -X *secs*  
 modify timestamp on matching files, to make qmail expire mail. *secs* is
 the number of seconds we want to move the file into the past. specifying
 a value of 0 causes this to default to \[604800\] which is 7 x 86400.
 
+<!-- -->
+
 -f *date_format*  
 Specify date/time format for **strptime**(3). Default format is "%a %b
 %d %H:%M:%S %Z %Y".
+
+<!-- -->
 
 -x *timespec*  
 modify timestamp on matching files, to make qmail expire mail.
@@ -92,14 +114,16 @@ modify timestamp on matching files, to make qmail expire mail.
 %H:%M:%S %Z %Y". See manpage for **strptime(3)** for details of this
 format.
 
-<!-- -->
-
       Restamp mails to May 11 22:04:54 IST 2024
       qmail-rm -x "Sat May 11 22:04:54 IST 2024"
       qmail-rm -x "11-05-2024 22:04:54" -f "%d-%m-%Y %H:%M:%S"
 
+<!-- -->
+
 -v  
 increase verbosity (can be used more than once)
+
+<!-- -->
 
 -h, -?  
 this help message

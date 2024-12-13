@@ -51,8 +51,12 @@ On success, this function return 0 and *\*pwbufp* is a pointer to the
 **ENOENT**  
 No more entries.
 
+<!-- -->
+
 **ERANGE**  
 Insufficient buffer space supplied. Try again with larger buffer.
+
+<!-- -->
 
 **ETXTBUSY**  
 Temporary error happened.

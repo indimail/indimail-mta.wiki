@@ -205,16 +205,24 @@ Few Examples for using qmta-send on Linux are given below
 **-d**  
 daemon mode. Run continuously in the background.
 
+<!-- -->
+
 **-l**  
 use qmail-lspawn to spawn local delivery instead of built-in spawn
 function.
 
+<!-- -->
+
 **-b**  
 Process *todo*, *intd* as having subdirectory split.
+
+<!-- -->
 
 **-r**  
 use qmail-rspawn to spawn remote delivery instead of built-in spawn
 function
+
+<!-- -->
 
 **-c**  
 use qmail-clean for cleanup instead of the built-in clean mechansim.
@@ -222,10 +230,14 @@ Without this option, special queue permission is required that can be
 fixed by running **queue-fix**(8) on the queue with **-m** option. This
 can also be done by running **qmta-send** with the **-f** option.
 
+<!-- -->
+
 **-f**  
 use queue-fix to fix the queue. This can be given if you alternate
 **qmta-send** runs with **-c** option and without **-c** option or
 vice-versa.
+
+<!-- -->
 
 **-s** *split*  
 specify the queue subdirectory split (default 151). You can also set
@@ -252,6 +264,8 @@ environment variable.
 *bouncefrom*  
 Bounce username. Default: **MAILER-DAEMON**.
 
+<!-- -->
+
 *bouncehost*  
 Bounce host. Default: *me*, if that is supplied; otherwise the literal
 name **bouncehost**, which is probably not what you want. If a message
@@ -259,18 +273,28 @@ is permanently undeliverable, **qmta-send** sends a **single-bounce**
 notice back to the message's envelope sender. The notice is **From:
 ***bouncefrom***@***bouncehost*, although its envelope sender is empty.
 
+<!-- -->
+
 *bouncemaxbyte*  
 Limit the size of bounces. Default: 50000 bytes.
+
+<!-- -->
 
 *bouncesubject*  
 Configures the bounce message subject
 
+<!-- -->
+
 *bouncemessage*  
 Text for bounce message. Remember that this may break QSBMF
+
+<!-- -->
 
 *doublebouncehost*  
 Double-bounce host. Default: *me*,if that is supplied; otherwise the
 literal name **doublebouncehost**, which is probably not what you want.
+
+<!-- -->
 
 *doublebounceto*  
 User to receive double-bounces. Default: **postmaster**. If a
@@ -280,16 +304,24 @@ that bounces, **qmta-send** gives up.) As a special case, if the first
 line of *doublebounceto* contains a '@' or is blank (contains a single
 linefeed), qmta-send will not queue the double-bounce at all.
 
+<!-- -->
+
 *doublebouncesubject*  
 Configures the double bounce message subject
 
+<!-- -->
+
 *doublebouncemessage*  
 Text for double bounce message. Remember that this may break QSBMF
+
+<!-- -->
 
 *concurrencylocal*  
 Maximum number of simultaneous local delivery attempts. Default: 10. If
 0, local deliveries will be put on hold. *concurrencylocal* is limited
 at compile time to 500.
+
+<!-- -->
 
 *concurrencyl.qmta*  
 Maximum number of simultaneous local delivery attempts for the queue
@@ -298,10 +330,14 @@ variable, referring to the path of the queue. Here *qmta* refers to the
 basename of the queue path. Default: 10. If 0, local deliveries will be
 put on hold. *concurrencyl.qmta* is limited at compile time to 500.
 
+<!-- -->
+
 *concurrencyremote*  
 Maximum number of simultaneous remote delivery attempts. Default: 20. If
 0, remote deliveries will be put on hold. *concurrencyremote* is limited
 at compile time to 500.
+
+<!-- -->
 
 *concurrencyr.qmta*  
 Maximum number of simultaneous remote delivery attempts for the queue
@@ -310,17 +346,23 @@ variable, referring to the path of the queue. Here *qmta* refers to the
 basename of the queue path. Default: 20. If 0, remote deliveries will be
 put on hold. *concurrencyr.qmta* is limited at compile time to 500.
 
+<!-- -->
+
 *envnoathost*  
 Presumed domain name for addresses without @ signs. Default: *me*, if
 that is supplied; otherwise the literal name **envnoathost**, which is
 probably not what you want. If **qmta-send** sees an envelope recipient
 address without an @ sign, it appends **@***envnoathost*.
 
+<!-- -->
+
 *locals*  
 List of domain names that the current host receives mail for, one per
 line. Default: *me*, if that is supplied; otherwise **qmta-send**
 refuses to run. An address *user@domain* is considered local if *domain*
 is listed in *locals*.
+
+<!-- -->
 
 *percenthack*  
 List of domain names where the percent hack is applied. If *domain* is
@@ -329,17 +371,23 @@ rewritten as *user@fqdn*. *user* may contain %, so the percent hack may
 be applied repeatedly. **qmta-send** handles *percenthack* before
 *locals* .
 
+<!-- -->
+
 *queuelifetime*  
 Number of seconds a message can stay in the queue. Default: 604800 (one
 week). After this time expires, **qmta-send** will try the message once
 more, but it will treat any temporary delivery failures as permanent
 failures.
 
+<!-- -->
+
 *bouncelifetime*  
 Number of seconds a bounce message can stay in the queue. Default:
 604800 (one week). After this time expires, **qmta-send** will try the
 message once more, but it will treat any temporary delivery failures as
 permanent failures.
+
+<!-- -->
 
 *bounce.envrules*  
 Specific environment variables can be set for bounce recipients. The
@@ -365,6 +413,8 @@ example:
       answerme@save*:DATABYTES=4000000
 
 **DATABYTES** gets set to 4 MB in for any email matching answerme@save\*
+
+<!-- -->
 
 *virtualdomains*  
 List of virtual users or domains, one per line. A virtual user has the
@@ -393,10 +443,14 @@ that *domain* is not a virtual domain.
 **qmta-send** handles *virtualdomains* after *locals*: if a domain is
 listed in *locals*, *virtualdomains* does not apply.
 
+<!-- -->
+
 *holdlocal*  
 A boolean parameter indicating whether mail for local hosts should be
 queued without delivery. Zero indicates delivery as normal; any other
 value causes local mail to be held. Default: *zero*
+
+<!-- -->
 
 *holdremote*  
 A boolean parameter indicating whether mail for remote hosts should be
@@ -406,13 +460,19 @@ qmail in a dial-up environment when the remote delivery path may not
 always be available, as an alternative to the use of serialmail.
 Default: *zero*
 
+<!-- -->
+
 *todointerval*  
 The seconds to sleep between each todo run. It can be overridden by the
 environment variable **TODO_INTERVAL**.
 
+<!-- -->
+
 *conf-fsync*  
 A boolean parameter to turn on fsync of file descriptors when writing to
 a file during delivery
+
+<!-- -->
 
 *conf-syncdir*  
 A boolean parameter to turn on BSD style sync semantics for flushing

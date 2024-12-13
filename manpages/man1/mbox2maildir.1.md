@@ -22,6 +22,8 @@ simultaneous access by another **mbox2maildir**; you should run only one
 Keep the mbox after conversion. Without this option, the *mbox* file is
 deleted
 
+<!-- -->
+
 **-s**  
 Do not sleep after a successful conversion. Without this option,
 mbox2maildir will sleep for a second before exit

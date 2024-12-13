@@ -21,11 +21,17 @@ option.
 **-v**  
 verbose
 
+<!-- -->
+
 **-l** *0* \| *1*  
 Set domain limit. 0 to turn off, 1 to turn on.
 
+<!-- -->
+
 **-f** *0* \| *1*  
 Sets the domain with VFILTER capability. 0 to turn off, 1 to turn on.
+
+<!-- -->
 
 **-h** *handler*  
 Sets the handler for delivery instruction for non-existing local users.
@@ -52,11 +58,11 @@ IP Address – An IP address in SMTPROUTE specification (e.g.
 indimail.org:192.168.2.1:25) - The mail gets redirected to another
 server which has the user.
 
-<!-- -->
-
        Example Usage
 
        vmoddomain -f 1 bounce-no-mailbox example.com
+
+<!-- -->
 
 **-H** *hash_method*  
 You can set domain specific hash method to override hash method

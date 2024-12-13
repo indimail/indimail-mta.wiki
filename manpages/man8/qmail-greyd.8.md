@@ -87,27 +87,43 @@ length of the packet and then reads the entire packet in one operation.
 Set verbosity. 0 - minimal, 1 - moderate, 2 - maximum, 3 - include debug
 messages
 
+<!-- -->
+
 **-h *hash_size***  
 specify the memory for creating a hash using **hcreate(3)**
+
+<!-- -->
 
 **-w *filename***  
 specify whitelist of IP ranges not subject to greylisting.
 
+<!-- -->
+
 **-t *days***  
 timeout for known IPs in days; defaults to 7.
+
+<!-- -->
 
 **-g *hours***  
 grey resend window, in hours; defaults to 12.
 
+<!-- -->
+
 **-m *minutes***  
 min resend accept time, in minutes; defaults to 5.
+
+<!-- -->
 
 **-f *minutes***  
 periodic interval, in minutes, after which entries older than *timeout*
 days are expired; defaults to 5
 
+<!-- -->
+
 **-s *minutes***  
 save interval for context file, in minutes; defaults to 5
+
+<!-- -->
 
 **-p *port***  
 Alternate port to listen instead of the default 1999

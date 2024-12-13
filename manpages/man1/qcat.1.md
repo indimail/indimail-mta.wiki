@@ -19,8 +19,12 @@ printing an error message. Without any arguments, or when *FILE* is -,
 **-e**  
 display \$ at end of each line
 
+<!-- -->
+
 **-t**  
 display TAB characters as ^I
+
+<!-- -->
 
 **-v**  
 use ^ and M- notation, except for line feed (LF) and TAB

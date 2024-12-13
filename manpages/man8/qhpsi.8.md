@@ -23,11 +23,15 @@ controlled by the following environment variables.
 is not defined, the control file *queue_base* is used. This is typically
 /var/indimail/queue.
 
+<!-- -->
+
 **QUEUE_START** This is a number which defines the first queue that  
 should be used.
 
 e.g. QUEUE_START=1 implies the first queue to be
 /var/indimail/queue/queue1
+
+<!-- -->
 
 **QUEUE_COUNT** This defines the number of queues that should be used for  
 load balancing. **qmail-queue** used a random number to select a queue
@@ -36,6 +40,8 @@ in a multi-queue setup.
 e.g. QUEUE_START=1, QUEUE_COUNT=5 implies 5 queues
 /var/indimail/queue/queue1, /var/indimail/queue/queue2, ...,
 /var/indimail/queue/queue5
+
+<!-- -->
 
 **MIN_FREE**  
 This is the minimum free disk space that should be available in the
@@ -130,6 +136,8 @@ recipient is local and the local delivery has any kind of forwarding
 rule which results in qmail-queue being invoked. If **EXTRAQUEUE** is
 set but empty, the control will not be read.
 
+<!-- -->
+
 **quarantine**  
 If this control file exists, recipient list is replaced with its
 content. The environment variable **QUARANTINE** also does the same
@@ -137,6 +145,8 @@ thing. The value of the environment variable overrides the value in the
 control file. Additionally, comma separated list of original recipient
 list is added to the header **X-Quarantine-ID**. If **QUARANTINE** is
 set but empty, the control will not be read.
+
+<!-- -->
 
 **envheaders**  
 If this control file exists, **qmail-queue** passes all headers listed
@@ -153,6 +163,8 @@ If **ENVHEADERS** is set but empty, the control file will not be read
 and hence disabled. It is a good idea to do this on your SMTP server
 that faces the internet.
 
+<!-- -->
+
 **logheaders**  
 If this control file exists, **qmail-queue** writes all headers (along
 with values) listed in the control file to file descriptor defined by
@@ -160,8 +172,6 @@ with values) listed in the control file to file descriptor defined by
 open for write. You can open the file descriptor in the startup scripts
 for **qmail-smtpd**, for example. If **LOGHEADERS** is set but empty,
 the control file will not be read.
-
-<!-- -->
 
      touch /tmp/header.log
      exec 45 >/tmp/header.log
@@ -171,6 +181,8 @@ If the file descriptor is not open, logging of header will be silently
 ignored. Logging of headers can be useful for debugging or logging
 specific headers in log files. The environment variable **LOGHEADERS**
 can be set to use a different name for this control file.
+
+<!-- -->
 
 **removeheaders**  
 If this control file exists, **qmail-queue** removes all headers listed
@@ -191,14 +203,14 @@ received headers.
 set), and passes it into the queue. **qmail-local** and **qmail-remote**
 will prepend it to the headers of the email when it is delivered.
 
+<!-- -->
+
 **mailarchive**  
 if this control file exists, its content can be used for rule based
 archival. The environment variable **MAILARCHIVE** overrides the name of
 the *mailarchive* control file. If **MAILARCHIVE** is set but empty, the
 control file will not be read. A line in this control file can be of the
 form
-
-<!-- -->
 
       type:regexp:dest_mailbox
 
@@ -245,6 +257,8 @@ The below will make a copy of all mails sent by anyone not from your
       F:!.*@yourdomain:incoming@yourdomain
 
 NOTE: Invalid *regexp* are silently discarded.
+
+<!-- -->
 
 **originipfield**  
 If this control file is set or if the environment variable
@@ -304,6 +318,8 @@ qualifications:
 a\. Correct interpretation of the base64 and perhaps the uudecoded data in  
 order to detect the virii/worms therein.
 
+<!-- -->
+
 b\. Results have to be made available on stderr/stdout.  
 
 And perhaps:
@@ -355,9 +371,13 @@ in the queue's '*mess*' directory.
 To specify the return code of the virus scanner in case of an infection;
 default is 1.
 
+<!-- -->
+
 **QHPSIRN**  
 To specify the return code of the virus scanner in case of no infection;
 default is 0.
+
+<!-- -->
 
 **REJECTVIRUS**  
 If set to 1, infected mails will be bounced to sender. If set to 2,
@@ -365,15 +385,21 @@ infected mails will be blackholed. If set to 0, infected mails will be
 accepted. Blackholing does not work if VIRUSFORWARD or QUARANTINE is
 defined. Setting to a value \> 2 will bounce infected mails to sender
 
+<!-- -->
+
 **VIRUSFORWARD**  
 Infected mails will be quarantined to the email defined by VIRUSFORWARD.
 This will work only if **REJECTVIRUS** is not equal to 1. Setting
 VIRUSFORWARD sets the **X-Quarantine-ID** containing the list of all
 recipients.
 
+<!-- -->
+
 **QHPSIMINSIZE**  
 The minimal size of the message to invoke the virus scanner; default
 is 0. A typical choice would be QHPSIMISIZE=10000 (~10k).
+
+<!-- -->
 
 **QHPSIMAXSIZE**  
 The maximal size of the message to invoke the virus scanner; default is

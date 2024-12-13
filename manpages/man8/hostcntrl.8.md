@@ -18,18 +18,28 @@ clustered setup.
 **-v**  
 Sets verbose operation
 
+<!-- -->
+
 **-s**  
 Shows records pertaining to user@domain in the hostcntrl table.
+
+<!-- -->
 
 **-i** *hostid*  
 Inserts *hostid* as the host for user@domain. You can use \*@domain to
 denote a default host for all users.
 
+<!-- -->
+
 **-m**  
 Updates host as *hostid* for the given user@domain.
 
+<!-- -->
+
 **-d**  
 Deletes the host for the given user@domain.
+
+<!-- -->
 
 *user@domain*  
 The Email ID for the user.

@@ -26,37 +26,58 @@ included below.
 **-a** *address* \| --**address**=*address*  
 Provide an address to translate
 
+<!-- -->
+
 **-k** *secret* \| --**secret**=*secret*  
 Provide a cryptographic secret.
+
+<!-- -->
 
 **-f** *filename* \| --**secretfile**=*filename*  
 Provide a file containing cryptographic secrets.
 
+<!-- -->
+
 **-i** *domain* \| --**alias**=*domain*  
 Specify the alias for forwards rewriting.
+
+<!-- -->
 
 **-l** *length* \| --**hashlength**=*length*  
 Specify the hash length for forwards rewriting.
 
+<!-- -->
+
 **-r** \| --**alwaysrewrite**  
 Force rewriting even when optional.
+
+<!-- -->
 
 **-o** \| --**forward**  
 Perform forwards rewriting.
 
+<!-- -->
+
 --**separator**=*sep*  
 Set the initial SRS separator.
+
+<!-- -->
 
 **-d** \| --**daemon**  
 Become a rewriting daemon.
 
+<!-- -->
+
 **-x** \| --**nofork**  
 Run fork daemon in foreground.
 
-**-s** *socket* \| --**socket**=*socket*  
+<!-- -->
 
+**-s** *socket* \| --**socket**=*socket*  
 **-v \| --reverse**  
 Perform reverse rewriting.
+
+<!-- -->
 
 **-h \| --help**  
 Display this help.
