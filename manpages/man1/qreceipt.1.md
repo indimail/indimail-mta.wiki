@@ -29,6 +29,8 @@ environment set according to files in /etc/indimail/control/defaultqueue
 directory (for any uid).
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
 [ifaddr(1)](https://github.com/indimail/indimail-mta/wiki/ifaddr.1),
 [iftocc(1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1),
@@ -48,4 +50,4 @@ directory (for any uid).
 [qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),
 [qnotify(1)](https://github.com/indimail/indimail-mta/wiki/qnotify.1),
 [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1),
-[rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1)
+[rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1),

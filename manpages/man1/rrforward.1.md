@@ -29,6 +29,8 @@ is completely successful; nonzero if any delivery instruction failed.
 Exit code 111 indicates temporary failure.
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [ifaddr(1)](https://github.com/indimail/indimail-mta/wiki/ifaddr.1),
 [iftocc(1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1),
 [iftoccfrom(1)](https://github.com/indimail/indimail-mta/wiki/iftoccfrom.1),
@@ -48,4 +50,4 @@ Exit code 111 indicates temporary failure.
 [qnotify(1)](https://github.com/indimail/indimail-mta/wiki/qnotify.1),
 [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1),
 [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1),
-[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8)
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),

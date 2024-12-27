@@ -47,7 +47,9 @@ descriptors 6 for lseek system call error 7 for usage error 8 parsing
 error 111 Temporary Error 100 Permanent Error
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
 [qnotify(1)](https://github.com/indimail/indimail-mta/wiki/qnotify.1),
-[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
+[qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8)

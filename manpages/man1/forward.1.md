@@ -30,6 +30,8 @@ environment set according to files in /etc/indimail/control/defaultqueue
 directory (for any uid).
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [ifaddr(1)](https://github.com/indimail/indimail-mta/wiki/ifaddr.1),
 [iftocc(1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1),
 [iftoccfrom(1)](https://github.com/indimail/indimail-mta/wiki/iftoccfrom.1),

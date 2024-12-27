@@ -268,6 +268,7 @@ variable FROMRULES. The following environment variables used by
 *SIGNATUREDOMAINS*, and *NOSIGNATUREDOMAINS*
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
 [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 sendmail(1)
 [indimail-srs(5)](https://github.com/indimail/indimail-mta/wiki/indimail-srs.5),
@@ -276,4 +277,4 @@ rfc-822(5)
 [indimail-control(5)](https://github.com/indimail/indimail-mta/wiki/indimail-control.5),
 [qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
-[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8),
+[qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8)

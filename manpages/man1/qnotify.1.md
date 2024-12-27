@@ -41,6 +41,8 @@ allocation error 4 for file open errors 5 for failure to dup file
 descriptors 6 for lseek system call error 7 for usage error
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [envelopes(5)](https://github.com/indimail/indimail-mta/wiki/envelopes.5),
 [ifaddr(1)](https://github.com/indimail/indimail-mta/wiki/ifaddr.1),
 [iftocc(1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1),
@@ -60,4 +62,4 @@ descriptors 6 for lseek system call error 7 for usage error
 [qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),
 [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1),
 [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1),
-[rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1)
+[rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1),

@@ -138,6 +138,8 @@ Any line in *file* that begins with \# is ignored:
 comments in **.forward** files.
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [ifaddr(1)](https://github.com/indimail/indimail-mta/wiki/ifaddr.1),
 [iftocc(1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1),
 [iftoccfrom(1)](https://github.com/indimail/indimail-mta/wiki/iftoccfrom.1),

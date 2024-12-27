@@ -189,6 +189,8 @@ deferred.
               as a single line
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [dot-qmail(5)](https://github.com/indimail/indimail-mta/wiki/dot-qmail.5),
 [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),

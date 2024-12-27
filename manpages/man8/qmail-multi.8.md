@@ -151,8 +151,8 @@ exit codes.
     It exits 121 if fork fails
     It exits 31 if the program/script defined by FILTERARGS returns 100
     (i.e. mail gets bounced).
-    If the program/script defined by FILTERARGS returns 2, then the mail
-    gets blackholed.
+    If the program/script defined by FILTERARGS returns 2 or 99, then the
+    mail gets blackholed.
     If the program/script defined by FILTERARGS exits non-zero status,
     it exits 71 and a temporary error is issued.
     It exits 88 when the filter program exits with return value of 88 and also

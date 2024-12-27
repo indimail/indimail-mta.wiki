@@ -699,4 +699,6 @@ fsync(2)
 fdatasync(2)
 systemd(1)
 systemctl(1)
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 journalctl(1)

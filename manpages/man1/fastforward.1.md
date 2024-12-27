@@ -62,6 +62,8 @@ if **\$DEFAULT** is not set.
 (Default.) Use **\$RECIPIENT** as the recipient address.
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [ifaddr(1)](https://github.com/indimail/indimail-mta/wiki/ifaddr.1),
 [iftocc(1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1),
 [iftoccfrom(1)](https://github.com/indimail/indimail-mta/wiki/iftoccfrom.1),
@@ -85,4 +87,4 @@ newaliases(1)
 [qmail-command(8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8),
 rrforward(1).
 [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8),
-[qmail-getpw(8)](https://github.com/indimail/indimail-mta/wiki/qmail-getpw.8)
+[qmail-getpw(8)](https://github.com/indimail/indimail-mta/wiki/qmail-getpw.8),

@@ -79,6 +79,8 @@ the subdirectories bounce, info, intd, local, lock, mess, pid, remote,
 todo, trash, ratelimit.
 
 # SEE ALSO
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [qmail-rm(1)](https://github.com/indimail/indimail-mta/wiki/qmail-rm.1),
 [svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),

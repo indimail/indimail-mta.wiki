@@ -24,6 +24,9 @@ groups. *groups* can be numeric group IDs or group IDs from /etc/groups.
 removing all supplementary groups. It then runs *child*. If -s option is
 specified, **setuidgid** adds all supplementary groups for *account* in
 group(5). Additional groups can be supplied using -g option.
+**setuidgid**(8) sets the environment variables **USER** and **LOGNAME**
+to *account* and the environment variable **HOME** to the home directory
+of *account* in the **passwd(5) database.**
 
 **setuidgid**(8) cannot be run by anyone other than root.
 

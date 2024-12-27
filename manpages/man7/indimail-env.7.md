@@ -1663,4 +1663,6 @@ can overlap with indimail-mta
 
 # SEE ALSO
 [indimail(7)](https://github.com/indimail/indimail-mta/wiki/indimail.7),
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [tcp-environ(5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5),
