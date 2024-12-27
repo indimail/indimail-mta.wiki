@@ -90,12 +90,13 @@ privilegs.
 
 **-e**  
 error check mode. Show file in the control directory which shouldn't be
-there
+there.
 
 <!-- -->
 
 **-E**  
-Show environment variables inherited from \$HOME/.defaultqueue
+Show environment variables inherited from \$HOME/.defaultqueue. You can
+also use **uenv**(1) to show these environment variables.
 
 <!-- -->
 
@@ -104,4 +105,6 @@ all. Do all of the above
 
 # SEE ALSO
 [svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
+[uenv(1)](https://github.com/indimail/indimail-mta/wiki/uenv.1),
 indimail-control(8)

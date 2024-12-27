@@ -27,7 +27,8 @@ environment variable is set, setting of environment variables from
 # EXAMPLES
 
 Run uenv as root to display local environment variables set for the user
-*user* with home directory */home/user*.
+*user* with home directory */home/user*. The same output can be obtained
+by using 'qmail-showctl -E' command.
 
     # setuidgid user env HOME=/home/user uenv -c env
 
@@ -36,4 +37,5 @@ Run uenv to display local environment variables for current user.
     $ uenv env
 
 # SEE ALSO
-[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8)
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
+[qmail-showctl(8)](https://github.com/indimail/indimail-mta/wiki/qmail-showctl.8),
