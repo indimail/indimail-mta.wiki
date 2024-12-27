@@ -676,7 +676,7 @@ Additional QMTP routes which have precedence over *smtproutes*. QMTP
 routes should obey the form *domain*:*relay*:*port*, without any extra
 spaces. *qmtproutes* follows the same syntax as *smtproutes*. By
 default, **qmail-remote** connects to QMTP service port 209. However you
-can chose a dedicated high-port for QMTP communication as defined in
+can choose a dedicated high-port for QMTP communication as defined in
 *qmtproutes*. If the recipient domain is listed neither in *qmtproutes*
 nor in *smtproutes*, **qmail-remote** will choose the protocol according
 to MX priority. The qmtproutes control file is bypassed if the
@@ -728,16 +728,17 @@ The filename can be overridden by the environment variable
 <!-- -->
 
 *tlsclientmethod*  
-The TLS protocol list. Accepted values are TLSv1_2, TLSv1_3. The default
-is TLSv1_2 for OpenSSL Version \< 1.0.1. Without this control file
-OpenSSL Version \>= 1.0.1 uses TLS_client_method(3ossl) where the actual
-protocol version used will be negotiated to the highest version mutually
-supported by the client and the server. The supported protocols are
-TLSv1.2 and TLSv1.3. The default location of /etc/indimail/control can
-be overridden by environment variable **CONTROLDIR**. You can specify
-the minimum and maximum protocol by using min:max format. e.g.
-TLSv1_2:TLSv1_3. It is best not to have this control file to let
-**qmail-remote** chose the highest supported protocol.
+The TLS protocol list. Accepted values are TLSv1_2 to use TLSv1.2,
+TLSv1_3 to use TLSv1.3. The default is TLSv1.2 for OpenSSL Version \<
+1.0.1. Without this control file, OpenSSL Version \>= 1.0.1 uses
+TLS_client_method(3ossl) where the actual protocol version used will be
+negotiated to the highest version mutually supported by the client and
+the server. The supported protocols currently are TLSv1.2 and TLSv1.3.
+The default location of /etc/indimail/control can be overridden by
+environment variable **CONTROLDIR**. You can specify the minimum and
+maximum protocol by using min:max format. e.g. TLSv1_2:TLSv1_3. It is
+best not to have this control file to let **qmail-remote** choose the
+highest supported protocol.
 
 <!-- -->
 

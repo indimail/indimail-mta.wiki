@@ -296,7 +296,7 @@ be replaced by the domain in the From: header. If such a file does not
 exist, then it will be set to
 */etc/indimail/control/domainkeys/default*. If such a private key
 exists, it will be used to sign the domain. You can also set **DKIMKEY**
-to chose a key different from
+to choose a key different from
 */etc/indimail/control/domainkeys/%/default*. **DKIMKEY** can also have
 % character that will be replaced by the domain in the From: header. If
 the private key does not exist, qmail-dkim will exit with return code
