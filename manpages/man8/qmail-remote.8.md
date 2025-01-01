@@ -495,9 +495,26 @@ without any extra spaces. If the environment variable **AUTH_SMTP** is
 set, **qmail-remote** will use *username* and *password* (or *secret*
 for SCRAM authentication methods) to relay out mails through server
 *relay* using authenticated SMTP. \<sp\> is a single space character.
+The entry
 
-route may also have the forms
+    domain:relay:port
 
+is equivalent to
+
+    domain:relay:port:MIN_PENALTY:MAX_TOLERANCE
+
+where default values for *MIN_PENALTY* is 1 hour and *MAX_TOLERANCE* is
+120 seconds. These defaults can be changed by setting the environment
+variables **MIN_PENALTY** and **MAX_TOLERANCE**, explained later in this
+document. Having *MIN_PENALTY*, *MAX_TOLERANCE* explicitly in smtproutes
+file takes precedence over the value of the environement variables
+**MIN_PENALTY**, **MAX_TOLERANCE**.
+
+SMTP routes may also have the forms
+
+    domain:relay:port<sp>/s
+    domain:relay:port<sp>/r
+    domain:relay:port<sp>/token
     domain:relay:port:penalty:max_tolerance<sp>/s
     domain:relay:port:penalty:max_tolerance<sp>/r
     domain:relay:port:penalty:max_tolerance<sp>/token
@@ -512,6 +529,9 @@ the address *recip* in remote_auth.cdb
 
 /*token* means the user and password will be fetched if there is match
 for the entry *token* in remote_auth.cdb
+
+*penalty* and *max_tolerance* have the same meaning as mentioned
+earlier.
 
 Lines in */etc/indimail/control/remote_auth.cdb* consists of *address*
 separated by user password pairs
@@ -643,11 +663,11 @@ If all connections to the *relay* server fail for a *max_tolerance*
 seconds, further connections to the same server are avoided for a period
 of at least *penalty* seconds. The default maximum period of failures
 that will be tolerated - *max_tolerance* is 120 seconds and the minimum
-penalty - *penalty* is 1 hour. By setting the *penalty* to 0,
-connections to the server will be attempted inspite of failures. The
-default values of 1 hour for minimum penalty, can be changed by setting
-the environment variable **MIN_PENALTY**. The default value of 120
-seconds for max_tolerance can be changed by setting the environment
+penalty - *penalty* is 3600 seconds (1 hour). By setting the *penalty*
+to 0, connections to the server will be attempted inspite of failures.
+The default values of 3600 for minimum penalty, can be changed by
+setting the environment variable **MIN_PENALTY**. The default value of
+120 seconds for max_tolerance can be changed by setting the environment
 variable **MAX_TOLERANCE**.
 
 *moresmtproutes.cdb*  
