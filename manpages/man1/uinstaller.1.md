@@ -10,7 +10,7 @@ permissions
 
 **/usr/libexec/indimail/installer** \[-cfum\] *dest*
 
-**/usr/libexec/indimail/instcheck** \[-cfm\] *\[package\]*
+**/usr/libexec/indimail/instcheck** *\[package\]* \[-cfm\]
 
 # DESCRIPTION
 
@@ -20,7 +20,7 @@ devices files in directory *dest* of your choice. **installer** takes
 input from descriptor 0. It expects the data on descriptor 0 to be of
 the following form.
 
-    type:owner:group:mode:target:source:
+    type:owner:group:mode:suffix:target:source:
 
 Here *type* is either of d, l, f, z, p, c as following
 
@@ -52,22 +52,24 @@ expected by **installer** has to be any of the following forms given
 below. Invalid data is silently ignored.
 
      Directory
-     d:owner:group:mode:target_dir::
+     d:owner:group:mode:suffix:target_dir:
 
      Soft link
-     l:owner:group:mode:target_link::source:
+     l:owner:group:mode:suffix:target_link:source:
 
      File
-     f:owner:group:mode:target_file:source:
+     f:owner:group:mode:suffix:target_file:source:
 
      File with zeros
-     z:owner:group:mode:target_file:size:
+     z:owner:group:mode:suffix:target_file:size:
 
      Named Pipes
-     p:owner:group:mode:target_fifo::
+     p:owner:group:mode:suffix:target_fifo:
 
-     Device files
-     c:owner:group:mode:target_device:devnum:
+     Char device
+     c:owner:group:mode:suffix:target_device:devnum:
+     Block device
+     b:owner:group:mode:suffix:target_device:devnum:
 
 **installer** silently ignores comments, blank lines or any line
 starting with any white space character.
@@ -88,7 +90,7 @@ the installation - **daemontools**, **ucspi-tcp**, **indimail-mta**,
 permissions for each and every file that is part of the **daemontools**
 package.
 
-      instcheck -cf daemontools < /etc/indimail/perms.d/daemontools/INPUT
+      instcheck daemontools -cf
 
 An alternate of using instcheck is to rename it to
 **instcheck.package**. e.g., if **instcheck** is renamed as
@@ -106,7 +108,7 @@ group and permission mode of the *target*.
 
 **-f**  
 This option turns on check mode as well as fix mode where owner, group
-or mode of the *target* is fixed.
+or mode of the *target* are fixed.
 
 <!-- -->
 

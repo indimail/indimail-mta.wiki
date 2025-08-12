@@ -27,7 +27,7 @@ which *dir* is present. *orig* is usually */service* on most systems.
 
 **supervise** then executes *./init* if it exists. In case ./init exits
 with non-zero status, it pauses for 60 seconds before restarting
-*./init*. The pause is requiree so that **supervise** doesn't loop too
+*./init*. The pause is required so that **supervise** doesn't loop too
 quickly consuming high usage of the CPU. *dir* has to be relative to the
 current working directory and cannot start with the dot (**.**) or the
 slash (**/**) character. *parent_ident* is passed as a command line
@@ -56,21 +56,12 @@ argv\[2\]. **supervise** uses the self pipe trick to handle all SIGCHLD
 events reliably. This requires the use of two file descriptors for the
 selfpipe.
 
-**supervise** can set environment variables for *./run* using
-*envdir*(8) if the directory *./variables* exists. Files in
-*./variables* directory must be compatible as environment variables for
-**envdir**(8). If the directory *./variables* doesn't have execute
-permissions for **others** group, all existing environment variables
-will be cleared before setting environment variables for *./run*.
-
-| how Description                                                  |     |
-|:-----------------------------------------------------------------|:----|
-| abnormal startup When ./run exits on its own                     |     |
-| system failure When supervise is unable to fork to execute ./run |     |
-| manual restart When svc -u or -r is used to start the service    |     |
-| one-time startup When svc -o is used to start the service        |     |
-| auto startup Normal startup after supervise is run by svscan or  |     |
-| manually                                                         |     |
+If the directory *./variables* exists, **supervise** can set environment
+variables for *./run* using *envdir*(8). Files in *./variables*
+directory must be compatible as environment variables for **envdir**(8).
+If the directory *./variables* doesn't have execute permissions for
+**others** group, all existing environment variables will be cleared
+before setting environment variables for *./run*.
 
 If the file *dir*/down exists, **supervise**(8) does not start ./run
 immediately. You can use **svc**(8) to start ./run or to give other
@@ -161,6 +152,48 @@ setting the environment variable **SILENT**. If you are using **svscan**
 for service startup (as setup for indimail-mta), you can set environment
 variables for **supervise** in */service/.svscan/variables* directory.
 
+**supervise** passes arguments to the *run*, *alert* and the *shutdown*
+scripts. This allows you to handle various events in the three scripts.
+The table below shows the arguments passed. The script
+*/usr/libexec/indimail/svalert* uses these arguments to send alerts on
+port 3001. See **svalert**(8).
+
+To call svalert in your *run*, *alert*, *shutdown* scripts just include
+this line as the first call.
+
+      [ -x /usr/libexec/indimail/svalert ] && /usr/libexec/indimail/svalert $@
+
+If you don't have your own *alert* or *shutdown* scripts, you can link
+those scripts to */usr/libexec/indimail/svalert*.
+
+      ln -s /usr/libexec/indimail/svalert dir/alert
+      ln -s /usr/libexec/indimail/svalert dir/shutdown
+
+where *dir* is your service directory.
+
+When called in *run*, **svalert** is passed two command line arguments
+with *dir* as argv\[1\] and *how* as argv\[2\]. The value of *how* is as
+below in the table
+
+| how Description                                                  |     |
+|:-----------------------------------------------------------------|:----|
+| abnormal startup When ./run exits on its own                     |     |
+| system failure When supervise is unable to fork to execute ./run |     |
+| manual restart When svc -u or -r is used to start the service    |     |
+| one-time startup When svc -o is used to start the service        |     |
+| auto startup Normal startup after supervise is run by svscan or  |     |
+| manually                                                         |     |
+
+When called in *alert* or as **alert**, **svalert** is passed four
+command line arguments with *dir* as argv\[1\], *pid* as argv\[2\]. The
+exit value or signal (if killed by signal) is passed as the third
+argument. The fourth argument is either of the strings *exited*,
+*stopped* or *signalled*.
+
+When called in *shutdown* or as **shutdown**, **svalert** is passed two
+arguments. *dir* is passed as the first argument and the pid of the
+process that exited is passed as the second argument.
+
 # EXIT VALUE
 
 **supervise** is designed to run forever, however it can exit 100 during
@@ -168,23 +201,24 @@ startup if it fails to open *dir/supervise/lock*, or exit 111 if it
 encounters system errors.
 
 # SEE ALSO
-[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
-[svok(8)](https://github.com/indimail/indimail-mta/wiki/svok.8),
-[svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
-[svps(1)](https://github.com/indimail/indimail-mta/wiki/svps.1),
-[svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
-[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
-[svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
-[minisvc(8)](https://github.com/indimail/indimail-mta/wiki/minisvc.8),
-[readproctitle(8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8),
+[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
+[envuidgid(8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8),
 [fghack(8)](https://github.com/indimail/indimail-mta/wiki/fghack.8),
-[pgrphack(8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8),
+[minisvc(8)](https://github.com/indimail/indimail-mta/wiki/minisvc.8),
 [multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
+open(2)
+[pgrphack(8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8),
+[readproctitle(8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8),
+[setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),
+[setuidgid(8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8),
+[softlimit(8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8),
+[svalert(8)](https://github.com/indimail/indimail-mta/wiki/svalert.8),
+[svc(8)](https://github.com/indimail/indimail-mta/wiki/svc.8),
+[svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
+[svok(8)](https://github.com/indimail/indimail-mta/wiki/svok.8),
+[svps(1)](https://github.com/indimail/indimail-mta/wiki/svps.1),
+[svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
+[svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
+[svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
 [tai64n(8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8),
 [tai64nlocal(8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8),
-[setuidgid(8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8),
-[envuidgid(8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8),
-[envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
-[softlimit(8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8),
-[setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),
-open(2)

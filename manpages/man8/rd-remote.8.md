@@ -23,28 +23,23 @@ is discussed below.
 
     addr:type:dest[:prefix]
 
-    addr is destination domain when type is the letter 'd'.
-    addr is the recipient address when type is the letter 'r'.
-    addr is the sender address when type is the letter 's'.
+Here *addr* is destination domain when *type* is the letter '**d**'.
+*addr* is the recipient address when *type* is the letter '**r**'.
+*addr* is the sender address when *type* is the -letter '**s**'.
 
-    dest can be an email address or a Maildir. When dest is an
-    email address, the mail is delivered to the address using
-    qmail-remote. When dest is a maildir, the mail is directly
-    delivered to the Maildir dest using maildirdeliver(1).
+*dest* can be an email address or a Maildir. When *dest* is an email
+address, the mail is delivered to the address using **qmail-remote**.
+When *dest* is a maildir, the mail is directly delivered to the Maildir
+*dest* using **maildirdeliver**(1). *addr* can be an exact match,
+wildcard or a regular expression (if **QREGEX** environment variable is
+defined and is non-zero). So if *addr* is .\*@example.com, it will match
+all addresses belonging to examplecom (for type 'r' or 's'). When type
+is 'd', you can use the regex .\*example.com for *addr* to match all
+address with example.com as the domain name.
 
-    prefix is optional. If given rd-remote uses prefix-recip as the
-    value for the Delivered-To header. If not given, sender-recip is used
-    as the value for the Delivered-To header.
-
-Here *addr* is destination domain when *type* is the letter letter
-'**r**'. *addr* is the sender address when *type* is the letter '**s**'.
-
-*addr* can be an exact match, wildcard or a regular expression (if
-**QREGEX** environment variable is defined and is non-zero). So if
-*addr* is .\*@example.com, it will match all addresses belonging to
-examplecom (for type 'r' or 's'). When type is 'd', you can use the
-regex .\*example.com for *addr* to match all address with example.com as
-the domain name.
+*prefix* is optional. If given **rd-remote** uses prefix-recip as the
+value for the **Delivered-To** header. If not given, sender-recip is
+used as the value for the **Delivered-To** header.
 
 You can set **QREMOTE=/usr/sbin/rd-remote** for **spawn-filter**(8) to
 make it use **rd-remote** for remote deliveries and deliver the mail
@@ -61,7 +56,7 @@ Unlike **qmail-remote**, **rd-remote** cannot handle more than one
 recipient. But that is OK when used with indimail-mta as
 **qmail-rspawn** never invokes **qmail-remote** with more than one
 recipient. If used in scripts to send an email to multiple recipients,
-you cannot use **rd-remopte**.
+you cannot use **rd-remote**.
 
 # SEE ALSO
 [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),

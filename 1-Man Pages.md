@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 461 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 462 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -313,7 +313,7 @@ This page documents 461 manuals for indimail, indimail-mta and associated softwa
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
-22 manuals  
+23 manuals  
 
 [docker-entrypoint (8)](https://github.com/indimail/indimail-mta/wiki/docker-entrypoint.8) - entry point for indimail docker/podman images  
 [envdir (8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) - run a program with environment modified according to files in a specified directory.  
@@ -329,6 +329,7 @@ This page documents 461 manuals for indimail, indimail-mta and associated softwa
 [setuidgid (8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8) - run a program under a specified account's uid and gid.  
 [softlimit (8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8) - run a program with new resource limits.  
 [supervise (8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) - start and monitor a service.  
+[svalert (8)](https://github.com/indimail/indimail-mta/wiki/svalert.8) - handle service alerts  
 [svc (8)](https://github.com/indimail/indimail-mta/wiki/svc.8) - controls services monitored by supervise(8).  
 [svok (8)](https://github.com/indimail/indimail-mta/wiki/svok.8) - check whether supervise(8) is running.  
 [svscan (8)](https://github.com/indimail/indimail-mta/wiki/svscan.8) - start and monitor a collection of services  

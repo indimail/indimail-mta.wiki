@@ -9,12 +9,9 @@ under **tcpserver** xargs -e EOF logselect
 # DESCRIPTION
 
 To use **logselect** you can create a service whose run file looks like
-this:
-
-      #!/bin/sh
-      QMAILDUID=`id -u qmaill`
-      NOFILESGID=`id -g qmaill`
-      exec softlimit -m 2000000   tcpserver -p -x cdb -u QMAILDUID -g $NOFILESGID 0 642   /usr/bin/xargs -e EOF /usr/bin/logselect
+this: \#!/bin/sh QMAILDUID=\`id -u qmaill\` NOFILESGID=\`id -g qmaill\`
+exec softlimit -m 2000000 tcpserver -p -x cdb -u QMAILDUID -g
+\$NOFILESGID 0 642 \\ /usr/bin/xargs -e EOF /usr/bin/logselect
 
 In addition, the service directory should have symlinks pointing to the
 log files you wish to make accessible.

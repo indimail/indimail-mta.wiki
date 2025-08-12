@@ -24,7 +24,7 @@ command
 features.
 
 **svctool** can be used to dump the entire configuration of indimail on
-stdou.
+stdout
 
     minisvc --servicedir=/service --dumpconfig --cntrldir=/etc/indimail/control
 

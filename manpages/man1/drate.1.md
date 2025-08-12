@@ -9,19 +9,32 @@ drate - rate control email delivery for domains
 
 or
 
-**drate** **-d *domain*** \[ **-D *ratelimit_dir*** \] \[ **-s** **-l**
-\]
+**drate** **-s** **-d *domain*** \[ **-D *ratelimit_dir*** \]
+
+or
+
+**drate** \[ **-s** **-l** \] \[ **-D *ratelimit_dir*** \]
 
 or
 
 **drate** **-t** **-d *domain*** \[ **-C *count*** **-f** \]
 
+or
+
+**drate** **-d *domain*** **-a *alias_domain*** \[ **-D
+*ratelimit_dir*** \]
+
+or
+
+**drate** **-U** **-d *domain*** \[ **-D *ratelimit_dir*** \]
+
 # DESCRIPTION
 
 **drate**(1) displays or sets delivery rate for **qmail-remote**(8). The
 actual rate limiting happens in **slowq-send**(8), which uses the
-special *slowq* indimail queue. **drate**(1) locks the file *domain* in
-*ratelimit_dir* before writing the following four lines.
+special *slowq* indimail queue. **drate**(1) locks the rate definition
+file *domain* in *ratelimit_dir* before writing the following four
+lines.
 
      line 1 - Rate Expression
      line 2 - Delivery Count since sampling started
@@ -32,6 +45,11 @@ By default, **slowq-send**(8) resets statistics one day after the first
 sample. You can change the default by setting **RATELIMIT_INTERVAL**
 environment variable to the desired number of seconds. You can manually
 reset the interval using **-R** option of **drate**(1).
+
+**drate**(1) creates the rate definition files with owner as *qmails*
+and group as *qmail*. When you link an alias domain to a domain using
+the -a option, the rate definition file is actually a symbolic link the
+the rate definition file for the main domain.
 
 # OPTIONS
 
@@ -56,7 +74,9 @@ Run the test *count* times
 <!-- -->
 
 **-f**  
-Force update email counts and end time.
+Force update of email counts and end time when running in test mode.
+When specified with -U option, this option deletes a domain and all
+associated linked domains.
 
 <!-- -->
 
@@ -103,6 +123,22 @@ Reset all statistics in *ratelimit_dir/domain*. This will cause
 
 **-u**  
 Display time in UTC instead of local time zone.
+
+<!-- -->
+
+**-a**  
+Link an alias domain to the domain specified by the -d option. The rate
+defintion file will actually be a symbolic link to the rate definition
+file for the main domain.
+
+<!-- -->
+
+**-U**  
+Delete rate control definition for domain or an alias domain. If a
+domain has alias domains linked to it you can delete the domain only
+after first deleting all alias domains linked to it. The -f option can
+recursively delete all alias doamains before removing rate control
+definition for the main domain.
 
 # SEE ALSO
 [slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8),

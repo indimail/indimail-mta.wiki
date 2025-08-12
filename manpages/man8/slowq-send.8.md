@@ -25,7 +25,7 @@ file *todointerval*. The control file takes precedence over the
 environment variable. If TODO_INTERVAL=0, TODO_INTERVAL="" or a value
 less than zero, **slowq-send** silently uses 10 seconds as the value for
 **TODO_INTERVAL**. If the environment variable **TODO_PROCESSOR** is set
-to non-zero value, **slow-send** forks and runs a parallel
+to non-zero value, **slow-send** forks and runs an internal parallel
 todo-processor named **slowq-todo**. This addresses a problem known as
 the silly qmail (queue) problem sometimes found only on system with high
 injection rates and an inefficient filesystem.
