@@ -4,7 +4,7 @@ vmoduser - Modify virtual user attributes
 
 # SYNOPSYS
 
-**vmoduser*** \[options*\] *email_addr*
+**vmoduser** *\[options*\] *email_addr*
 
 # DESCRIPTION
 
@@ -224,7 +224,7 @@ Reserved for future use.
 
 <!-- -->
 
-**-x **  
+**-x**  
 Clear all flags
 
 The values of pw_gid corresponding to the above options are as below.

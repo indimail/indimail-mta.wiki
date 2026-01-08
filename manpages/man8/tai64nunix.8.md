@@ -47,3 +47,4 @@ an error message if it has trouble reading stdin or writing stdout.
 [softlimit(8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8),
 [setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),
 [matchup(1)](https://github.com/indimail/indimail-mta/wiki/matchup.1),
+http://cr.yp.to/daemontools.html

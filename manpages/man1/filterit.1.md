@@ -52,7 +52,7 @@ directory. You can skip \$HOME/.defaultqueue if
 variable is not set, it additionally uses environment set according to
 files in /etc/indimail/control/defaultqueue directory (for any uid).
 When forwarding, **filterit** rewrites the sender using Sender Rewriting
-Scheme if *SRS*** has been configured. See** **indimail-srs**(5) for
+Scheme if *SRS* **has been configured. See** **indimail-srs**(5) for
 information on how to do this.**filterit** inserts **X-Forwarded-To**
 header as the forwarding address and **X-Forwarded-For** header as the
 **NEWSENDER** address. **filterit** uses **qmail-queue**(8) to put an
@@ -98,16 +98,16 @@ criteria for a match depends on the type of comparision used (-c option)
 Use *comparision* as the criteria for deciding a match. This is a string
 with one of the following values:
 
-| Comparision Type Criteria for match                                       |     |
-|:--------------------------------------------------------------------------|:----|
-| equals match happens when header value = keyword                          |     |
-| contains match happens when header value contains keyword                 |     |
-| starts with match happens when header value starts with keyword           |     |
-| ends with match happens when header value ends with keyword               |     |
-| numerical logical expression Here %p in keyword gets replaced with header |     |
-| value                                                                     |     |
-| regexp Match happens when a regular expression in                         |     |
-| keyword matches the header value                                          |     |
+| Comparision Type Criteria for match |  |
+|:---|:---|
+| equals match happens when header value = keyword |  |
+| contains match happens when header value contains keyword |  |
+| starts with match happens when header value starts with keyword |  |
+| ends with match happens when header value ends with keyword |  |
+| numerical logical expression Here %p in keyword gets replaced with header |  |
+| value |  |
+| regexp Match happens when a regular expression in |  |
+| keyword matches the header value |  |
 
 **-a** *type* -A *action_value*  
 Action to take when there is a match. This has one of the following

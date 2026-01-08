@@ -34,7 +34,7 @@ exist), **condtomaildir** exits 0, so the rest of **.qmail** will be
 processed as usual.
 
 With the **-r** option, if *program* exits anything else (or doesn't
-exist), **condtomaildir writes the mail message to ***dir* and then
+exist), **condtomaildir writes the mail message to** *dir* and then
 exits 99, so further commands in **.qmail** are ignored. If *program*
 exits 0, **condtomaildir** also exits 0, so that the rest of **.qmail**
 will be processed as usual.

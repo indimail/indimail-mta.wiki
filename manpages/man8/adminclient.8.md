@@ -17,7 +17,7 @@ successful validation of password, **adminclient** executes the
 specified IndiMail administration program on the remote host by
 connecting to **indisrvr(8)**. For security reasons, the list of these
 administration programs are hard-coded in the **adminclient** and
-**indisrvr** executable. **adminclientFr uses environment variable
+**indisrvr** executable. **adminclient uses environment variable
 ADMIN_TIMEOUT** to timeout connections to **indisrvr**. **adminclient**
 needs to supply credentials of users with administration privileges.
 These users can be created using the **mgmtpass(8)** program. You can

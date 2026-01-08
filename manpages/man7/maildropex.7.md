@@ -25,7 +25,7 @@ Take all mail thats sent to the auto mailing list, and save it in
 Mail/auto. The auto mailing list software adds a "Delivered-To:
 auto@domain.com" header to all messages:
 
->     if (/^Delivered-To: *auto@domain\.com$/)
+> if (/^Delivered-To: *auto@domain\.com$/)
 >         to Mail/auto
 
 After the **to** command delivers the message, **maildrop**
@@ -35,7 +35,7 @@ subsequent instructions in the filter file.
 Take all mail from \<boss@domain.com\> about the current project status,
 save it in Mail/project, then forward a copy to John:
 
->     if (/^From: *boss@domain\.com/ \ 
+> if (/^From: *boss@domain\.com/ \ 
 >         && /^Subject:.*[:wbreak:]project status[:wbreak:]/)
 >     {
 >         cc "!john"
@@ -49,7 +49,7 @@ Keep copies of the last 50 messages that you received in the maildir
 directory backup. NOTE: backup must be a maildir directory, not a
 mailbox. You can create a maildir using the **maildirmake** command.
 
->     cc backup
+> cc backup
 >     `cd backup/new && rm -f dummy \`ls -t | sed -e 1,50d\``
 
 Put this at the beginning of your filter file, before any other
@@ -60,14 +60,14 @@ message, you can recover it from the backup/new subdirectory.
 Save messages that are at least 100 lines long (approximately) into
 Mail/IN.Large::
 
->          if ( $LINES > 100 )
+>      if ( $LINES > 100 )
 >             to Mail/IN.Large
 
 Send messages from the auto mailing list to the program archive, using a
 lock file to make sure that only one instance of the archive program
 will be running at the same time:
 
->          if (/^Delivered-To: *auto@domain\.com$/)
+>      if (/^Delivered-To: *auto@domain\.com$/)
 >             dotlock "auto.lock" {
 >
 >                    to "|archive"
@@ -77,7 +77,7 @@ Check if the Message-ID: header in the message is identical to the same
 header that was recently seen. Discard the message if it is, otherwise
 continue to filter the message:
 
->     `reformail -D 8000 duplicate.cache`
+> `reformail -D 8000 duplicate.cache`
 >     if ( $RETURNCODE == 0 )
 >         exit
 
@@ -98,7 +98,7 @@ Heres a more complicated example. This fragment is intended to go right
 after the message has been filtered according to your regular rules, and
 just before the message should be saved in your mailbox:
 
->     cc $DEFAULT
+> cc $DEFAULT
 >     xfilter "reformail -r -t"
 >     /^To:.*/
 >     getaddr($MATCH) =~ /^.*/;
@@ -153,7 +153,7 @@ Even though a GDBM database file is used, locking is still necessary
 because the GDBM library does not allow more than one process to open
 the same database file for writing:
 
->     cc $DEFAULT
+> cc $DEFAULT
 >     xfilter "reformail -r -t"
 >     /^To:.*/
 >     getaddr($MATCH) =~ /^.*/;

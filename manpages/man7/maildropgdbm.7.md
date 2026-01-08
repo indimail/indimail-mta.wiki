@@ -42,13 +42,13 @@ retrieved.
 
 ## gdbmclose - close gdbm file
 
->     gdbmclose
+> gdbmclose
 
 This function closes the current GDBM file.
 
 ## gdbmfetch - retrieve data
 
->     gdbmfetch (key [, options] [, default])
+> gdbmfetch (key [, options] [, default])
 
 This function retrieves the data for the given key. *key* is the key to
 retrieve. The **gdbmfetch** function returns the data associated with
@@ -110,7 +110,7 @@ to remove. Use this feature to look up IP-address based GDBM lists.
 
 ## gdbmopen - open gdbm file
 
->     gdbmopen (file [, mode])
+> gdbmopen (file [, mode])
 
 **gdbmopen** opens the indicated GDBM file. The optional second argument
 specifies the following:
@@ -149,7 +149,7 @@ opened, non-zero otherwise.
 
 ## gdbmstore - store data
 
->     gdbmstore(key, value)
+> gdbmstore(key, value)
 
 *key* is the key value to store in the GDBM file. *value* is the value
 to store. If *key* already exists in the GDBM file, *value* replacest

@@ -216,7 +216,7 @@ numbers. **couriertcpd** listens for network connections on every listed
 port. Each port number is optionally specified as “address.port”, for
 example:
 
->     couriertcpd -pid=/var/run/smtp.pid 127.0.0.1.25,999 program
+> couriertcpd -pid=/var/run/smtp.pid 127.0.0.1.25,999 program
 
 This instance accepts network connections to either port 25 or port 999,
 however connections on port 25 are created only on the IP address
@@ -237,11 +237,11 @@ port, as long as an IPv6 wildcard was succesfully created.
 The **-address** option can be used to default a specific IP address for
 every listed port number. For example:
 
->     couriertcpd -pid=/var/run/smtp.pid 127.0.0.1.25,127.0.0.1.999 program
+> couriertcpd -pid=/var/run/smtp.pid 127.0.0.1.25,127.0.0.1.999 program
 
 and
 
->     couriertcpd -pid=/var/run/smtp.pid -address=127.0.0.1 25,999 program
+> couriertcpd -pid=/var/run/smtp.pid -address=127.0.0.1 25,999 program
 
 will create network connections on ports 25 and 999 of the IP address
 127.0.0.1.
@@ -267,7 +267,7 @@ character are also ignored.
 The following line instructs **couriertcpd** to reject all connections
 from an IP address range:
 
->     netblock<tab>deny
+> netblock<tab>deny
 
 *netblock* is an IP address, such as 192.168.0.2. \<tab\> is the ASCII
 tab character. There MUST be exactly one tab character after the IP
@@ -275,7 +275,7 @@ address and the word "deny".
 
 You can also block connections from an entire network C block:
 
->     192.168.0<tab>deny
+> 192.168.0<tab>deny
 
 This blocks connections from IP addresses 192.168.0.0 through
 192.168.0.255. Blocking connections from an entire B or A network block
@@ -284,7 +284,7 @@ works the same way.
 Use the word "allow" instead of "deny" to explicitly allow connections
 from that IP address or netblock. For example:
 
->     192.168.0<tab>deny
+> 192.168.0<tab>deny
 >     192.168.0.10<tab>allow
 
 This blocks all connections from 192.168.0.0 to 192.168.0.255 except for
@@ -295,7 +295,7 @@ If the IP address of the connection is not found in the access file the
 connection is accepted by default. The following line causes unlisted
 connections to be rejected:
 
->     *<tab>deny
+> *<tab>deny
 
 ## IPv6 addresses
 
@@ -304,7 +304,7 @@ available. The existing IPv4 address format is used for IPv6-mapped IPv4
 addresses, and no changes are required. For all other IPv6 addresses use
 the following format:
 
->     :hhhh:hhhh:hhhh:hhhh:hhhh:hhhh:hhhh:hhhh<tab>action
+> :hhhh:hhhh:hhhh:hhhh:hhhh:hhhh:hhhh:hhhh<tab>action
 
 The IPv6 address must begin with :. The initial : character is not
 really a part of the IPv6 address, it is only used to designate this
@@ -313,15 +313,15 @@ of IPv4 and IPv6 addresses. The IPv6 address follows the initial :
 character, and it must be spelled out *using zero-padded lowercase
 hexadecimal digits*. For example:
 
->     :0000:0000:0000:0000:0000:f643:00a2:9354<tab>deny
+> :0000:0000:0000:0000:0000:f643:00a2:9354<tab>deny
 
 Netblocks must be specified using even-word boundaries only:
 
->     :3ffe<tab>deny
+> :3ffe<tab>deny
 
 This will deny entire 3ffe::/16 (6bone network, which is phased out).
 
->     :2002:c0a8<tab>deny
+> :2002:c0a8<tab>deny
 
 This will deny 2002:c0a8::/32 (6to4 addresses derived from private
 address space).
@@ -333,7 +333,7 @@ assignments, separated by commas. The environment variables are set
 before executing **program** or checking access lists (see below). For
 example:
 
->     192.168.0<tab>allow,RELAYCLIENT
+> 192.168.0<tab>allow,RELAYCLIENT
 >     192.168.0.10<tab>allow,RELAYCLIENT,SIZELIMIT=1000000
 
 This sets **RELAYCLIENT** environment variable for connections from the
@@ -346,7 +346,7 @@ address 192.168.0.10. The first line is NOT used for connections from
 this IP address. **couriertcpd** only reads one entry from the access
 file, the entry for the most specific IP address.
 
->     192.168.0.10<tab>allow,MAXCPERIP=100
+> 192.168.0.10<tab>allow,MAXCPERIP=100
 
 **couriertcpd** itself implements the **MAXCPERIP** environment variable
 setting in the access file, as an override to the **-maxperip**
@@ -368,7 +368,7 @@ environment variable **BLOCK** set to a non-empty string, and it just so
 happens that **-block** and **-allow** set the **BLOCK** environment
 variable by default.
 
->     -allow=dnswl.example.com -block=dnsbl.example.com
+> -allow=dnswl.example.com -block=dnsbl.example.com
 
 **-allow** and **-block**s parameter gives the DNS zone where the access
 list query gets performed. In this example, **couriertcpd** makes a DNS
@@ -395,7 +395,7 @@ The DNS zone parameter to **-allow** and **-block** has up to three
 additional components, which must be given in the following order, if
 more than one optional component gets specified:
 
->     -allow=dnswl.example.com,BLOCK2
+> -allow=dnswl.example.com,BLOCK2
 
 The environment variable that gets set by the DNS access list query can
 be changed from the default of **BLOCK** to something else, **BLOCK2**
@@ -404,7 +404,7 @@ in this example. The Courier mail server pays attention only to
 to leverage **couriertcpd**s DNS access list lookup facilities, but want
 it for other purposes.
 
->     -block=dnsbl.example.com/127.0.0.2
+> -block=dnsbl.example.com/127.0.0.2
 
 **couriertcpd**s DNS access list lookup normally ignores the contents of
 the actual A record in the DNS access list, however some DNS access
@@ -415,7 +415,7 @@ matching A record. An A record must exist in the DNS access list, in
 addition to any TXT record. If an explicit IP address is not given, any
 A or TXT record sets **-allow** and **-block**s environment variable.
 
->     -block=dnsbl.example.com,BLOCK,Go away
+> -block=dnsbl.example.com,BLOCK,Go away
 
 The last component specifies a custom message that overrides the default
 rejection message. Note that this is a single parameter to couriertcpd,
@@ -433,14 +433,14 @@ meaning. If its set, even if its an empty string, **couriertcpd** looks
 for TXT records in the DNS access list thats used as a whitelist, in
 addition to the A records (using the “any” query):
 
->     -allow=dnswl.example.com,BLOCK,
+> -allow=dnswl.example.com,BLOCK,
 
 Without this parameter **couriertcpd** queries for A records only.
 
 Finally, a literal IP address, if given, must always follow the variable
 name:
 
->     -block=dnsbl.example.com,BLOCK/127.0.0.2,Go away
+> -block=dnsbl.example.com,BLOCK/127.0.0.2,Go away
 
 **-block** normally searches the DNS access list for either A or TXT
 records using the “any” DNS query. Sometimes this can cause problems, or
@@ -507,7 +507,7 @@ access list. See **courier**(8)\[3\].
 if the Perl Net::CIDR module is installed. This allows netblocks in the
 access files to use the CIDR notation:
 
->     192.168.0.0/22<tab>allow,RELAYCLIENT
+> 192.168.0.0/22<tab>allow,RELAYCLIENT
 
 The scripts internally duplicate this access file entry for “192.168.0”,
 “192.168.1”, “192.168.2”, and “192.168.3”.
@@ -516,7 +516,7 @@ The scripts internally duplicate this access file entry for “192.168.0”,
 
 The **-haproxy** option enables support for HAProxy version 1.
 
->     -haproxy
+> -haproxy
 
 The default value of this option makes all connections, on all ports
 (see the section called “MULTIPLE PORT LIST”) use the **HAProxy
@@ -538,7 +538,7 @@ The **-haproxy** option has the following requirements:
 > accepting each client connection **couriertcpd** waits to read the
 > HAProxy protocol header *before accepting any more connections*.
 
->     -haproxy=5
+> -haproxy=5
 
 An optional **-haproxy** value sets a failsafe timeout in seconds
 (defaults to 15 seconds). **couriertcpd** closes the socket if the
@@ -574,7 +574,7 @@ hiccups.
 Additional settings follow the timeout value, each setting is prefixed
 with a “/”:
 
->     -haproxy=5/port=143
+> -haproxy=5/port=143
 >
 >     -haproxy=/port=143
 
@@ -594,7 +594,7 @@ setting is available:
 
 > A port number is optionally specified as “address.port”, for example:
 >
-> >     -haproxy=/port=192.168.0.1.8000
+> > -haproxy=/port=192.168.0.1.8000
 >
 > This enables HAProxy for connections to port 8000 with IP address
 > 192.168.0.1 (presumably this machines IP address). Connections to port
@@ -602,7 +602,7 @@ setting is available:
 
 **-haproxy** options value is actually a comma-separated list:
 
->     -haproxy=/port=25,/port=587
+> -haproxy=/port=25,/port=587
 
 This is logically equivalent to using two **-haproxy** options, one for
 each value (but only one **-haproxy** option is allowed as a

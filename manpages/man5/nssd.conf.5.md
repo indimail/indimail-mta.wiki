@@ -40,7 +40,7 @@ to specify what type of program is logging the message. This lets the
 configuration file specify that messages from different facilities will
 be handled differently.
 
->     Level	Description
+> Level	Description
 >     -----------	------------------------------------
 >     kern	kernel messages
 >     user	random user-level messages
@@ -63,7 +63,7 @@ log everything. Set *priority* to *alert* to log all alert messags and
 above. *priority* determines the importance of the message. The
 priorities are, in order of decreasing importance:
 
->     Level	Description
+> Level	Description
 >     -----------	------------------------------------
 >     LOG_EMERG	| system is unusable
 >     LOG_ALERT	| action must be taken immediately

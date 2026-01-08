@@ -258,7 +258,7 @@ Password for the user to access the MySQL database
 
 <!-- -->
 
-**-p ***MySQL Port*  
+**-p** *MySQL Port*  
 Port to connect to for accessing the database
 
 <!-- -->

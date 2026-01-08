@@ -30,7 +30,7 @@ int **buffer_unixwrite**(int *fd*,char \**buf*,size_t *len*);
 
 # DESCRIPTION
 
-**buffer.h ** describes a generic buffer interface that can be used for
+**buffer.h** describes a generic buffer interface that can be used for
 read and write buffering. Buffers must be initialized with
 **buffer_init**.
 

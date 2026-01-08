@@ -208,7 +208,7 @@ currently.)
 When reading mbox format, bogofilter relies on the empty line after a
 mail. If needed, **formail -es** will ensure this is the case.
 
-The **-B ***object ...* (bulk mode) option tells bogofilter to classify
+The **-B** *object ...* (bulk mode) option tells bogofilter to classify
 multiple objects named on the command line. The objects may be filenames
 (for single messages), mailboxes (files with multiple messages), or
 directories (of maildir and MH format). If the **-v** or **-t** option
@@ -249,16 +249,16 @@ registered as non-spam, the counts will still be decremented.
 
 GENERAL OPTIONS
 
-The **-c ***filename* option tells bogofilter to read the config file
+The **-c** *filename* option tells bogofilter to read the config file
 named.
 
 The **-C** option prevents bogofilter from reading configuration files.
 
-The **-d ***dir* option allows you to set the directory for the
+The **-d** *dir* option allows you to set the directory for the
 database. See the ENVIRONMENT section for other directory setting
 options.
 
-The **-k ***cachesize* option sets the cache size for the BerkeleyDB
+The **-k** *cachesize* option sets the cache size for the BerkeleyDB
 subsystem, in units of 1 MiB (1,048,576 bytes). Properly sizing the
 cache improves bogofilters performance. The recommended size is one
 third of the size of the database file. You can run the bogotune script
@@ -268,30 +268,30 @@ The **-l** option writes an informational line to the system log each
 time bogofilter is run. The information logged depends on how bogofilter
 is run.
 
-The **-L ***tag* option configures a tag which can be included in the
+The **-L** *tag* option configures a tag which can be included in the
 information being logged by the **-l** option, but it requires a custom
 format that includes the %l string for now. This option implies **-l**.
 
-The **-I ***filename* option tells bogofilter to read its input from the
+The **-I** *filename* option tells bogofilter to read its input from the
 specified file, rather than from **stdin**.
 
-The **-O ***filename* option tells bogofilter where to write its output
+The **-O** *filename* option tells bogofilter where to write its output
 in passthrough mode. Note that this only works when -p is explicitly
 given.
 
 PARAMETER OPTIONS
 
-The **-E ***value\[,value\]* option allows setting the sp-esf value and
+The **-E** *value\[,value\]* option allows setting the sp-esf value and
 the ns-esf value. With two values, both sp-esf and ns-esf are set. If
 only one value is given, parameters are set as described in the note
 below.
 
-The **-m ***value\[,value\]\[,value\]* option allows setting the min-dev
+The **-m** *value\[,value\]\[,value\]* option allows setting the min-dev
 value and, optionally, the robs and robx values. With three values,
 min-dev, robs, and robx are all set. If fewer values are given,
 parameters are set as described in the note below.
 
-The **-o ***value\[,value\]* option allows setting the spam-cutoff
+The **-o** *value\[,value\]* option allows setting the spam-cutoff
 ham-cutoff values. With two values, both spam-cutoff and ham-cutoff are
 set. If only one value is given, parameters are set as described in the
 note below.
@@ -315,7 +315,7 @@ timestamping tokens. A value of zero (0) turns off timestamping.
 
 The **-D** option redirects debug output to stdout.
 
-The **-x ***flags* option allows setting of debug flags for printing
+The **-x** *flags* option allows setting of debug flags for printing
 debug information. See header file debug.h for the list of usable flags.
 
 CONFIG FILE OPTIONS
@@ -332,7 +332,7 @@ info on them. For example to change the X-Bogosity header to
 
 Bogofilter uses a database directory, which can be set in the config
 file. If not set there, bogofilter will use the value of
-**BOGOFILTER_DIR**. Both can be overridden by the **-d ***dir* option.
+**BOGOFILTER_DIR**. Both can be overridden by the **-d** *dir* option.
 If none of that is available, bogofilter will use directory
 \$HOME/.bogofilter.
 
@@ -364,7 +364,7 @@ registers the words in messages rated as non-spam as such. With this in
 place, it will normally only be necessary for the user to intervene
 (with **-Ns** or **-Sn**) when bogofilter miscategorizes something.
 
->
+> 
 >     # filter mail through bogofilter, tagging it as Ham, Spam, or Unsure,
 >     # and updating the wordlist
 >
@@ -401,14 +401,14 @@ place, it will normally only be necessary for the user to intervene
 The following procmail rule will take mail on stdin and save it to file
 spam if bogofilter thinks its spam:
 
->     :0HB:
+> :0HB:
 >     * ? bogofilter
 >     spam
 
 and this similar rule will also register the tokens in the mail
 according to the bogofilter classification:
 
->     :0HB:
+> :0HB:
 >     * ? bogofilter -u
 >     spam
 
@@ -418,7 +418,7 @@ non-spam.
 This one is for maildrop, it automatically defers the mail and retries
 later when the xfilter command fails, use this in your ~/.mailfilter:
 
->     xfilter "bogofilter -u -e -p"
+> xfilter "bogofilter -u -e -p"
 >     if (/^X-Bogosity: Spam, tests=bogofilter/)
 >     {
 >       to "spam-bogofilter"
@@ -427,7 +427,7 @@ later when the xfilter command fails, use this in your ~/.mailfilter:
 The following .muttrc lines will create mutt macros for dispatching mail
 to bogofilter.
 
->     macro index d "<enter-command>unset wait_key\n\
+> macro index d "<enter-command>unset wait_key\n\
 >     <pipe-entry>bogofilter -n\n\
 >     <enter-command>set wait_key\n\
 >     <delete-message>" "delete message as non-spam"
@@ -500,25 +500,25 @@ used. What is written depends on which other flags are used.
 A classification run will generate (we are not showing the date and host
 part here):
 
->     bogofilter[1412]: X-Bogosity: Ham, spamicity=0.000227
+> bogofilter[1412]: X-Bogosity: Ham, spamicity=0.000227
 >     bogofilter[1415]: X-Bogosity: Spam, spamicity=0.998918
 
 Using **-u** to classify a message and update a wordlist will produce
 (one a single line):
 
->     bogofilter[1426]: X-Bogosity: Spam, spamicity=0.998918,
+> bogofilter[1426]: X-Bogosity: Spam, spamicity=0.998918,
 >       register -s, 329 words, 1 messages
 >         
 
 Registering words (**-l** and **-s**, **-n**, **-S**, or **-N**) will
 produce:
 
->     bogofilter[1440]: register-n, 255 words, 1 messages
+> bogofilter[1440]: register-n, 255 words, 1 messages
 
 A registration run (using **-s**, **-n**, **-N**, or **-S**) will
 generate messages like:
 
->     bogofilter[17330]: register-n, 574 words, 3 messages
+> bogofilter[17330]: register-n, 574 words, 3 messages
 >     bogofilter[6244]: register-s, 1273 words, 4 messages
 
 # FILES
@@ -537,7 +537,7 @@ generate messages like:
 
 # AUTHOR
 
->     Eric S. Raymond <esr@thyrsus.com>.
+> Eric S. Raymond <esr@thyrsus.com>.
 >     David Relson <relson@osagesoftware.com>.
 >     Matthias Andree <matthias.andree@gmx.de>.
 >     Greg Louis <glouis@dynamicro.on.ca>.

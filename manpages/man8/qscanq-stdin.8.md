@@ -12,7 +12,7 @@ qscanq-stdin - qmail virus scanner
 on stdin is seekable, extracts its MIME components to the current
 directory, and runs the virus / bad attachment scanner on them.
 
-Like **qscanq** and ** qmail-queue**, **qscanq-stdin** needs no
+Like **qscanq** and **qmail-queue**, **qscanq-stdin** needs no
 arguments. If arguments are supplied, they are used as the command to
 run instead of **qmail-queue**. In this way, further qmail-queue
 wrappers--such as spam filters--can be chained with **qscanq**.

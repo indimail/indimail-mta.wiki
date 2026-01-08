@@ -1749,55 +1749,55 @@ singledrop- or multidrop-mode, respectively.
 
 Here are the legal global options:
 
-| Keyword           | Opt | Mode | Function                                                                                                                                                                                                                                                                                              |
-|:------------------|:----|:-----|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| set daemon        | -d  |      | Set a background poll interval in seconds.                                                                                                                                                                                                                                                            |
-| set postmaster    |     |      | Give the name of the last-resort mail recipient (default: user running fetchmail, "postmaster" if run by the root user)                                                                                                                                                                               |
-| set bouncemail    |     |      | Direct error mail to the sender (default)                                                                                                                                                                                                                                                             |
-| set no bouncemail |     |      | Direct error mail to the local postmaster (as per the 'postmaster' global option above).                                                                                                                                                                                                              |
-| set no spambounce |     |      | Do not bounce spam-blocked mail (default).                                                                                                                                                                                                                                                            |
-| set spambounce    |     |      | Bounce blocked spam-blocked mail (as per the 'antispam' user option) back to the destination as indicated by the 'bouncemail' global option. Warning: Do not use this to bounce spam back to the sender - most spam is sent with false sender address and thus this option hurts innocent bystanders. |
-| set no softbounce |     |      | Delete permanently undeliverable mail. It is recommended to use this option if the configuration has been thoroughly tested.                                                                                                                                                                          |
-| set softbounce    |     |      | Keep permanently undeliverable mail as though a temporary error had occurred (default).                                                                                                                                                                                                               |
-| set logfile       | -L  |      | Name of a file to append error and status messages to. Only effective in daemon mode and if fetchmail detaches. If effective, overrides **set** syslog.                                                                                                                                               |
-| set pidfile       | -p  |      | Name of the PID file.                                                                                                                                                                                                                                                                                 |
-| set idfile        | -i  |      | Name of the file to store UID lists in.                                                                                                                                                                                                                                                               |
-| set syslog        |     |      | Do error logging through syslog(3). May be overridden by **set** logfile.                                                                                                                                                                                                                             |
-| set no syslog     |     |      | Turn off error logging through syslog(3). (default)                                                                                                                                                                                                                                                   |
-| set properties    |     |      | String value that is ignored by fetchmail (may be used by extension scripts).                                                                                                                                                                                                                         |
+| Keyword | Opt | Mode | Function |
+|:---|:---|:---|:---|
+| set daemon | -d |  | Set a background poll interval in seconds. |
+| set postmaster |  |  | Give the name of the last-resort mail recipient (default: user running fetchmail, "postmaster" if run by the root user) |
+| set bouncemail |  |  | Direct error mail to the sender (default) |
+| set no bouncemail |  |  | Direct error mail to the local postmaster (as per the 'postmaster' global option above). |
+| set no spambounce |  |  | Do not bounce spam-blocked mail (default). |
+| set spambounce |  |  | Bounce blocked spam-blocked mail (as per the 'antispam' user option) back to the destination as indicated by the 'bouncemail' global option. Warning: Do not use this to bounce spam back to the sender - most spam is sent with false sender address and thus this option hurts innocent bystanders. |
+| set no softbounce |  |  | Delete permanently undeliverable mail. It is recommended to use this option if the configuration has been thoroughly tested. |
+| set softbounce |  |  | Keep permanently undeliverable mail as though a temporary error had occurred (default). |
+| set logfile | -L |  | Name of a file to append error and status messages to. Only effective in daemon mode and if fetchmail detaches. If effective, overrides **set** syslog. |
+| set pidfile | -p |  | Name of the PID file. |
+| set idfile | -i |  | Name of the file to store UID lists in. |
+| set syslog |  |  | Do error logging through syslog(3). May be overridden by **set** logfile. |
+| set no syslog |  |  | Turn off error logging through syslog(3). (default) |
+| set properties |  |  | String value that is ignored by fetchmail (may be used by extension scripts). |
 
 Here are the legal server options:
 
-| Keyword          | Opt | Mode | Function                                                                                    |
-|:-----------------|:----|:-----|:--------------------------------------------------------------------------------------------|
-| via              |     |      | Specify DNS name of mail server, overriding poll name                                       |
-| proto\[col\]     | -p  |      | Specify protocol (case insensitive): POP2, POP3, IMAP, APOP, KPOP                           |
-| local\[domains\] |     | m    | Specify domain(s) to be regarded as local                                                   |
-| port             |     |      | Specify TCP/IP service port (obsolete, use 'service' instead).                              |
-| service          | -P  |      | Specify service name (a numeric value is also allowed and considered a TCP/IP port number). |
-| auth\[enticate\] |     |      | Set authentication type (default 'any')                                                     |
-| timeout          | -t  |      | Server inactivity timeout in seconds (default 300)                                          |
-| envelope         | -E  | m    | Specify envelope-address header name                                                        |
-| no envelope      |     | m    | Disable looking for envelope address                                                        |
-| qvirtual         | -Q  | m    | indimail-mta, qmail, netqmail virtual domain prefix to remove from user name                |
-| aka              |     | m    | Specify alternate DNS names of mail server                                                  |
-| interface        | -I  |      | specify IP interface(s) that must be up for server poll to take place                       |
-| monitor          | -M  |      | Specify IP address to monitor for activity                                                  |
-| plugin           |     |      | Specify command through which to make server connections.                                   |
-| plugout          |     |      | Specify command through which to make listener connections.                                 |
-| dns              |     | m    | Enable DNS lookup for multidrop (default)                                                   |
-| no dns           |     | m    | Disable DNS lookup for multidrop                                                            |
-| checkalias       |     | m    | Do comparison by IP address for multidrop                                                   |
-| no checkalias    |     | m    | Do comparison by name for multidrop (default)                                               |
-| uidl             | -U  |      | Force POP3 to use client-side UIDLs (recommended)                                           |
-| no uidl          |     |      | Turn off POP3 use of client-side UIDLs (default)                                            |
-| interval         |     |      | Only check this site every N poll cycles; N is a numeric argument.                          |
-| tracepolls       |     |      | Add poll tracing information to the Received header                                         |
-| principal        |     |      | Set Kerberos principal (only useful with IMAP and kerberos)                                 |
-| esmtpname        |     |      | Set name for RFC2554 authentication to the ESMTP server.                                    |
-| esmtppassword    |     |      | Set password for RFC2554 authentication to the ESMTP server.                                |
-| bad-header       |     |      | How to treat messages with a bad header. Can be reject (default) or accept.                 |
-| idletimeout      |     |      | Idle waiting timeout (in seconds), see --idle.                                              |
+| Keyword | Opt | Mode | Function |
+|:---|:---|:---|:---|
+| via |  |  | Specify DNS name of mail server, overriding poll name |
+| proto\[col\] | -p |  | Specify protocol (case insensitive): POP2, POP3, IMAP, APOP, KPOP |
+| local\[domains\] |  | m | Specify domain(s) to be regarded as local |
+| port |  |  | Specify TCP/IP service port (obsolete, use 'service' instead). |
+| service | -P |  | Specify service name (a numeric value is also allowed and considered a TCP/IP port number). |
+| auth\[enticate\] |  |  | Set authentication type (default 'any') |
+| timeout | -t |  | Server inactivity timeout in seconds (default 300) |
+| envelope | -E | m | Specify envelope-address header name |
+| no envelope |  | m | Disable looking for envelope address |
+| qvirtual | -Q | m | indimail-mta, qmail, netqmail virtual domain prefix to remove from user name |
+| aka |  | m | Specify alternate DNS names of mail server |
+| interface | -I |  | specify IP interface(s) that must be up for server poll to take place |
+| monitor | -M |  | Specify IP address to monitor for activity |
+| plugin |  |  | Specify command through which to make server connections. |
+| plugout |  |  | Specify command through which to make listener connections. |
+| dns |  | m | Enable DNS lookup for multidrop (default) |
+| no dns |  | m | Disable DNS lookup for multidrop |
+| checkalias |  | m | Do comparison by IP address for multidrop |
+| no checkalias |  | m | Do comparison by name for multidrop (default) |
+| uidl | -U |  | Force POP3 to use client-side UIDLs (recommended) |
+| no uidl |  |  | Turn off POP3 use of client-side UIDLs (default) |
+| interval |  |  | Only check this site every N poll cycles; N is a numeric argument. |
+| tracepolls |  |  | Add poll tracing information to the Received header |
+| principal |  |  | Set Kerberos principal (only useful with IMAP and kerberos) |
+| esmtpname |  |  | Set name for RFC2554 authentication to the ESMTP server. |
+| esmtppassword |  |  | Set password for RFC2554 authentication to the ESMTP server. |
+| bad-header |  |  | How to treat messages with a bad header. Can be reject (default) or accept. |
+| idletimeout |  |  | Idle waiting timeout (in seconds), see --idle. |
 
 Here are the legal user descriptions and options:
 
@@ -1809,7 +1809,7 @@ Here are the legal user descriptions and options:
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;">Keyword</th>
 <th style="text-align: left;">Opt</th>
 <th style="text-align: left;">Mode</th>
@@ -1817,7 +1817,7 @@ Here are the legal user descriptions and options:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">user[name]</td>
 <td style="text-align: left;">-u</td>
 <td style="text-align: left;"></td>
@@ -1827,46 +1827,46 @@ and before user options.</p>
 <p>It sets the remote user name if by itself or followed by 'there', or
 the local user name if followed by 'here'.</p></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">is</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Connect local and remote user names</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">to</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Connect local and remote user names</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">pass[word]</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify remote account password</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">ssl</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Connect to server over the specified base
 protocol using SSL encryption</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">sslcert</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify file for <strong>client
 side</strong> public SSL certificate</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">sslcertck</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Enable strict certificate checking and
 abort connection on failure. Default only since fetchmail v6.4.0.</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">no sslcertck</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -1874,21 +1874,21 @@ abort connection on failure. Default only since fetchmail v6.4.0.</td>
 permit connections to continue on failed verification. Discouraged.
 Should only be used together with sslfingerprint.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">sslcertfile</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify file with trusted CA
 certificates</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">sslcertpath</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify c_rehash-ed directory with trusted
 CA certificates.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">sslfingerprint</td>
 <td style="text-align: left;">&lt;HASH&gt;</td>
 <td style="text-align: left;"></td>
@@ -1896,297 +1896,297 @@ CA certificates.</td>
 finger print from an MD5 hash. Fetchmail will disconnect and log an
 error if it does not match.</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">sslkey</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify file for <strong>client
 side</strong> private SSL key</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">sslproto</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Force ssl protocol for connection</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">folder</td>
 <td style="text-align: left;">-r</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify remote folder to query</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">smtphost</td>
 <td style="text-align: left;">-S</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify smtp host(s) to forward to</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">fetchdomains</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">m</td>
 <td style="text-align: left;">Specify domains for which mail should be
 fetched</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">smtpaddress</td>
 <td style="text-align: left;">-D</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify the domain to be put in RCPT TO
 lines</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">smtpname</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify the user and domain to be put in
 RCPT TO lines</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">antispam</td>
 <td style="text-align: left;">-Z</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify what SMTP returns are interpreted
 as spam-policy blocks</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">mda</td>
 <td style="text-align: left;">-m</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify MDA for local delivery</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">bsmtp</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Specify BSMTP batch file to append to</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">preconnect</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Command to be executed before each
 connection</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">postconnect</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Command to be executed after each
 connection</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">keep</td>
 <td style="text-align: left;">-k</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not delete seen messages from server
 (for POP3, uidl is recommended)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">flush</td>
 <td style="text-align: left;">-F</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Flush all seen messages before querying
 (DANGEROUS)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">limitflush</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Flush all oversized messages before
 querying</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">fetchall</td>
 <td style="text-align: left;">-a</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Fetch all messages whether seen or
 not</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">rewrite</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Rewrite destination addresses for reply
 (default)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">stripcr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Strip carriage returns from ends of
 lines</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">forcecr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Force carriage returns at ends of
 lines</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">pass8bits</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Force BODY=8BITMIME to ESMTP listener</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">dropstatus</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Strip Status and X-Mozilla-Status lines
 out of incoming mail</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">dropdelivered</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Strip Delivered-To lines out of incoming
 mail</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">mimedecode</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Convert quoted-printable to 8-bit in MIME
 messages</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">idle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Idle waiting for new messages after each
 poll (IMAP only)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">forceidle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Idle waiting for new messages after each
 poll (IMAP only, forced)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">no keep</td>
 <td style="text-align: left;">-K</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Delete seen messages from server
 (default)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">no flush</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not flush all seen messages before
 querying (default)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">no fetchall</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Retrieve only new messages (default)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">no rewrite</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not rewrite headers</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">no stripcr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not strip carriage returns
 (default)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">no forcecr</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not force carriage returns at EOL
 (default)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">no pass8bits</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not force BODY=8BITMIME to ESMTP
 listener (default)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">no dropstatus</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not drop Status headers (default)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">no dropdelivered</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not drop Delivered-To headers
 (default)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">no mimedecode</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not convert quoted-printable to 8-bit
 in MIME messages (default)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">no idle</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Do not idle waiting for new messages after
 each poll (IMAP only)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">limit</td>
 <td style="text-align: left;">-l</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Set message size limit</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">warnings</td>
 <td style="text-align: left;">-w</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Set message size warning interval</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">batchlimit</td>
 <td style="text-align: left;">-b</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Max # messages to forward in single
 connect</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">fetchlimit</td>
 <td style="text-align: left;">-B</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Max # messages to fetch in single
 connect</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">fetchsizelimit</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Max # message sizes to fetch in single
 transaction</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">fastuidl</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Use binary search for first unseen message
 (POP3 only)</td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;">expunge</td>
 <td style="text-align: left;">-e</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Perform an expunge on every #th message
 (IMAP and POP3 only)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;">properties</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
@@ -2235,7 +2235,7 @@ every N poll intervals.
 ## Singledrop versus Multidrop options
 
 Please ensure you read the section titled **THE USE AND ABUSE OF
-MULTIDROP MAILBOXES ** if you intend to use multidrop mode.
+MULTIDROP MAILBOXES** if you intend to use multidrop mode.
 
 The 'is' or 'to' keywords associate the following local (client) name(s)
 (or server-name to client-name mappings separated by =) with the mail
@@ -2721,7 +2721,7 @@ invoking user, **mail will get lost.** This is what makes the multidrop
 feature risky without proper envelope information.
 
 A related problem is that when you blind-copy a mail message, the Bcc
-information is carried *only*** as envelope address (it is removed
+information is carried *only* **as envelope address (it is removed
 from** the headers by the sending mail server, so fetchmail can see it
 only if there is an X-Envelope-To header). Thus, blind-copying to
 someone who gets mail over a fetchmail multidrop link will fail unless
@@ -2757,7 +2757,7 @@ expansions in messages you send.
 
 This trick is not without its problems, however. You will begin to see
 this when a message comes in that is addressed only to a mailing list
-you do *not*** have declared as a local name. Each such message** will
+you do *not* **have declared as a local name. Each such message** will
 feature an 'X-Fetchmail-Warning' header which is generated because
 fetchmail cannot find a valid local name in the recipient addresses.
 Such messages default (as was described above) to being sent to the
@@ -2781,9 +2781,9 @@ ETRN or ODMR modes to trigger SMTP sends periodically (of course, this
 means you have to poll more frequently than the mail server's expiry
 period). If you cannot arrange this, try setting up a UUCP feed.
 
-If you absolutely *must*** use multidrop for this purpose, make sure**
+If you absolutely *must* **use multidrop for this purpose, make sure**
 your mail server writes an envelope-address header that fetchmail can
-see. Otherwise you *will*** lose mail and it ***will*** come back** to
+see. Otherwise you *will* **lose mail and it** *will* **come back** to
 haunt you.
 
 ## Speeding Up Multidrop Checking
@@ -2799,7 +2799,7 @@ mail server aliases with 'aka'; these are checked before DNS lookups are
 done. If you are certain your aka list contains **all** DNS aliases of
 the mail server (and all MX names pointing at it - note this may change
 in a future version) you can declare 'no dns' to suppress DNS lookups
-entirely and *only*** match against the aka list.**
+entirely and *only* **match against the aka list.**
 
 ## Duplicate suppression on multidrop
 
@@ -2902,7 +2902,7 @@ untouched, maps 1 to 0, and maps all other codes to 1. See also item
 These are internal codes and should not appear externally.
 
 When **fetchmail** queries more than one host, return status is 0 if
-*any*** query** successfully retrieved mail. Otherwise the returned
+*any* **query** successfully retrieved mail. Otherwise the returned
 error status is that of the last host queried.
 
 # FILES
@@ -3109,7 +3109,7 @@ Fetchmail's method of sending bounces due to errors or spam-blocking and
 spam bounces requires that port 25 of localhost be available for sending
 mail via SMTP.
 
-If you modify *~/.fetchmailrc*** while a background instance is**
+If you modify *~/.fetchmailrc* **while a background instance is**
 running and break the syntax, the background instance will die silently.
 Unfortunately, it cannot die noisily because we do not yet know whether
 syslog should be enabled. On some systems, fetchmail dies quietly even

@@ -170,7 +170,7 @@ x
 >
 > Consider the following access control list:
 >
-> >     owner          aceilrstwx
+> > owner          aceilrstwx
 > >     anyone         lr
 > >     user=john      w
 > >     -user=mary     r
@@ -186,7 +186,7 @@ x
 
 # OPTIONS
 
-**maildiracl -reset ***maildir*
+**maildiracl -reset** *maildir*
 
 This command resets access control lists in *maildir* which as a path to
 a maildir. Under certain conditions, the files where a folders ACLs are
@@ -218,7 +218,7 @@ rights for *identifier* (or *identifier*) are replaced by *rights*
 unless “rights” begins with “+” or “-”, which modifies the existing
 rights by adding or removing from them accordingly. Some examples:
 
->     maildiracl -set /home/user1/Maildir INBOX.Sent user=john lr
+> maildiracl -set /home/user1/Maildir INBOX.Sent user=john lr
 >
 >     maildiracl -set /home/user2/Maildir INBOX.Notes anyone -r
 >
@@ -246,11 +246,11 @@ negative rights are removed, and the result is printed on standard
 output. Use the following procedure to compute access rights the same
 way as they are computed by the Courier IMAP server:
 
->     maildiracl -compute /home/tom46/Maildir INBOX.Sent owner user=tom46
+> maildiracl -compute /home/tom46/Maildir INBOX.Sent owner user=tom46
 
 This command computes access rights “tom46” has on his own folder.
 
->     maildiracl -compute /home/john34/Maildir INBOX.Public user=tom46
+> maildiracl -compute /home/john34/Maildir INBOX.Public user=tom46
 
 This command computes access rights “tom46” has on “john34”s folder.
 

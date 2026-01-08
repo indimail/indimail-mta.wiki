@@ -87,3 +87,4 @@ that the process receives a SIGXCPU signal after *n* seconds.
 [envuidgid(8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8),
 [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),
+http://cr.yp.to/daemontools.html

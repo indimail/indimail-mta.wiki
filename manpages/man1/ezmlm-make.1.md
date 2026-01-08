@@ -414,7 +414,7 @@ message with \`\`From: *fromarg*''.
 **ezmlm-make** will configure the list to forward mail directed to the
 list owner to *owner@host*.
 
-**-6* plugin:host:port:user:password:datab:table***  
+**-6 *plugin:host:port:user:password:datab:table***  
 Subscriber database info. Use the database plugin named *plugin* which
 connects to *host* (default localhost), on port number *port* (default
 port for SQL server) as *user* with *password* using database *datab*

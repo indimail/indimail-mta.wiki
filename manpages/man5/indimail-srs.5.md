@@ -28,19 +28,19 @@ You can also configure SRS by setting environment variables
 The table below lists programs that use SRS and the SRS operation they
 do.
 
-| Program SRS operation                                             |     |     |     |
-|:------------------------------------------------------------------|:----|:----|:----|
-| condredirect Rewrites sender address using SRS                    |     |     |     |
-| filterit Rewrites sender address using SRS                        |     |     |     |
-| forward Rewrites sender address using SRS                         |     |     |     |
-| qmail-inject Rewrites sender address using SRS                    |     |     |     |
-| qmail-local Rewrites sender address using SRS                     |     |     |     |
-| autoresponder Converts SRS address to the original sender address |     |     |     |
-| qmail-send Converts SRS address to the original sender address    |     |     |     |
-| qmta-send Converts SRS address to the original sender address     |     |     |     |
-| slowq-send Converts SRS address to the original sender address    |     |     |     |
-| qmail-smtpd Converts SRS address to the original sender address   |     |     |     |
-| srsfilter Converts SRS address to the original sender address     |     |     |     |
+| Program SRS operation |  |  |  |
+|:---|:---|:---|:---|
+| condredirect Rewrites sender address using SRS |  |  |  |
+| filterit Rewrites sender address using SRS |  |  |  |
+| forward Rewrites sender address using SRS |  |  |  |
+| qmail-inject Rewrites sender address using SRS |  |  |  |
+| qmail-local Rewrites sender address using SRS |  |  |  |
+| autoresponder Converts SRS address to the original sender address |  |  |  |
+| qmail-send Converts SRS address to the original sender address |  |  |  |
+| qmta-send Converts SRS address to the original sender address |  |  |  |
+| slowq-send Converts SRS address to the original sender address |  |  |  |
+| qmail-smtpd Converts SRS address to the original sender address |  |  |  |
+| srsfilter Converts SRS address to the original sender address |  |  |  |
 
 # CONTROL FILES
 

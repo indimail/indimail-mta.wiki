@@ -64,13 +64,13 @@ Since version 1.0.3, multiple arguments to the **-s** can be given. All
 non-option arguments until the next **-n** option will be treated as
 though they had been preceded by **-s**.
 
-The **-r ***value* option tells bogotune to use the following parameter
+The **-r** *value* option tells bogotune to use the following parameter
 as the robx value.
 
-The **-T ***value* option tells bogotune to use the following parameter
+The **-T** *value* option tells bogotune to use the following parameter
 as fp target value.
 
-The **-M ***file* option tells bogotune to convert the file to message
+The **-M** *file* option tells bogotune to convert the file to message
 count format. This format provides a sorted list of each messages unique
 tokens, along with their ham and spam counts. Sorting hides the sense of
 the messages quite effectively, thus protecting privacy. The

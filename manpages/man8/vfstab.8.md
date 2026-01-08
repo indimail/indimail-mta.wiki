@@ -28,7 +28,7 @@ periodically through cron(1).
 **-v**  
 Sets verbose option
 
-**-d **  
+**-d**  
 Delete local/remote file system
 
 **-i**  

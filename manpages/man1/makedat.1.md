@@ -32,7 +32,7 @@ key/value pairs. Each line in the text file contains a key value,
 followed by a tab and a data value. The data value may be omitted, which
 defaults to "1". For example, the following three lines:
 
->     example.com
+> example.com
 >
 >     domain.com<tab>ok
 >
@@ -71,7 +71,7 @@ library has been added later.
 
 # EXAMPLE
 
->     makedat blacklist /etc/mail/blacklist.tmp /etc/mail/blacklist.dat
+> makedat blacklist /etc/mail/blacklist.tmp /etc/mail/blacklist.dat
 
 Takes blacklist, and creates /etc/mail/blacklist.dat, using
 /etc/mail/blacklist.tmp as a temporary file.

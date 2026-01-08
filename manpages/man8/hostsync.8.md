@@ -24,7 +24,7 @@ pw_uid field of the table **indimail** or **indibak**. Records which are
 synchronized have the value 1. Value of pw_uid other than 1 indicate the
 following
 
->     pw_uid Value	Description
+> pw_uid Value	Description
 >     ------------	-----------
 >
 >     2	User not added to hostcntrl

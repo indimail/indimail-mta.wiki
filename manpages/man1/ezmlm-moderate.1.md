@@ -50,7 +50,7 @@ reply.
 **ezmlm-moderate** messages are sent \`\`From:'' *list-owner@listhost*.
 This allows the poster to easily complain to the owner of the list, in
 case s/he objects. An optional \`\`Reply-To:'' header can be added via
-the **-r* reply-to@host***.
+the **-r *reply-to@host***.
 
 Once the message has been successfully accepted or rejected, it is
 removed from *dir**/mod/pending/*** and a stub is created in

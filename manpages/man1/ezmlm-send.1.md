@@ -54,7 +54,7 @@ incoming fields with names listed in *dir**/headerremove***.
 If *dir**/rewritefrom*** is present, **ezmlm-send** removes the original
 **From:** header and replaces it with the following:
 
->     From: "Real Name via listname" <listname@hostname>
+> From: "Real Name via listname" <listname@hostname>
 
 If the DMARC record for the address in the From: header contains a
 **reject** policy, **ezmlm-send** enables **rewritefrom** for this

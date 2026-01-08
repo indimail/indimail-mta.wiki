@@ -159,7 +159,7 @@ waits for a greeting from the server.
 
 <!-- -->
 
-**-u ***uid* \| **-u ***user*  
+**-u** *uid* \| **-u** *user*  
 One can either pass a positive integer *uid* or a user in /etc/passwd.
 
 If *uid* is passed, then switch user ID to *uid* after preparing to
@@ -171,7 +171,7 @@ receive connnection.
 
 <!-- -->
 
-**-g ***gid* \| **-g ***gid*,*gid*,..  
+**-g** *gid* \| **-g** *gid*,*gid*,..  
 Switch group ID to *gid* after preparing to receive connections. *gid*
 can be a positive integer or group id from /etc/group. It can also be a
 comma separated list of numerical IDs or groups from /etc/group.

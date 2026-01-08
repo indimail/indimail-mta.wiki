@@ -35,7 +35,7 @@ are arbitrary text accessed by referring to the name of the variable,
 such as *HOME*, or *DEFAULT*. Text is placed into a variable by using an
 assignment statement, such as:
 
->     FILE="IN.junk"
+> FILE="IN.junk"
 >     	  
 
 This statement puts the text "IN.junk" (without the quotes) into a
@@ -43,7 +43,7 @@ variable whose name is *FILE*. Later, the contents of a variable are
 accessed by using the \$ symbol and the name for the variable. For
 example:
 
->     to $FILE
+> to $FILE
 >     	  
 
 This will deliver the current message to the mailbox file (or a maildir
@@ -80,7 +80,7 @@ value by using the **import** command. Note, however, that this will
 clobber the old contents of *DEFAULT*, which is probably not what you
 want. The right way to do this would be something like this:
 
->     SAVEDEFAULT=$DEFAULT
+> SAVEDEFAULT=$DEFAULT
 >     import DEFAULT
 >     LOCALDEFAULT=$DEFAULT
 >     DEFAULT=$SAVEDEFAULT
@@ -134,7 +134,7 @@ backslash character in the text literal.
 Multiple text literals in a row are automatically concatenated, even if
 they use different quotes. For example:
 
->     FOOBAR="Foo"bar
+> FOOBAR="Foo"bar
 >     	  
 
 This sets the variable *FOOBAR* to the text "Foobar".
@@ -145,7 +145,7 @@ Variable substitution is performed on text literals thats surrounded by
 double quotation marks. The "\$" character, followed by a variable name,
 is replaced by that variables contents.
 
->     MAILBOX="$HOME/Mailbox"
+> MAILBOX="$HOME/Mailbox"
 >     	  
 
 This sets the variable *MAILBOX* to the contents of the variable *HOME*
@@ -156,7 +156,7 @@ contents replace the \$ sign, and the variable name. It is possible to
 access variables whose name includes other characters, by using braces
 as follows:
 
->     MAILBOX="${HOME-WORD}/Mailbox"
+> MAILBOX="${HOME-WORD}/Mailbox"
 >     	  
 
 Inserts the contents of the *HOME-WORD* variable. If the variable does
@@ -374,7 +374,7 @@ Normally, anything that begins with the slash is interpreted as a
 pattern. However, text immediately after “VARIABLE=” is interpreted as a
 string even if it begins with a slash. This is why something like:
 
->     MAILDIR=/var/mail
+> MAILDIR=/var/mail
 >     	  
 
 works as expected. Using quotes, though, is highly recommended. You must
@@ -384,7 +384,7 @@ is interpreted as a division sign.
 Long double or singly-quoted text can be broken across multiple lines by
 ending the line with a lone backslash character, like this:
 
->     TEXT="This is a long \
+> TEXT="This is a long \
 >        text string"
 >     	  
 
@@ -397,7 +397,7 @@ Text enclosed in back-tick characters is interpreted as a shell command.
 The shell command is executed as a child process by **maildrop**. Its
 output is used in place of the command. For example:
 
->     DIR=`ls`
+> DIR=`ls`
 >     	  
 
 places the names of the files in the current directory into the DIR
@@ -414,7 +414,7 @@ The pattern syntax in **maildrop** is similar to the **grep** commands
 syntax, with some minor differences. A pattern takes the following form
 in the filter file:
 
->     /pattern/:options
+> /pattern/:options
 >     	  
 
 *pattern* specifies the text to look for in the message, in the UTF-8
@@ -527,7 +527,7 @@ occurrences of the same pattern are used to calculate a numerical score.
 
 To use a weighted search, specify the pattern as follows:
 
->     /pattern/:options,xxx,yyy
+> /pattern/:options,xxx,yyy
 >     	  
 
 where *xxx* and *yyy* are two numbers. *yyy* is optional -- it will
@@ -553,12 +553,12 @@ calculate the final score.
 After a pattern is successfully matched, the actual text that is matched
 is placed in the *MATCH* variable. For example:
 
->     /^From:.*/
+> /^From:.*/
 >     	  
 
 matches a line of the form:
 
->     From: postmaster@localhost
+> From: postmaster@localhost
 >     	  
 
 Here the variable *MATCH* will be set to "From: postmaster@localhost",
@@ -568,7 +568,7 @@ If the pattern contains subpatterns, the portions of the text that match
 the first subpattern is placed in the *MATCH1* variable. The second
 subpattern, if any, is placed in *MATCH2*, and so on:
 
->     /^From:\s+(.*)@(.*)/
+> /^From:\s+(.*)@(.*)/
 >     	  
 
 matched against the same line will set *MATCH* to “From:
@@ -589,7 +589,7 @@ illustrative example.
 > UTF-8 equivalent. Consequently, *MATCH* variables that represent
 > matched text are in UTF-8. For example:
 >
-> >     if (/^Subject: *(.*)/)
+> > if (/^Subject: *(.*)/)
 >
 > This sets *MATCH* to whats in the “Subject” header, which could
 > possibly use MIME-encoding, for example: “Subject:
@@ -629,7 +629,7 @@ is converted back into a text literal.
 > The following operators carry their usual meaning, and are listed in
 > order from lowest precedence, to the highest:
 >
-> >
+> > 
 > >     ||
 > >     &&
 > >     <  <=  >  >=  ==  !=  lt  le  gt  ge  eq  ne
@@ -645,7 +645,7 @@ is converted back into a text literal.
 
 **Variable assignment**
 
-> >     VARIABLE=expression
+> > VARIABLE=expression
 > >     	    
 >
 > Assigns the result of the expression to *VARIABLE* (note no leading \$
@@ -667,7 +667,7 @@ is converted back into a text literal.
 
 **cc - deliver a copy of the message**
 
-> >     cc expression
+> > cc expression
 > >     	    
 >
 > The **cc** statement is very similar to the **to** statement, except
@@ -686,7 +686,7 @@ is converted back into a text literal.
 
 **dotlock - create a manual dot-lock**
 
-> >     dotlock expression {
+> > dotlock expression {
 > >
 > >        ...
 > >
@@ -726,7 +726,7 @@ is converted back into a text literal.
 
 **echo - output diagnostic information**
 
-> >     echo expression
+> > echo expression
 > >     	    
 >
 > **maildrop** will print the given text. This is usually used when
@@ -738,7 +738,7 @@ is converted back into a text literal.
 
 **exception - trap fatal errors**
 
-> >     exception {
+> > exception {
 > >
 > >        ...
 > >
@@ -754,7 +754,7 @@ is converted back into a text literal.
 
 **exit - terminate filtering unconditionally**
 
-> >     exit
+> > exit
 > >     	    
 >
 > The **exit** statement immediately terminates filtering. **maildrop**s
@@ -771,7 +771,7 @@ is converted back into a text literal.
 
 **flock - create an manual flock() lock**
 
-> >     flock expression {
+> > flock expression {
 > >
 > >        ...
 > >
@@ -808,7 +808,7 @@ is converted back into a text literal.
 
 **foreach - iterate over text sections matched by a pattern**
 
-> >     foreach /pattern/:options
+> > foreach /pattern/:options
 > >     {
 > >        ...
 > >     }
@@ -836,7 +836,7 @@ is converted back into a text literal.
 
 **if - conditional execution**
 
-> >     if (expression)
+> > if (expression)
 > >     {
 > >        ...
 > >     }
@@ -876,7 +876,7 @@ is converted back into a text literal.
 > If the **else** part contains a single **if**, and nothing else, this
 > may be combined into an **elsif**:
 >
-> >     if (expression)
+> > if (expression)
 > >     {
 > >        ...
 > >     }
@@ -888,7 +888,7 @@ is converted back into a text literal.
 >
 > The above example is logically identical to:
 >
-> >     if (expression)
+> > if (expression)
 > >     {
 > >        ...
 > >     }
@@ -903,7 +903,7 @@ is converted back into a text literal.
 >
 > Consecutive **elsif** sequences are allowed:
 >
-> >     if (expression)
+> > if (expression)
 > >     {
 > >        ...
 > >     }
@@ -924,7 +924,7 @@ is converted back into a text literal.
 
 **import - access original environment variable**
 
-> >     import variable
+> > import variable
 > >     	    
 >
 > When **maildrop** starts, it normally imports the contents of the
@@ -946,7 +946,7 @@ is converted back into a text literal.
 > contents of the original environment variable when **maildrop**
 > started. For example:
 >
-> >     echo "PATH is $PATH"
+> > echo "PATH is $PATH"
 > >     PATH="/bin"
 > >     echo "PATH is $PATH"
 > >     import PATH
@@ -956,7 +956,7 @@ is converted back into a text literal.
 >
 > This results in the following output:
 >
-> >     PATH is /bin:/usr/bin:/usr/local/bin
+> > PATH is /bin:/usr/bin:/usr/local/bin
 > >     PATH is /bin
 > >     PATH is /home/root/bin:/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/bin
 > >     	    
@@ -970,7 +970,7 @@ is converted back into a text literal.
 
 **include - execute filtering instructions from another file**
 
-> >     include expression
+> > include expression
 > >     	    
 >
 > The include statement reads a file, and executes filtering
@@ -991,7 +991,7 @@ is converted back into a text literal.
 
 **log, logfile - log message deliveries**
 
-> >     logfile expression
+> > logfile expression
 > >
 > >     log expression
 > >     	    
@@ -1014,7 +1014,7 @@ is converted back into a text literal.
 
 **system - execute a system command**
 
-> >     system expression
+> > system expression
 > >     	    
 >
 > *expression* specifies an external program that **maildrop** runs as a
@@ -1026,7 +1026,7 @@ is converted back into a text literal.
 
 **to - deliver message to a mailbox**
 
-> >     to expression
+> > to expression
 > >     	    
 >
 > The **to** statement delivers the message to a mailbox. *expression*
@@ -1064,7 +1064,7 @@ is converted back into a text literal.
 
 **while - repeatedly execute a block of statements**
 
-> >     while (expression)
+> > while (expression)
 > >     {
 > >        ...
 > >     }
@@ -1079,7 +1079,7 @@ is converted back into a text literal.
 
 **xfilter - filter message through another program**
 
-> >     xfilter expression
+> > xfilter expression
 > >     	    
 >
 > *expression* specifies an external program that **maildrop** runs to
@@ -1095,7 +1095,7 @@ is converted back into a text literal.
 
 **\|\| - logical or**
 
-> >     expression1 || expression2
+> > expression1 || expression2
 > >
 > >     	    
 >
@@ -1110,7 +1110,7 @@ is converted back into a text literal.
 
 **&& - logical and**
 
-> >     expression1 && expression2
+> > expression1 && expression2
 > >
 > >     	    
 >
@@ -1125,7 +1125,7 @@ is converted back into a text literal.
 
 **\<, \<=, \>, \>=, ==, != - numerical comparison**
 
-> >     expression1 < expression2
+> > expression1 < expression2
 > >
 > >     expression1 <= expression2
 > >
@@ -1158,7 +1158,7 @@ is converted back into a text literal.
 
 **lt, le, gt, ge, eq, ne - text comparison**
 
-> >     expression1 lt expression2
+> > expression1 lt expression2
 > >
 > >     expression1 le expression2
 > >
@@ -1191,7 +1191,7 @@ is converted back into a text literal.
 
 **\| - bitwise or**
 
-> >     expression1 | expression2
+> > expression1 | expression2
 > >     	    
 >
 > This is the bitwise or operator. Its result is a 32 bit integer, which
@@ -1202,7 +1202,7 @@ is converted back into a text literal.
 
 **& - bitwise and**
 
-> >     expression1 & expression2
+> > expression1 & expression2
 > >     	    
 >
 > This is the bitwise and operator. Its result is a 32 bit integer,
@@ -1213,7 +1213,7 @@ is converted back into a text literal.
 
 **+, -, \*, / - numerical operations**
 
-> >     expression1 + expression2
+> > expression1 + expression2
 > >
 > >     expression1 - expression2
 > >
@@ -1229,7 +1229,7 @@ is converted back into a text literal.
 
 **=~ /pattern/:options - pattern match against string**
 
-> >     expression =~ /pattern/:option
+> > expression =~ /pattern/:option
 > >     	    
 >
 > The left hand side of the =~ operator can be any expression. The right
@@ -1244,7 +1244,7 @@ is converted back into a text literal.
 
 **/pattern/:options - pattern match against message**
 
-> >     /pattern/:option
+> > /pattern/:option
 > >     	    
 >
 > The result of this operator is the weighted match of the pattern
@@ -1257,7 +1257,7 @@ is converted back into a text literal.
 
 **!, ~ - logical/bitwise not operator.**
 
-> >     ! expression
+> > ! expression
 > >
 > >     ~ expression
 > >     	    
@@ -1280,20 +1280,20 @@ is converted back into a text literal.
 
 **escape(string) - escape special characters in a string.**
 
-> >     escape(expression)
+> > escape(expression)
 > >     	    
 >
 > The **escape** function returns its sole argument with every
 > occurrence of a special character prefixed by a backslash. A special
 > character is any of the following characters:
 >
-> >     |!$()[]\+*?.&;`-~<>^{}"
+> > |!$()[]\+*?.&;`-~<>^{}"
 > >     	    
 >
 > This can used when **matching pattern sections**\[15\], and then
 > taking one section and matching it again. For example:
 >
-> >     if ( /^From:\s*(.*)/ )
+> > if ( /^From:\s*(.*)/ )
 > >     {
 > >        MATCH1=escape($MATCH1)
 > >        if ( /^Subject:.*$MATCH1/ )
@@ -1339,7 +1339,7 @@ is converted back into a text literal.
 
 **getaddr(string) - extract RFC 2822 addresses from a header.**
 
-> >     if ( /^From:\s*(.*)/ )
+> > if ( /^From:\s*(.*)/ )
 > >     {
 > >        ADDR=getaddr($MATCH1)
 > >     }
@@ -1350,12 +1350,12 @@ is converted back into a text literal.
 > header, without any comments or extraneous punctuation. Each address
 > is followed by a newline character. For example, if *string* contains:
 >
-> >     joe@domain.com (Joe Brown), "Alex Smith" <alex@domain.com>, tom@domain.com
+> > joe@domain.com (Joe Brown), "Alex Smith" <alex@domain.com>, tom@domain.com
 > >     	    
 >
 > The result of the **getaddr** function is the following string:
 >
-> >     joe@domain.com<NL>alex@domain.com<NL>tom@domain.com<NL>
+> > joe@domain.com<NL>alex@domain.com<NL>tom@domain.com<NL>
 > >     	    
 >
 > >   
@@ -1370,7 +1370,7 @@ is converted back into a text literal.
 > > following snippet of code takes all addresses in the message, and
 > > concatenates them into a single string, separated by spaces:
 > >
-> > >     ADDRLIST=""
+> > > ADDRLIST=""
 > > >     foreach /^(To|Cc): .*/
 > > >     {
 > > >         foreach (getaddr $MATCH) =~ /.+/
@@ -1393,7 +1393,7 @@ is converted back into a text literal.
 
 **hasaddr(string) - Search for an address.**
 
-> >     if ( hasaddr(string) )
+> > if ( hasaddr(string) )
 > >     {
 > >        ...
 > >     }
@@ -1417,7 +1417,7 @@ is converted back into a text literal.
 
 **length (string) - length of a string**
 
-> >     if (length(string) > 80)
+> > if (length(string) > 80)
 > >     {
 > >        ...
 > >     }
@@ -1429,7 +1429,7 @@ is converted back into a text literal.
 
 **lookup (expr, 'filename', 'options') - read file for patterns**
 
-> >     if (lookup(expr, file, "option"))
+> > if (lookup(expr, file, "option"))
 > >     {
 > >        ...
 > >     }
@@ -1448,7 +1448,7 @@ is converted back into a text literal.
 > found, **lookup** returns "1". If no match is found after reading the
 > entire file, **lookup** returns "0". For example:
 >
-> >     if ( /^To:\s*(.*)/ && lookup( $MATCH1, "badto.dat" ))
+> > if ( /^To:\s*(.*)/ && lookup( $MATCH1, "badto.dat" ))
 > >     {
 > >         exit
 > >     }
@@ -1456,7 +1456,7 @@ is converted back into a text literal.
 >
 > The file badto.dat contains the following two lines:
 >
-> >     friend@public
+> > friend@public
 > >     ^[^@]*$
 > >     	    
 >
@@ -1485,7 +1485,7 @@ is converted back into a text literal.
 
 **substr(string,start \[,count\]) - return substring**
 
-> >     foo=substr($foo, 1, 10)
+> > foo=substr($foo, 1, 10)
 > >     	    
 >
 > The **substr** function extracts characters from *string* beginning
@@ -1497,7 +1497,7 @@ is converted back into a text literal.
 
 **time - return current time**
 
-> >     foo=time
+> > foo=time
 > >     	    
 >
 > The **time** function returns the current time, in seconds, since
@@ -1508,7 +1508,7 @@ is converted back into a text literal.
 
 **tolower(string) - Convert string to lowercase.**
 
-> >     foo=tolower(string)
+> > foo=tolower(string)
 > >     	    
 >
 > This function returns the *string* with all uppercase characters
@@ -1518,7 +1518,7 @@ is converted back into a text literal.
 
 **toupper(string) - Convert string to uppercase.**
 
-> >     foo=toupper(string)
+> > foo=toupper(string)
 > >     	    
 >
 > This function returns the *string* with all lowercase characters

@@ -31,7 +31,7 @@ Delete accounts older than this date. Default is 2 months or 60 days)
 Delete mails older than this date. Default is 1 months or 30 days.
 Specifying the age as -1 disables this option.
 
-**-t** *age_in_days *  
+**-t** *age_in_days*  
 Deletes trash for users who have logged in for the last 'age_in_days'
 days.
 

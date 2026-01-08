@@ -152,7 +152,7 @@ control file
 
 *logger*  
 If *logger* is supplied, **qmail-start** or **qscheduler** invokes
-*logger with the given arguments, and feeds ***qmail-send**'s activity
+*logger with the given arguments, and feeds* **qmail-send**'s activity
 record through *logger*.
 
 Environment variables given to **qmail-start** or **qscheduler** will

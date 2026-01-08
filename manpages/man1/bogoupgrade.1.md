@@ -50,19 +50,19 @@ version.
 >
 > Backup your data. Lets assume that you said:
 >
-> >     $ mv ~/.bogofilter ~/.bogofilter.safe
+> > $ mv ~/.bogofilter ~/.bogofilter.safe
 > >     $ mkdir ~/.bogofilter
 
 > 3\.
 >
 > If your bogofilter version is less than 0.7, say:
 >
-> >     $ bogoupgrade -i ~/.bogofilter.safe/goodlist -o ~/.bogofilter/goodlist.db
+> > $ bogoupgrade -i ~/.bogofilter.safe/goodlist -o ~/.bogofilter/goodlist.db
 > >     $ bogoupgrade -i ~/.bogofilter.safe/badlist -o ~/.bogofilter/spamlist.db
 >
 > If your bogofilter version is 0.7 or greater, say:
 >
-> >     $ bogoupgrade -i ~/.bogofilter.safe/hamlist.count -o ~/.bogofilter/goodlist.db
+> > $ bogoupgrade -i ~/.bogofilter.safe/hamlist.count -o ~/.bogofilter/goodlist.db
 > >     $ bogoupgrade -i ~/.bogofilter.safe/spamlist.count -o ~/.bogofilter/spamlist.db
 
 > 4\.
@@ -72,7 +72,7 @@ version.
 > from a version older than 0.14.0 that has separate wordlists (named
 > goodlist.db and spamlist.db), use:
 >
-> >     $ bogoupgrade -d ~/.bogofilter.safe
+> > $ bogoupgrade -d ~/.bogofilter.safe
 
 > 5\.
 >

@@ -117,7 +117,7 @@ bounces, it can be set by using **BOUNCEQUEUE** environment variable.
 
 When injecting a bounce for a previously forwarded email, whose sender
 was rewritten using *SRS***, qmta-send** rewrites the recipient to the
-original sender using Sender Rewriting Scheme, if *SRS*** has been**
+original sender using Sender Rewriting Scheme, if *SRS* **has been**
 configured. see **indimail-srs**(5) for information on how to do this.
 
 **qmta-send** adds the **X-Bounced-Address** header when creating a
@@ -270,8 +270,8 @@ Bounce username. Default: **MAILER-DAEMON**.
 Bounce host. Default: *me*, if that is supplied; otherwise the literal
 name **bouncehost**, which is probably not what you want. If a message
 is permanently undeliverable, **qmta-send** sends a **single-bounce**
-notice back to the message's envelope sender. The notice is **From:
-***bouncefrom***@***bouncehost*, although its envelope sender is empty.
+notice back to the message's envelope sender. The notice is **From:**
+*bouncefrom***@***bouncehost*, although its envelope sender is empty.
 
 <!-- -->
 

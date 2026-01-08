@@ -20,7 +20,7 @@ QMAILQUEUE to insert DKIM header as well as filter spam as below.
       QMAILQUEUE="/usr/sbin/qmail-dkim /usr/sbin/qmail-spamfilter"
 
 **qmail-inject** rewrites the sender using Sender Rewriting Scheme if
-*SRS*** has been configured. See indimail-srs**(5) for information on
+*SRS* **has been configured. See indimail-srs**(5) for information on
 how to do this.
 
 See **qmail-header**(5) for information on how **qmail-inject** rewrites

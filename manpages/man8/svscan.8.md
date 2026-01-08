@@ -28,14 +28,14 @@ be sent through the pipe to the supervise log process *s*/*log*. In this
 case the **supervise** process inherits only descriptor 2 from
 **svscan**. For every pipe it creates, **svscan** needs two free
 descriptors. Hence for *n* services with log subdir, **svscan** will
-require (**2 \* ***n* + 3) descriptors. Make sure **svscan** has enough
+require (**2 \*** *n* + 3) descriptors. Make sure **svscan** has enough
 open file limit **RLIMIT_NOFILE** (see **setrlimit**(3), **ulimit**(1),
 **softlimit**(8), **sysctl**(8)). Without the *log* subdirectory,
 **supervise** inherits both descriptors 1 and 2 from **svscan** and
 hence standard open file limit will suffice for supervising large number
 of processes. The *log* supervise process additionally sets
-**argv\[2\]**=*s* to easily locate the process in **ps**(1) output like
-below
+**argv\[2\]**=*s* to easily locate the process in the **ps**(1) output
+like below
 
     $ ps -ef | grep -E "svscan|supervise|COMMAND" | grep -E "svscan|qmail-smtpd|COMMAND"
         PID    PPID TT       USER     GROUP    COMMAND
@@ -51,29 +51,32 @@ below
 
 For every **supervise** log process it runs, **svscan** also sets
 **SV_PWD**=**s** as an environment variable. **svscan** also sets
-**PPID** environment variable as the process id of the parent for
-supervise proceses and any initialization command it runs.
+**PPID** environment variable as the process id of the **svscan**
+process, for supervise proceses and any initialization command
+**svscan** runs.
 
 **svscan** sets environment variable **SCANDIR**=*scandir* on startup.
 If *scandir* argument to **svscan** is omitted than it uses current
 working directory for the value of **SCANDIR** environment variable.
-**svscan** also sets the the environment variable **PWD** to *scandir*.
-It then writes its pid to the file **.svscan.pid** in /*run*/*svscan*,
+**svscan** also sets the the environment variable **PWD** as *scandir*.
+It then writes it's pid to the file **.svscan.pid** in /*run*/*svscan*,
 /*var*/*run*/*svscan* (whichever is found first) or the directory
 *scandir* if the system doesn't have a **run** tmpfs filesystem or if
 the environment variable **DISABLE_RUN** is set. The pid file is created
-exclusively. If the *run* directory is used, writing the pid file
-involves switching directories between the **run** filesystem and the
-*scandir* directory. **svscan** uses the pid file to prevent multiple
-copies of **svscan** to run for the same directory. If **DISABLE_RUN**
-is set, **svscan** will use *scandir* instead of /*run* or */var*/*run*.
-If **DISABLE_RUN** is set, you can have an multiple invocation of
-**svscan** run for different *scandir* passed on the command line.
-**svscan** uses the /*proc* filesystem to verify if the pid belongs to a
-process named **svscan**, by opening the file /*proc*/*pid*/*comm*.
-**svscan** will start if the file does not exist, or if any process with
-pid *pid* does not exist, or if the pid belongs to a non-svscan process.
-The file **.svscan.pid** is deleted on **SIGTERM**.
+exclusively using O_CREAT\|O_WRONLY\|O_EXCL in **open**(2). If the *run*
+filesystem is used, writing the pid file involves switching directories
+between the **run** filesystem and the *scandir* directory. **svscan**
+uses the pid file to prevent multiple copies of **svscan** to run for
+the same directory. If **DISABLE_RUN** is set, **svscan** will use
+*scandir* instead of /*run* or */var*/*run*. If **DISABLE_RUN** is set,
+you can have an multiple invocation of **svscan** run for different
+*scandir* passed on the command line. **svscan** uses the /*proc*
+filesystem to verify if the pid belongs to a process named **svscan**,
+by opening the file /*proc*/*pid*/*comm*. **svscan** will start if the
+file does not exist, or if any process with pid *pid* does not exist, or
+if the pid belongs to a non-svscan process. The file **.svscan.pid** is
+deleted on **SIGTERM**. The use of */run* filesystem allows **svscan**
+to be used on systems where the root filesystem is read-only.
 
 After creating the pid file, **svscan** is designed to run forever. If
 it has trouble creating a pipe or running **supervise**, it prints a
@@ -88,14 +91,14 @@ interval of 60 secs can be changed by setting **SCANINTERVAL**
 environment variable. You can also send a **HUP** signal to **svscan**
 to force a directory scan.
 
-**svscan** can be run with a PID of 1 (init replacement) and reap child
+**svscan** can be run as PID 1 (init replacement) and reap child
 processes. This feature is exploited in docker/podman/kubernates
 environment. The **INITCMD** environment variable can be used to do
-service management. The biggest advantage of **svscan** is its
+service management. The biggest advantage of **svscan** is it's
 simplicity. Unlike systemd(1), it is not complex and tied with multiple
 pieces of software to make it work. You can also use openrc from Gentoo
-to create a decent, simple service manager to start only the processes
-that you require.
+to create a decent, simple service manager allowing you to start only
+the processes that you require.
 
 If running as PID 1, **svscan** will automatically scan for new
 subdirectories when any of it's children or any orphaned process die.
@@ -126,7 +129,7 @@ missing and the earlier status of the service was down.
 **svscan** output can be driven through **multilog**. If a directory (or
 symlink to a directory) named **/service/.svscan** exists and the
 environment variable **SCANLOG** is defined in
-*/service/.svscan/variables*, **svscan** will redirect its output on
+*/service/.svscan/variables*, **svscan** will redirect it's output on
 descriptors 1 and 2 to the supervised service run from the
 **/service/.svscan/log** directory. This simplifies **svscan** startup
 scripts and eliminates the use of **readproctitle**, which does not work
@@ -275,4 +278,5 @@ init(1)
 launchd(8)
 openrc-init(8)
 openrc-run(8)
+open(2)
 http://cr.yp.to/daemontools.html

@@ -146,7 +146,7 @@ server.
 > terminal windows. In each window, connect to the IMAP server, and
 > enter IDLE mode:
 >
-> >     S:* OK Courier-IMAP ready. Copyright 1998-2021 Double Precision, Inc.
+> > S:* OK Courier-IMAP ready. Copyright 1998-2021 Double Precision, Inc.
 > >       See COPYING for distribution information.
 > >     C:a login userid password
 > >     S:a OK LOGIN Ok.
@@ -182,7 +182,7 @@ server.
 > Open another terminal window, connect to the server, and modify the
 > flags of one of the messages:
 >
-> >     S:* OK Courier-IMAP ready. Copyright 1998-2021 Double Precision, Inc.
+> > S:* OK Courier-IMAP ready. Copyright 1998-2021 Double Precision, Inc.
 > >       See COPYING for distribution information.
 > >     C:a login userid password
 > >     S:a OK LOGIN Ok.
@@ -217,7 +217,7 @@ server.
 > With the \Deleted flag set on the first message, enter the **EXPUNGE**
 > command, which removes the deleted message from the folder:
 >
-> >     C:a EXPUNGE
+> > C:a EXPUNGE
 > >     S:* 1 EXPUNGE
 > >       * 2 EXISTS
 > >       * 0 RECENT
@@ -234,7 +234,7 @@ server.
 > account. As soon as the mail server delivers the message, the
 > following messages should appear in every terminal window:
 >
-> >     * 3 EXISTS
+> > * 3 EXISTS
 > >     * 0 RECENT
 > >     * 3 FETCH (FLAGS ())
 >

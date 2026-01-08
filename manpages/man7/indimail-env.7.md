@@ -335,7 +335,7 @@ fail DKIM verification
 <!-- -->
 
 *SIGN_PRACTICE*  
-*Used by ***qmail-dkim**(8) to set DKIM sign practice as ssp, adsp or
+*Used by* **qmail-dkim**(8) to set DKIM sign practice as ssp, adsp or
 local
 
 <!-- -->
@@ -1534,132 +1534,132 @@ If set, total size of mail delivery/day for user by **vdelivermail**(8)
 These variables are mostly used by indimail-virtualdomains. But there
 can overlap with indimail-mta
 
-|                                                                                    |     |
-|:-----------------------------------------------------------------------------------|:----|
-| Environment variable \|Program \|Purpose                                           |     |
-| --------------------------\|--------------\|-------------------------------------  |     |
-| INFIFO \|inlookup \|Name of FIFO used for communicating with                       |     |
-| \|qmail-smtpd \|inlookup. inlookup pools connections to                            |     |
-| \|authindi \|MySQL and provides the interface between                              |     |
-| \|proxyimap \|IndiMail and MySQL                                                   |     |
-| \|proxypop3 \|                                                                     |     |
-| \|inquerytest \|                                                                   |     |
-| FIFODIR \| \|Directory specifying location of INFIFO                               |     |
-| --------------------------\|--------------\|-------------------------------------  |     |
-| CNTRL_HOST \|inlookup \|Environment variables to be set when a                     |     |
-| \|qmail-rspawn \|domain is extended across multiple                                |     |
-| \|qmail-lspawn \|servers. These variables point to the                             |     |
-| \|vuserinfo \|central database which has the                                       |     |
-| \|vserverinfo \|*hostcntrl* table. If both MASTER_HOST                             |     |
-| \| \|and CNTRL_HOST are defined all updates                                        |     |
-| \| \|go to MASTER_HOST adn all queries go                                          |     |
-| \| \|to CNTRL_HOST                                                                 |     |
-| CNTRL_USER \| \|User for connecting to MySQL database                              |     |
-| CNTRL_PASSWD \| \|password for connecting to MySQL                                 |     |
-| \| \|database                                                                      |     |
-| CNTRL_VPORT \| \|port for connecting to MySQL database                             |     |
-| CNTRL_SOCKET \| \|socket for connecting to MySQL database                          |     |
-| CNTRL_TABLE \| \|Table for storing user location                                   |     |
-| \| \|default is *hostcntrl*                                                        |     |
-| CNTRL_DATABASE \| \|database on which table *hostcntrl* is                         |     |
-| \| \|present. default is *indimail*                                                |     |
-| MASTER_HOST \| \|Host to which all writes should go to                             |     |
-| --------------------------\|--------------\|-------------------------------------  |     |
-| MYSQL_HOST \| \|MySQL Host to connect for database                                 |     |
-| \| \|conection                                                                     |     |
-| MYSQL_USER \| \|User for connecting to MySQL database                              |     |
-| MYSQL_PASSWD \| \|password for connecting to MySQL                                 |     |
-| \| \|database                                                                      |     |
-| MYSQL_VPORT \| \|port for connecting to MySQL database                             |     |
-| MYSQL_SOCKET \| \|socket for connecting to MySQL database                          |     |
-| MYSQL_TABLE \| \|Name of the default indimail                                      |     |
-| \| \|authentication table containing active                                        |     |
-| \| \|users. If not set, this defaults to                                           |     |
-| \| \|*indimail*                                                                    |     |
-| MYSQL_INACTIVE_TABLE \| \|Name of the default indimail                             |     |
-| \| \|authentication table containing inactive                                      |     |
-| \| \|users. If not set, this defaults to                                           |     |
-| \| \|*indibak*                                                                     |     |
-| ENABLE_MYSQL_ESCAPE \| \|If set, all queries to MySQL will be                      |     |
-| \| \|escaped before sending to mysqld.                                             |     |
-| MYSQL_INIT_COMMAND \| \|                                                           |     |
-| MYSQL_READ_DEFAULT_FILE \| \|                                                      |     |
-| MYSQL_READ_DEFAULT_GROUP \| \|                                                     |     |
-| MYSQL_OPT_RECONNECT \|any indimail \|Reconnect automatically after failure         |     |
-| MYSQL_OPT_READ_TIMEOUT \|program that \|Read timeout from MySQL                    |     |
-| MYSQL_OPT_WRITE_TIMEOUT \|connects to \|Write timeout writing to MySQL             |     |
-| MYSQL_OPT_CONNECT_TIMEOUT \|MySQL \|Connect timeout for MySQL                      |     |
-| MYSQL_OPT_PROTOCOL \| \|Set unix domain or tcp/ip sockets                          |     |
-| MYSQL_SET_CLIENT_IP \| \|Set the client ip when connecting                         |     |
-| CLIENT_COMPRESS \| \|Set client compress flag                                      |     |
-| CLIENT_INTERACTIVE \| \|Set client interactive flag                                |     |
-| MYSQL_OPT_SSL_CA \| \|Certificate Authority (CA) file path                         |     |
-| MYSQL_OPT_SSL_CAPATH \| \|directory that contains trusted SSL CA                   |     |
-| MYSQL_OPT_SSL_CERT \| \|client public key certificate file                         |     |
-| MYSQL_OPT_SSL_CIPHER \| \|permitted cipher list for SSL encryption                 |     |
-| MYSQL_OPT_SSL_CRL \| \|certificate revocation lists file                           |     |
-| MYSQL_OPT_SSL_CRLPATH \| \|certificate revocation lists directory                  |     |
-| MYSQL_OPT_SSL_ENFORCE \| \|Enforce SSL connection                                  |     |
-| MYSQL_OPT_SSL_VERIFY_CERT \| \|Enable verification of the server''s CN             |     |
-| MYSQL_OPT_SSL_MODE \| \|security state to use for the connection                   |     |
-| \| \|SSL_MODE_DISABLED, SSL_MODE_PREFERRED,                                        |     |
-| \| \|SSL_MODE_REQUIRED, SSL_MODE_VERIFY_CA,                                        |     |
-| \| \|SSL_MODE_VERIFY_IDENTITY.                                                     |     |
-| MYSQL_OPT_SSL_KEY \| \|client private key file                                     |     |
-| MYSQL_OPT_TLS_VERSION \| \|for opessl TLSv1, TLSv1.1, TLSv1.2                      |     |
-| \| \|for yaSSL TLSv1, TLSv1.1 protocols                                            |     |
-| \| \|                                                                              |     |
-| MAX_FAIL_ATTEMPTS \| \|Max failers after which use delay                           |     |
-| \| \|reconnect till MYSQL_RETRY_INTERVAL                                           |     |
-| \| \|has elapsed                                                                   |     |
-| MYSQL_RETRY_INTERVAL \| \|Interval before reconnecting                             |     |
-| \| \|after a dropped or failed connection                                          |     |
-| --------------------------\|--------------\|-------------------------------------- |     |
-| MCDFILE \|inlookup \|Mail Control Definition file. Specifies                       |     |
-| \|dbinfo \|the list of all MySQL servers                                           |     |
-| \|vuserinfo \|participating in a distributed setup.                                |     |
-| \|vserverinfo \|                                                                   |     |
-| --------------------------\|--------------\|-------------------------------------- |     |
-| MIGRATEUSER \| \|Program to be run once (first time) when                          |     |
-| \| \|the user logs in successfully                                                 |     |
-| \| \|successful authentication).                                                   |     |
-| MIGRATEFLAG \| \|Zero bytes file created in User's                                 |     |
-| \| \|Maildir to figure out if the migration                                        |     |
-| \| \|program defined by environment variable                                       |     |
-| \| \|MIGRATEUSER has been run.                                                     |     |
-| --------------------------\|--------------\|-------------------------------------- |     |
-| MIN_LOGIN_INTERVAL \| \|Minimum time permitted between two                         |     |
-| \| \|successful authentication.                                                    |     |
-| \| \|Authentication requests made before this                                      |     |
-| \| \|time elapsed are rejected. To remove                                          |     |
-| \| \|this restriction, set this to 0.                                              |     |
-| NORELAY \| \|If set, insert to table 'relay'                                       |     |
-| \| \|after successful authentication                                               |     |
-| \| \|is disabled. This in effect disables                                          |     |
-| \| \|relaying (Roaming Users).                                                     |     |
-| TCP_FILE \| \|File containing list of default tcprules                             |     |
-| \| \|to be applied. Default is                                                     |     |
-| \| \|/etc/indimail/tcp/tcp.smtp.                                                   |     |
-| OPEN_SMTP \| \|File containing list of tcprules for IP                             |     |
-| \| \|addresses of users who have                                                   |     |
-| \| \|authenticated in the past                                                     |     |
-| \| \|RELAY_CLEAR_MINUTES. Default                                                  |     |
-| \| \|is /var/indimail/tcp/open-smtp                                                |     |
-| RELAY_CLEAR_MINUTES \|clearopensmtp \|No of minutes after which the                |     |
-| \|inlookup \|authentication request maintained in the                              |     |
-| \|vuserinfo \|relay table is expired. This is used for                             |     |
-| \|authindi \|sites using pop/imap before smtp                                      |     |
-| \|vchkpass \|authentication                                                        |     |
-| \|proxyimap \|                                                                     |     |
-| \|proxypop3 \|                                                                     |     |
-| --------------------------\|--------------\|-------------------------------------- |     |
-| RELAY_TABLE \|authindi \|MySQL table name containing user                          |     |
-| \|inlookup \|authentication timestamps for                                         |     |
-| \|clearopensmtp \|implementing POP/IMAP before SMTP.                               |     |
-| --------------------------\|--------------\|-------------------------------------- |     |
-| AUTHENTICATED \|authindi \|Set by authindi when                                    |     |
-| \| \|authentication is successful                                                  |     |
-| --------------------------\|--------------\|-------------------------------------- |     |
+|  |  |
+|:---|:---|
+| Environment variable \|Program \|Purpose |  |
+| --------------------------\|--------------\|------------------------------------- |  |
+| INFIFO \|inlookup \|Name of FIFO used for communicating with |  |
+| \|qmail-smtpd \|inlookup. inlookup pools connections to |  |
+| \|authindi \|MySQL and provides the interface between |  |
+| \|proxyimap \|IndiMail and MySQL |  |
+| \|proxypop3 \| |  |
+| \|inquerytest \| |  |
+| FIFODIR \| \|Directory specifying location of INFIFO |  |
+| --------------------------\|--------------\|------------------------------------- |  |
+| CNTRL_HOST \|inlookup \|Environment variables to be set when a |  |
+| \|qmail-rspawn \|domain is extended across multiple |  |
+| \|qmail-lspawn \|servers. These variables point to the |  |
+| \|vuserinfo \|central database which has the |  |
+| \|vserverinfo \|*hostcntrl* table. If both MASTER_HOST |  |
+| \| \|and CNTRL_HOST are defined all updates |  |
+| \| \|go to MASTER_HOST adn all queries go |  |
+| \| \|to CNTRL_HOST |  |
+| CNTRL_USER \| \|User for connecting to MySQL database |  |
+| CNTRL_PASSWD \| \|password for connecting to MySQL |  |
+| \| \|database |  |
+| CNTRL_VPORT \| \|port for connecting to MySQL database |  |
+| CNTRL_SOCKET \| \|socket for connecting to MySQL database |  |
+| CNTRL_TABLE \| \|Table for storing user location |  |
+| \| \|default is *hostcntrl* |  |
+| CNTRL_DATABASE \| \|database on which table *hostcntrl* is |  |
+| \| \|present. default is *indimail* |  |
+| MASTER_HOST \| \|Host to which all writes should go to |  |
+| --------------------------\|--------------\|------------------------------------- |  |
+| MYSQL_HOST \| \|MySQL Host to connect for database |  |
+| \| \|conection |  |
+| MYSQL_USER \| \|User for connecting to MySQL database |  |
+| MYSQL_PASSWD \| \|password for connecting to MySQL |  |
+| \| \|database |  |
+| MYSQL_VPORT \| \|port for connecting to MySQL database |  |
+| MYSQL_SOCKET \| \|socket for connecting to MySQL database |  |
+| MYSQL_TABLE \| \|Name of the default indimail |  |
+| \| \|authentication table containing active |  |
+| \| \|users. If not set, this defaults to |  |
+| \| \|*indimail* |  |
+| MYSQL_INACTIVE_TABLE \| \|Name of the default indimail |  |
+| \| \|authentication table containing inactive |  |
+| \| \|users. If not set, this defaults to |  |
+| \| \|*indibak* |  |
+| ENABLE_MYSQL_ESCAPE \| \|If set, all queries to MySQL will be |  |
+| \| \|escaped before sending to mysqld. |  |
+| MYSQL_INIT_COMMAND \| \| |  |
+| MYSQL_READ_DEFAULT_FILE \| \| |  |
+| MYSQL_READ_DEFAULT_GROUP \| \| |  |
+| MYSQL_OPT_RECONNECT \|any indimail \|Reconnect automatically after failure |  |
+| MYSQL_OPT_READ_TIMEOUT \|program that \|Read timeout from MySQL |  |
+| MYSQL_OPT_WRITE_TIMEOUT \|connects to \|Write timeout writing to MySQL |  |
+| MYSQL_OPT_CONNECT_TIMEOUT \|MySQL \|Connect timeout for MySQL |  |
+| MYSQL_OPT_PROTOCOL \| \|Set unix domain or tcp/ip sockets |  |
+| MYSQL_SET_CLIENT_IP \| \|Set the client ip when connecting |  |
+| CLIENT_COMPRESS \| \|Set client compress flag |  |
+| CLIENT_INTERACTIVE \| \|Set client interactive flag |  |
+| MYSQL_OPT_SSL_CA \| \|Certificate Authority (CA) file path |  |
+| MYSQL_OPT_SSL_CAPATH \| \|directory that contains trusted SSL CA |  |
+| MYSQL_OPT_SSL_CERT \| \|client public key certificate file |  |
+| MYSQL_OPT_SSL_CIPHER \| \|permitted cipher list for SSL encryption |  |
+| MYSQL_OPT_SSL_CRL \| \|certificate revocation lists file |  |
+| MYSQL_OPT_SSL_CRLPATH \| \|certificate revocation lists directory |  |
+| MYSQL_OPT_SSL_ENFORCE \| \|Enforce SSL connection |  |
+| MYSQL_OPT_SSL_VERIFY_CERT \| \|Enable verification of the server''s CN |  |
+| MYSQL_OPT_SSL_MODE \| \|security state to use for the connection |  |
+| \| \|SSL_MODE_DISABLED, SSL_MODE_PREFERRED, |  |
+| \| \|SSL_MODE_REQUIRED, SSL_MODE_VERIFY_CA, |  |
+| \| \|SSL_MODE_VERIFY_IDENTITY. |  |
+| MYSQL_OPT_SSL_KEY \| \|client private key file |  |
+| MYSQL_OPT_TLS_VERSION \| \|for opessl TLSv1, TLSv1.1, TLSv1.2 |  |
+| \| \|for yaSSL TLSv1, TLSv1.1 protocols |  |
+| \| \| |  |
+| MAX_FAIL_ATTEMPTS \| \|Max failers after which use delay |  |
+| \| \|reconnect till MYSQL_RETRY_INTERVAL |  |
+| \| \|has elapsed |  |
+| MYSQL_RETRY_INTERVAL \| \|Interval before reconnecting |  |
+| \| \|after a dropped or failed connection |  |
+| --------------------------\|--------------\|-------------------------------------- |  |
+| MCDFILE \|inlookup \|Mail Control Definition file. Specifies |  |
+| \|dbinfo \|the list of all MySQL servers |  |
+| \|vuserinfo \|participating in a distributed setup. |  |
+| \|vserverinfo \| |  |
+| --------------------------\|--------------\|-------------------------------------- |  |
+| MIGRATEUSER \| \|Program to be run once (first time) when |  |
+| \| \|the user logs in successfully |  |
+| \| \|successful authentication). |  |
+| MIGRATEFLAG \| \|Zero bytes file created in User's |  |
+| \| \|Maildir to figure out if the migration |  |
+| \| \|program defined by environment variable |  |
+| \| \|MIGRATEUSER has been run. |  |
+| --------------------------\|--------------\|-------------------------------------- |  |
+| MIN_LOGIN_INTERVAL \| \|Minimum time permitted between two |  |
+| \| \|successful authentication. |  |
+| \| \|Authentication requests made before this |  |
+| \| \|time elapsed are rejected. To remove |  |
+| \| \|this restriction, set this to 0. |  |
+| NORELAY \| \|If set, insert to table 'relay' |  |
+| \| \|after successful authentication |  |
+| \| \|is disabled. This in effect disables |  |
+| \| \|relaying (Roaming Users). |  |
+| TCP_FILE \| \|File containing list of default tcprules |  |
+| \| \|to be applied. Default is |  |
+| \| \|/etc/indimail/tcp/tcp.smtp. |  |
+| OPEN_SMTP \| \|File containing list of tcprules for IP |  |
+| \| \|addresses of users who have |  |
+| \| \|authenticated in the past |  |
+| \| \|RELAY_CLEAR_MINUTES. Default |  |
+| \| \|is /var/indimail/tcp/open-smtp |  |
+| RELAY_CLEAR_MINUTES \|clearopensmtp \|No of minutes after which the |  |
+| \|inlookup \|authentication request maintained in the |  |
+| \|vuserinfo \|relay table is expired. This is used for |  |
+| \|authindi \|sites using pop/imap before smtp |  |
+| \|vchkpass \|authentication |  |
+| \|proxyimap \| |  |
+| \|proxypop3 \| |  |
+| --------------------------\|--------------\|-------------------------------------- |  |
+| RELAY_TABLE \|authindi \|MySQL table name containing user |  |
+| \|inlookup \|authentication timestamps for |  |
+| \|clearopensmtp \|implementing POP/IMAP before SMTP. |  |
+| --------------------------\|--------------\|-------------------------------------- |  |
+| AUTHENTICATED \|authindi \|Set by authindi when |  |
+| \| \|authentication is successful |  |
+| --------------------------\|--------------\|-------------------------------------- |  |
 
 # SEE ALSO
 [indimail(7)](https://github.com/indimail/indimail-mta/wiki/indimail.7),

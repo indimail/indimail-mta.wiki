@@ -4,7 +4,7 @@ queue-fix - Create or Repair a qmail queue structure
 
 # SYNOPSIS
 
-**queue-fix** \[-**i** -**N** -**r** -**b ***big* -**v**\] \[-s
+**queue-fix** \[-**i** -**N** -**r** -**b** *big* -**v**\] \[-s
 *split*\] *queue_dir*
 
 # DESCRIPTION

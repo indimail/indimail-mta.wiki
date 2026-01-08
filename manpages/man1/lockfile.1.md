@@ -2,9 +2,9 @@
 
 lockfile - conditional semaphore-file creator  
 
-**lockfile** ***-**sleeptime* \| ***-r **retries* \|
+**lockfile** ***-**sleeptime* \| ***-r** retries* \|
 
-***-l **locktimeout* \| ***-s **suspend* \| **-!** \| **-ml** \| **-mu**
+***-l** locktimeout* \| ***-s** suspend* \| **-!** \| **-ml** \| **-mu**
 \| *filename* . . .
 
   

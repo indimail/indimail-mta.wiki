@@ -56,3 +56,4 @@ prints an error message and exits nonzero.
 [envuidgid(8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8),
 [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
 [softlimit(8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8),
+http://cr.yp.to/daemontools.html

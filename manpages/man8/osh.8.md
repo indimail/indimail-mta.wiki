@@ -109,7 +109,7 @@ character \`**/**' itself, must be matched explicitly.
 The following characters have a special meaning to the shell and cause
 termination of a word unless quoted:
 
-> **; & \| \< \> **
+> **; & \| \< \>**
 
 A character may be *quoted* (made to stand for itself) by preceding it
 with a backslash (**\\**) or inserting it between a pair of quote marks

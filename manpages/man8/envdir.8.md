@@ -116,3 +116,4 @@ its exit code is the same as that of *child*.
 [envuidgid(8)](https://github.com/indimail/indimail-mta/wiki/envuidgid.8),
 [softlimit(8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8),
 [setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),
+http://cr.yp.to/daemontools.html

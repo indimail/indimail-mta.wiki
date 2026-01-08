@@ -310,7 +310,7 @@ is listed in *locals*.
 
 <!-- -->
 
-* percenthack*  
+ *percenthack*  
 List of domain names where the percent hack is applied. If *domain* is
 listed in *percenthack*, any address of the form *user%fqdn@domain* is
 rewritten as *user@fqdn*. *user* may contain %, so the percent hack may
@@ -321,9 +321,9 @@ be applied repeatedly. **qmail-send** handles *percenthack* before
 
 *queuelifetime*  
 Number of seconds a message can stay in the queue. Default: 604800 (one
-week). After this time expires, ** qmail-send** will try the message
-once more, but it will treat any temporary delivery failures as
-permanent failures.
+week). After this time expires, **qmail-send** will try the message once
+more, but it will treat any temporary delivery failures as permanent
+failures.
 
 <!-- -->
 

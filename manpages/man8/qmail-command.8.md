@@ -12,7 +12,7 @@ in **.qmail*ext***: **\|*command***
 through a program of your choice.
 
 When a mail message arrives, **qmail-local** runs **sh -c** *command* in
-your home directory. It makes the message available on command* 's
+your home directory. It makes the message available on command *'s
 standard input.*
 
 **WARNING:** The mail message does not begin with **qmail-local** 's
@@ -47,7 +47,7 @@ malicious remote user.
 
 **SENDER** is the envelope sender address. **NEWSENDER** is the
 forwarding envelope sender address, as described in **dot-qmail(5)**.
-**RECIPIENT is the envelope recipient address, ***local@domain*.
+**RECIPIENT is the envelope recipient address,** *local@domain*.
 **USER** is *user*. **HOME** is your home directory, *homedir*. **HOST**
 is the *domain* part of the recipient address. **LOCAL** is the *local*
 part. **EXT** is the address extension, *ext*.

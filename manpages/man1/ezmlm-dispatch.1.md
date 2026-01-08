@@ -15,7 +15,7 @@ examines the value of *\$DEFAULT* set by **qmail-local** to determine
 which list the message is destined to, and what file within the list
 directory is to control the message delivery.
 
->     If the address matches:	Delivery is handled by:
+> If the address matches:	Delivery is handled by:
 >     LIST	LIST/editor
 >     LIST-owner	LIST/owner
 >     LIST-digest-owner	LIST/owner

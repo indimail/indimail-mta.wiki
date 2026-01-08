@@ -13,7 +13,7 @@ tables when the IP address of a host running various IndiMail services
 is changed. Following tables get impacted when IP address of a host gets
 changed.
 
->     Table	Column
+> Table	Column
 >     --------	----------
 >
 >     host_table	ipaddr

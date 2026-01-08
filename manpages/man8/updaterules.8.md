@@ -59,7 +59,7 @@ Rebuild the cdb only.
 <!-- -->
 
 **-s**  
-Clear the table *relay*** in MySQL only.**
+Clear the table *relay* **in MySQL only.**
 
 # RETURN VALUE
 

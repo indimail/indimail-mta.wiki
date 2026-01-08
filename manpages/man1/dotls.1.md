@@ -4,7 +4,7 @@ dotls - Generic TLS/SSL protocol wrapper for non-TLS programs
 
 # SYNOPSIS
 
-**dotls** \[-nNdcLftDMCTz \] \[-s smtp\|pop3\|imap\] *prog* *arg ...*
+**dotls** \[-nNdcLftDMCTz \] \[-s smtp\|pop3\|imap\] *prog* *arg* *...*
 
 # DESCRIPTION
 

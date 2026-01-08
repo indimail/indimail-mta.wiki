@@ -114,7 +114,7 @@ a MIME delivery status notification.
 > the **-m**, since the salutation inserted into the message includes
 > the senders name, which may contain 8-bit characters. Example:
 >
-> >     Content-Type: text/plain; format=flowed; delsp=yes;
+> > Content-Type: text/plain; format=flowed; delsp=yes;
 > >                   charset="iso-8859-1"
 > >
 > >     Mary had a little lamb,  
@@ -138,7 +138,7 @@ a MIME delivery status notification.
 > generates the DSN. Note that the **-A** option should still be used in
 > addition to **-M** in order to set the From: header on the
 > autoresponse. **-M** sets the DSN address only. The **-M** option
-> automatically sets **-T replydsn**
+> automatically sets **-T** **replydsn**
 
 -R *type*
 
@@ -341,7 +341,7 @@ a MIME delivery status notification.
 
 In .mailfilter:
 
->     cc "| mailbot -T replydraft -l ./Maildir/.Vacation \
+> cc "| mailbot -T replydraft -l ./Maildir/.Vacation \
 >             -d autoresponsedb \
 >             -A From: info@domain.com /usr/bin/sendmail -f "
 >     to "./Maildir"

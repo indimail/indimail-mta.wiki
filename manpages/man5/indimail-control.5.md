@@ -80,7 +80,7 @@ Once you define QREGEX, the corresponding pattern file gets disabled
 The following table lists all control files other than *me*. See the
 corresponding man pages for further details.
 
->     control	default	used by
+> control	default	used by
 >
 >     accesslist (none) qmail-smtpd
 >     authdomains (none) qmail-smtpd

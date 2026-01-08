@@ -404,21 +404,21 @@ post.
 
 <!-- -->
 
-**-0* mainlist@mainhost***  
+**-0 *mainlist@mainhost***  
 *dir**/sublist*** is created with \`\`mainlist@mainhost''.
 **dir**/ezmlm-reject**** is not used in *dir**/editor*** to avoid
 rejecting messages that the main list has accepted.
 
 <!-- -->
 
-**-3* fromarg***  
+**-3 *fromarg***  
 The list is set up to add \`\`from'' to *dir**/headerremove*** and
 **From: fromarg** to *dir**/headeradd***. This replaces the incoming
 \`\`From:'' header as desirable for some announcement lists.
 
 <!-- -->
 
-**-4* tstdigopts***  
+**-4 *tstdigopts***  
 *tstdigopts* will be used as the arguments for **ezmlm-tstdig(1)** in
 *dir**/editor***. This must be both switches and their arguments for
 **ezmlm-tstdig(1)**. **NOTE**: This is pointless, unless the list is
@@ -426,7 +426,7 @@ also set up for digests with the **-d** switch.
 
 <!-- -->
 
-**-5* owner@ownerhost***  
+**-5 *owner@ownerhost***  
 *owner@ownerhost is placed in* *dir**/owner*** so that mail to
 \`\`list-owner'' is forwarded to that address, rather than being stored
 in *dir**/Mailbox***. If the address does not start with an underscore
@@ -434,25 +434,25 @@ or alphanumeric character, the argument must start with an ampersand.
 
 <!-- -->
 
-**-6* plugin:host:port:user:password:datab:table***  
+**-6 *plugin:host:port:user:password:datab:table***  
 The string, followed by the list name is placed in *dir**/subdb***,
 indicating what subscriber database plugin and parameters to use.
 
 <!-- -->
 
-**-7* /msgmodPath***  
+**-7 */msgmodPath***  
 *msgmodPath* is placed in *dir**/modpost*** is the list is set up for
 message moderation with the **-m** switch.
 
 <!-- -->
 
-**-8* /submodPath***  
+**-8 */submodPath***  
 *submodPath* is placed in *dir**/modsub*** is the list is set up for
 subscription moderation with the **-s** switch.
 
 <!-- -->
 
-**-9* /remoteAdminPath***  
+**-9 */remoteAdminPath***  
 *remoteAdminPath* is placed in *dir**/remote*** is the list is set up
 for remote administration with the **-r** switch.
 

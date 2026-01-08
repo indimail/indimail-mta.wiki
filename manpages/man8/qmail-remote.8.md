@@ -282,7 +282,7 @@ After this letter comes a human-readable description of what happened.
 
 The recipient reports will always be printed in the same order as
 **qmail-remote**'s *recip* arguments. Note that in failure cases there
-may be fewer recipient reports than * recip* arguments.
+may be fewer recipient reports than *recip* arguments.
 
 If **ONSUCCESS_REMOTE** environment variable is defined and points to a
 program, **qmail-remote** will execute the same, with uid *qmailr*, on
@@ -360,7 +360,7 @@ modulus operator with the current time to pick a single IP address.
 *outgoingip.host*  
 file having a local IP address to be bound on socket and used on
 outgoing connections. *host* is the domain or host to which the mail is
-being delivered. * outgoingip.host* takes precedence over *outgoingip*.
+being delivered. *outgoingip.host* takes precedence over *outgoingip*.
 You can also set the IP address for outgoing connection by setting the
 environment variable **OUTGOINGIP**. **OUTGOINGIP** overrides the
 control files *outgoingip* and *outgoingip.host*. You can have multiple
@@ -373,7 +373,7 @@ modulus operator with the current time to pick a single IP address.
 file having local IP addresses to be bound based on envelope sender
 domain or envelope sender address. Each binding has the form
 *domain*:*local-ip*, or *sender_addr*:*local-ip* , without any extra
-spaces. If *domain* matches * host*, or *sender_addr* matches * sender*,
+spaces. If *domain* matches *host*, or *sender_addr* matches *sender*,
 **qmail-remote** will bind the local side of the socket for the outgoing
 connection to *local-ip*. *local-ip* may be empty; this tells
 **qmail-remote** to let the OS choose the local address for outgoing
@@ -387,9 +387,9 @@ connections as usual. *domainbindings* may include wildcards:
 
 Here the connection for any message with an envelope sender address
 ending with **.example.com** (but not **example.com** itself) is bound
-to local address ** 5.6.7.9**, while envelope senders in **example.com**
+to local address **5.6.7.9**, while envelope senders in **example.com**
 (but not **user1@example.com** itself) are bound to **5.6.7.8**, and
-senders in **heaven.af.mil** are bound to ** 1.2.3.4**. Connection for
+senders in **heaven.af.mil** are bound to **1.2.3.4**. Connection for
 message with an envelope sender address of **user1@example.com** gets
 bound to **6.5.4.3**. All other outgoing connections (including messages
 with the null return-path) use the OS-chosen default local address. If
@@ -398,7 +398,7 @@ you have the following line,
      :1.2.3.5
 
 then all connections with address not matching any line in
-*domainbindings*, will get bound to **1.2.3.5**. The ** qmail** system
+*domainbindings*, will get bound to **1.2.3.5**. The **qmail** system
 does not protect you if you specify an invalid local address to bind to.
 *domainbindings* takes precedence over *outgoingip*. The name for
 domainbindings control file can be configured by setting

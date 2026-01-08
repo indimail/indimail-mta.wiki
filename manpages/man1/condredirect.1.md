@@ -31,7 +31,7 @@ exist), **condredirect** exits 0, so the rest of **.qmail** will be
 processed as usual.
 
 With the **-r** option, if *program* exits anything else (or doesn't
-exist), **condredirect forwards the mail message to ***newaddress* and
+exist), **condredirect forwards the mail message to** *newaddress* and
 then exits 99, so further commands in **.qmail** are ignored. If
 *program* exits 0, **condredirect** also exits 0, so that the rest of
 **.qmail** will be processed as usual.
@@ -50,7 +50,7 @@ directory (for any uid).
 make sure to also add a line specifying delivery to your normal mailbox.
 
 **condredirect** rewrites the sender using Sender Rewriting Scheme if
-*SRS*** has been configured. See indimail-srs**(5) for information on
+*SRS* **has been configured. See indimail-srs**(5) for information on
 how to do this.
 
 # SEE ALSO

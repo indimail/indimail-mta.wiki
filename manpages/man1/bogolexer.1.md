@@ -29,7 +29,7 @@ question point ?.
 
 The **-v** option increases the verbosity level.
 
-The **-x ***flags* option allows setting of debug flags for printing
+The **-x** *flags* option allows setting of debug flags for printing
 debug messages.
 
 The **-c***filename* option tells bogolexer to read the config file
@@ -40,10 +40,10 @@ The **-C** option prevents bogolexer from reading configuration files.
 The **-D** option redirects the debugging output to stdout (it defaults
 to stderr).
 
-The **-I ***filename* option tells bogolexer to read its input from the
+The **-I** *filename* option tells bogolexer to read its input from the
 specified file, rather than from *stdin*.
 
-The **-O ***filename* option tells bogolexer to write its output to the
+The **-O** *filename* option tells bogolexer to write its output to the
 specified file, rather than to *stdout*.
 
 The **-V** option prints the version number and exits.

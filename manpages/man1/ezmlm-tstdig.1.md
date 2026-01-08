@@ -49,7 +49,7 @@ otherwise.
 
 This is an example script for ezmlm-tstdig usage.
 
->     #!/bin/sh
+> #!/bin/sh
 >     #usage: script dir diglist@host
 >     #digest if > 64 kbytes message bodies,
 >     #          > 30 messages, or

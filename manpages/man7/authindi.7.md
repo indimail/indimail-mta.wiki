@@ -4,15 +4,15 @@ authlib - Courier Authentication Library
 
 # SYNOPSIS
 
-**authpam** *command* \[ *arg ...* \]
+**authpam** *command* \[ *arg* *...* \]
 
-**authpwd** *command* \[ *arg ...* \]
+**authpwd** *command* \[ *arg* *...* \]
 
-**authshadow** *command* \[ *arg ...* \]
+**authshadow** *command* \[ *arg* *...* \]
 
-**authindi** *command* \[ *arg ...* \]
+**authindi** *command* \[ *arg* *...* \]
 
-**authcustom** *command* \[ *arg ...* \]
+**authcustom** *command* \[ *arg* *...* \]
 
 # DESCRIPTION
 
@@ -86,7 +86,7 @@ are required in most situations.
 
 2\. The application executes the following command:
 
->     LOGIN AUTHMODULE1 AUTHMODULE2 ... APP
+> LOGIN AUTHMODULE1 AUTHMODULE2 ... APP
 
 LOGIN is a full pathname to an application that reads the authentication
 information, such as the userid and a password. Arguments to LOGIN are
@@ -227,6 +227,8 @@ can be used to quickly create a compliant login process, and its
 corresponding application. The login process should be structured as
 follows:
 
+> 
+
 ## A SAMPLE LOGIN PROCESS
 
     int main(int argc, char **argv)
@@ -262,6 +264,8 @@ authentication module, and runs it.
 
 The application process is even simpler:
 
+> 
+
 ## A SAMPLE APP PROCESS
 
     int main(int argc, char **argv)
@@ -279,6 +283,8 @@ login process, and doesn't return.
 ## INSIDE AN AUTHENTICATION MODULES
 
 An authentication module needs to define the following structure:
+
+> 
 
 ## STRUCT AUTHSTATICINFO
 
@@ -310,6 +316,8 @@ function pointer, which may be NULL. If it's not null, **auth_func**
 should not reset the userid, groupid, or the home directory of this
 process, but should instead initialize the authinfo structure, which is
 defined as follows:
+
+> 
 
 ## STRUCT AUTHINFO
 
@@ -383,6 +391,8 @@ password functionality.
 This authentication library contains several functions and macros that
 can be helpful in building authentication modules.
 
+> 
+
 ## TURNING AUTH_FUNC INTO A MODULE
 
     #define MODULE  auth_func
@@ -398,7 +408,7 @@ authentication-related code may find convenient.
 
 # FILES
 
-* /etc/indimail/authmodulelist* - list of authentication modules read by
+*/etc/indimail/authmodulelist* - list of authentication modules read by
 applications that directly link with *authlib*
 
 # SEE ALSO

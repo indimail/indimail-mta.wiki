@@ -240,7 +240,7 @@ RCFiles are sought in users' home directories.
 
 Here is an example menu (comment character is \`#', delimiter is \`:'):
 
->     #!./flash -b.
+> #!./flash -b.
 >     #
 >     # test.menu	-	sample menu implementation for flash
 >     #			to try it out type:

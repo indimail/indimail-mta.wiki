@@ -127,11 +127,11 @@ be shared between multiple clients.
 First, you need to create a collection of sharable folders, as a
 separate maildir:
 
->     maildirmake -S /usr/local/share/maildirs/notices
+> maildirmake -S /usr/local/share/maildirs/notices
 
 Then, create individuals folders that will be accessed in shared mode:
 
->     maildirmake -s write -f Weekly /usr/local/share/maildirs/notices
+> maildirmake -s write -f Weekly /usr/local/share/maildirs/notices
 
 In this example, the "Weekly" folder is created, with read/write access
 to everyone. Multiple folders can be created in the same maildir, with
@@ -143,7 +143,7 @@ Use the **--add** and **--del** options to add a sharable maildir to an
 existing maildir. Client software that implements this extension will
 now know where to find sharable folders:
 
->     maildirmake --add notices=/usr/local/share/maildirs/notices $HOME/Maildir
+> maildirmake --add notices=/usr/local/share/maildirs/notices $HOME/Maildir
 
 \$HOME/Maildir is your main maildir. The argument to **-add** is
 *nick*=*path*. *nick* is a nickname for this collection of sharable
@@ -162,7 +162,7 @@ access the sharable maildir. Alternatively the file
 /etc/indimail/maildirshared can be created, to specify a default set of
 sharable maildirs. Each line in this file takes the following format:
 
->     nick<tab>path
+> nick<tab>path
 
 *nick* is a short nickname for the sharable maildir, \<tab\> is a single
 tab character, *path* is the pathname to the sharable maildir.
@@ -255,7 +255,7 @@ Updating from pre-unicode versions involves:
 The **--checkutf8** and **--convutf8** options to **maildirmake**
 convert a single maildir to the new unicode format:
 
->     $ ./maildirmake --checkutf8 ~/Maildir ~/.mailfilter
+> $ ./maildirmake --checkutf8 ~/Maildir ~/.mailfilter
 >     Checking /home/mrsam/Maildir:
 >     Mail filter to INBOX.R&AOk-sum&AOk- updated to INBOX.Résumé
 >     Subscription to INBOX.R&AOk-sum&AOk- changed to INBOX.Résumé
@@ -274,7 +274,7 @@ convert a single maildir to the new unicode format:
 to Unicode, but without making any actual changes. **--convutf8** does
 the conversion for real. The first required parameter is the maildir to
 convert. The second parameter is optional, and specifies the
-corresponding **maildrop** filtering recipe, *but only if SqWebMail*
+corresponding **maildrop** filtering recipe, *but only if* *SqWebMail*
 generates the mail filtering recipes. SqWebMails mail filtering recipes
 are parsable, and can be automatically-converted.
 Non-SqWebMail-generated .mailfilters cannot be converted automatically.

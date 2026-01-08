@@ -5,7 +5,7 @@ domain limits
 
 # SYNOPSYS
 
-**vmoddomain \[ ***options* \] *virtual_domain*
+**vmoddomain \[** *options* \] *virtual_domain*
 
 # DESCRIPTION
 

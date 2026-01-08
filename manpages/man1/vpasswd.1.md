@@ -19,7 +19,7 @@ encryption method used and this then determines how the rest of the
 password string is interpreted. The following values of
 **PASSWORD_HASH** are supported:
 
->     PASSWORD_HASH Value	Description
+> PASSWORD_HASH Value	Description
 >     0	DES encryption (shouldn't be used)
 >     1	MD5 encryption (shouldn't be used)
 >     2	SHA256 encryption

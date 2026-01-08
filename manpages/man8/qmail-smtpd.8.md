@@ -572,7 +572,7 @@ match is used.
 <!-- -->
 
 *badmailpatterns*  
-gives **qmail-smtpd ** the ability to filter E-Mails by comparing the
+gives **qmail-smtpd** the ability to filter E-Mails by comparing the
 sender address with a REGEX pattern in *badmailpatterns*.
 
     Example:
@@ -915,14 +915,14 @@ variable **MAXRECIPIENTS** overrides the value in this control file.
 Maximum number of bytes allowed in a message, or 0 for no limit.
 Default: 0. If a message exceeds this limit, **qmail-smtpd** returns a
 permanent error code to the client; in contrast, if the disk is full or
-** qmail-smtpd** hits a resourcs limit, ** qmail-smtpd** returns a
+**qmail-smtpd** hits a resourcs limit, **qmail-smtpd** returns a
 temporary error code. If you define the environment variable
 **DATABYTES_NOTIFY**, then the recipient gets notified in case a message
 is bounced back to the sender due to crossing the databyte limit.
 
 *databytes* counts bytes as stored on disk, not as transmitted through
-the network. It does not count the ** qmail-smtpd** Received line, the
-** qmail-queue**(8) Received line, or the envelope.
+the network. It does not count the **qmail-smtpd** Received line, the
+**qmail-queue**(8) Received line, or the envelope.
 
 If the environment variable **DATABYTES** is set, it overrides
 *databytes*.
@@ -1081,7 +1081,7 @@ argument given to **HELO** or **EHLO** command.
 <!-- -->
 
 *rcpthosts*  
-Allowed RCPT domains. If *rcpthosts is supplied, ***qmail-smtpd** will
+Allowed RCPT domains. If *rcpthosts is supplied,* **qmail-smtpd** will
 reject any envelope recipient address with a domain not listed in
 *rcpthosts*.
 
@@ -1135,8 +1135,8 @@ Addresses in *relayclients* may be wildcarded:
 *relaymailfrom*  
 envelope senders (MAIL FROM) listed in this file will be allowed to
 relay independently of the **RELAYCLIENT** environment variable. Entries
-in *relaymailfrom * can be E-Mail addresses, or just the domain (with
-the @ sign). Unlike *relaydomains* native addresses should be entered. A
+in *relaymailfrom* can be E-Mail addresses, or just the domain (with the
+@ sign). Unlike *relaydomains* native addresses should be entered. A
 line in *relaymailfrom* may be of the form **@***host*, meaning every
 address at *host*. *relaymailfrom* can also be in **cdb** format. If
 *relaymailfrom.cdb* is present, it will be searched first. Examples:
