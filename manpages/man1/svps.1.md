@@ -4,12 +4,13 @@ svps - prints the status of all services started by **svscan**
 
 # SYNOPSIS
 
-**svps** \[--*all* \| -a\] \[--*main* \| -m\] \[--*logs* \| -l\]
-\[--*hup* \| -h \| \] \[--*term* \| -t \| \] \[--no-pager \| -n\]
+**svps** \[--**all** \| -a\] \[--**main** \| -m\] \[--**logs** \| -l\]
+\[--**hup** \| -h\] \[--**term** \| -t\] \[-**-no-pager** \| -n\]
+\[--**display_tree** \| -T\] \[--**servicedir**=*dir*\]
 
 # DESCRIPTION
 
-**svps** prints one human-readable line for all supervise services
+**svps** prints one human-readable line for each supervise service
 started by *svscan*(8). It prints human readable information for each
 directory where **supervise**(8) is successfully running and reporting
 the status information maintained by **supervise**(8).
@@ -85,10 +86,15 @@ displayed.
 
 Status can be down, wait or up. When service is in wait status, svps
 will display the number of seconds supervise will wait before starting
-it up. The process id can be of the service (pid) or the supervise
-process (spid)
+it up. The process id can be pid of the service (pid) or the pid of the
+supervise process (spid).
 
 # OPTIONS
+
+--*servicedir*=*dir*  
+Use *dir* as the service directory
+
+<!-- -->
 
 --*all* or -a  
 Print status for both main and log processes
@@ -141,4 +147,7 @@ Do not use print output through a pager
 [svok(8)](https://github.com/indimail/indimail-mta/wiki/svok.8),
 [svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
 [svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
+ps(1)
+pgrep(1)
+pstree(1)
 [indimail-services(7)](https://github.com/indimail/indimail-mta/wiki/indimail-services.7),

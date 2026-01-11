@@ -12,31 +12,31 @@ svstat - print status of services monitored by **supervise**(8).
 directory. **svstat** prints one human-readable line for each directory,
 saying whether **supervise**(8) is successfully running in that
 directory, and reporting the status and process information maintained
-by **supervise**(8). The information printed is the **status** and
-**pid**. The **status** is one of *up*, *down* or *wait*. In case the
-service status is *up*, **pid** is the process id of the service. In
-case the status is either *down* or *wait*, **pid** will be the process
-id of the supervise process.
+by **supervise**. The information printed is the **status** and **pid**.
+The **status** is one of *up*, *down* or *wait*. In case the service
+status is *up*, **pid** is the process id of the service. In case the
+status is either *down* or *wait*, **pid** will be the process id of the
+**supervise** process.
 
-    # this service is up. here the pid of qmail-qmtpd is 153985
+    # this service is up. here the pid of qmail-qmtpd is 762703
     $ svstat /service/qmail-qmtpd.209
-    /service/qmail-qmtpd.209: up 6696 seconds pid 153985
+    /service/qmail-qmtpd.209: up 64849.402144999 seconds pid 762703
 
-    # this service is down. here the pid of supervise is 153899
+    # this service is down. here the pid of supervise is 762596
     $ svstat /service/qmail-qmqpd.628
-    /service/qmail-qmqpd.628: down 6776 seconds spid 153899
+    /service/qmail-qmqpd.628: down 3453.701675999 seconds spid 762596
 
     # this service is waiting for a dependent service to be up
-    # It has been waiting for the past 8 seconds. The pid
-    # 153976 is the pid of the supervise process
+    # It has been waiting for the past 96 seconds. The pid
+    # 762630 is the pid of the supervise process
     $ svstat /service/inlookup.infifo
-    /service/inlookup.infifo: wait 8 seconds spid 153976
+    /service/inlookup.infifo: wait 96.530758999 seconds spid 762630
 
-    # this service has already waited 4 seconds since a dependent
-    # serivce came up. It will further wait for 26 seconds. The pid
-    # 153976 is the pid of the supervise process
+    # this service has already waited 3.28 seconds since a dependent
+    # service came up. It will further wait for 7 seconds. The pid
+    # 762630 is the pid of the supervise process
     $ svstat /service/inlookup.infifo
-    /service/inlookup.infifo: wait 4 seconds spid 153976 remaining 26 seconds
+    /service/inlookup.infifo: wait 3.285475999 seconds spid 762630 remaining 7 seconds
 
 If the argument to **svscan** names just one directory, then the return
 value will reflect various status of a service as below

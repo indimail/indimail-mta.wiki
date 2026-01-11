@@ -16,19 +16,20 @@ or */var/run* tmpfs filesystem (depending on your operating system). You
 can disable the creation and use of this tmpfs filesystem by setting
 **DISABLE_RUN** environment variable. From now onwards, we will refer to
 */var/run* as */run*. **svscan** also opens
-*/run/svscan/dir/supervise/lock* in exclusive mode to prevent multiple
-copies of supervise running for the same service. It exits 100 if it
-cannot open */run/svscan/dir/supervise/lock*. The directory
+*/run/svscan/dir/supervise/lock* in exclusive mode (1) to prevent
+multiple copies of supervise running for the same service. It exits 100
+if it cannot open */run/svscan/dir/supervise/lock*. The directory
 */run/svscan/dir* must be writable for **supervise**. This directory is
 used to maintain status information in binary format and also create few
-named pipes. The status information can be read by **svstat**(8). If
-**DISABLE_RUN** is set, or if your system doesn't have the */run*,
-*dir/supervise* will be created in *orig/dir* directory where *orig* is
-the directory in which *dir* is present. *orig* is usually */service* on
-most systems. The use of */run* tmpfs filesystem allows **supervise** to
-be used on systems where the root filesystem is read-only. So,
-*/run/svscan*/*dir*/*supervise* is equivalent to *dir/supervise* when
-**run** tmpfs filesystem.
+named pipes or **fifo**(7). The status information can be read by
+**svstat**(8). The format of the status file is described in another
+section below. If **DISABLE_RUN** is set, or if your system doesn't have
+the */run*, *dir/supervise* will be created in *orig/dir* directory
+where *orig* is the directory in which *dir* is present. *orig* is
+usually */service* on most systems. The use of */run* tmpfs filesystem
+allows **supervise** to be used on systems where the root filesystem is
+read-only. So, */run/svscan*/*dir*/*supervise* is equivalent to
+*dir/supervise* when **run** tmpfs filesystem is present.
 
 **supervise** then executes *./init* if it exists. In case *./init*
 exits with non-zero status, it pauses for 60 seconds before restarting
@@ -55,106 +56,118 @@ when the environment variable **SETPGID** is set, the command started by
 Setting the process Group ID is required to monitor *./run* reliably
 when *./run* has a command which forks in the background. It is also
 required in such cases to make **svc**(8) command operate and control
-**supervise** reliably for such forked daemon/commands in *./run*.
-*./run* is passed two command line arguments with *dir* as argv\[1\] and
-*how* as argv\[2\] (*how* is explained later in this document). You can
-also prefix such commands in *./run* with **fghack**(1) instead of
-setting the sticky bit on *./run*. **supervise** uses the self pipe
-trick to handle all SIGCHLD events reliably. This requires the use of
-two file descriptors for the selfpipe.
+**supervise** reliably for such forked daemon/commands in *./run*. You
+can also prefix such commands in *./run* with **fghack**(1) instead of
+setting the sticky bit on *./run*. **supervise** uses the selfpipe trick
+(2) to handle all SIGCHLD events reliably. This requires the use of two
+file descriptors for the selfpipe. *./run* is passed two command line
+arguments with *dir* as argv\[1\] and *how* as argv\[2\] (*how* is
+explained later in this document).
 
 If the directory *./variables* exists, **supervise** sets environment
 variables before calling *./run* using *envdir*(8). Files in
-*./variables* directory must be compatible for **envdir**(8). If the
+*./variables* directory must be compatible for **envdir**. If the
 directory *./variables* doesn't have execute permissions for **others**
 group, all existing environment variables will be cleared before setting
 environment variables for *./run*.
 
-**supervise** uses */run/svscan*/*dir*/*supervise/control* fifo to read
-commands from **svc**(8). You can use **svc**(8) give commands to
-**supervise**(8). You can give commands to **supervise** even if the
-file *dir*/down exists.
+**supervise** uses */run/svscan*/*dir*/*supervise/control* named pipe to
+read commands from **svc**. You can use **svc** give commands to
+**supervise**. You can give commands to **supervise** even if the file
+*dir*/down exists.
 
 On receipt of **SIGTERM**, **supervise** sends **SIGTERM** followed by
 **SIGCONT** to its child. If running in subreaper mode or when
 **SETPGID** is set, **supervise** uses **killpg**(3) to send the
 signals, else **kill**(2) is used to send signals.
 
-if the file *dir*/shutdown exists **supervise**(8) executes *shutdown*
-when asked to exit or on receipt of **SIGTERM**. *dir* is passed as the
-first argument and the pid of the process that exited is passed as the
-second argument to *shutdown*.
+if the file *dir*/shutdown exists **supervise** executes *shutdown* when
+asked to exit or on receipt of **SIGTERM**. *dir* is passed as the first
+argument and the pid of the process that exited is passed as the second
+argument to *shutdown*.
 
-if the file *dir*/alert exists **supervise**(8) executes *alert*
-whenever *./run* exits. *dir* is passed as the first argument, the pid
-of the process that exited is passed as the second argument, the exit
-value or signal (if killed by signal) is passed as the third argument to
-*alert*. The fourth argument is either of the strings *exited* or
-*stopped* / *signalled*.
+if the file *dir*/alert exists **supervise** executes *alert* whenever
+*./run* exits. *dir* is passed as the first argument, the pid of the
+process that exited is passed as the second argument, the exit value or
+signal (if killed by signal) is passed as the third argument to *alert*.
+The fourth argument is either of the strings *exited* or *stopped* /
+*signalled*.
 
-**supervise**(8) may exit immediately after startup if it cannot find
-the files it needs in *dir* or if another copy of **supervise**(8) is
-already running in *dir*. Once **supervise**(8) is successfully running,
-it will not exit unless it is killed or specifically asked to exit. On a
-successful startup **supervise**(8) opens the fifo
+**supervise** may exit immediately after startup if it cannot find the
+files it needs in *dir* or if another copy of **supervise** is already
+running in *dir*. Once **supervise** is successfully running, it will
+not exit unless it is killed or specifically asked to exit. On a
+successful startup **supervise** opens the named pipe
 */run/svscan*/*dir*/*supervise*/*ok* in O_RDONLY\|O_NDELAY mode. You can
-use **svok**(8) to check whether **supervise**(8) is successfully
-running. You can use **svscan**(8) to reliably start a collection of
-**supervise**(8) processes. **svscan** mirrors the service directory in
-*/run* or */var/run* directory (whichever is found first). So
-*/run/svscan*/*dir* will be analogous to /service/*dir*. If started by
-**svscan**, error messages printed by **supervise**(8) will go the
-standard error output of **svscan**(8) process. In such a case it will
-be the log file */var/log/svc/svscan/current*.
+use **svok**(8) to check whether **supervise** is successfully running.
+You can use **svscan** to reliably start a collection of **supervise**
+processes. **svscan** mirrors the service directory in */run* or
+*/var/run* directory (whichever is found first). So */run/svscan*/*dir*
+will be analogous to /service/*dir*. If started by **svscan**, error
+messages printed by **supervise** will go the standard error output of
+**svscan** process. In such a case it will be the log file
+*/var/log/svc/svscan/current*.
 
-**supervise**(8) can wait for another service by having a file named
-*dir*/*wait*. This file has two lines. The first line is time *t* in
-seconds and the second line is a service name *w*. In such a case, the
-service in *dir* will wait *t* seconds after service *w starts up
-successfully. The amount of time t* is limited to a max of 32767 secs.
-Any value above this value will be limited to 60 secs. The wait for
-another service is implemented by opening
-*/run/svscan*/*dir*/*supervise*/*up* in write mode.
+**supervise** creates and opens the following named pipes / FIFOs with
+**O_RDONLY\|O_NDELAY** mode. **supervise** will exit if it has trouble
+creating and opening these named pipes. See **open**(2) for description
+of **O_RDONLY**, **O_WRONLY**, **O_NDELAY**.
 
-*supervise*(8) opens */run/svscan*/*dir*/*supervise*/*up* in read mode
-just after it executes *./run*. Hence, if service *w* is up, write on
+- *dir*/*supervise*/*control* - for reading commands from clients like
+  **svc**.
+
+- *dir*/*supervise*/*ok* - clients can open this in write mode
+  (O_WRONLY) to test if **supervise** is running in *dir*. If write
+  returns, it means **supervise** is running.
+
+- *dir*/*supervise*/*up* - clients can open this in write mode
+  (O_WRONLY) to test if service in *dir* is up. Any client that opens
+  this named pipe in O_WRONLY mode, will block until the service *dir*
+  is up. If write returns, it means service in *dir* has executed
+  *dir*/*run*. **svc** is one such client (-w option) that can be used
+  to check if a service is up.
+
+- *dir*/*supervise*/*dn* - clients can open this in write mode to test
+  if service in *dir* is down. This works like exactly like
+  *dir*/*supervise*/*up*. **svc** (-W option) can be used to check if a
+  service is down.
+
+*supervise* opens */run/svscan*/*dir*/*supervise*/*up* in read mode just
+after it executes *./run*. Hence, if service *w* is up, write on
 */run/svscan*/*w*/*supervise*/*up* returns immediately. If service *w*
 is down, the write will block until *w* is up and running. If service
 *w* doesn't have **supervise** running, **supervise** will wait for 60
 seconds before attempting to open the file *w*/*supervise*/*up* again in
 read mode. The default value of 60 seconds gets overriden by the
-**SCANINTERVAL** environment variable used by **svscan**(8). If service
-*w* doesn't exist, *dir*/*wait* will be ignored.
+**SCANINTERVAL** environment variable used by **svscan**. If service *w*
+doesn't exist, *dir*/*wait* will be ignored.
 
-*supervise*(8) opens */run/svscan*/*dir*/*supervise*/*dn* fifo in read
-mode, when asked to bring down a service, using **svc** (-d or -r
+*supervise* opens */run/svscan*/*dir*/*supervise*/*dn* named pipe in
+read mode, when asked to bring down a service, using **svc** (-d or -r
 option). It opens this named pipe after issuing the TERM, CONT signal to
 the service. Hence, if service*w* is down, write on *w*/*supervise*/*dn*
 returns immediately. if service *w* is up, the write will block until
 *w* is down.
 
-**supervise**(8) creates and opens the following FIFOs with
-O_RDONLY\|O_NDELAY mode. See open(2) for description of O_RDONLY,
-O_NDELAY
-
-- *dir*/*supervise*/*control* - for reading commands from clients like
-  **svc**(8).
-
-- *dir*/*supervise*/*ok* - clients can open this in write mode
-  (O_WRONLY) to test if **supervise**(8) is running in *dir*. If write
-  returns, it means **supervise**(8) is running.
-
-- *dir*/*supervise*/*up* - clients can open this in write mode
-  (O_WRONLY) to test if service *dir* is up. Any client that opens this
-  fifo in O_WRONLY mode, will block until the service *dir* is up. If
-  write returns, it means service *dir* has executed *dir*/*run*.
-  **svc**(8) is one such client (-w option) that can be used to check if
-  a service is up.
-
-- *dir*/*supervise*/*dn* - clients can open this in write mode to test
-  if service *dir* is down. This works like exactly like
-  *dir*/*supervise*/*up*. **svc**(8) (-W option) can be used to check if
-  a service is down.
+**supervise** can wait for another service by having a file named
+*dir*/*wait*. This file has two lines. The first line is time *t* in
+seconds and the second line is a directory *w* for another supervise
+service. If *w* does not begin with '/', then it is assumed that the
+service for which supervise needs to wait is represented by *..*/*w*. If
+*w* begins with '/', then it represents a supervise service in a
+different base directory, probably being managed by another **svscan**
+process. By having *dir*/*wait* file, the supervise service for *dir*
+will wait *t* seconds after supervise service for *w* starts up
+successfully. The amount of time *t* is limited to a max of 32767 secs.
+Any value above this value will be limited to 60 secs. When *w* doesn't
+start with '/', the wait for another service is implemented by opening
+the named pipe *..*/*w*/*supervise*/*up* in **O_WRONLY** mode. When *w*
+starts with '/', then supervise will open the named pipe
+*w*/*supervise*/*up* in **O_WRONLY** mode. When using the wait feature,
+you can make supervise use a named pipe other than *up* by setting the
+environment variable **UPFIFO**. This allows supervise to wait for a
+non-supervise service, where the named fifo is opened by an external
+application.
 
 **supervise** logs informational, warning and error messages to
 descriptor 2. Informational messages can be turned on by setting the
@@ -206,19 +219,36 @@ argmument, **svalert** is passed two arguments. *dir* is passed as the
 first argument and the pid of the process that exited is passed as the
 second argument.
 
-**supervise** sets **PPID** environment variable for all it's childern,
-as the process id of the supervise process.
+**supervise** sets **PPID** environment variable as its PID (process ID)
+for all it's children.
+
+# STATUS FILE FORMAT
+
+The file *supervise/status* is used by **supervise** to write it's PID
+and status information. This file can be read by **svstat** to display a
+human readable status of **supervise** and the service it is running.
+
+| Byte Description |  |
+|:---|:---|
+| 0-12 TAI64N label |  |
+| 12-15 PID of the supervise or service |  |
+| 16 If service is paused (1 - paused, 0 - not paused) |  |
+| 17 Wants to be up or down ('u' - up, 'd' - down) |  |
+| 18-19 Short integer for wait interval when waiting for another service. |  |
+| (\> 0 - wait interval, \< -1 - wait indefinitely) |  |
+| 20 Up or Down (0 - down, 1 - up) |  |
 
 # EXIT VALUE
 
-**supervise** is designed to run forever after startup. However, it can
+**supervise** is designed to run forever after startup. However, it will
 exit 100 during startup, if it fails to open *dir/supervise/lock*, or
-exit 111 if it a encounters a system error.
+exit 111, if it a encounters a system error.
 
-# NOTE
+# NOTES
 
-The file *dir/supervise/lock* is opened in exclusive mode using
-**lock(fd, LOCK_EX \| LOCK_NB)** or **lockf(fd, 2, 0)**.
+    1. The file dir/supervise/lock is opened in exclusive mode using
+       lock(fd, LOCK_EX | LOCK_NB) or lockf(fd, F_TLOCK, 0).
+    2. The Self Pipe Trick - https://cr.yp.to/docs/selfpipe.html
 
 # SEE ALSO
 [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8),
@@ -227,6 +257,9 @@ The file *dir/supervise/lock* is opened in exclusive mode using
 [minisvc(8)](https://github.com/indimail/indimail-mta/wiki/minisvc.8),
 [multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8),
 open(2)
+mkfifo(3)
+fifo(7)
+pipe(7)
 [pgrphack(8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8),
 [readproctitle(8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8),
 [setlock(8)](https://github.com/indimail/indimail-mta/wiki/setlock.8),

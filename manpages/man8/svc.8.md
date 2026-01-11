@@ -4,7 +4,7 @@ svc - controls services monitored by **supervise**(8).
 
 # SYNOPSIS
 
-**svc** \[ **-udopchaitkx** \] *services*
+**svc** \[ **-udropchaitqUkGwWTx12** \] *services*
 
 # DESCRIPTION
 
@@ -101,9 +101,9 @@ Wait. **svc**(8) will wait for *service* to be up. **supervise**(8)
 opens the named pipe *service*/*up* after executing *service*/*run*.
 **svc** opens this named pipe in O_WRONLY mode in blocking mode, thus
 making **svc** wait till the named pipe is opened by **supervise**. This
-option can be used by any program to wait for a supervised service. This
-can also be used by **supervise** to setup inter-dependencies between
-services.
+option can be used by any program to wait for a supervised service to be
+up. This can also be used by **supervise** to setup inter-dependencies
+between services.
 
 <!-- -->
 
@@ -113,13 +113,14 @@ opens the named pipe *service*/*dn* after sending TERM folowed by CONT
 signal to *service*, when svc -d option is used. **svc** opens this
 named pipe in O_WRONLY mode in blocking mode, thus making **svc** wait
 till the named pipe is opened by **supervise**. This option can be used
-by any program to wait for a supervised service.
+by any program to wait for a supervised service to go down.
 
 <!-- -->
 
 **-T *timeout***  
 Use *timeout* as timeout when waiting for service to be up or down (-w
-or -W options)
+or -W options). If *timeout* is not specfied, **svc** will wait
+indefinitely.
 
 <!-- -->
 
@@ -133,7 +134,8 @@ you use this option on a stable system, you're doing something wrong;
 **svc** returns 0 if all operations succeeded, 1 if it was not able to
 open *service*/*supervise*/*control*, 2 if **supervise** for service
 *service* is not running and 3 for timeout. The return value cannot be
-used reliably when **svc** is passed multiple arguments.
+used reliably when **svc** is passed multiple directories as argument
+for multiple services.
 
 # SEE ALSO
 [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8),
