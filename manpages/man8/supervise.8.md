@@ -79,7 +79,9 @@ read commands from **svc**. You can use **svc** give commands to
 On receipt of **SIGTERM**, **supervise** sends **SIGTERM** followed by
 **SIGCONT** to its child. If running in subreaper mode or when
 **SETPGID** is set, **supervise** uses **killpg**(3) to send the
-signals, else **kill**(2) is used to send signals.
+signals, else **kill**(2) is used to send signals. If the environment
+variable **SHUTDOWN_SIGNAL** is set, **supervise** will use the value of
+**SHUTDOWN_SIGNAL** instead of **SIGTERM**.
 
 if the file *dir*/shutdown exists **supervise** executes *shutdown* when
 asked to exit or on receipt of **SIGTERM**. *dir* is passed as the first
@@ -144,10 +146,13 @@ doesn't exist, *dir*/*wait* will be ignored.
 
 *supervise* opens */run/svscan*/*dir*/*supervise*/*dn* named pipe in
 read mode, when asked to bring down a service, using **svc** (-d or -r
-option). It opens this named pipe after issuing the TERM, CONT signal to
-the service. Hence, if service*w* is down, write on *w*/*supervise*/*dn*
-returns immediately. if service *w* is up, the write will block until
-*w* is down.
+option). It opens this named pipe after issuing the SIGTERM, SIGCONT
+signal to the service. Hence, if service*w* is down, write on
+*w*/*supervise*/*dn* returns immediately. if service *w* is up, the
+write will block until *w* is down. If the environment variable
+**SHUTDOWN_SIGNAL** is set, **supervise** will use the value of
+**SHUTDOWN_SIGNAL** instead of **SIGTERM** when **svc** command is
+passed -d or -r option.
 
 **supervise** can wait for another service by having a file named
 *dir*/*wait*. This file has two lines. The first line is time *t* in
@@ -175,6 +180,8 @@ environment variable **VERBOSE**. Warning messages can be turned off by
 setting the environment variable **SILENT**. If you are using **svscan**
 for service startup (as setup for indimail-mta), you can set environment
 variables for **supervise** in */service/.svscan/variables* directory.
+You can use *dir/.svars* for setting enviroment variables specific to
+service *dir*.
 
 **supervise** passes arguments to the *run*, *alert* and the *shutdown*
 scripts. This allows you to handle various events in the three scripts.

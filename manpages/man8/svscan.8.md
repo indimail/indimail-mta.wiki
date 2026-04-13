@@ -49,11 +49,12 @@ like below
      980747  980727 ?        root     root     supervise qmail-smtpd.366
      980749  980727 ?        root     root     supervise log qmail-smtpd.366
 
-For every **supervise** log process it runs, **svscan** also sets
-**SV_PWD**=**s** as an environment variable. **svscan** also sets
-**PPID** environment variable as the process id of the **svscan**
-process, for supervise proceses and any initialization command
-**svscan** runs.
+For every **supervise** main process it runs, **svscan** also sets
+**MAIN_SV**=**s** as an environment variable. For every **supervise**
+log process it runs, **svscan** also sets **SV_PWD**=**s** as an
+environment variable. **svscan** also sets **PPID** environment variable
+as the process id of the **svscan** process, for supervise proceses and
+any initialization command **svscan** runs.
 
 **svscan** sets environment variable **SCANDIR**=*scandir* on startup.
 If *scandir* argument to **svscan** is omitted than it uses current
@@ -218,6 +219,16 @@ below.
 In a container environment, **svscan** is started through an entrypoint
 for docker/podman and starts as PID 1. This entrypoint is implemented
 using the **docker-entrypoint**(8) script in */usr/sbin*.
+
+# Setting ENVIRONMENT variables for supervise
+
+**svscan** can set environment variables for the **supervise** process
+if the directory *.svars* exist in the service directory. It uses
+**envdir**(8) to set the environment variables. Similarly, environment
+variables for the log process can also bet set by having *log/.svars*
+directory. You can use */service/.svscan/variables* directory to set
+environment variables for all services. The *.svars* directory can be
+used for setting service specific environment variables.
 
 # OPTIONS
 

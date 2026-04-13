@@ -18,6 +18,12 @@ status is *up*, **pid** is the process id of the service. In case the
 status is either *down* or *wait*, **pid** will be the process id of the
 **supervise** process.
 
+When **supervise** is monitoring a process that forks in the background,
+the pid that is shown may be actually no longer exist. In such a case
+**svstat** will show pid label as '?pid'. As stated in the **supervise**
+man page, you can have **supervise** monitor such errant processes by
+using **fghack**(8) or by having sticky bit on the run file.
+
     # this service is up. here the pid of qmail-qmtpd is 762703
     $ svstat /service/qmail-qmtpd.209
     /service/qmail-qmtpd.209: up 64849.402144999 seconds pid 762703

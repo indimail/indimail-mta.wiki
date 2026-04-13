@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 462 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 463 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -313,7 +313,7 @@ This page documents 462 manuals for indimail, indimail-mta and associated softwa
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
-23 manuals  
+24 manuals  
 
 [docker-entrypoint (8)](https://github.com/indimail/indimail-mta/wiki/docker-entrypoint.8) - entry point for indimail docker/podman images  
 [envdir (8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) - run a program with environment modified according to files in a specified directory.  
@@ -325,6 +325,7 @@ This page documents 462 manuals for indimail, indimail-mta and associated softwa
 [pgrphack (8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8) - run a program in a separate process group.  
 [qmailctl (8)](https://github.com/indimail/indimail-mta/wiki/qmailctl.8) - control / query indimail startup / shutdown  
 [readproctitle (8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8) - maintains an automatically rotated log in memory for inspection by ps (1).  
+[svstatd (8)](https://github.com/indimail/indimail-mta/wiki/svstatd.8) - remote supervise service status server  
 [setlock (8)](https://github.com/indimail/indimail-mta/wiki/setlock.8) - runs another program with a file locked.  
 [setuidgid (8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8) - run a program under a specified account's uid and gid.  
 [softlimit (8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8) - run a program with new resource limits.  
