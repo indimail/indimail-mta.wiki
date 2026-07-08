@@ -40,7 +40,7 @@ default, text parts that do not have a filename parameter do not get
 unpacked. This option effectively disables the ".desc" file feature for
 MIME messages.
 
-**-C*** directory*  
+**-C** *directory*  
 Change the current directory to *directory* before reading any files.
 This is useful when invoking **munpack** from a mail or news reader.
 
@@ -70,7 +70,7 @@ know when one message ends and the next one begins.
 
 To decode a message, run the command:
 
-> *munpack*** file**
+> *munpack* **file**
 
 where "file" is the name of the file containing the message. More than
 one filename may be specified, *munpack* will try to decode the message

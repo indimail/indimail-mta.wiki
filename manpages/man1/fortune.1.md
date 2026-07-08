@@ -34,7 +34,7 @@ fortune.
 Long dictums only. See **-n** on how \`\`long'' is defined in this
 sense.
 
-**-m ***pattern*  
+**-m** *pattern*  
 Print out all fortunes which match the basic regular expression
 *pattern*. The syntax of these expressions depends on how your system
 defines **re_comp**(3) or **regcomp**(3), but it should nevertheless be
@@ -50,7 +50,7 @@ similar to the syntax used in **grep**(1).
 > the gathered matches from their original files, since each
 > filename-record will precede the records from the file it names.
 
-**-n ***length*  
+**-n** *length*  
 Set the longest fortune length (in characters) considered to be
 \`\`short'' (the default is 160). All fortunes longer than this are
 considered \`\`long''. Be careful! If you set the length too short and

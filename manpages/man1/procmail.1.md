@@ -4,7 +4,7 @@ procmail - autonomous mail processor
 
 **procmail** \[**-ptoY**\] \[**-f *fromwhom***\]
 
-\[*parameter**=**value *\|* rcfile*\] . . .  
+\[*parameter**=**value* \| *rcfile*\] . . .  
 **procmail** \[**-toY**\] \[**-f *fromwhom***\] \[**-a *argument***\]
 . . .
 

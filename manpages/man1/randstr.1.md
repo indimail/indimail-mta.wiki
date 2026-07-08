@@ -4,7 +4,7 @@ randstr - fetch a random text string from a specified file
 
 # SYNOPIS
 
-**randstr ***filename* filename.dat
+**randstr** *filename* filename.dat
 
 # DESCRIPTION
 
@@ -23,7 +23,7 @@ necessary database as, for example, *signatures* and *signatures.dat* in
 the home directory, and add the following line to *.profile* or
 *.login*:
 
-> **randstr ***signatures* \>*.signature*
+> **randstr** *signatures* \>*.signature*
 
 As superuser, a similar sort of thing could be placed in the
 **Pnews**(1) or **Rnmail**(1) scripts, although it should certainly test

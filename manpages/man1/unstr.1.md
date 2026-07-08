@@ -35,7 +35,7 @@ to dump them out in the table order.
 
 The options are as follows:
 
-**-c ***char*  
+**-c** *char*  
 Change the delimiting character from the percent sign to *char*. This
 option is available for both **strfile** and **unstr**.
 

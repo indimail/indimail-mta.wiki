@@ -1195,16 +1195,16 @@ or newline characters.
 
 These tokens are understood:
 
-**machine ***name*  
+**machine** *name*  
 Identify a remote computer name for which the following tokens apply. It
 needs to match either fetchmail's **poll** or **via** name.
 
-**login ***name*  
+**login** *name*  
 Defines the user name that fetchmail would match when looking for
 entries. Fetchmail ignores zero-length names or entries without
 **login**.
 
-**password ***string*  
+**password** *string*  
 Defines the password that fetchmail will use when machine and login
 match the poll/via name and the username.
 
@@ -1212,10 +1212,10 @@ match the poll/via name and the username.
 This is like **machine**, but would match any name. Fetchmail ignores
 it. After this, no more **machine** sections are permitted.
 
-**account ***string*  
+**account** *string*  
 Fetchmail ignores this token/string pair.
 
-**macdef ***macro_name*  
+**macdef** *macro_name*  
 Fetchmail ignores this macro definition, meaning this, the remainder of
 the lines, and all following lines until a blank line is found (i. e.,
 two consecutive new-line characters). Then .netrc parsing resumes.

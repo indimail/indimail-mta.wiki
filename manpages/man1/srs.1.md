@@ -4,7 +4,7 @@ srs - command line interface to libsrs2
 
 # SYNOPSIS
 
-**srs** \[*options*\]* address*  
+**srs** \[*options*\] *address*  
 
 # DESCRIPTION
 

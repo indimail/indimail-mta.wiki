@@ -4,7 +4,7 @@ osh - operator shell, a privileged restricted shell
 
 # SYNOPSIS
 
-**osh*** \[  command  \] *
+**osh** *\[  command  \]*
 
 # DESCRIPTION
 
@@ -153,19 +153,19 @@ executed by him.
 **logout**  
 Logout or ^D \<eof\> will always exit the user from Osh.
 
-**cd*** directory *  
+**cd** *directory*  
 Change the current directory.
 
-**more*** \[  filename  \] *  
+**more** *\[  filename  \]*  
 Read a file using an internal, secure, version of more.
 
-**alias*** \[  name command  \] *  
+**alias** *\[  name command  \]*  
 Specify an alias called *name* to perform *command.* If alias is called
 without arguments, print out a list of known aliases.
 
 The following commands are *only* available to noninteractive users.
 
-**test*** \[  ***-r\|-w***  \] filename *  
+**test** *\[ * **-r\|-w** * \] filename*  
 Test the file against the Operator Shell's access control lists for
 readability or writeability. Exit's 1 on readable/writeable, 0
 otherwise.

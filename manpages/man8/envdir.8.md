@@ -31,7 +31,8 @@ completely empty (0 bytes long), **envdir** removes an environment
 variable named *s* if one exists, without adding a new variable.
 **envdir** reads a maximum of 256 bytes from *s*.
 
-If **envdir** finds a directory named .*envdir* or a link named modifies
+If **envdir** finds a directory named .*envdir* or a link named
+.*envdir* pointing to a directory, it enters that directory and modifies
 environment variables according to files in .*envdir*. **envdir** avoids
 infinite recursive loops, by storing the inode number of directories
 visited and checking against the list. Any directory already processed
