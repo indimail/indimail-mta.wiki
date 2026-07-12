@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 463 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 464 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -313,7 +313,7 @@ This page documents 463 manuals for indimail, indimail-mta and associated softwa
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
-24 manuals  
+25 manuals  
 
 [docker-entrypoint (8)](https://github.com/indimail/indimail-mta/wiki/docker-entrypoint.8) - entry point for indimail docker/podman images  
 [envdir (8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) - run a program with environment modified according to files in a specified directory.  
@@ -339,6 +339,7 @@ This page documents 463 manuals for indimail, indimail-mta and associated softwa
 [tai64n (8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8) - put a precise timestamp on each line.  
 [tai64nlocal (8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8) - convert precise TAI64N timestamp to a human-readable format.  
 [tai64nunix (8)](https://github.com/indimail/indimail-mta/wiki/tai64nunix.8) - Convert external TAI64N timestamps to fractional seconds since epoch.  
+[waitfor (8)](https://github.com/indimail/indimail-mta/wiki/waitfor.8) - wait for unrelated process  
   
 ### indimail-mta
 69 manuals  
