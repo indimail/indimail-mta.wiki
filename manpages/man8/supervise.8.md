@@ -88,12 +88,20 @@ asked to exit or on receipt of **SIGTERM**. *dir* is passed as the first
 argument and the pid of the process that exited is passed as the second
 argument to *shutdown*.
 
-if the file *dir*/alert exists **supervise** executes *alert* whenever
+if the file *dir*/*alert* exists **supervise** executes *alert* whenever
 *./run* exits. *dir* is passed as the first argument, the pid of the
 process that exited is passed as the second argument, the exit value or
 signal (if killed by signal) is passed as the third argument to *alert*.
 The fourth argument is either of the strings *exited* or *stopped* /
 *signalled*.
+
+if the file *dir*/*post* exists **supervise** executes *post* whenever
+*./run* exits. *dir* is passed as the first argument, the pid of the
+process that exited is passed as the second argument, the exit value or
+signal (if killed by signal) is passed as the third argument to *alert*.
+The fourth argument is either of the strings *exited* or *stopped* /
+*signalled*. Unlike running *dir*/alert, *dir*/*post* is run in the
+background, so that restart doesn't block for completion of *post*.
 
 **supervise** may exit immediately after startup if it cannot find the
 files it needs in *dir* or if another copy of **supervise** is already
