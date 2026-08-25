@@ -25,7 +25,7 @@ is discussed below.
 
 Here *addr* is destination domain when *type* is the letter '**d**'.
 *addr* is the recipient address when *type* is the letter '**r**'.
-*addr* is the sender address when *type* is the -letter '**s**'.
+*addr* is the sender address when *type* is the letter '**s**'.
 
 *dest* can be an email address or a Maildir. When *dest* is an email
 address, the mail is delivered to the address using **qmail-remote**.
@@ -33,7 +33,7 @@ When *dest* is a maildir, the mail is directly delivered to the Maildir
 *dest* using **maildirdeliver**(1). *addr* can be an exact match,
 wildcard or a regular expression (if **QREGEX** environment variable is
 defined and is non-zero). So if *addr* is .\*@example.com, it will match
-all addresses belonging to examplecom (for type 'r' or 's'). When type
+all addresses belonging to example.com (for type 'r' or 's'). When type
 is 'd', you can use the regex .\*example.com for *addr* to match all
 address with example.com as the domain name.
 
@@ -42,13 +42,41 @@ value for the **Delivered-To** header. If not given, sender-recip is
 used as the value for the **Delivered-To** header.
 
 You can set **QREMOTE=/usr/sbin/rd-remote** for **spawn-filter**(8) to
-make it use **rd-remote** for remote deliveries and deliver the mail
-locally.
+make it use **rd-remote** instead of **qmail-remote** for remote
+deliveries and deliver the mail to *dest* instead of the original
+recipient.
 
-**rd-remote** is useful when you want to tempararily redirect mails for
-a busy/ratelimited remote mailserver to a Maildir and use
+**rd-remote** can be used to tempararily redirect mails for a
+busy/ratelimited remote mailserver to a Maildir and later use
 **maildirsmtp**(1) or **maildirserial**(1) and **serialsmtp**(1) to do
-the remote delivery later with low concurrency.
+the remote delivery with a lower concurrency.
+
+# EXAMPLES
+
+    Redirect remote mails to the domain indimail.org to the address
+    reservoir@xxyyyzz.com
+
+    in control file redirectremote
+    indimail.org:d:reservoir@xxyyyzz.com
+
+    Redirect remote mails addressed to xxyyyzz@indimail.org to the address
+    reservoir@xxyyzz.com
+
+    in control file redirectremote
+    xxyyyzz@indimail.org:r:reservoir@xxyyyzz.com
+
+    Redirect mails from sender xxyyyzz@indimail.org to the address
+    reservoir@xxyyzz.com
+
+    in control file redirectremote
+    xxxyyyzz@indimail.org:s:reservoir@xxyyyzz.com
+
+    Redirect mails from sender xxyyyzz@indimail.org to the Maildir
+    /home/mail/reservoir/
+    (NOTE. Maildir should be owned by user qmailr)
+
+    in control file redirectremote
+    xxxyyyzz@indimail.org:s:/home/mail/reservoir
 
 # LIMITATIONS
 
@@ -56,7 +84,8 @@ Unlike **qmail-remote**, **rd-remote** cannot handle more than one
 recipient. But that is OK when used with indimail-mta as
 **qmail-rspawn** never invokes **qmail-remote** with more than one
 recipient. If used in scripts to send an email to multiple recipients,
-you cannot use **rd-remote**.
+you cannot use **rd-remote**. Instead you will have to loop it for each
+recipient and call **rd-remote** for each of the addresses.
 
 # SEE ALSO
 [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8),
