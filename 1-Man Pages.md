@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 464 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 465 manuals for indimail, indimail-mta and associated software, and 173 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -29,7 +29,7 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 [teepipe (1)](https://github.com/indimail/indimail-mta/wiki/teepipe.1) - copy stdin to a program and stdout  
   
 ### ucspi-tcp
-20 manuals  
+21 manuals  
 
 [addcr (1)](https://github.com/indimail/indimail-mta/wiki/addcr.1) - inserts a CR (015) before each LF (012)  
 [argv0 (1)](https://github.com/indimail/indimail-mta/wiki/argv0.1) - runs a program with a specified 0th argument.  
@@ -49,11 +49,12 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 [tcprules (1)](https://github.com/indimail/indimail-mta/wiki/tcprules.1) - compiles rules for tcpserver (1).  
 [tcprulescheck (1)](https://github.com/indimail/indimail-mta/wiki/tcprulescheck.1) - checks tcprules  
 [tcpserver (1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) - accept incoming TCP IPv4/IPv6, UNIX and TLS/non-TLS connections  
+[udpclient (1)](https://github.com/indimail/indimail-mta/wiki/udpclient.1) - log messages via UDP  
 [uinstaller (1)](https://github.com/indimail/indimail-mta/wiki/uinstaller.1) - create directories, create/copy files, named pipes and devices  
 [who@ (1)](https://github.com/indimail/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
-101 manuals  
+100 manuals  
 
 [822addr (1)](https://github.com/indimail/indimail-mta/wiki/822addr.1) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/indimail/indimail-mta/wiki/822body.1) - print the body of a mail message  
@@ -151,7 +152,6 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 [tcp-env (1)](https://github.com/indimail/indimail-mta/wiki/tcp-env.1) - set up TCP-related environment variables  
 [test-recipients (1)](https://github.com/indimail/indimail-mta/wiki/test-recipients.1) - Test Recipients in MySQL or via RECIPIENTS extension.  
 [uacl (1)](https://github.com/indimail/indimail-mta/wiki/uacl.1) - test qmail-smtpd access list  
-[udpclient (1)](https://github.com/indimail/indimail-mta/wiki/udpclient.1) - log messages via UDP  
 [uenv (1)](https://github.com/indimail/indimail-mta/wiki/uenv.1) - run a program with environment modified according to files in $HOME/.defaultqueue  
 [xqp (1)](https://github.com/indimail/indimail-mta/wiki/xqp.1) - locate a message given its qp  
 [xrecipient (1)](https://github.com/indimail/indimail-mta/wiki/xrecipient.1) - locate all deliveries to one recipient  
@@ -325,7 +325,7 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 [pgrphack (8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8) - run a program in a separate process group.  
 [qmailctl (8)](https://github.com/indimail/indimail-mta/wiki/qmailctl.8) - control / query indimail startup / shutdown  
 [readproctitle (8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8) - maintains an automatically rotated log in memory for inspection by ps (1).  
-[svstatd (8)](https://github.com/indimail/indimail-mta/wiki/svstatd.8) - remote supervise service status server  
+[svstatd (8)](https://github.com/indimail/indimail-mta/wiki/svstatd.8) - remote supervise service control server  
 [setlock (8)](https://github.com/indimail/indimail-mta/wiki/setlock.8) - runs another program with a file locked.  
 [setuidgid (8)](https://github.com/indimail/indimail-mta/wiki/setuidgid.8) - run a program under a specified account's uid and gid.  
 [softlimit (8)](https://github.com/indimail/indimail-mta/wiki/softlimit.8) - run a program with new resource limits.  
@@ -342,12 +342,13 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 [waitfor (8)](https://github.com/indimail/indimail-mta/wiki/waitfor.8) - wait for unrelated process  
   
 ### indimail-mta
-69 manuals  
+70 manuals  
 
 [cdb-database (8)](https://github.com/indimail/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
 [create\_services (8)](https://github.com/indimail/indimail-mta/wiki/create_services.8) - IndiMail/indimail-mta Service Creation Tool  
 [ctrlenv (8)](https://github.com/indimail/indimail-mta/wiki/ctrlenv.8) - fetch environment from a control file using a key match and run a program  
+[dkim (8)](https://github.com/indimail/indimail-mta/wiki/dkim.8) - exercise the domainkeys library  
 [dknewkey (8)](https://github.com/indimail/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [greydaemon (8)](https://github.com/indimail/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
 [ipmeprint (8)](https://github.com/indimail/indimail-mta/wiki/ipmeprint.8) - (unknown subject)  
@@ -364,7 +365,7 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 [qmail-command (8)](https://github.com/indimail/indimail-mta/wiki/qmail-command.8) - user-specified mail delivery program  
 [qmail-daned (8)](https://github.com/indimail/indimail-mta/wiki/qmail-daned.8) - TLSA Record Checker for IndiMail  
 [qmail-direct (8)](https://github.com/indimail/indimail-mta/wiki/qmail-direct.8) - deliver mail message directly to Maildir  
-[qmail-dkim (8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8) - sign/verify using DKIM (SSP/ADSP optionally) and queue a mail message for delivery  
+[qmail-dkim (8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8) - sign/verify using DKIM and queue a mail message for delivery  
 [qmail-getpw (8)](https://github.com/indimail/indimail-mta/wiki/qmail-getpw.8) - give addresses to users  
 [qmail-greyd (8)](https://github.com/indimail/indimail-mta/wiki/qmail-greyd.8) - greylisting daemon for IndiMail, qmail and netqmail  
 [qmail-inject (8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8) - preprocess and send a mail message  
@@ -473,7 +474,7 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 ### libdkim2
 1 manual  
 
-[dkim (8)](https://github.com/indimail/indimail-mta/wiki/dkim.8) - exercise the domainkeys library  
+[dkim2 (8)](https://github.com/indimail/indimail-mta/wiki/dkim2.8) - exercise the domainkeys library  
   
 ### tinydnssec
 21 manuals  
@@ -580,8 +581,9 @@ This page documents 464 manuals for indimail, indimail-mta and associated softwa
 ## Section 3 - Library Functions
 
 ### indimail-mta
-4 manuals  
+5 manuals  
 
+[dkim\_functions (3)](https://github.com/indimail/indimail-mta/wiki/dkim_functions.3) - sign and verify mail with DKIM (RFC 6376, RFC 8463)  
 [qerror (3)](https://github.com/indimail/indimail-mta/wiki/qerror.3) - syscall error codes  
 [greylist (3)](https://github.com/indimail/indimail-mta/wiki/greylist.3) - query qmail-greyd for greylisted records  
 [plugin\_init (3)](https://github.com/indimail/indimail-mta/wiki/plugin_init.3) - Template for Dynamic SMTP Plugins  
