@@ -66,6 +66,23 @@ Verbose. Print error messages and status messages.
 
 **Connection options:**
 
+**-4**  
+Fall back to IPv4 sockets. This is necessary for terminally broken
+systems like OpenBSD which will not let IPv6 sockets connect to
+V4-mapped IPv6 addresses. Please note that this also applies to DNS
+lookups, so you will have to use an DNS resolver with an IPv6 address to
+accept IPv6 connections. Use **DNSCACHEIP** to set the DNS resolver IP
+dynamically. This option is ignored for UNIX sockets.
+
+<!-- -->
+
+**-6**  
+Force IPv6 mode in **UCSPI** environment variables, even for IPv4
+connections. This will set \$**PROTO** to **TCP6**. This option is
+ignored for UNIX sockets.
+
+<!-- -->
+
 **-T *x*+*y***  
 Timeout on the connection attempt after *x+*y** seconds. Default: 2+58.
 When a host has several IP addresses, **tcpclient** tries to connect to

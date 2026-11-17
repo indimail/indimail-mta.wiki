@@ -1,6 +1,6 @@
 # NAME
 
-svstatd - remote supervise service status server
+svstatd - remote supervise service control server
 
 rsvc - connect to remote svstatd server to get status of a supervised
 service
@@ -9,8 +9,8 @@ service
 
 **svstatd**
 
-**tcpclient** -a *wait_time* *IP* *port* **rsvc** *dir* *s* \[*cmd*
-*container_id*\]
+**tcpclient** -a *dtimeout* *IP* *port* **rsvc** *dir* *s*
+\[*podman*\|*docker* *container_id*\]
 
 # DESCRIPTION
 
@@ -19,37 +19,66 @@ service
 status of the **supervise**(8) service *s* running in *dir*. The service
 can also be running inside a **docker**(1) or **podman**(1) container on
 the host. You can use the **tcpclient**(8) script **rsvc**(1) to query
-the status of any service where **svstated** is running. Here
-*wait_time* refers to **tcpclient**(8) data timeout. The script returns
-0 if service is up, 1 if service is down. Any other exit value means a
-system/network error.
+the status of any service where **svstated** is running. Here *dtimeout*
+refers to **tcpclient**(8) data timeout. The script returns 0 if service
+is up, 1 if service is down. Any other exit value means a system/network
+error.
 
-**svstatd** can be run under **tcpserver**(1) to implement, a remote
-service status for supervise services, by **rsvc** clients running on a
-different host.
+**service status**  
+You can use the **tcpclient**(8) script **rsvc**(1) to query the status
+of any service where **svstatd** is running. Here *dtimeout* refers to
+**tcpclient**(8) data timeout. The script returns 0 if service is up, 1
+if service is down. Any other exit value means a system/network error.
 
-The following example creates this service on port 3002.
+<!-- -->
 
-      /bin/tcpserver -hPR 0 3002 /usr/sbin/svstatd
+**start/stop service**  
+You need to prefix *dir* with **up\|** or **dn\|** to bring up or bring
+down a service.
 
-One can use **rsvc** to get the status of any remote supervise service
-on host with IP address *192.168.2.100* as shown below
+**svstatd** can be run under **tcpserver**(1) or **netcat**(1) to
+implement a remote service status for supervise services, by **rsvc**
+tcp clients running on a different host.
 
-      /bin/tcpclient -a 5 192.168.2.100 3002 /usr/bin/rsvc /service qmail-smtpd.25
+# EXAMPLES
 
-If you have supverise running in a docker container with ID
-*container_id*, then you can use the following command to check the
-status of any supervise service in directory *service* like this
+    The following examples runs this service on port 3002. The first example
+    uses tcpserver while the second example uses the netcat
+    command.
 
-      # docker
-      /bin/tcpclient -a 5 192.168.2.100 3002 /usr/sbin/rsvc /service
-      s docker container_id
+    # /usr/bin/tcpserver -hPR -l 0 0 3002 /usr/sbin/svstatd
+    or
+    # nc -klp 3002 /usr/sbin/svstatd
 
-      or
+    One can use the tcpclient script - rsvc to get the status of any
+    remote supervise service on host with IP address 192.168.2.100 as
+    shown below
 
-      # podman
-      /bin/tcpclient -a 5 192.168.2.100 3002 /usr/sbin/rsvc /service
-      s podman container_id
+    $ /usr/bin/tcpclient -DHR -l 0 -a 5 192.168.2.100 3002 /usr/bin/rsvc /service qmail-smtpd.25
+
+    If you have supervise running in a docker container with ID
+    container_id, then you can use the following command to check the
+    status of any supervise service  in directory service like
+    this
+
+    docker
+    $ /usr/bin/tcpclient -DHR -l 0 -a 5 192.168.2.100 3002 /usr/bin/rsvc /service s docker container_id
+
+    or
+
+    podman
+    $ /usr/bin/tcpclient -DHR -l 0 -a 5 192.168.2.100 3002 /usr/bin/rsvc /service s podman container_id
+
+    Start qmail-smtpd.587 service
+    $ /usr/bin/tcpclient -DHR -l 0 -a 5 192.168.2.100 3002 /usr/bin/rsvc 'up|/service' qmail-smtpd.587
+
+    Stop qmail-smtpd.587 service
+    $ /usr/bin/tcpclient -DHR -l 0 -a 5 192.168.2.100 3002 /usr/bin/rsvc 'dn|/service' qmail-smtpd.587
+
+    Check if qmail-smtpd is up or down
+    $ /usr/bin/tcpclient -DHR -l 0 -a 5 192.168.2.100 3002 /usr/bin/rsvc '/service' qmail-smtpd.587
+    $ echo $?
+    0
 
 # SEE ALSO
 rsvc(1)

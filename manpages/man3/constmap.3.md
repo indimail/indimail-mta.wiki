@@ -8,7 +8,8 @@ constmap - create, search constant search maps
 
 int **constmap_init**(struct constmap \**cm*, char \**str*, int *size*,
 int *delimiter*);  
-int **constmap**(struct constmap \**cm*, char \**str*, int *len*);  
+const char \***constmap**(struct constmap \**cm*, char \**str*, int
+*len*);  
 int **constmap_free**(struct constmap \**cm*);
 
 # DESCRIPTION

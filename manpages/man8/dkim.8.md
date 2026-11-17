@@ -16,13 +16,13 @@ file. You will need to do something like this:
 
     This example verifies using DNS
 
-     (./dkim -s /etc/indimail/control/domainkeys/dog </tmp/testmsg; cat /tmp/testmsg)\
-     | ./dkim -v
+     (/usr/bin/dkim -s /etc/indimail/control/domainkeys/dog </tmp/testmsg; cat /tmp/testmsg)\
+     | /usr/bin/dkim -v
 
     This example does not use DNS. Useful for testing
 
-     (./dkim -z 4 -s /tmp/domainkeys/efgh </tmp/mail.txt;cat /tmp/mail.txt) \
-     | ./dkim -v -T \
+     (/usr/bin/dkim -z 4 -s /tmp/domainkeys/efgh </tmp/mail.txt;cat /tmp/mail.txt) \
+     | /usr/bin/dkim -v -T \
      "v=DKIM1; k=ed25519; t=y; p=okZUL1G6RmS4IWfCpCX3xjGKhVssoM4KfKpkmW8IERg="
 
 # OPTIONS

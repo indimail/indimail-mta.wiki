@@ -42,27 +42,29 @@ exists. This is useful when listing supervised log processes using the
 **ps**(1) command (See also the **svps**(1) command).
 
 After *./init* exits with zero exit status, **supervise** starts
-*./run*. It restarts *./run* if *./run* exits. In case *./run* exits
-with non-zero status, it pauses for a second after restarting *./run*.
-The sleep avoids supervise from looping quickly when *./run* has a
-problem. **supervise** expects *./run* to remain in the foreground.
-Sometimes daemon fork themselves into background, which some consider
-bad software design. If you want to monitor such a daemon, set the
-sticky bit on *./run*. This makes **supervise** go into **subreaper**
-mode using **prctl**(2) **PR_SET_CHILD_SUBREAPER** on Linux or
-**procctl**(2) **PROC_REAP_ACQUIRE** on FreeBSD. In subpreaper mode or
-when the environment variable **SETPGID** is set, the command started by
-*./run* will have it's process Group ID set to the value of it's PID.
-Setting the process Group ID is required to monitor *./run* reliably
-when *./run* has a command which forks in the background. It is also
-required in such cases to make **svc**(8) command operate and control
+*./run*. If the file *oneshot* doesn't exist, it restarts *./run* if
+*./run* exits. In case *./run* exits with non-zero status, it pauses for
+a second after restarting *./run*. The sleep avoids supervise from
+looping quickly when *./run* has a problem. **supervise** expects
+*./run* to remain in the foreground. Sometimes daemon fork themselves
+into background, which some consider bad software design. If you want to
+monitor such a daemon, set the sticky bit on *./run*. This makes
+**supervise** go into **subreaper** mode using **prctl**(2)
+**PR_SET_CHILD_SUBREAPER** on Linux or **procctl**(2)
+**PROC_REAP_ACQUIRE** on FreeBSD. In subpreaper mode or when the
+environment variable **SETPGID** is set, the command started by *./run*
+will have it's process Group ID set to the value of it's PID. Setting
+the process Group ID is required to monitor *./run* reliably when
+*./run* has a command which forks in the background. It is also required
+in such cases to make **svc**(8) command operate and control
 **supervise** reliably for such forked daemon/commands in *./run*. You
 can also prefix such commands in *./run* with **fghack**(1) instead of
-setting the sticky bit on *./run*. **supervise** uses the selfpipe trick
-(2) to handle all SIGCHLD events reliably. This requires the use of two
-file descriptors for the selfpipe. *./run* is passed two command line
-arguments with *dir* as argv\[1\] and *how* as argv\[2\] (*how* is
-explained later in this document).
+setting the sticky bit on *./run*. If the file *oneshot* exists,
+**supervise** doesn't restart *./run* when it exits. **supervise** uses
+the selfpipe trick (2) to handle all SIGCHLD events reliably. This
+requires the use of two file descriptors for the selfpipe. *./run* is
+passed two command line arguments with *dir* as argv\[1\] and *how* as
+argv\[2) (*how* is explained later in this document).
 
 If the directory *./variables* exists, **supervise** sets environment
 variables before calling *./run* using *envdir*(8). Files in
@@ -135,12 +137,16 @@ of **O_RDONLY**, **O_WRONLY**, **O_NDELAY**.
   this named pipe in O_WRONLY mode, will block until the service *dir*
   is up. If write returns, it means service in *dir* has executed
   *dir*/*run*. **svc** is one such client (-w option) that can be used
-  to check if a service is up.
+  to check if a service is up. If *dir*/*down* exists, opening this in
+  write mode will not block if the service *dir* has been started at
+  least once (by doing svc -o *dir*). If *dir*/*oneshot* exists, opening
+  this in write mode will not block when *dir*/*run* has got executed.
 
 - *dir*/*supervise*/*dn* - clients can open this in write mode to test
   if service in *dir* is down. This works like exactly like
   *dir*/*supervise*/*up*. **svc** (-W option) can be used to check if a
-  service is down.
+  service is down. Opening this in write mode will always succeed if
+  *dir*/*oneshot* exists.
 
 *supervise* opens */run/svscan*/*dir*/*supervise*/*up* in read mode just
 after it executes *./run*. Hence, if service *w* is up, write on

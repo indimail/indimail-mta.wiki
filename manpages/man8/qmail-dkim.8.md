@@ -1,7 +1,7 @@
 # NAME
 
-qmail-dkim - sign/verify using DKIM (SSP/ADSP optionally) and queue a
-mail message for delivery
+qmail-dkim - sign/verify using DKIM and queue a mail message for
+delivery
 
 # SYNOPSIS
 
@@ -9,12 +9,13 @@ mail message for delivery
 
 # DESCRIPTION
 
-**qmail-dkim**(8) is a DKIM signing or DKIM verification program. It
-reads descriptor 0 for a RFC-5322 message and can either print a
-DKIM-Signature header or it can verify a DKIM signed RFC-5322 message
-and print a DKIM-Status header. **qmail-dkim** prints the original
-message after the DKIM-Signature or DKIM-Status header. The output of
-DKIM-Signature, DKIM-Status and the message is on a pipe to
+**qmail-dkim**(8) is a DKIM signing or DKIM verification program for
+indimail-mta, netqmail and notqmail. It reads descriptor 0 for a
+RFC-5322 message and can either print a DKIM-Signature header or it can
+verify a DKIM signed RFC-5322 message and print a DKIM-Status header.
+**qmail-dkim** is based on RFC-6376, RFC-8464. **qmail-dkim** prints the
+original message after the DKIM-Signature or DKIM-Status header. The
+output of DKIM-Signature, DKIM-Status and the message is on a pipe to
 **qmail-queue**. If **DKIMQUEUE** is defined, the
 DKIM-Signature/DKIM-Status header and message will be written to the
 program defined by **DKIMQUEUE**. You can use */bin/cat* for
@@ -42,9 +43,11 @@ qmail-spamfilter instead of qmail-queue.
 
 **qmail-dkim** supports RSA-SHA1, RSA-SHA256 and ED25519-SHA256
 (RFC-8463) encryption methods for signing and verification. By default
-RSA-SHA256 is used. **qmail-dkim** can optionally use **Sender Signing**
-Practice (SSP) or **Author Domain Signing Practice**. **qmail-dkim**
-uses libdkim and OpenSSL libraries for signing and verification.
+RSA-SHA256 is used. A message may carry any number of DKIM-Signature
+headers. Each one is verified on its own and one good signature is
+enough for the message to pass. At most 10 signatures are checked.
+**qmail-dkim** uses OpenSSL and the functions in dkim_functions.c for
+signing and verification.
 
 To sign a message, set the **DKIMSIGN** environment variable to the
 pathname of the private key that will be used to sign the message. You
@@ -106,7 +109,7 @@ Apart from setting **DKIMSIGNOPTIONS**, you can set the identity and the
 expire time by setting **DKIMIDENTITY** and **DKIMEXPIRE** respectively.
 **DKIMIDENTITY** takes precedence over -i option specified in
 **DKIMSIGNOPTIONS**. Similarly, **DKIMEXPIRE** takes precedence over -x
-option specifed in **R DKIMSIGNOPTIONS**. **qmail-dkim** uses the domain
+option specifed in **DKIMSIGNOPTIONS**. **qmail-dkim** uses the domain
 found in the Return-Path, Sender, From, X-Bounced-Address headers to set
 the domain tag. If not it uses the value in *bouncehost* control file.
 If *bouncehost* is missing, *me* is used. You can use **BOUNCEDOMAIN**
@@ -126,8 +129,8 @@ to an ed25519 private key and set **DKIMSIGNOPTIONSEXTRA** to have "-z
 4" along with other options if any.
 
 To verify a message, set the **DKIMVERIFY** environment variable to a
-desired set of letters. Precisely, if you want a libdkim return status
-to generate an error, include that letter, where A is the first return
+desired set of letters. Precisely, if you want a DKIM return status to
+generate an error, include that letter, where A is the first return
 status (DKIM_SUCCESS), B is the second (DKIM_FINISHED_BODY), etc. The
 letter should be uppercase if you want a permanent error to be returned,
 and lowercase if you want a temporary error to be returned (exit code
@@ -201,80 +204,38 @@ with no DKIM signature. Note that **qmail-dkim** always inserts the
 **DKIM-Status** header, so that messages can be rejected later at
 delivery time, or in the mail reader. In that case you may set
 **DKIMVERIFY** to an empty string or "p" to issue temporary error for
-temporary DNS resolution failure. If you want to check all message's
-From header in signature set the **UNSIGNED_FROM** environment variable
-to an empty string. If you want to check messages without signed subject
-header, set **UNSIGNED_SUBJECT** environment variable. If you want to
-honor body lengh tag (l=), set **HONOR_BODYLENGTHTAG** environment
-variable.
+temporary DNS resolution failure. Every From header of the message must
+be covered by the h= tag of the signature. To accept signatures that do
+not cover all of them, set the **UNSIGNED_FROM** environment variable.
+If you want to check messages without signed subject header, set
+**UNSIGNED_SUBJECT** environment variable. If you want to honor the body
+length tag (l=), set **HONOR_BODYLENGTHTAG** environment variable.
 
-qmail-dkim supports signing practice which can be additonall checked
-when a signature verifcation fails -
-
-**SSP - Sender Signing Practice**
-
-and
-
-**ADSP - Author Domain Signing Practice**.
-
-When a signature fails to verify for a message, you can use SSP/ADSP to
-determine if the message is suspicious or not. To verify a message
-against SSP/ADSP, set the **DKIMPRACTICE** environment variable to the
-desired set of letters allowed for DKIMVERIFY environment variable.
-SSP/ADSP should be used only when signature verification fails. SSP/ADSP
-should be invoked only when libdkim returns the error codes
-(F,G,H,I,J,K,L,M,N,P,Q,R,S,T,U,V,W,X) for signature verification. In
-case you want to test against SSP/ADSP only for DKIM_NO_SIGNATURE and
-DKIM_NO_VALID_SIGNATURE set the environment variable
-**DKIMPRACTICE="ST"**. If you want automatic behaviour, set DKIMPRACTICE
-to an empty string. In this case ADSP/SSP will be used when return code
-matches "FGHIJKLMNPQRSTUVWX". **qmail-dkim** uses ADSP as the default
-signing practice. You can override this by setting the SIGN_PRACTICE to
-ssp, adsp, local (lowercase). if you set SIGN_PRACTICE to *local***,**
-**qmail-dkim** will check the domain against the control file
-*signaturedomains* (See Below). If the domain is found listed in
-*signaturedomains*, **qmail-dkim** will bypass ADSP/SSP and return
-DKIM_FAIL if signature fails to verify. Setting **SIGN_PRACTICE** to
-anything else will cause **qmail-dkim** to disable Signing Practice.
-
-If ADSP or SSP is checked, **qmail-dkim will insert the X-DKIM-ADSP** or
-**X-DKIM-SSP** header as given below
-
-    A - DKIM_SUCCESS             - Message passes ADSP test
-    B - DKIM_ADSP_UNKNOWN        - some messages may be signed
-    C - DKIM_ADSP_ALL            - All message are signed with author signature 
-    D - DKIM_ADSP_DISCARDABLE    - messages which fail verification are
-                                   Discardable
-    E - DKIM_ADSP_SCOPE          - domain is out of scope
-    F - DKIM_ADSP_TEMPFAIL       - Temporary Error 
-
-    or
-
-    A - DKIM_SUCCESS             - Message passes ADSP test
-    B - DKIM_SSP_UNKNOWN         - some messages may be signed
-    C - DKIM_SSP_ALL             - All message are signed with author signature 
-    D - DKIM_SSP_STRICT          - messages which fail verification are
-                                   Discardable
-    E - DKIM_SSP_SCOPE           - domain is out of scope
-    F - DKIM_SSP_TEMPFAIL        - Temporary Error 
+When signature verification fails, the control files *signaturedomains*
+and *nosignaturedomains* (see below) can change the result. This is done
+only for the DKIMVERIFY letters that match the failure. To use a
+different set of letters, set the environment variable **DKIMPRACTICE**.
+If **DKIMPRACTICE** is an empty string, the control files are consulted
+for any failure. SSP/ADSP are obsolete and are no longer supported. The
+variable **SIGN_PRACTICE** is ignored.
 
 You can have a control file *signaturedomains* containing a list of
 domains which you know are sure to sign messages using DKIM. If a
 message comes from a domain listed in *Rsignaturedomains*, and the
 signature fails verification (any of DKIM failure status),
-**qmail-dkim** will bypass ADSP/SSP checks and return DKIM_FAIL. The
-name of this control file can be overridden by the environment variable
+**qmail-dkim** will keep the failure (DKIM_FAIL). The name of this
+control file can be overridden by the environment variable
 **SIGNATUREDOMAINS**.
 
 You can have a control file *nosignaturedomains* containing a list of
 domains which you know are sure not to sign messages using DKIM. If a
 message comes from a domain listed in *nosignaturedomains*, and does not
-have a DKIM-Signature header, **qmail-dkim** will bypass ADSP/SSP checks
-and return DKIM_NEUTRAL. The wildcard entry '\*' in this file, will
-result in all mails which do not have a signature to pass DKIM test
-(unless the domain is listed in the control file **signaturedomains**).
-The name of this control file can be overridden by the environment
-variable **NOSIGNATUREDOMAINS**.
+have a DKIM-Signature header, **qmail-dkim** will return DKIM_NEUTRAL. A
+message whose signature fails to verify is not affected. The wildcard
+entry '\*' in this file, will result in all mails which do not have a
+signature to pass DKIM test (unless the domain is listed in the control
+file **signaturedomains**). The name of this control file can be
+overridden by the environment variable **NOSIGNATUREDOMAINS**.
 
 **qmail-dkim** will use the environment variable **SELECTOR_DATA**
 instead of dns for the public key text record. This can be used to test
@@ -352,6 +313,7 @@ value of the environment variable **ERROR_FD**, if set.
 [qmail-header(5)](https://github.com/indimail/indimail-mta/wiki/qmail-header.5),
 [dknewkey(8)](https://github.com/indimail/indimail-mta/wiki/dknewkey.8),
 [dkim(8)](https://github.com/indimail/indimail-mta/wiki/dkim.8),
+[dkim2(8)](https://github.com/indimail/indimail-mta/wiki/dkim2.8),
 [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8),
 [qmail-qmqpc(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpc.8),
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8),
