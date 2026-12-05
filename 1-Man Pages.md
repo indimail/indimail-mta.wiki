@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 465 manuals for indimail, indimail-mta and associated software, and 173 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 458 manuals for indimail, indimail-mta and associated software, and 173 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -158,13 +158,12 @@ This page documents 465 manuals for indimail, indimail-mta and associated softwa
 [xsender (1)](https://github.com/indimail/indimail-mta/wiki/xsender.1) - locate all messages from one sender  
   
 ### indimail-virtualdomains
-49 manuals  
+45 manuals  
 
 [altermime (1)](https://github.com/indimail/indimail-mta/wiki/altermime.1) - MIME encoded email pack alteration tool  
 [crc (1)](https://github.com/indimail/indimail-mta/wiki/crc.1) - checksum files  
 [crcdiff (1)](https://github.com/indimail/indimail-mta/wiki/crcdiff.1) - compare two crc lists and report the difference  
 [flash (1)](https://github.com/indimail/indimail-mta/wiki/flash.1) - Secure Host Interface - A menu shell with hotkeys and process group management  
-[formail (1)](https://github.com/indimail/indimail-mta/wiki/formail.1) - mail (re)formatter  
 [fortune (1)](https://github.com/indimail/indimail-mta/wiki/fortune.1) - print a random, hopefully interesting, adage  
 [incrmesg (1)](https://github.com/indimail/indimail-mta/wiki/incrmesg.1) - Display incremental messages in log files  
 [incrypt (1)](https://github.com/indimail/indimail-mta/wiki/incrypt.1) - command line implementation of crypt(3)  
@@ -172,13 +171,10 @@ This page documents 465 manuals for indimail, indimail-mta and associated softwa
 [ischema (1)](https://github.com/indimail/indimail-mta/wiki/ischema.1) - indimail database schema updater  
 [ismaildup (1)](https://github.com/indimail/indimail-mta/wiki/ismaildup.1) - Duplicate Email eliminator  
 [iwebadmin (1)](https://github.com/indimail/indimail-mta/wiki/iwebadmin.1) - CGI program for indimail administration frontend  
-[lockfile (1)](https://github.com/indimail/indimail-mta/wiki/lockfile.1) - conditional semaphore-file creator  
 [logclient (1)](https://github.com/indimail/indimail-mta/wiki/logclient.1) - Send incremental messages in local logfiles to a remote log server.  
-[mailstat (1)](https://github.com/indimail/indimail-mta/wiki/mailstat.1) - shows mail-arrival statistics  
 [mpack (1)](https://github.com/indimail/indimail-mta/wiki/mpack.1) - pack a file in MIME format  
 [munpack (1)](https://github.com/indimail/indimail-mta/wiki/munpack.1) - unpack messages in MIME or split-uuencode format  
 [printdir (1)](https://github.com/indimail/indimail-mta/wiki/printdir.1) - display directory structure layout for a virtual domain  
-[procmail (1)](https://github.com/indimail/indimail-mta/wiki/procmail.1) - autonomous mail processor  
 [qmailmrtg (1)](https://github.com/indimail/indimail-mta/wiki/qmailmrtg.1) - log indimail statistics to MRTG  
 [randstr (1)](https://github.com/indimail/indimail-mta/wiki/randstr.1) - fetch a random text string from a specified file  
 [ripmime (1)](https://github.com/indimail/indimail-mta/wiki/ripmime.1) - email attachment / decomposition tool.  
@@ -521,12 +517,9 @@ This page documents 465 manuals for indimail, indimail-mta and associated softwa
 [tcp-environ (5)](https://github.com/indimail/indimail-mta/wiki/tcp-environ.5) - TCP-related environment variables  
   
 ### indimail-virtualdomains
-4 manuals  
+1 manual  
 
 [nssd.conf (5)](https://github.com/indimail/indimail-mta/wiki/nssd.conf.5) - NSS database configuration for nssd  
-[procmailex (5)](https://github.com/indimail/indimail-mta/wiki/procmailex.5) - procmail rcfile examples  
-[procmailrc (5)](https://github.com/indimail/indimail-mta/wiki/procmailrc.5) - procmail rcfile  
-[procmailsc (5)](https://github.com/indimail/indimail-mta/wiki/procmailsc.5) - procmail weighted scoring technique  
   
 ### tinydnssec
 2 manuals  
