@@ -11,9 +11,8 @@ svscan - start and monitor a collection of services
 **svscan**(8) starts one **supervise**(8) process for each subdirectory
 of the current directory, up to a limit of 1000 subdirectories as
 default. You can change the default by using -n *count*, in which case
-**svscan** will allocate memory for *count* service slots. You can
-override using current directory by passing *scandir* as an argument. If
-**svscan** is given a command-line argument *dir*, it switches to that
+**svscan** will allocate memory for *count* service slots. If **svscan**
+is given a command-line argument *scandir*, it switches to that
 directory when it starts.
 
 **svscan** skips subdirectory names starting with dots. **supervise**

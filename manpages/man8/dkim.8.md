@@ -38,7 +38,11 @@ option before the **-s** option.
 <!-- -->
 
 -z *hash*  
-1 - sha1, 2 - sha256, 3 - sha1+sha256, 4 - ed25519
+1 - sha1, 2 - sha256, 3 - sha1+sha256, 4 - ed25519. rsa-sha1 is
+deprecated (RFC 8301). Where the crypto policy of the system does not
+allow sha1 signatures (Fedora, RHEL), 1 and 3 fail with *rsa-sha1 is not
+allowed by the* crypto policy of this system. Use 2 or 4, or allow sha1
+with **update-crypto-policies --set DEFAULT:SHA1**.
 
 <!-- -->
 
@@ -97,11 +101,6 @@ diagnosing a verification error. Its value is not well defined.
 
 <!-- -->
 
--p *ssp* \| *adsp*  
-0 - disable practice (default), 1- SSP, or 2 - ADSP verification
-
-<!-- -->
-
 -c *canonicalization*  
 r for relaxed \[DEFAULT\], s - simple, t relaxed/simple, u -
 simple/relaxed
@@ -120,7 +119,7 @@ the identity, if not provided it will not be included
 <!-- -->
 
 -x *expire_time*  
-the expire time in seconds since epoch ( DEFAULT = current time +
+the expire time in seconds from current time ( DEFAULT = current time +
 604800). If set to - then it will not be included
 
 <!-- -->
@@ -151,6 +150,14 @@ this help
 
 When signing, **dkim** returns 0 on success and non-zero on any failure.
 
+When verifying, if the crypto policy of the system does not allow sha1
+signatures (Fedora, RHEL), a signature with a=rsa-sha1 cannot be
+verified. DKIM-Status is then *rsa-sha1 is not allowed by the crypto
+policy of this* system, for which there is no DKIMVERIFY letter. If the
+environment variable **REJECT_SHA1** is set, such a signature is a bad
+signature (I, DKIM_SIGNATURE_BAD) instead. **REJECT_SHA1** has no effect
+if the system allows sha1 signatures.
+
 When verifying, you can set the environment variable **DKIMVERIFY** to
 set the exit code corresponding to the DKIM verifcation status by
 setting **DKIMVERIFY** environment variable to a desired set of letters.
@@ -162,21 +169,37 @@ and lowercase if you want a temporary error to be returned (exit code
 88). If you omit the letter, **dkim** will not issue any error inspite
 of DKIM verification failure. It will return success.
 
+If some of the signatures of a message failed to verify but at least one
+verified, the status is still A (or F, E as above) and the message is
+not rejected, because a signature can be broken without any fault of the
+sender, e.g. by a mailing list. The **DKIM-Status** header then has a
+second line with the number of signatures that verified, for example
+
+    DKIM-Status: good
+            (1 of 2 signatures verified)
+
+This line is for information only. It does not change the status and
+there is no letter for it. It is not added if all of the signatures
+verified, or none.
+
 The complete set of letters with the corresponding return status is
 given below
 
     A - DKIM_SUCCESS                        - Function executed successfully
     B - DKIM_FINISHED_BODY                  - process result: no more message
                                               body is needed
-    C - DKIM_PARTIAL_SUCCESS                - verify result: at least one
-                                              but not all signatures verified
+    C - DKIM_PARTIAL_SUCCESS                - reserved. Never returned. A message
+                                              with at least one good signature
+                                              is A, even if others failed
     D - DKIM_NEUTRAL                        - verify result: no signatures
                                               verified but message is
                                               not suspicious
     E - DKIM_SUCCESS_BUT_EXTRA              - signature result: signature
                                               verified but it did not
                                               include all of the body
-    F - DKIM_3PS_SIGNATURE                  - 3rd-party signature
+    F - DKIM_3PS_SIGNATURE                  - 3rd-party signature: the only good
+                                              signatures are of a domain other
+                                              than the author's (From header)
     G - DKIM_FAIL                           - Function failed to execute
     H - DKIM_BAD_SYNTAX                     - signature error: DKIM-Signature
                                               could not parse or has bad

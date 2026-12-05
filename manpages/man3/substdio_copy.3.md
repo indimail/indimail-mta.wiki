@@ -6,7 +6,7 @@ substdio_copy - copy an entire input to output
 
 **\#include \<substdio.h\>**
 
-int **substdio_copy**(&*sout*, &*sin*);
+ssize_t **substdio_copy**(&*sout*, &*sin*);
 
 substdio *sout*;  
 substdio *sin*;

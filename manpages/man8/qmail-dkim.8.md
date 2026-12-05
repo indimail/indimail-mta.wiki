@@ -45,9 +45,9 @@ qmail-spamfilter instead of qmail-queue.
 (RFC-8463) encryption methods for signing and verification. By default
 RSA-SHA256 is used. A message may carry any number of DKIM-Signature
 headers. Each one is verified on its own and one good signature is
-enough for the message to pass. At most 10 signatures are checked.
-**qmail-dkim** uses OpenSSL and the functions in dkim_functions.c for
-signing and verification.
+enough for the message to pass, wherever it is among the signatures. At
+most 10 signatures are checked. **qmail-dkim** uses OpenSSL and the
+functions in dkim_functions.c for signing and verification.
 
 To sign a message, set the **DKIMSIGN** environment variable to the
 pathname of the private key that will be used to sign the message. You
@@ -72,7 +72,8 @@ environment variable is ignored. You can disable *dkimkeys* by setting
 **NODKIMKEYS** environment variable.
 
 If a private key file does not exist and does not have a % character,
-the message will be rejected with error 35.
+the message will be rejected with exit code 88 and error "unable to read
+private key"
 
 If **RELAYCLIENT** or **AUTHINFO** environment variable is set,
 **qmail-dkim** will sign the message even if **DKIMSIGN** and
@@ -100,6 +101,12 @@ environment variable **DKIMSIGNOPTIONS**
                          if set to - then it will not be included
     z <hash>             1 for RSA-SHA1, 2 for RSA-SHA256, 3 for
                          RSA-SHA1+RSA-SHA256, 4 for Ed25519-SHA256
+
+Where the crypto policy of the system does not allow sha1 signatures
+(Fedora, RHEL), **-z 1** and **-z 3** fail with the temporary error
+*rsa-sha1 is not allowed by the crypto policy of this system* and the
+message is not signed. Use **-z 2** or **-z 4**, or allow sha1 with
+**update-crypto-policies --set DEFAULT:SHA1**.
 
     DKIMSIGNOPTIONS="-z 2 -c r -q"
     Use RSA SHA256 hash, set relaxed canonicalization and include query method
@@ -138,21 +145,37 @@ and lowercase if you want a temporary error to be returned (exit code
 of DKIM verification failure. It will return success and the email will
 get delivered.
 
+If some of the signatures of a message failed to verify but at least one
+verified, the status is still A (or F, E as above) and the message is
+not rejected, because a signature can be broken without any fault of the
+sender, e.g. by a mailing list. The **DKIM-Status** header then has a
+second line with the number of signatures that verified, for example
+
+    DKIM-Status: good
+            (1 of 2 signatures verified)
+
+This line is for information only. It does not change the status and
+there is no letter for it. It is not added if all of the signatures
+verified, or none.
+
 The complete set of letters with the corresponding return status is
 given below
 
     A - DKIM_SUCCESS                        - Function executed successfully
     B - DKIM_FINISHED_BODY                  - process result: no more message
                                               body is needed
-    C - DKIM_PARTIAL_SUCCESS                - verify result: at least one
-                                              but not all signatures verified
+    C - DKIM_PARTIAL_SUCCESS                - reserved. Never returned. A message
+                                              with at least one good signature
+                                              is A, even if others failed
     D - DKIM_NEUTRAL                        - verify result: no signatures
                                               verified but message is
                                               not suspicious
     E - DKIM_SUCCESS_BUT_EXTRA              - signature result: signature
                                               verified but it did not
                                               include all of the body
-    F - DKIM_3PS_SIGNATURE                  - 3rd-party signature
+    F - DKIM_3PS_SIGNATURE                  - 3rd-party signature: the only good
+                                              signatures are of a domain other
+                                              than the author's (From header)
     G - DKIM_FAIL                           - Function failed to execute
     H - DKIM_BAD_SYNTAX                     - signature error: DKIM-Signature
                                               could not parse or has bad
@@ -191,25 +214,41 @@ given below
 For example, if you want to permanently reject messages that have a
 signature that is expired, include the letter 'K' in the **DKIMVERIFY**
 environment variable. A conservative set of letters is
-**FGHIKLMNORTUVWjp**. Reject permanently 3PS, FAILURE, SYNTAX,
-SIGNATURE_BAD, SIGNATURE_EXPIRED, SELECTOR_INVALID,
-GRANULARITY_MISMATCH, SELECTOR_KEY_REVOKED, DOMAIN_NAME_TOO_LONG,
-SELECTOR_PUBLIC_KEY_INVALID, NO_VALID_SIGNATURES, BODY_HASH_MISMATCH,
-SELECTOR_ALGORITHM_MISMATCH, TAT_INCOMPAT errors, and temporarily
-SIGNATURE_BAD_BUT_TESTING and DNS_TEMP_FAILURE. Add in **S** if you want
-to reject messages that do not have a DKIM signature. You can use the
-control files **signaturedomains** and **nosignaturedomains** (See
-Below) to further fine tune the action to be taken when a mail arrives
-with no DKIM signature. Note that **qmail-dkim** always inserts the
-**DKIM-Status** header, so that messages can be rejected later at
-delivery time, or in the mail reader. In that case you may set
-**DKIMVERIFY** to an empty string or "p" to issue temporary error for
-temporary DNS resolution failure. Every From header of the message must
-be covered by the h= tag of the signature. To accept signatures that do
-not cover all of them, set the **UNSIGNED_FROM** environment variable.
-If you want to check messages without signed subject header, set
-**UNSIGNED_SUBJECT** environment variable. If you want to honor the body
-length tag (l=), set **HONOR_BODYLENGTHTAG** environment variable.
+**GHIKLMNORTUVWjp**. Reject permanently FAILURE, SYNTAX, SIGNATURE_BAD,
+SIGNATURE_EXPIRED, SELECTOR_INVALID, GRANULARITY_MISMATCH,
+SELECTOR_KEY_REVOKED, DOMAIN_NAME_TOO_LONG, SELECTOR_PUBLIC_KEY_INVALID,
+NO_VALID_SIGNATURES, BODY_HASH_MISMATCH, SELECTOR_ALGORITHM_MISMATCH,
+TAT_INCOMPAT errors, and temporarily SIGNATURE_BAD_BUT_TESTING and
+DNS_TEMP_FAILURE. Add in **S** if you want to reject messages that do
+not have a DKIM signature. About having **F** in **DKIMVERIFY**,
+mailing-list mail whose author signature was broken by a footer will be
+rejected by any DKIMVERIFY that includes F, including the conservative
+set in the man page. The status shows 3rd party and the count line shows
+1 of 2.
+
+You can use the control files **signaturedomains** and
+**nosignaturedomains** (See Below) to further fine tune the action to be
+taken when a mail arrives with no DKIM signature. Note that
+**qmail-dkim** always inserts the **DKIM-Status** header, so that
+messages can be rejected later at delivery time, or in the mail reader.
+In that case you may set **DKIMVERIFY** to an empty string or "p" to
+issue temporary error for temporary DNS resolution failure. Every From
+header of the message must be covered by the h= tag of the signature. To
+accept signatures that do not cover all of them, set the
+**UNSIGNED_FROM** environment variable. If you want to check messages
+without signed subject header, set **UNSIGNED_SUBJECT** environment
+variable. If you want to honor the body length tag (l=), set
+**HONOR_BODYLENGTHTAG** environment variable.
+
+If the crypto policy of the system does not allow sha1 signatures
+(Fedora, RHEL), a signature with a=rsa-sha1 cannot be verified. The
+message is not rejected for that: DKIM-Status says *rsa-sha1 is not
+allowed by the crypto* policy of this system and there is no DKIMVERIFY
+letter for it. If you set the environment variable **REJECT_SHA1**, such
+a signature is a bad signature (I, DKIM_SIGNATURE_BAD) instead, which
+you can reject with the DKIMVERIFY letter **I**. **REJECT_SHA1** has no
+effect if the system allows sha1 signatures, rsa-sha1 signatures are
+verified then.
 
 When signature verification fails, the control files *signaturedomains*
 and *nosignaturedomains* (see below) can change the result. This is done
@@ -221,7 +260,7 @@ variable **SIGN_PRACTICE** is ignored.
 
 You can have a control file *signaturedomains* containing a list of
 domains which you know are sure to sign messages using DKIM. If a
-message comes from a domain listed in *Rsignaturedomains*, and the
+message comes from a domain listed in *signaturedomains*, and the
 signature fails verification (any of DKIM failure status),
 **qmail-dkim** will keep the failure (DKIM_FAIL). The name of this
 control file can be overridden by the environment variable
@@ -261,7 +300,9 @@ to choose a key different from
 */etc/indimail/control/domainkeys/%/default*. **DKIMKEY** can also have
 % character that will be replaced by the domain in the From: header. If
 the private key does not exist, qmail-dkim will exit with return code
-35.
+35. Setting **DKIMSIGN** to an empty value also makes qmail-dkim use
+*/etc/indimail/control/domainkeys/%/default* as the default key (which
+too can be overriden by setting **DKIMKEY** environment variable.
 
 By default **qmail-dkim** will use all of the headers when signing a
 message. You an exclude headers from gettng signed by setting a colon

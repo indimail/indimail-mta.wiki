@@ -6,19 +6,20 @@ substdio_in - substdio input routines
 
 **\#include \<substdio.h\>**
 
-int **substdio_get**(&*s*,*to*,*len*);
+ssize_t **substdio_get**(&*s*,*to*,*len*);
 
-int **substdio_bget**(&*s*,*to*,*len*);
+ssize_t **substdio_bget**(&*s*,*to*,*len*);
 
-int **substdio_feed**(&*s*);
+ssize_t **substdio_feed**(&*s*);
 
 char \***substdio_peek**(&*s*);
 
-void **substdio_seek**(&*s*,*len*);
+void **substdio_seek**(&*s*,*slen*);
 
 substdio *s*;  
 char \**to*;  
-int *len*;
+size_t *len*;  
+ssize_t *slen*;
 
 # DESCRIPTION
 

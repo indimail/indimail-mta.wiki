@@ -3,8 +3,9 @@
 dkim_sign_new, dkim_sign_process, dkim_sign_domain, dkim_sign_get,
 dkim_sign_free, dkim_verify_new, dkim_verify_process,
 dkim_verify_finish, dkim_verify_author_domain, dkim_verify_status,
-dkim_verify_free, dkim_status_text, dkim_code_name, dkim_free,
-exit_if_old - sign and verify mail with DKIM (RFC 6376, RFC 8463)
+dkim_verify_count, dkim_verify_free, dkim_status_text, dkim_code_name,
+dkim_free, exit_if_old - sign and verify mail with DKIM (RFC 6376, RFC
+8463)
 
 # SYNOPSIS
 
@@ -23,6 +24,7 @@ exit_if_old - sign and verify mail with DKIM (RFC 6376, RFC 8463)
     DKIMVerifyDetails **details);
     const char *dkim_verify_author_domain(DKIMVerify *v);
     int dkim_verify_status(int nsigs, const DKIMVerifyDetails *details);
+    int dkim_verify_count(int nsigs, const DKIMVerifyDetails *details);
     void dkim_verify_free(DKIMVerify *v);
 
     const char *dkim_status_text(int code, const char **enhanced);
@@ -163,6 +165,12 @@ literal strings **"e=temp;"** (temporary DNS failure) or **"e=perm;"**
 (permanent failure, record does not exist). The library frees the
 returned string. Required unless **pszSelectorOverride** is set.
 
+**nRejectSha1**  
+Non-zero: an rsa-sha1 signature that OpenSSL refuses to verify because
+of the crypto policy of the system is reported as **DKIM_SIGNATURE_BAD**
+instead of **DKIM_ALGORITHM_NOT_ALLOWED**. No effect if the system
+allows rsa-sha1.
+
 **pszSelectorOverride**  
 If not NULL, this text is used as the key record for every signature and
 **pfnDnsCallback** is not called. Useful for testing.
@@ -272,13 +280,24 @@ is valid until **dkim_verify_free**().
 
 ## dkim_verify_status()
 
-Reduces the details to one status code for the message. A good signature
-(**DKIM_SUCCESS** or **DKIM_3PS_SIGNATURE**) gives **DKIM_SUCCESS**, no
-matter how many other signatures failed. If there is none, but a
-signature verified without covering the whole body,
-**DKIM_SUCCESS_BUT_EXTRA** is returned. Otherwise the result of the
-first failed signature is returned. **DKIM_NO_SIGNATURES** is returned
-if *nsigs* is 0.
+Reduces the details to one status code for the message. One good
+signature is enough, wherever it is among the signatures (a mailing list
+puts its own signature above the author's): if the signature of the
+author's domain verified the result is **DKIM_SUCCESS**, no matter how
+many other signatures failed. If only signatures of other domains
+verified the result is **DKIM_3PS_SIGNATURE**. If the only good
+signatures left part of the body uncovered it is
+**DKIM_SUCCESS_BUT_EXTRA**. Otherwise the result of the first failed
+signature is returned. **DKIM_NO_SIGNATURES** is returned if *nsigs* is
+0. **DKIM_PARTIAL_SUCCESS** is never returned.
+
+## dkim_verify_count()
+
+Returns the number of signatures in *details* that verified (*nResult*
+\>= 0). A program can use it together with *nsigs* to report, for
+example, "1 of 2 signatures verified" when **dkim_verify_status**() says
+the message is good although other signatures failed. Returns 0 if
+OpenSSL is older than 1.1.1.
 
 ## dkim_verify_free()
 
@@ -320,11 +339,11 @@ temporary error.
 | Code | Value | Meaning |
 |:---|:---|:---|
 | DKIM_SUCCESS | 0 (A) | good |
-| DKIM_FINISHED_BODY | 1 (B) | (not produced) |
+| DKIM_FINISHED_BODY | 1 (B) | reserved, not produced |
 | DKIM_PARTIAL_SUCCESS | 2 (C) | (not produced) |
 | DKIM_NEUTRAL | 3 (D) | set by qmail-dkim |
 | DKIM_SUCCESS_BUT_EXTRA | 4 (E) | verified, l= left part of body uncovered |
-| DKIM_3PS_SIGNATURE | 5 (F) | verified, d= is not the author's domain |
+| DKIM_3PS_SIGNATURE | 5 (F) | verified, d= is not the author's domain (and no signature of the author verified) |
 | DKIM_FAIL | -1 (G) | general failure |
 | DKIM_BAD_SYNTAX | -2 (H) | signature unparsable or bad tags |
 | DKIM_SIGNATURE_BAD | -3 (I) | signature does not verify |
@@ -352,6 +371,7 @@ temporary error.
 | DKIM_EVP_SIGN_FAILURE | -25 | OpenSSL could not sign |
 | DKIM_EVP_DIGEST_FAILURE | -26 | OpenSSL could not hash |
 | DKIM_OPENSSL_TOO_OLD | -27 | OpenSSL older than 1.1.1 |
+| DKIM_ALGORITHM_NOT_ALLOWED | -28 | rsa-sha1 refused by the crypto policy of the system |
 | DKIM_MAX_ERROR | -100 | marker, never returned |
 
 When the library was built with OpenSSL older than 1.1.1 every function
@@ -361,6 +381,19 @@ that return a pointer return NULL, and **dkim_status_text**() gives
 once at start up with **exit_if_old**().
 
 # NOTES
+
+- Some systems (Fedora, RHEL and others, through their crypto policy)
+  make OpenSSL refuse rsa-sha1 signatures, although rsa-sha256 works
+  with the same key. **dkim_sign_get**() then fails with
+  **DKIM_ALGORITHM_NOT_ALLOWED**, not with **DKIM_EVP_SIGN_FAILURE**. A
+  signature with *a=rsa-sha1* that is verified gets that result instead
+  of **DKIM_SIGNATURE_BAD**, so that a message is not rejected for
+  something that is not wrong with the signature (set *nRejectSha1* to
+  get **DKIM_SIGNATURE_BAD**). The result has no **DKIMVERIFY** letter.
+  The system administrator can allow rsa-sha1 again (for Fedora and
+  RHEL: **update-crypto-policies --set DEFAULT:SHA1**). If OpenSSL
+  refuses only after having accepted the digest, this cannot be told
+  apart from a bad signature and **DKIM_SIGNATURE_BAD** is returned.
 
 - Public key records: *k=rsa* keys are base64 DER (SubjectPublicKeyInfo
   or PKCS#1); *k=ed25519* keys are the raw 32 byte key in base64
@@ -528,7 +561,7 @@ Prints the result of every signature and the overall status.
     	DKIMVerify     *v;
     	char            buf[8192];
     	ssize_t         n;
-    	int             i, nsigs, ret;
+    	int             i, nok, nsigs, ret;
 
     	exit_if_old(111);
     	memset(&opts, 0, sizeof(opts));
@@ -557,7 +590,10 @@ Prints the result of every signature and the overall status.
     				d[i].szAlgorithm ? d[i].szAlgorithm : "?",
     				dkim_code_name(d[i].nResult), d[i].nResult);
     	ret = dkim_verify_status(nsigs, d);  /* one good signature is enough */
+    	nok = dkim_verify_count(nsigs, d);   /* how many of them verified */
     	printf("DKIM-Status: %s\n", dkim_status_text(ret, NULL));
+    	if (nok > 0 && nok < nsigs)
+    		printf("	(%d of %d signatures verified)\n", nok, nsigs);
     	dkim_verify_free(v);             /* invalidates d[] */
     	return ret < 0;
     }
@@ -579,6 +615,13 @@ the same message for another domain, create a second context, or set
 
     strcpy(opts.szDomain, "example.org");
     s = dkim_sign_new(&opts);
+
+# AUTHORS
+
+The functions in *dkim_functions.c* were written by Claude (Claude
+Sonnet 5.5, Anthropic) at the request and under the direction of
+Manvendra Bhangui, who specified the interfaces, reviewed and tested the
+code, and maintains it as part of indimail-mta.
 
 # SEE ALSO
 [qmail-dkim(8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8),

@@ -19,7 +19,7 @@ int **substdio_putsflush**(&*s*,*from*);
 
 substdio *s*;  
 char \**from*;  
-int *len*;
+size_t *len*;
 
 # DESCRIPTION
 
