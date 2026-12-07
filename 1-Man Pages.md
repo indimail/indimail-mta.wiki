@@ -834,7 +834,7 @@ install_man_pages()
 	./installer $base/wikis/man < MAN > /dev/null
 
 	for i in indimail altermime flash fortune iwebadmin \
-		logalert mpack nssd pam-multi procmail ripmime fetchmail
+		logalert mpack nssd pam-multi ripmime fetchmail
 	do
 		echo cd $base/indimail-virtualdomains/$i-x
 		cd $base/indimail-virtualdomains/$i-x
