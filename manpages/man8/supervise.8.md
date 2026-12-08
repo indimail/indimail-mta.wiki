@@ -110,15 +110,15 @@ files it needs in *dir* or if another copy of **supervise** is already
 running in *dir*. Once **supervise** is successfully running, it will
 not exit unless it is killed or specifically asked to exit. On a
 successful startup **supervise** opens the named pipe
-*/run/svscan*/*dir*/*supervise*/*ok* in O_RDONLY\|O_NDELAY mode. You can
-use **svok**(8) to check whether **supervise** is successfully running.
-You can use **svscan** to reliably start a collection of **supervise**
-processes. **svscan** mirrors the service directory in */run* or
-*/var/run* directory (whichever is found first). So */run/svscan*/*dir*
-will be analogous to /service/*dir*. If started by **svscan**, error
-messages printed by **supervise** will go the standard error output of
-**svscan** process. In such a case it will be the log file
-*/var/log/svc/svscan/current*.
+*/run/svscan*/*dir*/*supervise*/*ok* in **O_RDONLY\|O_NDELAY** mode. You
+can use **svok**(8) to check whether **supervise** is successfully
+running. You can use **svscan** to reliably start a collection of
+**supervise** processes. **svscan** mirrors the service directory in
+*/run* or */var/run* directory (whichever is found first). So
+*/run/svscan*/*dir* will be analogous to /service/*dir*. If started by
+**svscan**, error messages printed by **supervise** will go the standard
+error output of **svscan** process. In such a case it will be the log
+file */var/log/svc/svscan/current*.
 
 **supervise** creates and opens the following named pipes / FIFOs with
 **O_RDONLY\|O_NDELAY** mode. **supervise** will exit if it has trouble
@@ -129,18 +129,19 @@ of **O_RDONLY**, **O_WRONLY**, **O_NDELAY**.
   **svc**.
 
 - *dir*/*supervise*/*ok* - clients can open this in write mode
-  (O_WRONLY) to test if **supervise** is running in *dir*. If write
+  (**O_WRONLY**) to test if **supervise** is running in *dir*. If write
   returns, it means **supervise** is running.
 
 - *dir*/*supervise*/*up* - clients can open this in write mode
-  (O_WRONLY) to test if service in *dir* is up. Any client that opens
-  this named pipe in O_WRONLY mode, will block until the service *dir*
-  is up. If write returns, it means service in *dir* has executed
-  *dir*/*run*. **svc** is one such client (-w option) that can be used
-  to check if a service is up. If *dir*/*down* exists, opening this in
-  write mode will not block if the service *dir* has been started at
-  least once (by doing svc -o *dir*). If *dir*/*oneshot* exists, opening
-  this in write mode will not block when *dir*/*run* has got executed.
+  (**O_WRONLY**) to test if service in *dir* is up. Any client that
+  opens this named pipe in **O_WRONLY** mode, will block until the
+  service *dir* is up. If write returns, it means service in *dir* has
+  executed *dir*/*run*. **svc** is one such client (-w option) that can
+  be used to check if a service is up. If *dir*/*down* exists, opening
+  this in write mode will not block if the service *dir* has been
+  started at least once (by doing svc -o *dir*). If *dir*/*oneshot*
+  exists, opening this in write mode will not block when *dir*/*run* has
+  got executed.
 
 - *dir*/*supervise*/*dn* - clients can open this in write mode to test
   if service in *dir* is down. This works like exactly like
