@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 458 manuals for indimail, indimail-mta and associated software, and 173 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 459 manuals for indimail, indimail-mta and associated software, and 174 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -309,7 +309,7 @@ This page documents 458 manuals for indimail, indimail-mta and associated softwa
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
-25 manuals  
+26 manuals  
 
 [docker-entrypoint (8)](https://github.com/indimail/indimail-mta/wiki/docker-entrypoint.8) - entry point for indimail docker/podman images  
 [envdir (8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) - run a program with environment modified according to files in a specified directory.  
@@ -330,6 +330,7 @@ This page documents 458 manuals for indimail, indimail-mta and associated softwa
 [svc (8)](https://github.com/indimail/indimail-mta/wiki/svc.8) - controls services monitored by supervise(8).  
 [svok (8)](https://github.com/indimail/indimail-mta/wiki/svok.8) - check whether supervise(8) is running.  
 [svscan (8)](https://github.com/indimail/indimail-mta/wiki/svscan.8) - start and monitor a collection of services  
+[svscan-rc (8)](https://github.com/indimail/indimail-mta/wiki/svscan-rc.8) - run SysV runlevel scripts as a oneshot service under svscan  
 [svscanboot (8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8) - start svscan in service directories, with output/error logged through multilog / journalctl  
 [svstat (8)](https://github.com/indimail/indimail-mta/wiki/svstat.8) - print status of services monitored by supervise(8).  
 [tai64n (8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8) - put a precise timestamp on each line.  
@@ -588,7 +589,7 @@ This page documents 458 manuals for indimail, indimail-mta and associated softwa
 [login\_tasks (3)](https://github.com/indimail/indimail-mta/wiki/login_tasks.3) - perform set of important tasks on login  
   
 ### libqmail
-166 manuals  
+167 manuals  
 
 [add\_of (3)](https://github.com/indimail/indimail-mta/wiki/add_of.3) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/indimail/indimail-mta/wiki/alloc.3) - allocate memory  
@@ -717,6 +718,7 @@ This page documents 458 manuals for indimail, indimail-mta and associated softwa
 [sub\_of (3)](https://github.com/indimail/indimail-mta/wiki/sub_of.3) - subtract two integers, check for arithmetic overflow  
 [subgetopt (3)](https://github.com/indimail/indimail-mta/wiki/subgetopt.3) - get option character from command line  
 [subprintf (3)](https://github.com/indimail/indimail-mta/wiki/subprintf.3) - formatted output conversion  
+[subscanf (3)](https://github.com/indimail/indimail-mta/wiki/subscanf.3) - formatted input from a substdio buffer  
 [substdio (3)](https://github.com/indimail/indimail-mta/wiki/substdio.3) - the Sub-Standard Input/Output Library  
 [substdio\_copy (3)](https://github.com/indimail/indimail-mta/wiki/substdio_copy.3) - copy an entire input to output  
 [substdio\_in (3)](https://github.com/indimail/indimail-mta/wiki/substdio_in.3) - substdio input routines  
