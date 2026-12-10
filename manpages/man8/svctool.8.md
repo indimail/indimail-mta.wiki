@@ -1019,7 +1019,7 @@ state by running the command
       service_path   - Path where supervise service will be installed
 
     --config=mysql|ssl_rsa|mysqldb|qmail|users|rmusers|nssd
-    --config=snmpdconf|clamd|foxhole|bogofilter|cert|add-boot|rm-boot
+    --config=snmpdconf|clamd|foxhole|bogofilter|cert|svscan-rc|add-boot|rm-boot
     --config=add-alt|remove-alt|selinux|qselinux|iselinux|inittab|recontrol
       [--postmaster=user[@domain]]
       [--common_name=CN]
@@ -1051,6 +1051,7 @@ state by running the command
       clamd          - Create clamd configuration file
       bogofilter     - Create bogofilter.cf configuration file
       cert           - Generate SSL Certificate
+      svscan-rc      - Create a minimalistic RC system
       add-boot       - Add startup scripts for IndiMail to get started during boot
       rm-boot        - Remove Startup scripts to prevent IndiMail to get started after boot
       add-alt        - Install indiamil as default MTA

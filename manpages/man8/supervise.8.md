@@ -294,7 +294,8 @@ pipe(7)
 [svps(1)](https://github.com/indimail/indimail-mta/wiki/svps.1),
 [svscan(8)](https://github.com/indimail/indimail-mta/wiki/svscan.8),
 [svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
+[svscan-rc(8)](https://github.com/indimail/indimail-mta/wiki/svscan-rc.8),
 [svstat(8)](https://github.com/indimail/indimail-mta/wiki/svstat.8),
 [tai64n(8)](https://github.com/indimail/indimail-mta/wiki/tai64n.8),
-[tai64nlocal(8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8),
+[tai64nlocal(8)](https://github.com/indimail/indimail-mta/wiki/tai64nlocal.8)
 http://cr.yp.to/daemontools.html

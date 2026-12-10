@@ -34,7 +34,8 @@ if service is down. Any other exit value means a system/network error.
 
 **start/stop service**  
 You need to prefix *dir* with **up\|** or **dn\|** to bring up or bring
-down a service.
+down a service. If *dir/down* exists, **svstatd** uses **svc** -o to
+start the service.
 
 **svstatd** can be run under **tcpserver**(1) or **netcat**(1) to
 implement a remote service status for supervise services, by **rsvc**

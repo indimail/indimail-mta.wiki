@@ -129,7 +129,7 @@ state by running the command
       name1 name2 .. - name of a service or list of services to be removed
                        This should be a SYSV style service, systemd, event.d unit file
 
-    --config=add-boot|rm-boot|users|rmusers|inittab|cert
+    --config=add-boot|rm-boot|users|rmusers|inittab|cert|svscan-rc
       [--postmaster=user[@domain]]
       [--common_name=CN]
       [--validity_days=days]
@@ -143,6 +143,7 @@ state by running the command
       rmusers        - Delete Internal System Users needed by svscan
       inittab        - Install svscan started by configuration in /etc/inittab
       cert           - Generate SSL Certificate
+      svscan-rc      - Create a minimalistic RC system
       postmaster     - name of the user who will recieve bounces on the local host.
                        This can also be a remote user i.e. &postmaster@indimail.org
       common_name    - Common Name (CN) for server

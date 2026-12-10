@@ -266,6 +266,7 @@ setsid(2)
 [svctool(8)](https://github.com/indimail/indimail-mta/wiki/svctool.8),
 [minisvc(8)](https://github.com/indimail/indimail-mta/wiki/minisvc.8),
 [svscanboot(8)](https://github.com/indimail/indimail-mta/wiki/svscanboot.8),
+[svscan-rc(8)](https://github.com/indimail/indimail-mta/wiki/svscan-rc.8),
 [readproctitle(8)](https://github.com/indimail/indimail-mta/wiki/readproctitle.8),
 [fghack(8)](https://github.com/indimail/indimail-mta/wiki/fghack.8),
 [pgrphack(8)](https://github.com/indimail/indimail-mta/wiki/pgrphack.8),
